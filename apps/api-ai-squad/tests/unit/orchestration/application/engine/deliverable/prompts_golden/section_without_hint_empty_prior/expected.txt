@@ -1,0 +1,15 @@
+Desafio: "Como um banco médio pode monetizar o Open Finance com crédito para PMEs em 2027".
+
+Registros das fases (única fonte de verdade):
+(nenhum)
+
+Você preenche UMA parte do entregável final: anexos. 
+
+Devolva SOMENTE um objeto JSON com EXATAMENTE as chaves e os tipos do bloco abaixo. O bloco é FORMA, não conteúdo: cada valor DESCREVE o que entra naquele campo. Nada de dentro de <schema> pode aparecer na sua resposta — nem as palavras, nem o desenho das frases. Substitua cada valor pelo que os registros trazem, ou null se faltar; em listas, inclua TODOS os itens, não só um. REGRA DE LASTRO: todo dado específico (número, valor, %, norma, métrica) que você copiar dos registros leva junto, no mesmo campo, a tag [fonte: …] ou [premissa: …] que o registro traz após o dado — nunca a descarte. A tag IDENTIFICA a origem — o arquivo do dossiê, ou a suposição em poucas palavras — e NUNCA repete a frase à qual está colada: tag que reescreve o próprio texto não acrescenta lastro nenhum e não deve ser escrita.
+<schema>
+{
+  "anexos": [
+    "item"
+  ]
+}
+</schema>

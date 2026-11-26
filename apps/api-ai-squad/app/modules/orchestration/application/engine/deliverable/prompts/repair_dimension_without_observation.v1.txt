@@ -1,0 +1,1 @@
+dimensão «${name}» reprovada, sem observação do verificador

@@ -1,0 +1,35 @@
+{
+  "titulo": "Título curto e neutro do tema da sessão (4 a 8 palavras). Nomeie o assunto; não repita a pergunta literal.",
+  "contexto_uma_linha": "Uma frase de contexto da decisão: o que está em jogo.",
+  "veredito": {
+    "concordancias": "Onde os conselheiros convergem, com o ponto concreto.",
+    "divergencias": "Onde divergem, com a tensão real.",
+    "pontos_cegos": "Pontos cegos que emergiram do conjunto.",
+    "opcao_recomendada": "Título curto da opção recomendada.",
+    "descricao_recomendacao": "Descrição concreta da recomendação.",
+    "racional": "O raciocínio específico por trás da recomendação.",
+    "dissent": "Registro de dissidência se o árbitro discordou da maioria; null se não houver.",
+    "primeira_acao": "A próxima ação concreta, com responsável se houver."
+  },
+  "mapa_posicoes": {
+    "aspectos": ["Aspecto-chave 1", "Aspecto-chave 2", "Aspecto-chave 3"],
+    "linhas": [
+      {
+        "conselheiro": "Nome do conselheiro",
+        "celulas": ["favor", "dividido", "contra"],
+        "geral": "favor"
+      }
+    ]
+  },
+  "bastidores": {
+    "posicoes_iniciais": [
+      {
+        "conselheiro": "Nome do conselheiro",
+        "lente": "Lente cognitiva dele",
+        "texto": "A posição inicial dele pela própria lente."
+      }
+    ],
+    "critica_cruzada": "Síntese da crítica cega entre pares.",
+    "pontos_divergentes": "Pontos de divergência que persistiram após o peer review."
+  }
+}

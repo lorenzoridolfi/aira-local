@@ -1,0 +1,15 @@
+[project]
+name = "aira-persona-orchestration"
+version = "0.1.0"
+description = "Lambda de orquestração assíncrona de personas da Aira, disparada por invocação direta de aira-orchestration."
+requires-python = ">=3.13"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# "." resolve os imports do próprio app (`src.handler`); o segundo caminho
+# resolve os módulos do `aira-persona-domain-layer` (`redis_job_store`,
+# `gerador_personas`, `camada_psicografica`, `llm_provider`) que em produção
+# vêm anexados via Lambda Layer, mas que localmente precisam estar no
+# PYTHONPATH para o pytest conseguir importá-los.
+pythonpath = [".", "../../layers/aira-persona-domain-layer/python"]
+addopts = "-ra"

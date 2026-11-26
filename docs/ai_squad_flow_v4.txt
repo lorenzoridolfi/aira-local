@@ -1,0 +1,61 @@
+A refatoração desta conversa (a convocação da fase, AD-26) mudou um ponto do motor `graph`: **antes de trabalhar, cada fase passa por uma decisão do orquestrador.** O resto da v4 continua igual. Vou explicar o conjunto já com essa peça encaixada.
+
+## A ideia central continua a mesma
+
+**"O LLM decide, o código controla."** A IA escolhe o caminho, e o código confere se a escolha é válida, grava cada passo e aplica os limites. A refatoração aproxima a v4 do vault, que fala em "garantias nas ferramentas, liberdade no fluxo": o orquestrador ganhou mais liberdade, mas sempre entre opções legítimas.
+
+## O banco continua mandando
+
+O schema `ai_crew` diz quem é o squad: as fases, os assentos, os agentes, os métodos de cada agente e os dossiês. A refatoração **não mudou nenhuma tabela**. A v4 só passou a ler algumas colunas que já existiam:
+- o **contexto estratégico** e o **objetivo** do squad (`context_strategic` e `objective_*`), que o motor `graph` antes ignorava;
+- a **descrição** e o **arquétipo** de cada agente;
+- a **descrição** de cada método.
+
+A execução continua nas tabelas `orch_*`. A convocação reaproveita um tipo de passo que já existia (`ORCHESTRATION`), e a escolha fica guardada no artefato desse passo.
+
+## O que mudou no fluxo de uma fase
+
+Antes, uma fase de especialistas em paralelo era simples: todo mundo listado na fase trabalhava, e cada um recebia o catálogo inteiro dos seus métodos.
+
+Agora a fase acontece em três tempos.
+
+**1. Convocar.** O orquestrador olha a fase e recebe:
+- o desafio e o resumo das fases anteriores;
+- o contexto estratégico e o objetivo, que **só ele vê**;
+- cada assento candidato, com o nome, o arquétipo, a descrição e o repertório de métodos (para que serve cada um e em que modos);
+- a tarefa da fase, ou seja, o que cada especialista vai receber.
+
+Numa única resposta, ele decide **quem trabalha** e, para cada convocado, **quais métodos usar**, com uma frase curta dizendo qual parte da tarefa cada método resolve.
+
+**2. Conferir.** O código valida a decisão:
+- só entram assentos que a fase listou, e pelo menos um;
+- só entram métodos do repertório **daquele** agente; o resto é descartado e registrado;
+- se a fase tem um único candidato, ele é sempre convocado;
+- se a resposta vier inválida, o orquestrador recebe o erro e tenta de novo, até 3 vezes. Se ainda assim falhar, a fase volta ao comportamento antigo: todos trabalham, com todos os métodos. A sessão nunca para por causa disso.
+
+**3. Trabalhar.** Só os convocados viram lentes, e a consolidação junta as contribuições na ordem do plano. Cada lente recebe **apenas os métodos designados** para ela, ou nenhum. A instrução é aplicar esses métodos à tarefa, e não escolher num cardápio.
+
+## Quem vê o quê
+
+O princípio do vault agora é real na v4: **o especialista não sabe aonde a sessão quer chegar.** O contexto estratégico e a justificativa da convocação ficam só no passo gravado. Não vão para a lente, nem para o evento `decision.made` do stream, nem para o detalhe da sessão. Para fora sai só o resultado: quem foi convocado e quais métodos recebeu.
+
+## Durável como tudo na v4
+
+A convocação é um passo gravado, como qualquer outro. Se a sessão cair e for retomada, a decisão é **relida, não refeita**: não há nova chamada à IA e a escolha não muda. Uma sessão antiga, que já tinha lentes rodadas antes da refatoração, não é convocada no meio do caminho.
+
+## Ajustes conceituais que a refatoração revelou
+
+- **O assento é a unidade de escolha, não o papel.** Um papel pode ter mais de um agente, então a identidade de um assento é `papel/agente`.
+- **A tarefa da fase inteira não chega às lentes.** Cada especialista recebe a orientação do seu papel ou, sem ela, a tarefa genérica da forma de interação. A convocação mostra ao orquestrador exatamente isso.
+- **O filtro por "modo" do vault ainda não existe.** O `ai_crew` não guarda o modo da forma de interação, então os modos dos métodos vão ao orquestrador só como informação.
+
+## O que não mudou
+
+- O motor `loop` segue igual. Ele já delegava por um par participante + método.
+- As fases conduzidas só pelo orquestrador (enquadramento, síntese) não passam pela convocação.
+- O debate em rodadas ficou para uma próxima etapa.
+- Tudo pode ser desligado pela flag `SESSION_CONVENE`, e a fase volta a funcionar como antes.
+
+## Em uma frase
+
+Depois da refatoração, a v4 **convoca antes de executar**. Em cada fase de especialistas, o orquestrador escolhe quem trabalha e com quais métodos, o código garante que a escolha é legítima, e cada especialista recebe só o necessário para a tarefa, sem saber da estratégia por trás dela.

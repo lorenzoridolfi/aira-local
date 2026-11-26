@@ -1,0 +1,162 @@
+<!-- ARTEFATO: balancing-feedback-loop
+     Método dono: library/knowledge/methods/balancing-feedback-loop.md
+     Seções: cabeçalho · diagrama do loop (SVG: Meta → Lacuna → Ação Corretiva → Nível Atual, badge "B" central) · exemplo de aplicação · onde aparece no desafio
+     Componentes usados: page-header · section-header · SVG de loop circular inline (sem componente atômico equivalente) · context-block · highlight-block
+     (O diagrama é SVG autocontido — cores literais duplicadas dos tokens no <defs><style>, mesmo padrão de stakeholders-map.html)
+
+     Placeholders:
+       {{NOME_DO_TIME}}        — nome do time/crew
+       {{DATA_LEGIVEL}}        — ex.: 25 jun 2026
+       {{TIMESTAMP}}           — ex.: 2026-06-25T14:00
+       {{NN-nome}}              — ex.: 11-balancing-feedback-loop
+
+       — 4 nós do loop (labels curtos, aparecem dentro do SVG) —
+       {{META}}                 — a meta ou nível desejado
+       {{LACUNA}}               — a lacuna entre nível atual e meta
+       {{ACAO_CORRETIVA}}       — a ação corretiva disparada pela lacuna
+       {{NIVEL_ATUAL}}          — o nível atual observado
+
+       — exemplo de aplicação —
+       {{EXEMPLO_TEXTO}}        — cenário concreto ilustrando o loop (ex.: termostato, chá esfriando)
+
+       — onde aparece no desafio —
+       {{ONDE_APARECE}}         — em que parte do sistema/desafio este loop de equilíbrio foi identificado, e se a meta implícita é a certa
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Balancing Feedback Loop — {{NOME_DO_TIME}}</title>
+<style>
+/* ── TOKENS ── */
+:root{
+  --bg:#f8f7fb; --surface:#ffffff; --ink:#27272a; --ink-soft:#71717a; --line:#e4e4e7; --accent:#7c3aed;
+  --p5:#3b82f6;
+  --tint-accent:#f5f3ff; --tint-accent-line:#c4b5fd;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);
+  font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 28px 80px}
+@media print{body{background:#fff}}
+
+/* ── PAGE HEADER ── */
+header{padding:48px 0 0}
+.kicker{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.kicker .brand{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px}
+.kicker .meta{font-size:12px;letter-spacing:.05em;color:var(--ink-soft);text-transform:uppercase}
+.doc-title{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:26px 0 8px}
+footer{margin-top:50px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer code{font-size:12px;background:var(--surface);border:1px solid var(--line);padding:1px 6px;border-radius:4px}
+
+/* ── SECTION HEADER ── */
+.secnum{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin:44px 0 14px}
+
+/* ── DIAGRAM ── */
+.diagram-wrap{width:100%;max-width:520px;margin:16px auto 0;overflow:visible}
+.diagram-wrap svg{width:100%;height:auto;display:block}
+
+/* ── EXEMPLO ── */
+.context-block{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--ink);border-radius:10px;padding:20px 26px}
+.context-block .lbl{font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);display:block;margin-bottom:8px}
+.context-block p{font-size:15px;line-height:1.6;max-width:74ch}
+
+/* ── ONDE APARECE ── */
+.highlight{background:var(--tint-accent);border:1px solid var(--tint-accent-line);border-left:5px solid var(--accent);border-radius:10px;padding:22px 28px;margin-top:16px}
+.highlight .lbl{font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:10px}
+.highlight p{font-size:16px;font-weight:600;line-height:1.55;max-width:72ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- PAGE HEADER -->
+  <header>
+    <div class="kicker">
+      <span class="brand">{{NOME_DO_TIME}} · Dinâmica de Sistema</span>
+      <span class="meta">{{DATA_LEGIVEL}} · Sessão {{TIMESTAMP}}</span>
+    </div>
+    <p class="doc-title">Balancing Feedback Loop</p>
+  </header>
+
+  <!-- DIAGRAMA -->
+  <span class="secnum">O loop de equilíbrio</span>
+  <div class="diagram-wrap">
+    <!-- SVG 640×560. 4 nós em cruz (N/E/S/O) ligados por curvas no sentido horário: Meta → Lacuna → Ação Corretiva → Nível Atual → (comparação com Meta). Badge "B" no centro. -->
+    <svg viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg" aria-label="Diagrama de loop de equilíbrio">
+      <defs>
+        <marker id="arrowB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#3b82f6"/>
+        </marker>
+        <style>
+          .loop-curve{fill:none;stroke:#3b82f6;stroke-width:3}
+          .loop-node{fill:#eff6ff;stroke:#3b82f6;stroke-width:2}
+          .loop-node-text{font-size:14px;font-weight:700;text-anchor:middle;fill:#1d4ed8}
+          .loop-node-sub{font-size:10px;font-weight:600;text-anchor:middle;fill:#3b82f6;text-transform:uppercase;letter-spacing:.06em}
+          .center-badge{fill:#27272a}
+          .center-badge-text{font-size:26px;font-weight:800;text-anchor:middle;fill:#f8f7fb}
+          .center-sub{font-size:10px;font-weight:700;text-anchor:middle;fill:#71717a;text-transform:uppercase;letter-spacing:.08em}
+        </style>
+      </defs>
+
+      <!-- ── CURVES (sentido horário: N→E→S→O→N) ── -->
+      <path class="loop-curve" d="M320,150 Q482,148.5 500,300" marker-end="url(#arrowB)"/>
+      <path class="loop-curve" d="M500,330 Q482,461.5 350,480" marker-end="url(#arrowB)"/>
+      <path class="loop-curve" d="M290,480 Q158,461.5 140,330" marker-end="url(#arrowB)"/>
+      <path class="loop-curve" d="M140,300 Q158,148.5 290,150" marker-end="url(#arrowB)"/>
+
+      <!-- ── CENTER BADGE ── -->
+      <circle cx="320" cy="315" r="46" class="center-badge"/>
+      <text x="320" y="308" class="center-badge-text">B</text>
+      <text x="320" y="335" class="center-sub">Equilíbrio</text>
+
+      <!-- ── NODES ── -->
+      <g>
+        <circle cx="320" cy="110" r="68" class="loop-node"/>
+        <text x="320" y="102" class="loop-node-sub">Meta</text>
+        <text x="320" y="120" class="loop-node-text">{{META}}</text>
+      </g>
+      <g>
+        <circle cx="550" cy="330" r="68" class="loop-node"/>
+        <text x="550" y="322" class="loop-node-sub">Lacuna</text>
+        <text x="550" y="340" class="loop-node-text">{{LACUNA}}</text>
+      </g>
+      <g>
+        <circle cx="320" cy="510" r="68" class="loop-node"/>
+        <text x="320" y="502" class="loop-node-sub">Ação corretiva</text>
+        <text x="320" y="520" class="loop-node-text">{{ACAO_CORRETIVA}}</text>
+      </g>
+      <g>
+        <circle cx="90" cy="330" r="68" class="loop-node"/>
+        <text x="90" y="322" class="loop-node-sub">Nível atual</text>
+        <text x="90" y="340" class="loop-node-text">{{NIVEL_ATUAL}}</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- EXEMPLO -->
+  <span class="secnum">Exemplo de aplicação</span>
+  <div class="context-block">
+    <span class="lbl">Cenário ilustrativo</span>
+    <p>{{EXEMPLO_TEXTO}}</p>
+  </div>
+
+  <!-- ONDE APARECE -->
+  <span class="secnum">Onde este loop aparece no desafio</span>
+  <div class="highlight">
+    <span class="lbl">Leitura aplicada ao sistema em análise</span>
+    <p>{{ONDE_APARECE}}</p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>Gerado por <strong>{{NOME_DO_TIME}}</strong> · {{TIMESTAMP}}</span>
+    <span>Fonte: <code>artifacts/{{NN-nome}}.md</code></span>
+  </footer>
+
+</div>
+</body>
+</html>

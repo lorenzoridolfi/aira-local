@@ -1,0 +1,110 @@
+# ⚠️ ESTE ARQUIVO NÃO É LIDO POR NADA. É EVIDÊNCIA E CAMINHO DE ROLLBACK.
+#
+# É a reconstrução do buildspec que estava INLINE na definição do CodeBuild `FRONTEND`
+# até 2026-07-31 19:13 BRT, quando a infra trocou `source.buildspec` pelo caminho
+# `apps/web/buildspec.yml`. Essa troca APAGOU o conteúdo inline da definição do projeto:
+#
+#   aws codebuild batch-get-projects --names FRONTEND --region us-east-1 \
+#     --query 'projects[0].source.buildspec' --output text
+#   → apps/web/buildspec.yml        (o conteúdo antigo não existe mais em lugar nenhum)
+#
+# Por isso a recuperação teve de vir do LOG do último build que chegou a executar fases:
+# `FRONTEND:00915a3d-8569-447e-9a6f-a27b9e739a70`, 2026-07-30 21:10 BRT, commit `e7dd1adc`.
+# O CodeBuild imprime `Running command <comando>` para cada item de lista, então o log é a
+# transcrição fiel do que foi executado — até onde a execução chegou.
+#
+# ─────────────────────────────────────────────────────────────────────────────
+# NÍVEL DE EVIDÊNCIA — leia antes de usar isto como rollback
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# ✅ PROVADO PELO LOG (linha `Running command` ou mensagem do agente):
+#      - todo o `install`
+#      - todo o `pre_build`
+#      - o `build` até o `sonar-scanner`, inclusive
+#      - `runtime-versions: nodejs: 24` — "Selecting 'nodejs' runtime version '24' based
+#        on manual selections"
+#      - o bloco `env.secrets-manager` — o log mostra `View details on ***/dashboard`, e
+#        esse `***` é o mascaramento do `SONAR_URL` resolvido pelo Secrets Manager
+#      - a PRIMEIRA linha do `post_build` (`cp -a dist $CODEBUILD_SRC_DIR_devops`), que
+#        roda mesmo com o `build` já falho
+#
+# ⚠️ TRANSCRITO DE 2026-07-29, NÃO CONFIRMADO NESTE LOG: tudo depois do `sonar-scanner`.
+#      A fase `BUILD` morreu no scanner (gate reprovado), então `pnpm run build` nunca
+#      apareceu como `Running command`; e o `post_build` morreu no `cp`, então as linhas
+#      seguintes também não. Essas partes vêm da leitura do buildspec vigente feita em
+#      29/07 e registrada em `.specs/features/sonar-quality-gate-conditions/buildspec.patch.yml`.
+#      Entre 29/07 e 30/07 o buildspec MUDOU (o passo de cobertura entrou no `pre_build`
+#      com um comando diferente do proposto lá) — logo, essas seções podem ter mudado
+#      também. Tratar como provável, não como certo.
+#
+# ⚠️ `env.variables` (`MAX_CRITICAL`, `MAX_HIGH`, `AWS_DEFAULT_REGION`): mesma origem de
+#      29/07, sem confirmação no log. Nenhum comando da lista usa `MAX_CRITICAL` nem
+#      `MAX_HIGH` — são resíduo.
+#
+# Spec: .specs/features/buildspec-versionado-web/
+
+version: 0.2
+
+env:
+  variables:
+    MAX_CRITICAL: 0
+    MAX_HIGH: 0
+    AWS_DEFAULT_REGION: "us-east-1"
+
+  secrets-manager:
+    SONAR_TOKEN: "sonar/auth:SONAR_TOKEN"
+    SONAR_URL: "sonar/auth:SONAR_URL"
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 24
+    commands:
+      - corepack enable
+      - corepack prepare pnpm@9.15.9 --activate
+      - npm install -g sonar-scanner
+      - yum update -y && yum install -y jq
+
+  pre_build:
+    commands:
+      - echo "Instalando dependencias do workspace..."
+      - pnpm install --frozen-lockfile=false
+      - echo "Rodando a suite com cobertura..."
+      # ⚠️ ESTE comando é o que o log de 30/07 mostra — NÃO é o `pnpm run test:coverage`
+      # que o patch de 29/07 propunha. Alguém aplicou uma variante. Resultado medido:
+      # 176 arquivos de teste passaram, `coverage/lcov.info` foi gerado, e o scanner o leu
+      # (`INFO: Analysing [.../apps/web/coverage/lcov.info]`).
+      - pnpm turbo run test --filter=web -- --coverage --watch=false
+
+  build:
+    commands:
+      - echo "[{\"name\":\"$CONTAINER_SERVICE\",\"imageUri\":\"546494700342.dkr.ecr.us-east-1.amazonaws.com/$REPO:$IMAGE\"}]" > imagedefinitions.json
+      - cd apps/web
+      - echo "VITE_API_URL=https://aira-plataform-gateway.mjvmobile.com.br/api" >> .env.production
+      - echo "VITE_GOOGLE_CLIENT_ID=485694262172-1rjbg94aa9elamu5ogm10vjklbrf3s7v.apps.googleusercontent.com" >> .env.production
+      - echo "Iniciando analise estatica com SonarQube..."
+      # ⛔ A flag `-Dsonar.qualitygate.wait=true` é a causa de o deploy do front estar
+      # parado desde 28/07: o scanner sai com status 1 quando o gate reprova, e como ele
+      # roda ANTES do `pnpm run build`, o `dist/` nunca é gerado.
+      - sonar-scanner -Dsonar.projectKey=Aira-Platform-Dev-Frontend -Dsonar.sources=src -Dsonar.host.url=$SONAR_URL -Dsonar.token=$SONAR_TOKEN -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info -Dsonar.qualitygate.wait=true -Dsonar.scm.disabled=true
+      # ── daqui para baixo: transcrição de 29/07, não confirmada neste log ──
+      - echo Executando o build do Vite...
+      - pnpm run build
+
+  post_build:
+    commands:
+      # ✅ provado pelo log (rodou e falhou, porque `dist` não existia)
+      - cp -a dist $CODEBUILD_SRC_DIR_devops
+      # ── daqui para baixo: transcrição de 29/07, não confirmada neste log ──
+      - ls -la *
+      - cd $CODEBUILD_SRC_DIR_devops
+      - docker build -t 546494700342.dkr.ecr.us-east-1.amazonaws.com/$REPO:$IMAGE .
+      - echo Logging in to ECR
+      - aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 546494700342.dkr.ecr.us-east-1.amazonaws.com
+      - docker push 546494700342.dkr.ecr.us-east-1.amazonaws.com/$REPO:$IMAGE
+
+artifacts:
+  files:
+    - '**/*'
+  name: dev-backend-build-artifact
+  discard-paths: no

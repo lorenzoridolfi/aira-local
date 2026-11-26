@@ -1,0 +1,22 @@
+Organize as ideias dos registros anteriores em clusters temáticos nomeados, sem julgar o mérito ainda. Modo desta fase: afinidade.
+
+ABRA o registro com uma seção '## Resumo' de no máximo 120 palavras, em texto corrido: o que esta fase concluiu, suficiente para quem só ler isso conseguir trabalhar em cima. Depois dela, o registro completo.
+
+Registros:
+## Enquadramento
+## Resumo
+O banco quer receita nova com dados de Open Finance sem canibalizar a carteira atual de capital de giro. A tensão central é risco de crédito versus velocidade de aprovação.
+
+## Briefing
+Problema real: 62% das PMEs da base usam outro banco como principal [premissa: base do CRM].
+
+## Leitura setorial
+## Resumo
+Crédito PME cresce 9% ao ano; Open Finance reduz custo de análise.
+
+### Especialista Setorial (especialista-setorial)
+Carteira de R$ 1,1 tri [fonte: setor-financeiro/credito-pme.md].
+
+## Ideação
+## Resumo
+Três ideias: limite pré-aprovado por fluxo de caixa, antecipação de recebíveis via Pix e score compartilhado com cooperativas.

@@ -1,0 +1,4 @@
+
+
+Posturas sempre ativas deste time:
+$posture_lines

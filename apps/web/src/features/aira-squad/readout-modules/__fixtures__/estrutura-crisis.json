@@ -1,0 +1,75 @@
+{
+  "cabecalho": {
+    "titulo": "Resiliência operacional vira licença para operar depois do apagão",
+    "linhas": [
+      "Cenários de risco",
+      "20 de julho de 2026",
+      "Setenta e duas horas sem nuvem transformam contingência de anexo regulatório em vantagem competitiva."
+    ]
+  },
+  "abasNaTela": [
+    "Recomendação",
+    "Mapa de impactos",
+    "Processo"
+  ],
+  "capitulos": [
+    {
+      "aba": "Recomendação",
+      "headings": [
+        "Fechar a exposição de orquestração antes da próxima janela regulatória: multi-região nos serviços críticos primeiro, multi-nuvem depois, e um exercício de caos trimestral que produza evidência auditável. O RTO declarado hoje não sobrevive a 72 horas reais, e é ele que o BCB cobra."
+      ],
+      "tabelas": 1,
+      "colunas": [
+        [
+          "Ação",
+          "Responsável",
+          "Prazo",
+          "Esforço"
+        ]
+      ],
+      "cardsExpansiveis": 0
+    },
+    {
+      "aba": "Mapa de impactos",
+      "headings": [
+        "Onde e quando o cenário atinge a organização",
+        "Impactos sem classificação completa",
+        "Impactos priorizados",
+        "Continuidade regulatória",
+        "Arquitetura de nuvem",
+        "Confiança no canal digital",
+        "Posicionamento B2B",
+        "Cadeia de fornecedores de terceiro nível",
+        "O que atravessa as lentes",
+        "Deliberação por especialista",
+        "Especialista de Setor Financeiro",
+        "Gestora de Risco e Compliance",
+        "Expert em Tecnologia"
+      ],
+      "tabelas": 1,
+      "colunas": [
+        [
+          "Severidade",
+          "Imediato",
+          "Curto prazo",
+          "Médio-longo prazo"
+        ]
+      ],
+      "cardsExpansiveis": 5
+    },
+    {
+      "aba": "Processo",
+      "headings": [
+        "Como o painel enquadrou a questão",
+        "A preocupação declarada",
+        "O cenário como você o trouxe",
+        "Experts na sessão",
+        "Como o cenário foi estreitado",
+        "Dinâmica do painel"
+      ],
+      "tabelas": 0,
+      "colunas": [],
+      "cardsExpansiveis": 4
+    }
+  ]
+}

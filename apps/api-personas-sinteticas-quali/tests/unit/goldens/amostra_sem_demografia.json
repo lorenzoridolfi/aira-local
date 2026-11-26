@@ -1,0 +1,13 @@
+{
+  "total": 1,
+  "attributes": [
+    {
+      "id": "compra",
+      "label": "Hábito de compra",
+      "value": "Sempre (100%)",
+      "type": "list",
+      "category": "behavioral",
+      "source": "ai"
+    }
+  ]
+}

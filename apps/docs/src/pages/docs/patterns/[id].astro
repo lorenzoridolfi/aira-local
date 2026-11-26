@@ -1,0 +1,76 @@
+---
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import { ComponentPreview } from "../../../components/ComponentPreview";
+import PropsTable from "../../../components/PropsTable.astro";
+import CodeBlock from "../../../components/CodeBlock.astro";
+import DoDontList from "../../../components/DoDontList.astro";
+import BadgeChips from "../../../components/BadgeChips.astro";
+import { getByCategory } from "../../../lib/catalog-discovery";
+
+export async function getStaticPaths() {
+  return getByCategory("patterns").map((entry) => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+
+const importLine = entry.exports && entry.exports.length > 0
+  ? `import { ${entry.exports.join(", ")} } from "@aira/ui/patterns/${entry.id}";`
+  : null;
+
+const PREVIEW_MODES: Record<string, readonly string[]> = {
+  "view-mode-toggle": ["Actions", "Variants"],
+};
+const modes = PREVIEW_MODES[entry.id];
+---
+
+<DocsLayout title={entry.name}>
+  <div class="space-y-10">
+    <div>
+      <div class="flex items-center gap-3 mb-2 flex-wrap">
+        <h1 class="font-dm-sans text-3xl font-semibold tracking-tight">{entry.name}</h1>
+        <BadgeChips radix={entry.radix} pattern={entry.pattern} incomplete={entry.incomplete} />
+      </div>
+      <p class="text-lg text-muted-foreground leading-relaxed">{entry.description}</p>
+    </div>
+
+    {importLine && (
+      <section>
+        <h2 class="text-xl font-semibold mb-4">Installation</h2>
+        <CodeBlock code={importLine} lang="tsx" filename={`${entry.id}.tsx`} />
+      </section>
+    )}
+
+    {entry.preview && (
+      <section>
+        <h2 class="text-xl font-semibold mb-4">Preview</h2>
+        <ComponentPreview client:load id={entry.id} category="patterns" modes={modes} />
+      </section>
+    )}
+
+    {entry.props && entry.props.length > 0 && (
+      <section>
+        <h2 class="text-xl font-semibold mb-4">Props</h2>
+        <PropsTable props={entry.props} />
+      </section>
+    )}
+
+    {entry.accessibility && entry.accessibility.length > 0 && (
+      <section>
+        <h2 class="text-xl font-semibold mb-3">Accessibility</h2>
+        <ul class="space-y-2 text-sm font-normal">
+          {entry.accessibility.map((note) => (
+            <li class="flex gap-2">
+              <span class="text-muted-foreground shrink-0" aria-hidden="true">•</span>
+              <span>{note}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <DoDontList dos={entry.dos} donts={entry.donts} />
+  </div>
+</DocsLayout>

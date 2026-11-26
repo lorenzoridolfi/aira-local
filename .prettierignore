@@ -1,0 +1,11 @@
+node_modules
+dist
+build
+coverage
+.turbo
+.next
+pnpm-lock.yaml
+uv.lock
+*.tsbuildinfo
+.venv
+__pycache__

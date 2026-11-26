@@ -1,0 +1,4 @@
+
+
+Contexto do domínio desta sessão:
+$context

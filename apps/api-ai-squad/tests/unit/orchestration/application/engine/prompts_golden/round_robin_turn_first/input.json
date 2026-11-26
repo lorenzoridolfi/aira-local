@@ -1,0 +1,42 @@
+{
+  "legacy": "runner._uma_fala",
+  "config": {
+    "SPAWN_WORD_CAP": 0,
+    "ORCH_SECTION_MAX_CHARS": 2800,
+    "ORCH_CONTEXT_MAX_CHARS": 12000,
+    "PRIOR_DIRECT_MAX_CHARS": 8000,
+    "PRIOR_SUMMARY_MAX_CHARS": 3500,
+    "DOSSIER_FILE_MAX_CHARS": 45000,
+    "DOSSIER_AGENT_MAX_CHARS": 100000,
+    "METHOD_FILE_MAX_CHARS": 6500,
+    "METHOD_AGENT_MAX_CHARS": 9000,
+    "DOSSIER_MODE": "declared",
+    "METHODS_MODE": "declared",
+    "SPAWN_TOOLS": "auto",
+    "PHASE_JSON_SCHEMA": "off",
+    "AUDIT_LOG": false,
+    "PHASE_EFFORT": {},
+    "MAX_WORKERS": 1
+  },
+  "template": {
+    "name": "round_robin_turn",
+    "vars": {
+      "challenge": "Como um banco médio pode monetizar o Open Finance com crédito para PMEs em 2027",
+      "prior": "(nenhum)",
+      "transcript": "(início do debate)",
+      "round": "abertura",
+      "task": "Defenda o limite pré-aprovado por fluxo de caixa."
+    }
+  },
+  "builder": "round_robin_turn",
+  "args": {
+    "challenge": "Como um banco médio pode monetizar o Open Finance com crédito para PMEs em 2027",
+    "prior": "",
+    "round": "abertura",
+    "role": "especialista-setorial",
+    "tasks": {
+      "especialista-setorial": "Defenda o limite pré-aprovado por fluxo de caixa."
+    },
+    "previous_turns": []
+  }
+}

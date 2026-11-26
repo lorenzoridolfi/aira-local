@@ -1,0 +1,33 @@
+#!/bin/sh
+# Provisiona e executa um único teste. Proteger com root e modo 0555.
+set -eu
+if [ "$#" -ne 1 ]; then
+  printf '%s\n' 'Uso: src/lambda/scripts/test-one tests/test_arquivo.py::test_nome' >&2
+  exit 1
+fi
+if [ "$(stat -f '%u' "$0")" -ne 0 ] || \
+  [ "$(stat -f '%Lp' "$0")" != 555 ] || [ -w "$0" ]; then
+  printf '%s\n' 'Este script deve pertencer a root e ter modo 0555.' >&2
+  exit 1
+fi
+crew_test_node=$1
+if ! printf '%s\n' "$crew_test_node" | grep -Eq \
+  '^tests/([A-Za-z0-9_.-]+/)*test_[A-Za-z0-9_.-]+\.py::([A-Za-z_][A-Za-z0-9_]*::)*[A-Za-z_][A-Za-z0-9_]*$'; then
+  printf '%s\n' 'Informe exatamente um node ID de teste dentro de tests/.' >&2
+  exit 1
+fi
+ssh -o BatchMode=yes lorenzo@192.168.1.20 \
+  bash -lse -s -- "$crew_test_node" <<'REMOTE'
+set -eu
+crew_test_node=$1
+cd /home/lorenzo/crew/src/lambda
+export PATH=/home/lorenzo/.cargo/bin:/usr/local/bin:/usr/bin:/bin
+/home/lorenzo/.cargo/bin/uv run --frozen --no-sync python - <<'PY'
+from infrastructure.lambda_deployment import prepare_runtime
+
+prepare_runtime(include_integration=True)
+PY
+/home/lorenzo/.cargo/bin/uv run --frozen --no-sync python -m pytest \
+  -q --no-cov --rag-config crew_lambda_tests \
+  --hydra-config-dir config/hydra "$crew_test_node"
+REMOTE

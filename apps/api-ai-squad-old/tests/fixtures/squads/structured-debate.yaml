@@ -1,0 +1,17 @@
+# Debate Estruturado — adversarial puro por turnos (proponente vs oponente,
+# com mediador). Usa round-robin sequencial com rodadas.
+name: Debate Estruturado
+recipe: structured-debate
+description: "Debate adversarial de uma tese controversa → o que sobrevive ao ataque, separado do que cai."
+language: pt-BR
+
+orchestrator:
+  title: Mediador da Sessão
+
+members:
+  - role: proponent
+    agent: catalisador-criativo
+  - role: opponent
+    agent: avaliador-critico
+  - role: mediator
+    agent: estrategista-de-negocio

@@ -1,0 +1,26 @@
+{
+  "legacy": "engine.runner.CrewRunner.answer user (v1, the live chat)",
+  "config": {
+    "SYNTH_PRIOR_SECTION_MAX_CHARS": 5000,
+    "SYNTH_PRIOR_MAX_CHARS": 24000,
+    "SYNTH_MAX_TOKENS": 4000,
+    "GATE_JSON_SCHEMA": "auto",
+    "AUDIT_LOG": false
+  },
+  "template": {
+    "name": "chat_user",
+    "vars": {
+      "challenge": "Como um banco médio pode monetizar o Open Finance com crédito para PMEs em 2027",
+      "context": "(vazio)",
+      "history_block": "",
+      "question": "Qual o primeiro passo?"
+    }
+  },
+  "builder": "chat_user",
+  "args": {
+    "challenge": "Como um banco médio pode monetizar o Open Finance com crédito para PMEs em 2027",
+    "context": "",
+    "question": "Qual o primeiro passo?",
+    "history": ""
+  }
+}

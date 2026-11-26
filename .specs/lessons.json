@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "promote_threshold": 2,
+  "window_days": 45,
+  "quarantine_threshold": 2,
+  "next_id": 5,
+  "lessons": [
+    {
+      "id": "L-001",
+      "key": "surviving_mutant::dado importado de arquivo que alimenta um pool por id lead membros precisa de teste de auto consistencia id orfao nao lanca some do card em silencio",
+      "text": "Dado importado de arquivo que alimenta um pool por id (lead, membros) precisa de teste de auto-consistência: id órfão não lança, some do card em silêncio.",
+      "signal": "surviving_mutant",
+      "scope": "apps/web/src/features/aira-squad",
+      "status": "candidate",
+      "features": [
+        "squads-do-json-na-biblioteca"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "M7 — apps/web/src/mocks/squad-screen-data.json (apps/web/src/features/aira-squad)"
+      ],
+      "created": "2026-08-24T20:42:01Z",
+      "last_seen": "2026-08-24T20:42:01Z"
+    },
+    {
+      "id": "L-002",
+      "key": "ac_gap::trocar a fonte de uma tela cujo teste mocka o modulo antigo nao deixa assercao nenhuma sobre a nova fonte o dobro so muda de caminho e o mutante morre por cascata de import nao por deteccao",
+      "text": "Trocar a fonte de uma tela cujo teste mocka o módulo antigo não deixa asserção nenhuma sobre a nova fonte; o dobro só muda de caminho e o mutante morre por cascata de import, não por detecção.",
+      "signal": "ac_gap",
+      "scope": "apps/web/src/features/aira-squad",
+      "status": "candidate",
+      "features": [
+        "squads-do-json-na-biblioteca"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "SQJSON-07 / M6 (apps/web/src/features/aira-squad)"
+      ],
+      "created": "2026-08-24T20:42:01Z",
+      "last_seen": "2026-08-24T20:42:01Z"
+    },
+    {
+      "id": "L-003",
+      "key": "spec_precision_gap::antes de espelhar um retrato de mock num contrato de backend compare campo a campo com o manifesto mock que mete o lead dentro de members muda a contagem do card e a eleicao do entregavel final",
+      "text": "Antes de espelhar um retrato de mock num contrato de backend, compare CAMPO A CAMPO com o manifesto: mock que mete o lead dentro de members muda a contagem do card e a eleicao do entregavel final.",
+      "signal": "spec_precision_gap",
+      "scope": "apps/web/src/features/aira-squad",
+      "status": "candidate",
+      "features": [
+        "squads-do-json-na-biblioteca"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "SQJSON-08 / N4 (apps/web/src/features/aira-squad)"
+      ],
+      "created": "2026-08-24T20:55:58Z",
+      "last_seen": "2026-08-24T20:55:58Z"
+    },
+    {
+      "id": "L-004",
+      "key": "surviving_mutant::teste de grade que so faz getbytext prova presenca nao ordem nem escopo fixe a sequencia por seletor estavel e meca o escopo comparando dois renders nao um numero de chrome",
+      "text": "Teste de grade que so faz getByText prova presenca, nao ordem nem escopo: fixe a sequencia por seletor estavel e meca o escopo comparando dois renders, nao um numero de chrome.",
+      "signal": "surviving_mutant",
+      "scope": "apps/web/src/features/aira-squad",
+      "status": "candidate",
+      "features": [
+        "squads-do-json-na-biblioteca"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "P6, P7 — SquadDetail.tsx (apps/web/src/features/aira-squad)"
+      ],
+      "created": "2026-08-24T21:50:05Z",
+      "last_seen": "2026-08-24T21:50:05Z"
+    }
+  ]
+}

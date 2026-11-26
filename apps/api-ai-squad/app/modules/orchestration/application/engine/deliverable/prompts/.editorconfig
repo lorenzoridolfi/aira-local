@@ -1,0 +1,7 @@
+# Deliverable prompts are verbatim ports of the legacy v2 engine (wave 2, W3): a leading or
+# trailing space or newline can be part of the prompt. Each file is the prompt plus ONE terminal
+# newline, which the loader strips (``deliverable_prompt_repository``), so keep the final newline
+# and never trim whitespace here.
+[*.txt]
+trim_trailing_whitespace = false
+insert_final_newline = true

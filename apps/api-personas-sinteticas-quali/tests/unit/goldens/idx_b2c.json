@@ -1,0 +1,30 @@
+{
+  "comp": [
+    {
+      "id": "compra_online",
+      "nome": "Compra online",
+      "tags": [
+        "Sempre",
+        "Às vezes"
+      ]
+    }
+  ],
+  "demo": {
+    "classe_social": [
+      "B2",
+      "C1"
+    ],
+    "faixa_etaria": [
+      "25-34",
+      "35-44"
+    ],
+    "genero": [
+      "Feminino",
+      "Masculino"
+    ],
+    "hobby_favorito": [
+      "Corrida",
+      "Leitura"
+    ]
+  }
+}

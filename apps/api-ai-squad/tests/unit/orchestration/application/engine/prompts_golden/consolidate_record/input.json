@@ -1,0 +1,66 @@
+{
+  "legacy": "runner._consolidate (consolidate=record, mode '')",
+  "config": {
+    "SPAWN_WORD_CAP": 0,
+    "ORCH_SECTION_MAX_CHARS": 2800,
+    "ORCH_CONTEXT_MAX_CHARS": 12000,
+    "PRIOR_DIRECT_MAX_CHARS": 8000,
+    "PRIOR_SUMMARY_MAX_CHARS": 3500,
+    "DOSSIER_FILE_MAX_CHARS": 45000,
+    "DOSSIER_AGENT_MAX_CHARS": 100000,
+    "METHOD_FILE_MAX_CHARS": 6500,
+    "METHOD_AGENT_MAX_CHARS": 9000,
+    "DOSSIER_MODE": "declared",
+    "METHODS_MODE": "declared",
+    "SPAWN_TOOLS": "auto",
+    "PHASE_JSON_SCHEMA": "off",
+    "AUDIT_LOG": false,
+    "PHASE_EFFORT": {},
+    "MAX_WORKERS": 1
+  },
+  "template": {
+    "name": "consolidate_record",
+    "vars": {
+      "context": "Desafio: \"Como um banco médio pode monetizar o Open Finance com crédito para PMEs em 2027\".\n\nBriefing da sessão (o enquadramento a que estas lentes reagem):\n## Resumo\nO banco quer receita nova com dados de Open Finance sem canibalizar a carteira atual de capital de giro. A tensão central é risco de crédito versus velocidade de aprovação.\n\n## Briefing\nProblema real: 62% das PMEs da base usam outro banco como principal [premissa: base do CRM].\n\n",
+      "phase_name": "Ideação",
+      "phase_guidance": "",
+      "no_verdict_rule": "Esta fase REGISTRA, não decide: não ranqueie, não elimine, não recomende, não eleja vencedor nem trate um item como já escolhido. Divergência entre as lentes é resultado, não problema a resolver: registre-a como divergência. A escolha é de outra fase, com outro método. ",
+      "joined": "### Especialista Setorial (especialista-setorial)\n## Leitura\nCarteira PME de R$ 1,1 tri [fonte: setor-financeiro/credito-pme.md].\n\n### Voz do Cliente (voz-do-cliente)\nQuero limite sem papelada.\n\n### Analista de Risco (analista-de-risco)\n_(contribuição indisponível: timeout)_",
+      "phase_level_rule": "3. Nada além disso. Esta fase não tem campo de nível de fase: não escreva seção de validação, de conferência, de decisão, de recomendação nem de próximo passo.\n"
+    }
+  },
+  "builder": "consolidate",
+  "args": {
+    "phase_name": "Ideação",
+    "primitive": "parallel-diverge",
+    "tasks": {},
+    "variant": null,
+    "gate": null,
+    "consolidate": "record",
+    "challenge": "Como um banco médio pode monetizar o Open Finance com crédito para PMEs em 2027",
+    "briefing": "## Resumo\nO banco quer receita nova com dados de Open Finance sem canibalizar a carteira atual de capital de giro. A tensão central é risco de crédito versus velocidade de aprovação.\n\n## Briefing\nProblema real: 62% das PMEs da base usam outro banco como principal [premissa: base do CRM].",
+    "prior": "## Enquadramento\nO banco quer receita nova com dados de Open Finance sem canibalizar a carteira atual de capital de giro. A tensão central é risco de crédito versus velocidade de aprovação.\n\n## Leitura setorial\nCrédito PME cresce 9% ao ano; Open Finance reduz custo de análise.\n\n## Ideação\n## Resumo\nTrês ideias: limite pré-aprovado por fluxo de caixa, antecipação de recebíveis via Pix e score compartilhado com cooperativas.",
+    "inject_record": 0,
+    "mode": "",
+    "contributions": [
+      {
+        "agent_name": "Especialista Setorial",
+        "role": "especialista-setorial",
+        "text": "## Leitura\nCarteira PME de R$ 1,1 tri [fonte: setor-financeiro/credito-pme.md].",
+        "ok": true
+      },
+      {
+        "agent_name": "Voz do Cliente",
+        "role": "voz-do-cliente",
+        "text": "Quero limite sem papelada.",
+        "ok": true
+      },
+      {
+        "agent_name": "Analista de Risco",
+        "role": "analista-de-risco",
+        "text": "_(contribuição indisponível: timeout)_",
+        "ok": false
+      }
+    ]
+  }
+}

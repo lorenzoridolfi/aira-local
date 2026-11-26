@@ -1,0 +1,122 @@
+{
+  "atributosComportamentais": [
+    {
+      "nome": "Perfil",
+      "valor": "Planejadora"
+    }
+  ],
+  "atributosDemograficos": null,
+  "atributosFirmograficos": null,
+  "axiomas": {
+    "antiValores": [
+      "Desperdício"
+    ],
+    "principiosEticos": null,
+    "prioridadesVida": null,
+    "resumo": null,
+    "valoresCentrais": [
+      "Honestidade"
+    ],
+    "visaoMundo": "Trabalho compensa"
+  },
+  "b2b": null,
+  "badges": [
+    "Planejadora"
+  ],
+  "bairro": "Batel",
+  "cargo": "Pleno",
+  "cidade": "Curitiba",
+  "classe": "B2",
+  "clusterId": "g-9",
+  "comportamento": {
+    "dores": [
+      "Falta de tempo"
+    ],
+    "ganhos": [
+      "Reconhecimento"
+    ],
+    "necessidades": [
+      "Praticidade"
+    ],
+    "resumo": "Planeja"
+  },
+  "conhecimento": {
+    "conscienciaMarca": null,
+    "expertTopics": [
+      "Excel"
+    ],
+    "ignorantTopics": [
+      "Cripto"
+    ],
+    "intermediateTopics": null,
+    "pontos": [],
+    "velocidadeAprendizado": "Média"
+  },
+  "consumo": {
+    "resumo": "Compara preços"
+  },
+  "escolaridade": "Superior",
+  "estadoCivil": "Casada",
+  "filhos": 2,
+  "fraseAxioma": "Sem atalhos",
+  "id": "p-1",
+  "idade": 34,
+  "idadeFilhos": null,
+  "identity": null,
+  "narrativa": {
+    "detalhesHumanizadores": "Anota tudo à mão",
+    "expressaoComunicacao": null,
+    "geracao": "Millennial",
+    "referenciasCulturais": [
+      "Friends"
+    ],
+    "relacionamentos": [
+      {
+        "dinamica": "Parceria",
+        "nome": "João",
+        "relacao": "Marido"
+      }
+    ],
+    "resumo": "Pragmática",
+    "statusAtual": "Estável",
+    "timeline": [
+      {
+        "ano": 2015,
+        "descricao": "Formou-se",
+        "eventoTipo": "Educational",
+        "impacto": "alto"
+      }
+    ]
+  },
+  "nome": "Marina Silva",
+  "personalidade": {
+    "comunicacao": [
+      "pausada"
+    ],
+    "estiloDecisao": "Analítico",
+    "ocean": {
+      "agreeableness": 0.5,
+      "conscientiousness": 0.8,
+      "extraversion": 0.5,
+      "neuroticism": 0.5,
+      "openness": 0.7
+    },
+    "racionalidade": "Alta",
+    "resumo": null,
+    "toleranciaRisco": "Média",
+    "tomBase": "direto",
+    "valoresSchwartz": [
+      "Segurança"
+    ]
+  },
+  "profissao": "Analista",
+  "psicologia": {
+    "objetivosMotivacoes": "Crescer sem arriscar",
+    "tensaoCentral": "Segurança x ambição",
+    "vulnerabilidadesMedos": "Perder o emprego; Ficar para trás"
+  },
+  "rendaFamiliar": "R$ 8.000",
+  "resumo": "Pragmática",
+  "resumoDemografico": null,
+  "sexo": "Feminino"
+}

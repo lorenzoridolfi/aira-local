@@ -1,0 +1,16 @@
+{
+  "dossier_not_in_catalog": "'outro/x.md' não está no seu catálogo. Abra apenas o que foi listado.",
+  "dossier_opened": "### credito-pme.md\n---\ntitulo: Crédito PME\n---\n# Crédito para PMEs\n\nCarteira PME no SFN: R$ 1,1 tri em 2026.",
+  "dossier_opened_by_file_name": "### open-finance.md\n# Open Finance\n\n45 milhões de consentimentos ativos.",
+  "dossier_already_open": "'setor-financeiro/credito-pme.md' já foi aberto nesta tarefa — o conteúdo está acima.",
+  "method_not_in_repertoire": "'swot' não está no seu repertório para esta fase.",
+  "method_opened": "### pre-mortem\n1. Imagine que a ideia falhou em 12 meses.\n2. Liste as causas mais prováveis.",
+  "method_already_open": "'pre-mortem' já foi aberto nesta tarefa — o conteúdo está acima.",
+  "unknown_tool": "Ferramenta desconhecida: buscar_na_web.",
+  "dossier_limit_reached": "Você atingiu o número de aberturas de dossiê desta fase. Trabalhe com o que já abriu e declare premissa explícita para o resto.",
+  "method_limit_reached": "Você atingiu o número de aberturas de método desta fase.",
+  "dossier_missing": "'setor-financeiro/sem-corpo.md' está declarado no seu card mas não existe no acervo.",
+  "method_missing": "'sem-card' está declarado no seu card mas não existe no acervo.",
+  "dossier_over_budget": "'setor-financeiro/credito-pme.md' não cabe no que resta do seu orçamento de leitura. Escolha uma slice menor ou siga com o que já abriu.",
+  "method_over_budget": "'pre-mortem' não cabe no que resta do seu orçamento de leitura."
+}

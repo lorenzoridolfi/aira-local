@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<!--
+  ARTEFATO VISUAL: fast-idea-generator
+  Método dono: methods/fast-idea-generator.md (kind: technique)
+  Componentes: page-header · section-header · highlight-block · challenge-grid · badge
+  Slots: {{NOME_DO_TIME}}, {{DATA_LEGIVEL}}, {{TIMESTAMP}},
+         {{CONCEITO_OU_PROBLEMA}}, {{N_DESAFIOS}}, {{N_IDEIAS}},
+         {{NUMERO}}, {{ABORDAGEM}}, {{REGRA_DOBRADA}}, {{IDEIA_1}}, {{IDEIA_2}}, {{NN-nome}}
+  Badges opcionais: .selected (ideia marcada para desenvolver)
+  Repita .challenge-card.pN por desafio aplicado (pN = 1..6, ciclando)
+  Repita .idea-item por ideia dentro de cada card; adicione .selected se marcada
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fast Idea Generator — {{NOME_DO_TIME}}</title>
+<style>
+  /* === TOKENS GLOBAIS (engine/design-system/tokens.md) === */
+  :root{--bg:#f8f7fb;--surface:#ffffff;--ink:#27272a;--ink-soft:#71717a;--line:#e4e4e7;--accent:#7c3aed;--p1:#4f46e5;--p2:#f97316;--p3:#8b5cf6;--p4:#14b8a6;--p5:#3b82f6;--p6:#d946ef;--h1:#f1f5f9;--h2:#ede9fe;--h3:#ddd6fe;--h4:#c4b5fd;--h5:#a78bfa;--tint-accent:#f5f3ff;--tint-accent-2:#ede9fe;--tint-accent-line:#c4b5fd;--tint-warm:#fff7ed;--tint-warm-line:#fdba74;--tint-alert:#fef2f2;--tint-alert-line:#fca5a5;--tint-neutral:#f4f4f5;--tint-win:#f0fdf4;}
+  *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;font-size:16px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px 80px}
+  @media print{body{background:#fff}}
+
+  /* === page-header (layout/page-header.html) === */
+  header{padding:48px 0 0}
+  .kicker{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+  .kicker .brand{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px}
+  .kicker .meta{font-size:12px;letter-spacing:.05em;color:var(--ink-soft);text-transform:uppercase}
+  .doc-title{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:26px 0 4px}
+  .main-title{font-size:clamp(20px,3vw,28px);font-weight:600;line-height:1.28;max-width:34ch;text-wrap:balance;margin-bottom:6px}
+  .count{font-size:13px;color:var(--ink-soft);margin-top:4px}
+  footer{margin-top:54px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer code{font-size:12px;background:var(--surface);border:1px solid var(--line);padding:1px 6px;border-radius:4px}
+
+  /* === section-header (layout/section-header.html) === */
+  .secnum{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin:44px 0 12px}
+
+  /* === highlight-block (text/highlight-block.html) — conceito de partida === */
+  .concept-block{background:linear-gradient(135deg,var(--tint-accent),var(--tint-accent-2));border:1px solid var(--tint-accent-line);border-radius:12px;padding:20px 24px;margin-top:20px}
+  .concept-block .label{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .concept-block .concept-text{font-size:17px;font-weight:600;line-height:1.4;color:var(--ink)}
+
+  /* === challenge-grid === */
+  .challenge-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px;margin-top:6px}
+
+  /* === challenge-card (adaptação de cards/card-idea.html) === */
+  .challenge-card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+  .challenge-card.p1{border-top-color:var(--p1)}.challenge-card.p2{border-top-color:var(--p2)}.challenge-card.p3{border-top-color:var(--p3)}
+  .challenge-card.p4{border-top-color:var(--p4)}.challenge-card.p5{border-top-color:var(--p5)}.challenge-card.p6{border-top-color:var(--p6)}
+
+  .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .card-num{font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--ink-soft);flex-shrink:0}
+
+  /* === approach badge === */
+  .approach{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;display:inline-block}
+  .challenge-card.p1 .approach{background:#eef2ff;color:var(--p1)}
+  .challenge-card.p2 .approach{background:var(--tint-warm);color:var(--p2)}
+  .challenge-card.p3 .approach{background:var(--tint-accent);color:var(--p3)}
+  .challenge-card.p4 .approach{background:#f0fdfa;color:var(--p4)}
+  .challenge-card.p5 .approach{background:#eff6ff;color:var(--p5)}
+  .challenge-card.p6 .approach{background:#fdf4ff;color:var(--p6)}
+
+  /* regra dobrada */
+  .rule-bent{font-size:12.5px;color:var(--ink-soft);font-style:italic;border-left:3px solid var(--line);padding-left:10px;line-height:1.4}
+
+  /* ideias geradas */
+  .ideas-label{font-size:10.5px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
+  .idea-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+  .idea-item{font-size:14px;color:var(--ink);line-height:1.4;display:flex;gap:8px;align-items:flex-start}
+  .idea-item::before{content:"→";color:var(--accent);font-weight:700;flex-shrink:0;margin-top:1px}
+  .idea-item.selected::before{content:"★";color:var(--p2)}
+
+  /* === badge (navigation/badge.html) === */
+  .badge{font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:999px;display:inline-block;flex-shrink:0}
+  .badge.selected{background:var(--tint-warm);color:var(--p2);border:1px solid var(--tint-warm-line)}
+
+  @media print{.challenge-card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">
+      <span class="brand">{{NOME_DO_TIME}} · Fast Idea Generator</span>
+      <span class="meta">{{DATA_LEGIVEL}} · Sessão {{TIMESTAMP}}</span>
+    </div>
+    <p class="doc-title">Fast Idea Generator</p>
+    <h1 class="main-title">Desafios aplicados ao conceito de partida</h1>
+    <p class="count">{{N_DESAFIOS}} desafios · {{N_IDEIAS}} ideias geradas · ★ = selecionada para desenvolver</p>
+
+    <div class="concept-block">
+      <p class="label">Conceito / Problema de partida</p>
+      <p class="concept-text">{{CONCEITO_OU_PROBLEMA}}</p>
+    </div>
+  </header>
+
+  <span class="secnum">Desafios aplicados</span>
+
+  <div class="challenge-grid">
+
+    <!-- Repita .challenge-card.pN por desafio aplicado (pN cicla de p1 a p6) -->
+    <article class="challenge-card p1">
+      <div class="card-top">
+        <span class="card-num">{{NUMERO}}</span>
+        <span class="approach">{{ABORDAGEM}}</span>
+      </div>
+      <p class="rule-bent">{{REGRA_DOBRADA}}</p>
+      <p class="ideas-label">Ideias geradas</p>
+      <ul class="idea-list">
+        <!-- Repita .idea-item por ideia; adicione .selected se marcada para desenvolver -->
+        <li class="idea-item">{{IDEIA_1}}</li>
+        <li class="idea-item selected">{{IDEIA_2}} <span class="badge selected">Selecionada</span></li>
+      </ul>
+    </article>
+
+    <article class="challenge-card p2">
+      <div class="card-top">
+        <span class="card-num">{{NUMERO}}</span>
+        <span class="approach">{{ABORDAGEM}}</span>
+      </div>
+      <p class="rule-bent">{{REGRA_DOBRADA}}</p>
+      <p class="ideas-label">Ideias geradas</p>
+      <ul class="idea-list">
+        <li class="idea-item">{{IDEIA_1}}</li>
+        <li class="idea-item">{{IDEIA_2}}</li>
+      </ul>
+    </article>
+
+    <article class="challenge-card p3">
+      <div class="card-top">
+        <span class="card-num">{{NUMERO}}</span>
+        <span class="approach">{{ABORDAGEM}}</span>
+      </div>
+      <p class="rule-bent">{{REGRA_DOBRADA}}</p>
+      <p class="ideas-label">Ideias geradas</p>
+      <ul class="idea-list">
+        <li class="idea-item">{{IDEIA_1}}</li>
+        <li class="idea-item">{{IDEIA_2}}</li>
+      </ul>
+    </article>
+
+    <article class="challenge-card p4">
+      <div class="card-top">
+        <span class="card-num">{{NUMERO}}</span>
+        <span class="approach">{{ABORDAGEM}}</span>
+      </div>
+      <p class="rule-bent">{{REGRA_DOBRADA}}</p>
+      <p class="ideas-label">Ideias geradas</p>
+      <ul class="idea-list">
+        <li class="idea-item">{{IDEIA_1}}</li>
+        <li class="idea-item">{{IDEIA_2}}</li>
+      </ul>
+    </article>
+
+    <article class="challenge-card p5">
+      <div class="card-top">
+        <span class="card-num">{{NUMERO}}</span>
+        <span class="approach">{{ABORDAGEM}}</span>
+      </div>
+      <p class="rule-bent">{{REGRA_DOBRADA}}</p>
+      <p class="ideas-label">Ideias geradas</p>
+      <ul class="idea-list">
+        <li class="idea-item">{{IDEIA_1}}</li>
+        <li class="idea-item">{{IDEIA_2}}</li>
+      </ul>
+    </article>
+
+    <article class="challenge-card p6">
+      <div class="card-top">
+        <span class="card-num">{{NUMERO}}</span>
+        <span class="approach">{{ABORDAGEM}}</span>
+      </div>
+      <p class="rule-bent">{{REGRA_DOBRADA}}</p>
+      <p class="ideas-label">Ideias geradas</p>
+      <ul class="idea-list">
+        <li class="idea-item">{{IDEIA_1}}</li>
+        <li class="idea-item">{{IDEIA_2}}</li>
+      </ul>
+    </article>
+
+  </div>
+
+  <footer>
+    <span>Gerado por <strong>{{NOME_DO_TIME}}</strong> · {{TIMESTAMP}}</span>
+    <span>Fonte: <code>artifacts/{{NN-nome}}.md</code></span>
+  </footer>
+
+</div>
+</body>
+</html>

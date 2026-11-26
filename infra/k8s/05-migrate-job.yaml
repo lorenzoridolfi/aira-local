@@ -1,0 +1,37 @@
+# Job de migração do schema do api-app (Prisma) no RDS — schema `public`.
+# Sem isto, o RDS sobe vazio e o /auth/google/verify falha com 502
+# (api-app: "table public.tenants does not exist" ao provisionar o usuário do SSO).
+#
+# Roda `prisma migrate deploy` (idempotente: só aplica migrations pendentes) usando a
+# MESMA imagem do api-app — o diretório prisma/migrations já vem nela. O CLI do Prisma é
+# devDep (fora do --prod), então é baixado via `pnpm dlx` (requer egress p/ o registry npm).
+#
+# Job tem nome imutável: para reexecutar após novas migrations, recrie-o:
+#   kubectl delete job aira-migrate -n aira --ignore-not-found
+#   kubectl apply -f infra/k8s/05-migrate-job.yaml
+#   kubectl wait --for=condition=complete job/aira-migrate -n aira --timeout=300s
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: aira-migrate
+  namespace: aira
+  labels: { app: api-app, role: migrate }
+spec:
+  backoffLimit: 3
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata:
+      labels: { app: api-app, role: migrate }
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: migrate
+          image: 465004565677.dkr.ecr.us-east-1.amazonaws.com/aira/api-app:latest
+          workingDir: /repo/apps/api-app
+          command: ["pnpm", "dlx", "prisma@7.8.0", "migrate", "deploy"]
+          envFrom:
+            - configMapRef: { name: aira-config } # RDS_HOST/PORT/DB
+            - secretRef: { name: aira-db } # DATABASE_URL (schema=public), credenciais
+          resources:
+            requests: { cpu: 100m, memory: 256Mi }
+            limits: { cpu: 500m, memory: 512Mi }

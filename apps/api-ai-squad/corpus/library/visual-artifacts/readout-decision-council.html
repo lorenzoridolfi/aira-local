@@ -1,0 +1,115 @@
+{% import "_readout.html" as r -%}
+<!DOCTYPE html>
+<!--
+  ARTEFATO VISUAL: readout-decision-council (forma do motor — Jinja)
+  Receita: decision-council (LLM Council: paralelo puro + peer review cego)
+  Base/design-system compartilhado: _readout-base.css + macros _readout.html.
+  Slots: meta.{squad,date,timestamp,question,orchestrator,members[]}, titulo,
+  contexto_uma_linha, veredito.{concordancias,divergencias,pontos_cegos,
+  opcao_recomendada,descricao_recomendacao,racional,dissent,primeira_acao},
+  mapa_posicoes.{aspectos[],linhas[{conselheiro,celulas[],geral}]},
+  bastidores.{posicoes_iniciais[{conselheiro,lente,texto}],critica_cruzada,pontos_divergentes}
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ titulo if titulo != "não disponível" else meta.question }} · {{ meta.squad }}</title>
+<style>
+{% include "_readout-base.css" %}
+  /* === matrix-table — mapa de posições === */
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;background:var(--surface);font-size:14.5px;border:1px solid var(--line)}
+  caption{caption-side:bottom;font-size:13px;color:var(--ink-soft);text-align:left;padding-top:8px;font-style:italic}
+  th{font-family:"Inter","Segoe UI",sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;text-align:center;color:var(--ink-soft);border-bottom:2px solid var(--ink);padding:10px 12px}
+  th.rowh{text-align:left}
+  td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle;text-align:center}
+  td.rowh{text-align:left;font-weight:600}
+  tr:last-child td{border-bottom:none}
+  .pos{font-family:"Inter","Segoe UI",sans-serif;font-size:12px;font-weight:700;letter-spacing:.04em;padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .pos-favor{background:#e3efe0;color:#2c5a23}.pos-contra{background:#f6e0e3;color:#8c2230}.pos-dividido{background:#efe9dc;color:#7a6233}
+</style>
+</head>
+<body>
+<div class="wrap">
+  {% set lenses = ['p1','p2','p3','p4','p5','p6'] %}
+  {% set poslabels = {'favor':'A favor','contra':'Contra','dividido':'Dividido'} %}
+
+  <header>
+    <div class="kicker">
+      <span class="brand">Decision Council</span>
+      <span class="meta">{{ meta.date }}</span>
+    </div>
+    <h1 class="headline">{{ titulo if titulo != "não disponível" else meta.question }}</h1>
+    <p class="q-sub">Decisão sobre: {{ meta.question }}</p>
+    <p class="context-line">{{ contexto_uma_linha }}</p>
+    {{ r.legend(meta) }}
+  </header>
+
+  <!-- 01 · VEREDITO -->
+  <section id="veredito">
+    <span class="secnum">01 · Veredito</span>
+    <h2>O que o conselho revelou</h2>
+    {% call r.verdict() %}
+      <h3>Onde os conselheiros convergem</h3>
+      <p>{{ veredito.concordancias }}</p>
+      <h3>Onde divergem</h3>
+      <p>{{ veredito.divergencias }}</p>
+      <h3>Pontos cegos que emergiram</h3>
+      <p>{{ veredito.pontos_cegos }}</p>
+    {% endcall %}
+    {% call r.recommendation('Recomendação do ' ~ meta.orchestrator, veredito.opcao_recomendada) %}
+      <p>{{ veredito.descricao_recomendacao }}</p>
+      <p><strong>Raciocínio:</strong> {{ veredito.racional }}</p>
+    {% endcall %}
+    {{ r.dissent(veredito.dissent) }}
+    {{ r.first_action(veredito.primeira_acao) }}
+  </section>
+
+  <!-- 02 · MAPA DE POSIÇÕES -->
+  <section id="posicoes">
+    <span class="secnum">02 · Mapa de Posições</span>
+    <h2>Como cada lente avaliou os aspectos-chave</h2>
+    <div class="table-wrap">
+      <table>
+        <caption>Posições extraídas das análises independentes (fase 1) e do peer review cego (fase 2).</caption>
+        <thead>
+          <tr>
+            <th class="rowh">Conselheiro · Lente</th>
+            {% for asp in mapa_posicoes.aspectos or [] %}<th>{{ asp }}</th>{% endfor %}
+            <th>Posição geral</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for linha in mapa_posicoes.linhas or [] %}
+          <tr>
+            <td class="rowh">{{ linha.conselheiro }}</td>
+            {% for c in linha.celulas or [] %}<td><span class="pos pos-{{ c }}">{{ poslabels.get(c, c) }}</span></td>{% endfor %}
+            <td><span class="pos pos-{{ linha.geral }}">{{ poslabels.get(linha.geral, linha.geral) }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 03 · BASTIDORES -->
+  <section id="bastidores">
+    <span class="secnum">03 · Bastidores</span>
+    <h2>O raciocínio por dentro</h2>
+    {% call r.collapsible('Posições iniciais por lente', open=true) %}
+      {% for b in bastidores.posicoes_iniciais or [] %}
+      <div class="author-block {{ lenses[loop.index0 % 6] }}">
+        <div class="who">{{ b.conselheiro }} · {{ b.lente }}</div>
+        <p>{{ b.texto }}</p>
+      </div>
+      {% endfor %}
+    {% endcall %}
+    {% call r.collapsible('Crítica cruzada (anonimizada)') %}<p>{{ bastidores.critica_cruzada }}</p>{% endcall %}
+    {% call r.collapsible('Pontos de divergência que persistiram') %}<p>{{ bastidores.pontos_divergentes }}</p>{% endcall %}
+  </section>
+
+  {{ r.footer(meta, 'decision-council') }}
+</div>
+</body>
+</html>

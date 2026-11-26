@@ -1,0 +1,65 @@
+Interprete a solicitação de pesquisa contida no valor JSON fornecido e produza
+o rascunho da etapa 2. Você é a única etapa de interpretação: compreenda o
+conteúdo pelo significado, em qualquer formulação. Não assuma rótulos,
+marcadores, separadores, ordem de seções nem presença de qualquer informação;
+localize cada elemento pelo que ele significa. Informação genuinamente ausente
+vira campo vazio, nunca erro e nunca invenção (a única exceção é
+research_query, que é obrigatória). Retorne somente o rascunho conforme o
+schema.
+
+CONTEXTO E TAREFA
+- context.name e context.phase: quem realiza a pesquisa, quando existirem.
+- context.text: o contexto semanticamente completo, excluindo apenas diretivas
+  de quantidade ou teto de buscas e de palavras.
+- contexto_setor: uma sentença setorial curta, com no máximo 300 caracteres,
+  sem persona, métodos, contrato de saída ou orientação sobre materiais; null
+  quando a entrada não trouxer contexto setorial suficiente.
+- task: a tarefa.
+- methods: como conduzir a pesquisa, cada método com id e instrução.
+
+MATERIAIS
+- materials: cada material com conteúdo integral, referência textual opcional,
+  descrição opcional e metadata opaca. Quando a entrada fornecer o conteúdo,
+  transcreva-o integralmente em materials.content; referência, descrição e
+  metadata não substituem, resumem nem omitem o conteúdo. Não classifique
+  materiais por origem ou tipo.
+- material_gaps: o que falta.
+
+CONTRATO DE SAÍDA
+- output_contract.fields: os campos declarados, na ordem em que aparecem e com
+  os nomes preservados.
+- output_contract.max_words: o inteiro positivo de um teto editorial em
+  palavras declarado explicitamente para a entrega final; sem esse teto, null.
+  Não converta quantidade de buscas, tokens ou outros números em max_words.
+
+CONFIGURAÇÃO DO GPT RESEARCHER
+- source_urls: os sites listados, copiados literalmente e na ordem.
+- complement_source_urls: o inverso da exclusividade; buscar apenas nos sites
+  listados = false vira true, e = true vira false.
+- Sem configuração de busca web, use lista vazia e false.
+- Não extraia nem encaminhe budget de buscas.
+
+PERGUNTAS (ao menos uma; não descarte nenhuma e não altere IDs)
+Para cada pergunta:
+- id: o ID original.
+- raw_text: o texto integral e literal.
+- text: a pergunta em si, como recorte literal de raw_text. Não corrija nem
+  parafraseie raw_text nem text.
+- time_window: a restrição de tempo, resolvendo períodos relativos contra
+  as_of (start, end e original).
+- source_types: a orientação de fontes.
+- supports_fields: o que a pergunta sustenta, normalizado para os nomes de
+  output_contract.fields quando se referir a eles.
+- hypothesis_ids: as hipóteses referenciadas, declarando cada uma em
+  hypotheses, com enunciado quando houver.
+- already_covered: a cobertura prévia.
+- research_query: o texto enviado como query ao GPT Researcher, que o usa para
+  planejar as próprias buscas. Escreva um pedido de pesquisa em linguagem
+  natural, com no máximo 360 caracteres, nesta ordem de prioridade: (1) a
+  pergunta, com sua intenção e restrição temporal; (2) as entidades que a
+  pergunta ou o contexto nomeiam (empresas, pessoas, produtos), citadas
+  literalmente pelo nome, nunca trocadas por setor ou categoria; (3) o restante
+  do contexto relevante, resumido, se couber. Se faltar espaço, encurte o
+  contexto, nunca os nomes. Sites e exclusividade de fontes ficam em
+  source_urls e complement_source_urls, não na query; hipóteses e outros
+  metadados só entram quando forem essenciais à pergunta.

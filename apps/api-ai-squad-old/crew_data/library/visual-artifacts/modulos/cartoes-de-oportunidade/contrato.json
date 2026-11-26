@@ -1,0 +1,37 @@
+{
+  "_regras": [
+    {
+      "regra": "premissa-fecha",
+      "caminho": "conceitos[].sizing",
+      "nome": "nome"
+    },
+    {
+      "regra": "cifra-sem-tag",
+      "caminho": "conceitos[].sizing",
+      "nome": "nome"
+    }
+  ],
+  "conceitos": [
+    {
+      "nome": "Nome curto do conceito.",
+      "conceito": "A síntese unificada da oportunidade (herdada e aprofundada desde o clustering, fase 3) em 2 a 4 frases — o que a organização efetivamente construiria, não uma lista de mecanismos do cluster.",
+      "justificativa": "Por que este conceito tem mérito — ou por que lidera/perde posição.",
+      "maturidade": "Estágio: exploratório, validável ou pronto para piloto.",
+      "sizing": "Tamanho de oportunidade estimado (TAM-SAM-SOM ou bottom-up) com a premissa central.",
+      "proximo_passo": "A próxima ação concreta para avançar este conceito.",
+      "score": 42,
+      "rank": 1,
+      "impacto": 80,
+      "esforco": 35,
+      "lentes": {
+        "setorial": 4,
+        "cliente": 4,
+        "crescimento": 5,
+        "viabilidade": 3,
+        "parceria": 4,
+        "regulatoria": 2
+      },
+      "parceiro_sugerido": "Nome do parceiro e modelo de parceria, ou 'nenhum parceiro necessário' quando a lente de Parceria concluir que o conceito não depende de parceria."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+#!/bin/sh
+# Provisiona e executa toda a suíte. Proteger com root e modo 0555.
+set -eu
+if [ "$#" -ne 0 ]; then
+  printf '%s\n' 'Este script não aceita argumentos.' >&2
+  exit 1
+fi
+if [ "$(stat -f '%u' "$0")" -ne 0 ] || \
+  [ "$(stat -f '%Lp' "$0")" != 555 ] || [ -w "$0" ]; then
+  printf '%s\n' 'Este script deve pertencer a root e ter modo 0555.' >&2
+  exit 1
+fi
+ssh -o BatchMode=yes lorenzo@192.168.1.20 'bash -lse' <<'REMOTE'
+cd /home/lorenzo/crew/src/lambda
+export PATH=/home/lorenzo/.cargo/bin:/usr/local/bin:/usr/bin:/bin
+/home/lorenzo/.cargo/bin/uv run --frozen --no-sync python - <<'PY'
+from infrastructure.lambda_deployment import prepare_runtime
+
+prepare_runtime(include_integration=True)
+PY
+/home/lorenzo/.cargo/bin/uv run --frozen --no-sync python -m pytest \
+  -q --rag-config crew_lambda_tests \
+  --hydra-config-dir config/hydra
+REMOTE

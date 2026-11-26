@@ -1,0 +1,147 @@
+{
+  "Comment": "VectorizeAsset: extract → chunk → embed → upsert pgvector. Atualiza status do documento via endpoint interno.",
+  "StartAt": "MarkProcessing",
+  "States": {
+    "MarkProcessing": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::http:invoke",
+      "Parameters": {
+        "ApiEndpoint.$": "States.Format('${ApiBaseUrl}/internal/documents/{}/status', $.documentId)",
+        "Method": "PATCH",
+        "Headers": {
+          "Content-Type": "application/json",
+          "x-internal-token": "${InternalToken}"
+        },
+        "RequestBody": {
+          "status": "PROCESSING"
+        }
+      },
+      "ResultPath": "$.markProcessingResult",
+      "Next": "ExtractText",
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "Next": "MarkFailed",
+          "ResultPath": "$.error"
+        }
+      ]
+    },
+    "ExtractText": {
+      "Type": "Task",
+      "Resource": "${ExtractTextLambdaArn}",
+      "Parameters": {
+        "bucket.$": "$.s3Bucket",
+        "key.$": "$.s3Key",
+        "documentId.$": "$.documentId",
+        "tenantId.$": "$.tenantId",
+        "workspaceId.$": "$.workspaceId"
+      },
+      "ResultPath": "$.extractResult",
+      "Next": "ChunkText",
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "Next": "MarkFailed",
+          "ResultPath": "$.error"
+        }
+      ]
+    },
+    "ChunkText": {
+      "Type": "Task",
+      "Resource": "${ChunkTextLambdaArn}",
+      "Parameters": {
+        "text.$": "$.extractResult.text",
+        "documentId.$": "$.documentId",
+        "tenantId.$": "$.tenantId",
+        "workspaceId.$": "$.workspaceId",
+        "metadata.$": "$.extractResult.metadata"
+      },
+      "ResultPath": "$.chunkResult",
+      "Next": "CheckChunkCount",
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "Next": "MarkFailed",
+          "ResultPath": "$.error"
+        }
+      ]
+    },
+    "CheckChunkCount": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Variable": "$.chunkResult.total_chunks",
+          "NumericEquals": 0,
+          "Next": "MarkFailed"
+        }
+      ],
+      "Default": "EmbedAndStore"
+    },
+    "EmbedAndStore": {
+      "Type": "Task",
+      "Resource": "${EmbedAndStoreLambdaArn}",
+      "Parameters": {
+        "chunks.$": "$.chunkResult.chunks",
+        "documentId.$": "$.documentId",
+        "tenantId.$": "$.tenantId",
+        "workspaceId.$": "$.workspaceId",
+        "assetId.$": "$.assetId",
+        "metadata.$": "$.chunkResult.metadata"
+      },
+      "ResultPath": "$.embedResult",
+      "Next": "CheckEmbedResult",
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "Next": "MarkFailed",
+          "ResultPath": "$.error"
+        }
+      ]
+    },
+    "CheckEmbedResult": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Variable": "$.embedResult.status",
+          "StringEquals": "SUCCESS",
+          "Next": "MarkIndexed"
+        }
+      ],
+      "Default": "MarkFailed"
+    },
+    "MarkIndexed": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::http:invoke",
+      "Parameters": {
+        "ApiEndpoint.$": "States.Format('${ApiBaseUrl}/internal/documents/{}/status', $.documentId)",
+        "Method": "PATCH",
+        "Headers": {
+          "Content-Type": "application/json",
+          "x-internal-token": "${InternalToken}"
+        },
+        "RequestBody": {
+          "status": "INDEXED"
+        }
+      },
+      "ResultPath": "$.markIndexedResult",
+      "End": true
+    },
+    "MarkFailed": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::http:invoke",
+      "Parameters": {
+        "ApiEndpoint.$": "States.Format('${ApiBaseUrl}/internal/documents/{}/status', $.documentId)",
+        "Method": "PATCH",
+        "Headers": {
+          "Content-Type": "application/json",
+          "x-internal-token": "${InternalToken}"
+        },
+        "RequestBody": {
+          "status": "FAILED"
+        }
+      },
+      "ResultPath": "$.markFailedResult",
+      "End": true
+    }
+  }
+}

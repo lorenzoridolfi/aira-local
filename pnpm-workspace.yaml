@@ -1,0 +1,33 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+  - 'apps/web/packages/*'
+  - 'infra/cdk'
+  # web-demo é app de demonstração — fora do workspace: não participa de
+  # pnpm install / turbo / pnpm dev (rode standalone dentro de apps/web-demo).
+  # Por isso o script `dev` da raiz NÃO usa mais `--filter=!web-demo`: com o
+  # pacote fora do workspace, o turbo abortaria ("No package found web-demo").
+  - '!apps/web-demo'
+  - '!apps/web-mock'
+  # api-ai-squad-legacy é o motor LangGraph/hexagonal arquivado (substituído pelo
+  # Crew Engine em apps/api-ai-squad-old, hoje sucedido pelo orquestrador em apps/api-ai-squad). Fica no disco só como referência — fora do
+  # workspace: seu `dev` subiria uvicorn na MESMA porta 5803 do novo serviço e
+  # colidiria (Address already in use) no `pnpm dev`.
+  - '!apps/api-ai-squad-legacy'
+
+overrides:
+  '@smithy/types': 4.14.1
+  undici: ^8.9.0
+  'jsdom>undici': ^7.29.0
+  tar: ^7.5.8
+  glob: ^11.1.0
+  minimatch: ^10.2.3
+  brace-expansion: ^5.0.6
+  cross-spawn: ^7.0.5
+  fast-uri: ^4.1.2
+  socket.io-parser: ^4.2.7
+  ws: ^8.20.1
+  multer: ^2.2.0
+  hono: ^4.12.27
+  fast-jwt: ^6.2.4
+  '@fastify/reply-from': ^12.6.2

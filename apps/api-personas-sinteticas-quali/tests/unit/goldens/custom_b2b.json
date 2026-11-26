@@ -1,0 +1,21 @@
+{
+  "demo_custom": [
+    {
+      "id": "maturidade_digital",
+      "nome": "Maturidade",
+      "tags": [
+        "Alta",
+        "Baixa"
+      ]
+    }
+  ],
+  "firmo_custom": [
+    {
+      "id": "certificacoes",
+      "nome": "Certificações",
+      "tags": [
+        "ISO 9001"
+      ]
+    }
+  ]
+}

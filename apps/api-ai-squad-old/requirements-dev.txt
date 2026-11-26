@@ -1,0 +1,11 @@
+-r requirements.txt
+
+pytest>=8.0.0
+pytest-asyncio>=0.24
+pytest-cov>=6.0
+
+# ⛔ VERSÃO FIXA DE PROPÓSITO. Regra nova em versão nova acende achado que ninguém
+# pediu, e este repositório já pagou por scanner não fixado (`exit 127` do
+# sonar-scanner, `.specs/quick/012-sonar-scanner-127-bin-renomeado/`). Subir a versão
+# é decisão, não efeito colateral de um `pip install`. Config em `ruff.toml`.
+ruff==0.16.3

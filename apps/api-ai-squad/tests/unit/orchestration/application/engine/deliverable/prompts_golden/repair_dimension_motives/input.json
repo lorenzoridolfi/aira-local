@@ -1,0 +1,43 @@
+{
+  "legacy": "deliverable._motivos_de_dimensao (JSON list)",
+  "config": {
+    "SYNTH_PRIOR_SECTION_MAX_CHARS": 5000,
+    "SYNTH_PRIOR_MAX_CHARS": 24000,
+    "SYNTH_MAX_TOKENS": 4000,
+    "GATE_JSON_SCHEMA": "auto",
+    "AUDIT_LOG": false
+  },
+  "builder": "dimension_motives",
+  "args": {
+    "verification": {
+      "veredito": "fail",
+      "dimensoes": [
+        {
+          "dimensao": "Consistência interna",
+          "status": "falha",
+          "observacao": "a recomendação nomeia outro conceito"
+        },
+        {
+          "dimensao": "Acionabilidade",
+          "status": "falha",
+          "observacao": ""
+        },
+        {
+          "dimensao": "Completude vs. contrato",
+          "status": "ok",
+          "observacao": "ok"
+        }
+      ],
+      "itens": [
+        {
+          "severidade": "alta",
+          "item": "alinhar a recomendação à vencedora"
+        },
+        {
+          "severidade": "media",
+          "item": "citar a fonte do sizing"
+        }
+      ]
+    }
+  }
+}

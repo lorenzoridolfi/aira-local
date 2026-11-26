@@ -1,0 +1,10 @@
+{
+  "recomendacao": {
+    "descartados": [
+      {
+        "conceito": "Conceito descartado.",
+        "motivo": "Motivo sucinto do descarte."
+      }
+    ]
+  }
+}

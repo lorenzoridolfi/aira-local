@@ -1,0 +1,2 @@
+Devolva SOMENTE este JSON (liste TODAS as dimensões avaliadas; inclua itens por severidade só se houver ressalva ou falha):
+${schema}

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<!--
+  ARTEFATO VISUAL: issue-tree
+  Método dono: methods/issue-tree.md (kind: technique)
+  Componentes: page-header · variant-badge · root-block · branch-grid · branch-card · focus-block
+  Slots: {{NOME_DO_TIME}}, {{DATA_LEGIVEL}}, {{TIMESTAMP}}, {{ROTULO_DO_ARTEFATO}},
+         {{VARIANTE}} ("Problema — Por quê?" ou "Solução — Como?"),
+         {{PERGUNTA_RAIZ}},
+         {{N}}, {{ROTULO_RAMO}}, {{MECE_STATUS}} ("✔ MECE" ou aviso),
+         {{SUB_ITEM}}, {{SUB_ITEM_DESTAQUE}} (item marcado como 80/20),
+         {{FOCO_80_20}}, {{JUSTIFICATIVA_FOCO}},
+         {{NN-nome}}
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ROTULO_DO_ARTEFATO}} — {{NOME_DO_TIME}}</title>
+<style>
+  /* === TOKENS GLOBAIS (engine/design-system/tokens.md) === */
+  :root{--bg:#f8f7fb;--surface:#ffffff;--ink:#27272a;--ink-soft:#71717a;--line:#e4e4e7;--accent:#7c3aed;--p1:#4f46e5;--p2:#f97316;--p3:#8b5cf6;--p4:#14b8a6;--p5:#3b82f6;--p6:#d946ef;--h1:#f1f5f9;--h2:#ede9fe;--h3:#ddd6fe;--h4:#c4b5fd;--h5:#a78bfa;--tint-accent:#f5f3ff;--tint-accent-2:#ede9fe;--tint-accent-line:#c4b5fd;}
+  *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;font-size:16px}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 28px 80px}
+  @media print{body{background:#fff}}
+
+  /* === page-header === */
+  header{padding:48px 0 0}
+  .kicker{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+  .kicker .brand{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px}
+  .kicker .meta{font-size:12px;letter-spacing:.05em;color:var(--ink-soft);text-transform:uppercase}
+  .doc-title{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:26px 0 8px}
+  footer{margin-top:50px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer code{font-size:12px;background:var(--surface);border:1px solid var(--line);padding:1px 6px;border-radius:4px}
+
+  /* === section-header === */
+  .secnum{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin:44px 0 14px}
+
+  /* === variant-badge — indicador de variante === */
+  .variant-row{display:flex;align-items:center;gap:12px;margin:20px 0 32px}
+  .variant-badge{display:inline-flex;align-items:center;gap:8px;background:var(--tint-accent-2);border:1px solid var(--tint-accent-line);border-radius:20px;padding:6px 14px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+  .variant-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0}
+
+  /* === root-block — nó raiz da árvore === */
+  .root-block{background:var(--ink);color:#fff;border-radius:12px;padding:22px 28px;position:relative}
+  .root-block .root-label{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--h5);display:block;margin-bottom:8px}
+  .root-block p{font-size:clamp(18px,2.5vw,23px);font-weight:700;line-height:1.3;text-wrap:balance}
+  /* conector visual entre root e branches */
+  .root-connector{width:2px;height:24px;background:var(--line);margin:0 auto}
+
+  /* === branch-grid — ramos de nível 1 === */
+  .branch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+
+  /* === branch-card — cada ramo com sub-itens === */
+  .branch-card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--p3);border-radius:10px;padding:18px 18px 14px}
+  .branch-card.focus{border-top-color:var(--p2);box-shadow:0 0 0 2px color-mix(in srgb,var(--p2) 20%,transparent)}
+  .branch-card .branch-num{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--p3);display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .branch-card.focus .branch-num{color:var(--p2)}
+  .branch-card .branch-num .mece{font-size:10px;font-weight:600;color:var(--ink-soft);letter-spacing:0;text-transform:none}
+  .branch-card h4{font-size:15px;font-weight:700;margin-bottom:12px;line-height:1.3}
+  .branch-card ul{list-style:none;margin:0}
+  .branch-card ul li{font-size:13.5px;color:var(--ink);padding:5px 0;border-top:1px solid var(--line);display:flex;align-items:baseline;gap:8px}
+  .branch-card ul li:first-child{border-top:none}
+  .branch-card ul li .bullet{color:var(--line);flex-shrink:0;font-size:12px}
+  .branch-card ul li.highlight .bullet{color:var(--p2)}
+  .branch-card ul li.highlight{color:var(--ink);font-weight:600}
+  .branch-card ul li.highlight::after{content:"← 80/20";font-size:10px;font-weight:700;color:var(--p2);margin-left:auto;flex-shrink:0}
+
+  /* === focus-block — foco 80/20 em destaque === */
+  .focus-block{background:color-mix(in srgb,var(--p2) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--p2) 30%,transparent);border-left:5px solid var(--p2);padding:22px 26px;border-radius:10px;margin-top:14px}
+  .focus-block .label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--p2);display:block;margin-bottom:8px}
+  .focus-block p{font-size:16px;font-weight:600;line-height:1.4}
+  .focus-block .rationale{font-size:14px;color:var(--ink-soft);margin-top:10px;font-style:italic}
+
+  @media(max-width:680px){.branch-grid{grid-template-columns:1fr}}
+  @media print{.branch-card,.focus-block{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">
+      <span class="brand">{{NOME_DO_TIME}} · Árvore de Problemas/Soluções</span>
+      <span class="meta">{{DATA_LEGIVEL}} · Sessão {{TIMESTAMP}}</span>
+    </div>
+    <p class="doc-title">{{ROTULO_DO_ARTEFATO}}</p>
+  </header>
+
+  <!-- Variante: Problema (Por quê?) ou Solução (Como?) -->
+  <div class="variant-row">
+    <div class="variant-badge"><span class="dot"></span>{{VARIANTE}}</div>
+  </div>
+
+  <!-- Nó raiz -->
+  <div class="root-block">
+    <span class="root-label">Questão raiz</span>
+    <p>{{PERGUNTA_RAIZ}}</p>
+  </div>
+  <div class="root-connector"></div>
+
+  <!-- Ramos de nível 1 com sub-itens -->
+  <span class="secnum">Ramos (nível 1) — categorias MECE</span>
+  <div class="branch-grid">
+
+    <div class="branch-card">
+      <div class="branch-num"><span>Ramo {{N}}</span><span class="mece">{{MECE_STATUS}}</span></div>
+      <h4>{{ROTULO_RAMO}}</h4>
+      <ul>
+        <li><span class="bullet">—</span>{{SUB_ITEM}}</li>
+        <li class="highlight"><span class="bullet">—</span>{{SUB_ITEM_DESTAQUE}}</li>
+        <li><span class="bullet">—</span>{{SUB_ITEM}}</li>
+      </ul>
+    </div>
+
+    <div class="branch-card">
+      <div class="branch-num"><span>Ramo {{N}}</span><span class="mece">{{MECE_STATUS}}</span></div>
+      <h4>{{ROTULO_RAMO}}</h4>
+      <ul>
+        <li><span class="bullet">—</span>{{SUB_ITEM}}</li>
+        <li><span class="bullet">—</span>{{SUB_ITEM}}</li>
+      </ul>
+    </div>
+
+    <div class="branch-card focus">
+      <div class="branch-num"><span>Ramo {{N}}</span><span class="mece">{{MECE_STATUS}}</span></div>
+      <h4>{{ROTULO_RAMO}}</h4>
+      <ul>
+        <li class="highlight"><span class="bullet">—</span>{{SUB_ITEM_DESTAQUE}}</li>
+        <li><span class="bullet">—</span>{{SUB_ITEM}}</li>
+      </ul>
+    </div>
+
+    <div class="branch-card">
+      <div class="branch-num"><span>Ramo {{N}}</span><span class="mece">{{MECE_STATUS}}</span></div>
+      <h4>{{ROTULO_RAMO}}</h4>
+      <ul>
+        <li><span class="bullet">—</span>{{SUB_ITEM}}</li>
+        <li><span class="bullet">—</span>{{SUB_ITEM}}</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Foco 80/20 -->
+  <span class="secnum">Foco prioritário (regra 80/20)</span>
+  <div class="focus-block">
+    <span class="label">Onde agir primeiro</span>
+    <p>{{FOCO_80_20}}</p>
+    <p class="rationale">{{JUSTIFICATIVA_FOCO}}</p>
+  </div>
+
+  <footer>
+    <span>Gerado por <strong>{{NOME_DO_TIME}}</strong> · {{TIMESTAMP}}</span>
+    <span>Fonte: <code>artifacts/{{NN-nome}}.md</code></span>
+  </footer>
+
+</div>
+</body>
+</html>

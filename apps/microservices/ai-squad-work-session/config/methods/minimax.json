@@ -1,0 +1,23 @@
+{
+  "id": "minimax",
+  "version": "1",
+  "loss_scale": [0, 1, 2, 3],
+  "loss_rubric": {
+    "0": "No material loss under the specialist's lens.",
+    "1": "Minor loss that is acceptable without additional mitigation.",
+    "2": "Significant loss that requires explicit mitigation.",
+    "3": "Critical loss that makes the alternative unacceptable under the specialist's lens."
+  },
+  "alternatives": {
+    "instruction": "Independently author one alternative using type 'alternative'. State its content, benefits, costs, and requirements. Do not assume or request peer responses."
+  },
+  "evaluation": {
+    "instruction": "Independently evaluate every supplied alternative using type 'evaluation'. Apply the configured loss rubric, explain the score and any missing information, and do not assume peer evaluations."
+  },
+  "facilitation": {
+    "instruction": "Use type 'facilitation'. Choose advance, review, or end. Use review only to route concrete questions to the responsible specialists. Do not author, combine, rank, select, or revise a technical alternative."
+  },
+  "revision": {
+    "instruction": "Use type 'revision'. Answer the questions addressed to you and provide a new version of your own alternative. Do not evaluate alternatives in this invocation."
+  }
+}

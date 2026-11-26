@@ -1,0 +1,29 @@
+{
+  "total": 1,
+  "attributes": [
+    {
+      "id": "sexo",
+      "label": "Gênero",
+      "value": "",
+      "type": "freetext",
+      "category": "demographic",
+      "source": "schema"
+    },
+    {
+      "id": "idade",
+      "label": "Faixa etária",
+      "value": "",
+      "type": "freetext",
+      "category": "demographic",
+      "source": "schema"
+    },
+    {
+      "id": "escolaridade",
+      "label": "Escolaridade",
+      "value": "",
+      "type": "freetext",
+      "category": "demographic",
+      "source": "schema"
+    }
+  ]
+}

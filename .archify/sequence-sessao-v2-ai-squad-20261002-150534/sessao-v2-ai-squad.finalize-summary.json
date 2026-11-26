@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "sequence",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/user/Projetos/Aira/Plataform/.archify/sequence-sessao-v2-ai-squad-20261002-150534/candidate.json",
+    "sha256": "124622b7acd2a964f07d875e5c43874b892a5fa93b53f9e385f5af3bdd57f6dd",
+    "bytes": 18674
+  },
+  "artifact": {
+    "path": "/Users/user/Projetos/Aira/Plataform/.archify/sequence-sessao-v2-ai-squad-20261002-150534/sessao-v2-ai-squad.html",
+    "sha256": "42143ec7db41203fecba050efc4fc6871580785d31c741f9146545cb1aab1177",
+    "bytes": 799210
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/user/Projetos/Aira/Plataform/.archify/sequence-sessao-v2-ai-squad-20261002-150534/sessao-v2-ai-squad.finalize.json",
+    "summaryReceipt": "/Users/user/Projetos/Aira/Plataform/.archify/sequence-sessao-v2-ai-squad-20261002-150534/sessao-v2-ai-squad.finalize-summary.json",
+    "browserCheckReceipt": "/Users/user/Projetos/Aira/Plataform/.archify/sequence-sessao-v2-ai-squad-20261002-150534/sessao-v2-ai-squad.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.0.1",
+    "availableVersion": "3.0.1",
+    "releaseNotes": null,
+    "checkedAt": "2026-10-02T14:28:38.477Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 9139
+}

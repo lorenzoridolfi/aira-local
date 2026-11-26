@@ -1,0 +1,357 @@
+{
+ "nodes": [
+  {
+   "id": "n0001",
+   "type": "file",
+   "file": "40-acervo/squads/comite-de-crise-risco.md",
+   "x": 0,
+   "y": 0,
+   "width": 360,
+   "height": 120,
+   "color": "6"
+  },
+  {
+   "id": "n0002",
+   "type": "group",
+   "label": "Processo",
+   "x": 430,
+   "y": -60,
+   "width": 1060,
+   "height": 260,
+   "color": "5"
+  },
+  {
+   "id": "n0003",
+   "type": "file",
+   "file": "40-acervo/fases/comite-de-crise-risco--enquadramento-do-cenario.md",
+   "x": 460,
+   "y": 0,
+   "width": 300,
+   "height": 120,
+   "color": "5"
+  },
+  {
+   "id": "n0005",
+   "type": "file",
+   "file": "40-acervo/fases/comite-de-crise-risco--deliberacao-do-comite.md",
+   "x": 800,
+   "y": 0,
+   "width": 300,
+   "height": 120,
+   "color": "5"
+  },
+  {
+   "id": "n0007",
+   "type": "file",
+   "file": "40-acervo/fases/comite-de-crise-risco--sintese-manchete-matriz-de-impacto.md",
+   "x": 1140,
+   "y": 0,
+   "width": 300,
+   "height": 120,
+   "color": "5"
+  },
+  {
+   "id": "n0009",
+   "type": "group",
+   "label": "Elenco",
+   "x": 430,
+   "y": 260,
+   "width": 1060,
+   "height": 260,
+   "color": "4"
+  },
+  {
+   "id": "n0010",
+   "type": "file",
+   "file": "40-acervo/agentes/especialista-de-setor-financeiro.md",
+   "x": 460,
+   "y": 320,
+   "width": 300,
+   "height": 120,
+   "color": "4"
+  },
+  {
+   "id": "n0012",
+   "type": "file",
+   "file": "40-acervo/agentes/gestora-de-risco-e-compliance.md",
+   "x": 800,
+   "y": 320,
+   "width": 300,
+   "height": 120,
+   "color": "4"
+  },
+  {
+   "id": "n0014",
+   "type": "file",
+   "file": "40-acervo/agentes/expert-em-tecnologia.md",
+   "x": 1140,
+   "y": 320,
+   "width": 300,
+   "height": 120,
+   "color": "4"
+  },
+  {
+   "id": "n0019",
+   "type": "file",
+   "file": "40-acervo/artefatos/readout-crisis-committee.html.md",
+   "x": 0,
+   "y": 640,
+   "width": 360,
+   "height": 110,
+   "color": "1"
+  },
+  {
+   "id": "n0021",
+   "type": "file",
+   "file": "40-acervo/metodos/readout-crisis.md",
+   "x": 0,
+   "y": 800,
+   "width": 360,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "n0023",
+   "type": "group",
+   "label": "Entregável · módulos escolhidos (entregavel.modulos)",
+   "x": 430,
+   "y": 900,
+   "width": 2420,
+   "height": 240,
+   "color": "1"
+  },
+  {
+   "id": "n0024",
+   "type": "file",
+   "file": "40-acervo/modulos/modulo--cabecalho-da-crise.md",
+   "x": 460,
+   "y": 960,
+   "width": 300,
+   "height": 100,
+   "color": "1"
+  },
+  {
+   "id": "n0026",
+   "type": "file",
+   "file": "40-acervo/modulos/modulo--enquadramento-da-crise.md",
+   "x": 800,
+   "y": 960,
+   "width": 300,
+   "height": 100,
+   "color": "1"
+  },
+  {
+   "id": "n0028",
+   "type": "file",
+   "file": "40-acervo/modulos/modulo--deliberacao-por-especialista.md",
+   "x": 1140,
+   "y": 960,
+   "width": 300,
+   "height": 100,
+   "color": "1"
+  },
+  {
+   "id": "n0030",
+   "type": "file",
+   "file": "40-acervo/modulos/modulo--leitura-transversal.md",
+   "x": 1480,
+   "y": 960,
+   "width": 300,
+   "height": 100,
+   "color": "1"
+  },
+  {
+   "id": "n0032",
+   "type": "file",
+   "file": "40-acervo/modulos/modulo--mapa-de-impactos.md",
+   "x": 1820,
+   "y": 960,
+   "width": 300,
+   "height": 100,
+   "color": "1"
+  },
+  {
+   "id": "n0034",
+   "type": "file",
+   "file": "40-acervo/modulos/modulo--recomendacao-estrategica.md",
+   "x": 2160,
+   "y": 960,
+   "width": 300,
+   "height": 100,
+   "color": "1"
+  },
+  {
+   "id": "n0036",
+   "type": "file",
+   "file": "40-acervo/modulos/modulo--percurso-da-crise.md",
+   "x": 2500,
+   "y": 960,
+   "width": 300,
+   "height": 100,
+   "color": "1"
+  }
+ ],
+ "edges": [
+  {
+   "id": "n0004",
+   "fromNode": "n0001",
+   "fromSide": "right",
+   "toNode": "n0003",
+   "toSide": "left",
+   "label": "processo"
+  },
+  {
+   "id": "n0006",
+   "fromNode": "n0003",
+   "fromSide": "right",
+   "toNode": "n0005",
+   "toSide": "left"
+  },
+  {
+   "id": "n0008",
+   "fromNode": "n0005",
+   "fromSide": "right",
+   "toNode": "n0007",
+   "toSide": "left"
+  },
+  {
+   "id": "n0011",
+   "fromNode": "n0001",
+   "fromSide": "bottom",
+   "toNode": "n0010",
+   "toSide": "top",
+   "label": "assento 1"
+  },
+  {
+   "id": "n0013",
+   "fromNode": "n0001",
+   "fromSide": "bottom",
+   "toNode": "n0012",
+   "toSide": "top",
+   "label": "assento 2"
+  },
+  {
+   "id": "n0015",
+   "fromNode": "n0001",
+   "fromSide": "bottom",
+   "toNode": "n0014",
+   "toSide": "top",
+   "label": "assento 3"
+  },
+  {
+   "id": "n0016",
+   "fromNode": "n0005",
+   "fromSide": "bottom",
+   "toNode": "n0010",
+   "toSide": "top",
+   "color": "5"
+  },
+  {
+   "id": "n0017",
+   "fromNode": "n0005",
+   "fromSide": "bottom",
+   "toNode": "n0012",
+   "toSide": "top",
+   "color": "5"
+  },
+  {
+   "id": "n0018",
+   "fromNode": "n0005",
+   "fromSide": "bottom",
+   "toNode": "n0014",
+   "toSide": "top",
+   "color": "5"
+  },
+  {
+   "id": "n0020",
+   "fromNode": "n0001",
+   "fromSide": "bottom",
+   "toNode": "n0019",
+   "toSide": "top",
+   "label": "entregável"
+  },
+  {
+   "id": "n0022",
+   "fromNode": "n0001",
+   "fromSide": "bottom",
+   "toNode": "n0021",
+   "toSide": "top",
+   "label": "verificação · rubrica"
+  },
+  {
+   "id": "n0025",
+   "fromNode": "n0019",
+   "fromSide": "right",
+   "toNode": "n0024",
+   "toSide": "left",
+   "label": "compõe, nesta ordem",
+   "color": "1"
+  },
+  {
+   "id": "n0027",
+   "fromNode": "n0024",
+   "fromSide": "right",
+   "toNode": "n0026",
+   "toSide": "left",
+   "color": "1"
+  },
+  {
+   "id": "n0029",
+   "fromNode": "n0026",
+   "fromSide": "right",
+   "toNode": "n0028",
+   "toSide": "left",
+   "color": "1"
+  },
+  {
+   "id": "n0031",
+   "fromNode": "n0028",
+   "fromSide": "right",
+   "toNode": "n0030",
+   "toSide": "left",
+   "color": "1"
+  },
+  {
+   "id": "n0033",
+   "fromNode": "n0030",
+   "fromSide": "right",
+   "toNode": "n0032",
+   "toSide": "left",
+   "color": "1"
+  },
+  {
+   "id": "n0035",
+   "fromNode": "n0032",
+   "fromSide": "right",
+   "toNode": "n0034",
+   "toSide": "left",
+   "color": "1"
+  },
+  {
+   "id": "n0037",
+   "fromNode": "n0034",
+   "fromSide": "right",
+   "toNode": "n0036",
+   "toSide": "left",
+   "color": "1"
+  },
+  {
+   "id": "n0038",
+   "fromNode": "n0003",
+   "fromSide": "bottom",
+   "toNode": "n0026",
+   "toSide": "top",
+   "label": "cenario",
+   "color": "5"
+  },
+  {
+   "id": "n0039",
+   "fromNode": "n0005",
+   "fromSide": "bottom",
+   "toNode": "n0028",
+   "toSide": "top",
+   "label": "matriz_impacto",
+   "color": "5"
+  }
+ ]
+}

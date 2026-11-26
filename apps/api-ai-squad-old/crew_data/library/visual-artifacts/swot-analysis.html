@@ -1,0 +1,347 @@
+<!-- ARTEFATO: swot-analysis
+     Método dono: library/knowledge/methods/swot-analysis.md
+     Seções: cabeçalho · grid 2×2 SWOT · integração cruzada (4 vetores) · recomendações SMART
+     Componentes usados: page-header · section-header · two-column (canvas) · highlight-block · badge · card-criteria
+     Placeholders:
+       {{NOME_DO_TIME}}      — nome do time/crew que gerou o artefato
+       {{DATA_LEGIVEL}}      — ex.: 25 jun 2026
+       {{TIMESTAMP}}         — ex.: 2026-06-25T14:00
+       {{NN-nome}}           — ex.: 02-swot-analysis
+       {{EMPRESA}}           — nome da empresa analisada
+       {{COMPETENCIA_CENTRAL}} — competência central identificada (1 frase)
+       {{PROPOSTA_DE_VALOR}} — proposta de valor da empresa
+       {{F1}}..{{F5}}        — forças (Strengths) — até 5 itens
+       {{Fr1}}..{{Fr5}}      — fraquezas (Weaknesses) — até 5 itens
+       {{O1}}..{{O5}}        — oportunidades — até 5 itens
+       {{A1}}..{{A5}}        — ameaças (Threats) — até 5 itens
+       {{SO_TITULO}}         — título do vetor S-O
+       {{SO_DESCRICAO}}      — descrição do vetor S-O
+       {{ST_TITULO}}         — título do vetor S-T
+       {{ST_DESCRICAO}}      — descrição do vetor S-T
+       {{WO_TITULO}}         — título do vetor W-O
+       {{WO_DESCRICAO}}      — descrição do vetor W-O
+       {{WT_TITULO}}         — título do vetor W-T
+       {{WT_DESCRICAO}}      — descrição do vetor W-T
+       {{REC_N_TITULO}}      — título da recomendação N (até 4)
+       {{REC_N_SPEC}}        — específico
+       {{REC_N_MEAS}}        — mensurável
+       {{REC_N_ACH}}         — alcançável
+       {{REC_N_REL}}         — relevante (cruzamento SWOT)
+       {{REC_N_TIME}}        — temporal (prazo)
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SWOT Analysis — {{EMPRESA}}</title>
+<style>
+/* ── TOKENS ── */
+:root{
+  --bg:#f8f7fb; --surface:#ffffff; --ink:#27272a; --ink-soft:#71717a; --line:#e4e4e7; --accent:#7c3aed;
+  --p1:#4f46e5; --p2:#f97316; --p3:#8b5cf6; --p4:#14b8a6; --p5:#3b82f6; --p6:#d946ef;
+  --h1:#f1f5f9; --h2:#ede9fe; --h3:#ddd6fe; --h4:#c4b5fd; --h5:#a78bfa;
+  --tint-accent:#f5f3ff; --tint-accent-2:#ede9fe; --tint-accent-line:#c4b5fd;
+  --tint-warm:#fff7ed; --tint-warm-line:#fdba74; --tint-alert:#fef2f2; --tint-alert-line:#fca5a5; --tint-neutral:#f4f4f5; --tint-win:#f0fdf4;
+  --score1:#dc2626; --score2:#ea580c; --score3:#ca8a04; --score4:#16a34a; --score5:#15803d;
+  /* SWOT quadrant accent colors — mapeadas para paleta nova */
+  --swot-s:#14b8a6; --swot-s-tint:#f0fdfa; --swot-s-line:#5eead4;
+  --swot-w:#f97316; --swot-w-tint:#fff7ed; --swot-w-line:#fdba74;
+  --swot-o:#16a34a; --swot-o-tint:#f0fdf4; --swot-o-line:#86efac;
+  --swot-t:#dc2626; --swot-t-tint:#fef2f2; --swot-t-line:#fca5a5;
+  /* vector colors */
+  --so:#14b8a6; --st:#4f46e5; --wo:#f97316; --wt:#dc2626;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);
+  font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 28px 80px}
+@media print{body{background:#fff}}
+
+/* ── PAGE HEADER ── */
+header{padding:48px 0 0}
+.kicker{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.kicker .brand{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px}
+.kicker .meta{font-size:12px;letter-spacing:.05em;color:var(--ink-soft);text-transform:uppercase}
+.doc-title{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:26px 0 8px}
+footer{margin-top:50px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer code{font-size:12px;background:var(--surface);border:1px solid var(--line);padding:1px 6px;border-radius:4px}
+
+/* ── SECTION HEADER ── */
+.secnum{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin:44px 0 14px}
+
+/* ── EMPRESA CONTEXT BLOCK ── */
+.context-block{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:22px 26px;margin-bottom:8px}
+.context-block .label{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:6px}
+.context-block p{margin-bottom:8px;max-width:72ch}.context-block p:last-child{margin-bottom:0}
+.context-block .empresa{font-size:24px;font-weight:700;line-height:1.2;margin-bottom:4px}
+
+/* ── SWOT GRID 2×2 ── */
+.swot-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:30px;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.swot-quadrant{padding:24px 26px;border:1px solid var(--line)}
+.swot-quadrant:nth-child(1){border-left:none;border-top:none;border-right-color:var(--line)}
+.swot-quadrant:nth-child(2){border-right:none;border-top:none}
+.swot-quadrant:nth-child(3){border-left:none;border-bottom:none;border-right-color:var(--line)}
+.swot-quadrant:nth-child(4){border-right:none;border-bottom:none}
+/* S — verde-teal */
+.swot-quadrant.q-s{background:var(--swot-s-tint);border-top:4px solid var(--swot-s) !important}
+/* W — laranja */
+.swot-quadrant.q-w{background:var(--swot-w-tint);border-top:4px solid var(--swot-w) !important}
+/* O — verde */
+.swot-quadrant.q-o{background:var(--swot-o-tint);border-bottom:4px solid var(--swot-o) !important}
+/* T — bordô */
+.swot-quadrant.q-t{background:var(--swot-t-tint);border-bottom:4px solid var(--swot-t) !important}
+.q-label{font-size:10.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.q-label .letter{font-size:28px;font-weight:800;line-height:1;letter-spacing:0}
+.q-label.s{color:var(--swot-s)}.q-label.w{color:var(--swot-w)}.q-label.o{color:var(--swot-o)}.q-label.t{color:var(--swot-t)}
+.q-name{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+.swot-list{margin:0;padding:0;list-style:none}
+.swot-list li{position:relative;padding-left:16px;margin-bottom:8px;font-size:14.5px;line-height:1.5}
+.swot-list li::before{content:"—";position:absolute;left:0;font-weight:600}
+.q-s .swot-list li::before{color:var(--swot-s)}
+.q-w .swot-list li::before{color:var(--swot-w)}
+.q-o .swot-list li::before{color:var(--swot-o)}
+.q-t .swot-list li::before{color:var(--swot-t)}
+/* axis labels */
+.swot-axis{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:4px}
+.axis-label{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);padding:5px 0;text-align:center;border-top:1px solid var(--line)}
+@media(max-width:720px){.swot-grid{grid-template-columns:1fr}.swot-quadrant:nth-child(1){border-right:none;border-top:4px solid var(--swot-s) !important}.swot-axis{grid-template-columns:1fr}}
+
+/* ── INTEGRATION VECTORS ── */
+.vectors{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.vector{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.vector .vtag{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.vector .vpill{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.06em;white-space:nowrap}
+.vector.so .vtag{color:var(--so)}.vector.so .vpill{background:#e8f4f3;color:var(--so);border:1px solid var(--swot-s-line)}
+.vector.st .vtag{color:var(--st)}.vector.st .vpill{background:#eef2ff;color:var(--st);border:1px solid #c7d2fe}
+.vector.wo .vtag{color:var(--wo)}.vector.wo .vpill{background:var(--swot-w-tint);color:var(--wo);border:1px solid var(--swot-w-line)}
+.vector.wt .vtag{color:var(--wt)}.vector.wt .vpill{background:var(--swot-t-tint);color:var(--wt);border:1px solid var(--swot-t-line)}
+.vector .vtitle{font-weight:600;font-size:15px;margin-bottom:6px}
+.vector p{font-size:14px;color:var(--ink-soft);max-width:60ch;line-height:1.55}
+@media(max-width:720px){.vectors{grid-template-columns:1fr}}
+@media print{.vector{break-inside:avoid}}
+
+/* ── SMART RECOMMENDATIONS ── */
+.smart-list{display:flex;flex-direction:column;gap:18px;margin-top:20px}
+.smart-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 24px}
+.smart-card .rec-header{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+.smart-card .rec-n{font-size:28px;font-weight:800;color:var(--accent);line-height:1;flex-shrink:0}
+.smart-card .rec-title{font-size:17px;font-weight:700;line-height:1.3}
+.smart-table{width:100%;border-collapse:collapse;margin-top:4px;font-size:14px}
+.smart-table th{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line);width:110px;vertical-align:top}
+.smart-table td{padding:7px 10px 7px 0;border-bottom:1px solid var(--line);color:var(--ink);vertical-align:top;line-height:1.5}
+.smart-table tr:last-child th,.smart-table tr:last-child td{border-bottom:none}
+.smart-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.1em;padding:1px 7px;border-radius:3px;background:var(--tint-accent);color:var(--accent);border:1px solid var(--tint-accent-line)}
+@media print{.smart-card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- PAGE HEADER -->
+  <header>
+    <div class="kicker">
+      <span class="brand">{{NOME_DO_TIME}} · Análise Estratégica</span>
+      <span class="meta">{{DATA_LEGIVEL}} · Sessão {{TIMESTAMP}}</span>
+    </div>
+    <p class="doc-title">SWOT Analysis</p>
+  </header>
+
+  <!-- CONTEXTO DA EMPRESA -->
+  <span class="secnum">Empresa analisada</span>
+  <div class="context-block">
+    <span class="label">Objeto de análise</span>
+    <p class="empresa">{{EMPRESA}}</p>
+    <p><strong>Competência central:</strong> {{COMPETENCIA_CENTRAL}}</p>
+    <p><strong>Proposta de valor:</strong> {{PROPOSTA_DE_VALOR}}</p>
+  </div>
+
+  <!-- SWOT GRID -->
+  <span class="secnum">Matriz SWOT</span>
+  <div class="swot-grid">
+
+    <!-- S — Forças -->
+    <div class="swot-quadrant q-s">
+      <div class="q-label s">
+        <span class="letter">S</span>
+        <span class="q-name">Forças<br>interno · positivo</span>
+      </div>
+      <ul class="swot-list">
+        <li>{{F1}}</li>
+        <li>{{F2}}</li>
+        <li>{{F3}}</li>
+        <!-- <li>{{F4}}</li> -->
+        <!-- <li>{{F5}}</li> -->
+      </ul>
+    </div>
+
+    <!-- W — Fraquezas -->
+    <div class="swot-quadrant q-w">
+      <div class="q-label w">
+        <span class="letter">W</span>
+        <span class="q-name">Fraquezas<br>interno · negativo</span>
+      </div>
+      <ul class="swot-list">
+        <li>{{Fr1}}</li>
+        <li>{{Fr2}}</li>
+        <li>{{Fr3}}</li>
+        <!-- <li>{{Fr4}}</li> -->
+        <!-- <li>{{Fr5}}</li> -->
+      </ul>
+    </div>
+
+    <!-- O — Oportunidades -->
+    <div class="swot-quadrant q-o">
+      <div class="q-label o">
+        <span class="letter">O</span>
+        <span class="q-name">Oportunidades<br>externo · positivo</span>
+      </div>
+      <ul class="swot-list">
+        <li>{{O1}}</li>
+        <li>{{O2}}</li>
+        <li>{{O3}}</li>
+        <!-- <li>{{O4}}</li> -->
+        <!-- <li>{{O5}}</li> -->
+      </ul>
+    </div>
+
+    <!-- T — Ameaças -->
+    <div class="swot-quadrant q-t">
+      <div class="q-label t">
+        <span class="letter">T</span>
+        <span class="q-name">Ameaças<br>externo · negativo</span>
+      </div>
+      <ul class="swot-list">
+        <li>{{A1}}</li>
+        <li>{{A2}}</li>
+        <li>{{A3}}</li>
+        <!-- <li>{{A4}}</li> -->
+        <!-- <li>{{A5}}</li> -->
+      </ul>
+    </div>
+
+  </div>
+  <!-- axis labels -->
+  <div class="swot-axis">
+    <div class="axis-label">Interno</div>
+    <div class="axis-label">Externo</div>
+  </div>
+
+  <!-- INTEGRAÇÃO CRUZADA -->
+  <span class="secnum">Integração estratégica</span>
+  <div class="vectors">
+
+    <div class="vector so">
+      <div class="vtag">
+        <span class="vpill">S-O</span>
+        Alavancagem
+      </div>
+      <p class="vtitle">{{SO_TITULO}}</p>
+      <p>{{SO_DESCRICAO}}</p>
+    </div>
+
+    <div class="vector st">
+      <div class="vtag">
+        <span class="vpill">S-T</span>
+        Defesa ativa
+      </div>
+      <p class="vtitle">{{ST_TITULO}}</p>
+      <p>{{ST_DESCRICAO}}</p>
+    </div>
+
+    <div class="vector wo">
+      <div class="vtag">
+        <span class="vpill">W-O</span>
+        Conversão
+      </div>
+      <p class="vtitle">{{WO_TITULO}}</p>
+      <p>{{WO_DESCRICAO}}</p>
+    </div>
+
+    <div class="vector wt">
+      <div class="vtag">
+        <span class="vpill">W-T</span>
+        Mitigação
+      </div>
+      <p class="vtitle">{{WT_TITULO}}</p>
+      <p>{{WT_DESCRICAO}}</p>
+    </div>
+
+  </div>
+
+  <!-- RECOMENDAÇÕES SMART -->
+  <span class="secnum">Recomendações estratégicas (SMART)</span>
+  <div class="smart-list">
+
+    <div class="smart-card">
+      <div class="rec-header">
+        <span class="rec-n">1</span>
+        <span class="rec-title">{{REC_1_TITULO}}</span>
+      </div>
+      <table class="smart-table">
+        <tr><th>Específico</th><td>{{REC_1_SPEC}}</td></tr>
+        <tr><th>Mensurável</th><td>{{REC_1_MEAS}}</td></tr>
+        <tr><th>Alcançável</th><td>{{REC_1_ACH}}</td></tr>
+        <tr><th>Relevante</th><td><span class="smart-tag">{{REC_1_REL}}</span></td></tr>
+        <tr><th>Temporal</th><td>{{REC_1_TIME}}</td></tr>
+      </table>
+    </div>
+
+    <div class="smart-card">
+      <div class="rec-header">
+        <span class="rec-n">2</span>
+        <span class="rec-title">{{REC_2_TITULO}}</span>
+      </div>
+      <table class="smart-table">
+        <tr><th>Específico</th><td>{{REC_2_SPEC}}</td></tr>
+        <tr><th>Mensurável</th><td>{{REC_2_MEAS}}</td></tr>
+        <tr><th>Alcançável</th><td>{{REC_2_ACH}}</td></tr>
+        <tr><th>Relevante</th><td><span class="smart-tag">{{REC_2_REL}}</span></td></tr>
+        <tr><th>Temporal</th><td>{{REC_2_TIME}}</td></tr>
+      </table>
+    </div>
+
+    <div class="smart-card">
+      <div class="rec-header">
+        <span class="rec-n">3</span>
+        <span class="rec-title">{{REC_3_TITULO}}</span>
+      </div>
+      <table class="smart-table">
+        <tr><th>Específico</th><td>{{REC_3_SPEC}}</td></tr>
+        <tr><th>Mensurável</th><td>{{REC_3_MEAS}}</td></tr>
+        <tr><th>Alcançável</th><td>{{REC_3_ACH}}</td></tr>
+        <tr><th>Relevante</th><td><span class="smart-tag">{{REC_3_REL}}</span></td></tr>
+        <tr><th>Temporal</th><td>{{REC_3_TIME}}</td></tr>
+      </table>
+    </div>
+
+    <!-- Recomendação 4 — descomentar se houver -->
+    <!--
+    <div class="smart-card">
+      <div class="rec-header">
+        <span class="rec-n">4</span>
+        <span class="rec-title">{{REC_4_TITULO}}</span>
+      </div>
+      <table class="smart-table">
+        <tr><th>Específico</th><td>{{REC_4_SPEC}}</td></tr>
+        <tr><th>Mensurável</th><td>{{REC_4_MEAS}}</td></tr>
+        <tr><th>Alcançável</th><td>{{REC_4_ACH}}</td></tr>
+        <tr><th>Relevante</th><td><span class="smart-tag">{{REC_4_REL}}</span></td></tr>
+        <tr><th>Temporal</th><td>{{REC_4_TIME}}</td></tr>
+      </table>
+    </div>
+    -->
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>Gerado por <strong>{{NOME_DO_TIME}}</strong> · {{TIMESTAMP}}</span>
+    <span>Fonte: <code>artifacts/{{NN-nome}}.md</code></span>
+  </footer>
+
+</div>
+</body>
+</html>

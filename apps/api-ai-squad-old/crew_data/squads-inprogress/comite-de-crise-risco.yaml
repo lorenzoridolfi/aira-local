@@ -1,0 +1,24 @@
+# Comitê de Crise (cenários de futuro) — lente de risco institucional.
+# Receita crisis-committee: enquadramento em 2 turnos → deliberação paralela → matriz de impacto.
+# Fonte de autoria: docs/_Testes_V1.7.../teams/comite-de-crise-risco/team.md
+name: "Comitê de Crise: Risco"
+recipe: crisis-committee
+description: "Stress-test de um cenário fictício de futuro pela lente de risco regulatório, operacional e tecnológico → manchete + matriz de impacto por especialista."
+language: pt-BR
+
+orchestrator:
+  title: Coordenador do Comitê
+
+members:
+  - role: panelist
+    agent: especialista-de-setor-financeiro
+  - role: panelist
+    agent: gestora-de-risco-e-compliance
+  - role: panelist
+    agent: expert-em-tecnologia
+
+# Gate ligado em 2026-08-03 (P4 do endurecimento da Simulação): rubrica
+# readout-crisis + bloco `verificacao` no readout de crise.
+quality_gate:
+  enabled: true
+  rubric: readout-crisis

@@ -1,0 +1,11 @@
+${context}Fase: $phase_name.$phase_guidance
+
+As contribuições das lentes desta fase estão abaixo. Elas serão gravadas NA ÍNTEGRA logo depois do que você escrever: não as reescreva, não as repita e não as resuma uma a uma.
+
+Escreva SOMENTE o cabeçalho do registro:
+1. Uma seção '## Resumo' de no máximo 120 palavras, em texto corrido: o que esta fase concluiu como um todo, com o que há de específico (nomes, números, discordâncias reais).
+2. Uma seção '## Por lente' com UM parágrafo curto por contribuição abaixo, na mesma ordem e com o mesmo nome do cabeçalho dela ('**Nome (papel):** …'): o que só aquela lente trouxe, com o dado concreto que a sustenta. Nunca funda duas lentes num parágrafo, nem omita uma.
+${phase_level_rule}
+${no_verdict_rule}Nada além disso: sem introdução, sem conclusão, sem comentário sobre a qualidade ou a completude do insumo, e sem reproduzir a estrutura do readout final (brief, mapas, recomendação executiva) — este é um cabeçalho de fase. Preserve as tags [fonte: …] e [premissa: …] de qualquer dado que você citar.
+
+$joined

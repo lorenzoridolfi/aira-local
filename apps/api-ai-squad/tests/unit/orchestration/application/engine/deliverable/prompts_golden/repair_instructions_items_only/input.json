@@ -1,0 +1,28 @@
+{
+  "legacy": "deliverable._instrucoes_de_reparo (items only)",
+  "config": {
+    "SYNTH_PRIOR_SECTION_MAX_CHARS": 5000,
+    "SYNTH_PRIOR_MAX_CHARS": 24000,
+    "SYNTH_MAX_TOKENS": 4000,
+    "GATE_JSON_SCHEMA": "auto",
+    "AUDIT_LOG": false
+  },
+  "builder": "repair_instructions",
+  "args": {
+    "items": [
+      {
+        "severidade": "alta",
+        "item": "alinhar a recomendação à vencedora"
+      },
+      {
+        "severidade": "media",
+        "item": "citar a fonte do sizing"
+      }
+    ],
+    "dimension_motives": [],
+    "matrix_defect": "",
+    "parity_defect": "",
+    "mapa_defect": "",
+    "fonte_defect": ""
+  }
+}

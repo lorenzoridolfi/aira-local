@@ -1,0 +1,76 @@
+# Linter Python do Crew Engine (api-ai-squad).
+#
+# POR QUE ESTE ARQUIVO EXISTE: até 2026-08-16 este serviço — 13,2 mil linhas de Python,
+# o motor que executa os times de agentes — não tinha linter NENHUM. Sem `ruff`, sem
+# `flake8`, sem `pylint`, em lugar algum. O único vestígio de que a ideia já passou por
+# aqui é o script `clean` do `package.json`, que apaga um `.ruff_cache` que nunca existiu.
+#
+# O custo disso foi medido: TRÊS ondas seguidas de "rastro do refactor" (`S1854`, `S1481`,
+# `S1172`) só apareceram DEPOIS do build de `homolog`, horas depois do commit. As três são
+# `F841`, `RUF059` e `ARG001` — um segundo de linter local.
+#
+# E ao ligá-lo pela primeira vez, o `F821` apontou dois defeitos de RUNTIME que o Sonar
+# publicava como `bugs = 0`: um `UnboundLocalError` em `_repara_headline` e um `NameError`
+# em `_registra_a_lente`, ambos rastro da decomposição da onda 3. Ver
+# `.specs/features/sonar-api-squad-onda-4/`.
+
+# Casa com o venv (3.13.12), a base do Dockerfile (`python:3.13-alpine`) e o
+# `sonar.python.version=3.13` do `sonar-project.properties`. A versão afina quais
+# regras se aplicam.
+target-version = "py313"
+
+# Src layout: o código de produção vive em `src/` (é o que o `pythonpath = src` do
+# `pytest.ini` resolve). Mesma fronteira do `sonar.sources=src`.
+src = ["src"]
+
+# `__pycache__/` existe na árvore de quem já rodou a suíte.
+extend-exclude = ["__pycache__", ".venv"]
+
+[lint]
+# ⛔ SELECT ENUMERADO DE PROPÓSITO. NÃO TROQUE POR UM CONJUNTO AMPLO NEM HERDE O DEFAULT.
+#
+# Medido em 2026-08-16, sobre `src/`:
+#   este select .......... 31 achados  ← contém TODOS os 22 que o Sonar cobrava
+#   default do ruff ..... 293 achados  ← 144 UP045, 34 ISC004, 26 BLE001, 15 UP037…
+#
+# O conjunto largo é uma onda inteira por si, e afogaria o sinal que interessa. Cada
+# regra abaixo está aqui porque casa com um achado que o Sonar deste projeto cobra —
+# ou, no caso do `F821`, porque pega o que o Sonar NÃO vê.
+select = [
+    "F821",    # nome indefinido        → NameError/UnboundLocalError; o Sonar não vê
+    "F841",    # local atribuída e não usada     → python:S1854
+    "RUF059",  # desempacotamento não usado      → python:S1481
+    "ARG001",  # argumento de função não usado   → python:S1172
+    "ARG002",  # argumento de método não usado   → python:S1172
+    "N806",    # variável não-minúscula em função → python:S117
+    "C408",    # dict()/list()/tuple() em vez de literal → python:S7498
+    "C416",    # comprehension desnecessária     → python:S7500
+    "C417",    # map() desnecessário
+    "C419",    # comprehension desnecessária em any()/all()
+]
+
+[lint.per-file-ignores]
+# Dívida CONSCIENTE, medida em 2026-08-16. São 11 `ARG` que o ruff vê e o Sonar não
+# reporta — a regra `S1172` dele tem exceções que o ruff não tem. Todos os 11 são
+# assinatura IMPOSTA DE FORA, não parâmetro esquecido; corrigi-los mexe em contrato.
+#
+# ⚠️ O ignore é por CAMINHO, nunca tirando a regra do `select` acima: assim ela segue
+# ligada em todo arquivo novo. Foi `ARG001` que pegou o `S1172` de `_roda_o_gate`.
+
+# 3× `field`: assinatura da porta `PydanticBaseSettingsSource.get_field_value`.
+"src/adapters/config/*.py" = ["ARG002"]
+
+# 5× `temperature`/`max_tokens`/`response_format`: contrato de `LLMProvider.complete`,
+# que cada provider cumpre parcialmente. O comentário em `provider.py:913` explica que
+# `response_format` é aceito e IGNORADO de propósito — a assinatura tem de casar com a
+# da base, e `supports_json_schema()` responde False.
+"src/llm/provider.py" = ["ARG002"]
+
+# 3× `phase_id`/`kind`/`delta`: assinatura de callback do progresso de sessão. Quem
+# chama passa os três; este consumidor usa só parte.
+"src/routes/sessions.py" = ["ARG001"]
+
+# `_RENDERIZAVEIS`: constante local, em MAIÚSCULA de propósito — é o idioma do arquivo
+# para tabela imutável. O Sonar NÃO reporta esta (só reportou `porUnidade`, que era
+# camelCase de verdade); renomear para minúscula pioraria a leitura.
+"src/corpus/parser.py" = ["N806"]

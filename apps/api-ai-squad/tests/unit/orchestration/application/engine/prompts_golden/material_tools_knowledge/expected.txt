@@ -1,0 +1,1 @@
+Base de conhecimento do cliente (até 3 buscas nesta fase): documentos anexados a este desafio e dossiês do squad. Use a ferramenta `buscar_conhecimento` quando a tarefa depender de fatos do cliente; cite o que usar como [fonte: título].

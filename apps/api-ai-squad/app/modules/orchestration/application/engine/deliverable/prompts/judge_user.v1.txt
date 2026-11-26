@@ -1,0 +1,13 @@
+Desafio original da sessão: "${challenge}".
+
+Entregável a verificar (a única coisa que você vê, como o receptor final veria):
+"""
+${body}
+"""
+
+Aplique cada dimensão abaixo, atribuindo ok/ressalva/falha e uma observação curta e específica (registre status 'falha' com observação 'não avaliado' se faltar base):
+${dimensions}${rubric}
+
+REGRA DE CITAÇÃO: todo item que você apontar carrega em `citacao` o trecho LITERAL do entregável que sustenta a acusação — copiado, não parafraseado. Item sem citação verificável é rebaixado automaticamente e não reprova nada. E NUNCA afirme que o desafio, o briefing ou os registros EXIGEM algo sem citar o trecho onde isso está escrito: não encontrou o trecho, a exigência não existe — não a invente para sustentar um apontamento.
+
+${closing}

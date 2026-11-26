@@ -1,0 +1,24 @@
+FROM ghcr.io/astral-sh/uv:python3.13-bookworm-slim AS uv
+FROM public.ecr.aws/lambda/python:3.13 AS builder
+
+COPY --from=uv /usr/local/bin/uv /usr/local/bin/uv
+RUN dnf install -y git
+ENV UV_PROJECT_ENVIRONMENT=/opt/crew-venv
+WORKDIR /var/task
+COPY pyproject.toml uv.lock ./
+RUN uv sync --frozen --no-dev --no-install-project --python /var/lang/bin/python3.13
+
+FROM public.ecr.aws/lambda/python:3.13 AS production
+
+ENV UV_PROJECT_ENVIRONMENT=/opt/crew-venv
+WORKDIR /var/task
+COPY --from=builder /opt/crew-venv /opt/crew-venv
+COPY src ./src
+COPY config ./config
+ENV PYTHONPATH=/var/task/src:/opt/crew-venv/lib/python3.13/site-packages:/run/crew-config
+CMD ["services.lambda_handler.handler"]
+
+# Exercise the same runtime and application with the existing queued models.
+FROM production AS integration
+COPY tests/fakes.py tests/scenarios.py tests/deployed_handler.py ./
+CMD ["deployed_handler.handler"]

@@ -1,0 +1,77 @@
+{
+  "cabecalho": {
+    "titulo": "Crédito para PMEs no Open Finance",
+    "linhas": [
+      "Ranking de oportunidades",
+      "20 de julho de 2026"
+    ]
+  },
+  "abasNaTela": [
+    "Recomendação",
+    "Mapa de oportunidades",
+    "Processo"
+  ],
+  "capitulos": [
+    {
+      "aba": "Recomendação",
+      "headings": [
+        "Avançar com crédito por recebíveis.",
+        "Oportunidade de parceria",
+        "Riscos e restrições regulatórias por oportunidade",
+        "Crédito por recebíveis",
+        "Conta garantida dinâmica",
+        "Ideias descartadas"
+      ],
+      "tabelas": 1,
+      "colunas": [
+        [
+          "Oportunidade",
+          "Ação",
+          "Responsável",
+          "Parceiro"
+        ]
+      ],
+      "cardsExpansiveis": 2
+    },
+    {
+      "aba": "Mapa de oportunidades",
+      "headings": [
+        "Ranking de conceito",
+        "Crédito por recebíveis",
+        "Conta garantida dinâmica",
+        "Descartados por restrição regulatória (fora do mapa)",
+        "Matriz de priorização impacto × esforço"
+      ],
+      "tabelas": 1,
+      "colunas": [
+        [
+          "Conceito",
+          "C1×2",
+          "C2×3",
+          "Total"
+        ]
+      ],
+      "cardsExpansiveis": 2
+    },
+    {
+      "aba": "Processo",
+      "headings": [
+        "Reenquadramento do desafio",
+        "Contexto de mercado",
+        "Critérios de sucesso",
+        "Restrições críticas",
+        "Experts na sessão",
+        "Leitura setorial e contexto competitivo",
+        "Voz do cliente: grupos e dores",
+        "Inventário de conceitos gerados",
+        "Crítica e pressão (anonimizada)",
+        "Análise de viabilidade: sizing e modelos",
+        "Mapeamento de parcerias e ecossistema",
+        "Premissas críticas declaradas"
+      ],
+      "tabelas": 0,
+      "colunas": [],
+      "cardsExpansiveis": 10
+    }
+  ]
+}

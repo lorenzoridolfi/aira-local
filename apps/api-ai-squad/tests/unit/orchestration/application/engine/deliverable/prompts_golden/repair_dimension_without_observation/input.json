@@ -1,0 +1,16 @@
+{
+  "legacy": "deliverable._motivos_de_dimensao (without observation)",
+  "config": {
+    "SYNTH_PRIOR_SECTION_MAX_CHARS": 5000,
+    "SYNTH_PRIOR_MAX_CHARS": 24000,
+    "SYNTH_MAX_TOKENS": 4000,
+    "GATE_JSON_SCHEMA": "auto",
+    "AUDIT_LOG": false
+  },
+  "template": {
+    "name": "repair_dimension_without_observation",
+    "vars": {
+      "name": "Acionabilidade"
+    }
+  }
+}

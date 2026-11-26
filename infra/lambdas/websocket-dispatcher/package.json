@@ -1,0 +1,11 @@
+{
+  "name": "lambda-websocket-dispatcher",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "index.mjs",
+  "dependencies": {
+    "@aws-sdk/client-apigatewaymanagementapi": "^3.650.0",
+    "@aws-sdk/client-dynamodb": "^3.650.0"
+  }
+}

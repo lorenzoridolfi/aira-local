@@ -1,0 +1,620 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Execução do agente — ai-squad-work-session",
+    "output": ".archify/sequence-agente-work-session-20261002-151251/agente-work-session.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://gitlab.mjv.com.br/mjv-aira/aira-plataform.git",
+      "link_mode": "local-only",
+      "revision": "1c7a4918049e7f23e387642ccc735a6b94d0c04a"
+    }
+  },
+  "participants": [
+    {
+      "id": "sqs",
+      "type": "messagebus",
+      "label": "SQS",
+      "sublabel": "entrada · saída",
+      "sources": [
+        {
+          "path": "apps/microservices/ai-squad-work-session/src/services/lambda_handler.py",
+          "line": 98,
+          "end_line": 133,
+          "label": "handler(event)"
+        },
+        {
+          "path": "apps/microservices/ai-squad-work-session/src/infrastructure/output_queue.py",
+          "line": 36,
+          "end_line": 63,
+          "label": "SQSOutputPublisher"
+        }
+      ]
+    },
+    {
+      "id": "handler",
+      "type": "backend",
+      "label": "Lambda",
+      "sublabel": "lambda_handler",
+      "sources": [
+        {
+          "path": "apps/microservices/ai-squad-work-session/src/services/lambda_handler.py",
+          "line": 183,
+          "end_line": 264,
+          "label": "_process_record"
+        },
+        {
+          "path": "apps/microservices/ai-squad-work-session/src/services/lambda_handler.py",
+          "line": 26,
+          "end_line": 96,
+          "label": "_LeaseHeartbeat"
+        }
+      ]
+    },
+    {
+      "id": "exec",
+      "type": "backend",
+      "label": "Execução",
+      "sublabel": "execute_session",
+      "sources": [
+        {
+          "path": "apps/microservices/ai-squad-work-session/src/services/execution.py",
+          "line": 23,
+          "end_line": 140,
+          "label": "execute_session"
+        }
+      ]
+    },
+    {
+      "id": "config",
+      "type": "database",
+      "label": "Config",
+      "sublabel": "squad · skills",
+      "sources": [
+        {
+          "path": "apps/microservices/ai-squad-work-session/src/services/catalog.py",
+          "line": 140,
+          "end_line": 243,
+          "label": "load_catalog"
+        },
+        {
+          "path": "apps/microservices/ai-squad-work-session/config/squads/technical-incident-triage/squad.json",
+          "label": "processo de fases"
+        },
+        {
+          "path": "apps/microservices/ai-squad-work-session/config/participants.json",
+          "label": "participantes"
+        }
+      ]
+    },
+    {
+      "id": "grafo",
+      "type": "backend",
+      "label": "LangGraph",
+      "sublabel": "workflow.py",
+      "sources": [
+        {
+          "path": "apps/microservices/ai-squad-work-session/src/services/workflow.py",
+          "line": 115,
+          "end_line": 751,
+          "label": "create_workflow"
+        },
+        {
+          "path": "apps/microservices/ai-squad-work-session/src/services/workflow.py",
+          "line": 613,
+          "end_line": 676,
+          "label": "dispatch + rotas"
+        },
+        {
+          "path": "apps/microservices/ai-squad-work-session/src/services/workflow.py",
+          "line": 973,
+          "end_line": 1058,
+          "label": "select_alternatives"
+        }
+      ]
+    },
+    {
+      "id": "agente",
+      "type": "backend",
+      "label": "Deep Agent",
+      "sublabel": "um por participante",
+      "sources": [
+        {
+          "path": "apps/microservices/ai-squad-work-session/src/services/catalog.py",
+          "line": 405,
+          "end_line": 491,
+          "label": "create_agents"
+        },
+        {
+          "path": "apps/microservices/ai-squad-work-session/src/services/workflow.py",
+          "line": 1228,
+          "end_line": 1365,
+          "label": "_invoke_agent"
+        }
+      ]
+    },
+    {
+      "id": "llm",
+      "type": "external",
+      "label": "Azure",
+      "sublabel": "OpenAI",
+      "sources": [
+        {
+          "path": "apps/microservices/ai-squad-work-session/src/infrastructure/azure_openai.py",
+          "line": 86,
+          "end_line": 130,
+          "label": "get_azure_chat_model"
+        }
+      ]
+    },
+    {
+      "id": "pg",
+      "type": "database",
+      "label": "Postgres",
+      "sublabel": "negócio · checkpoints",
+      "sources": [
+        {
+          "path": "apps/microservices/ai-squad-work-session/src/infrastructure/postgres_repository.py",
+          "line": 32,
+          "end_line": 783,
+          "label": "PostgresRepository"
+        },
+        {
+          "path": "apps/microservices/ai-squad-work-session/src/infrastructure/postgres_checkpoints.py",
+          "line": 12,
+          "end_line": 42,
+          "label": "PostgresSaver"
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": 170,
+      "to": 332,
+      "label": "1 · Receber e reivindicar a requisição"
+    },
+    {
+      "from": 384,
+      "to": 606,
+      "label": "2 · Catálogo, agentes e grafo"
+    },
+    {
+      "from": 658,
+      "to": 880,
+      "label": "3 · Alternativas (um ramo por especialista)"
+    },
+    {
+      "from": 932,
+      "to": 1064,
+      "label": "4 · Avaliação cruzada"
+    },
+    {
+      "from": 1116,
+      "to": 1248,
+      "label": "5 · Facilitação"
+    },
+    {
+      "from": 1300,
+      "to": 1522,
+      "label": "6 · Revisão e reavaliação (action = review)"
+    },
+    {
+      "from": 1574,
+      "to": 1856,
+      "label": "7 · Seleção e saída"
+    }
+  ],
+  "messages": [
+    {
+      "id": "sqs-handler",
+      "from": "sqs",
+      "to": "handler",
+      "y": 200,
+      "label": "handler(event)",
+      "variant": "emphasis",
+      "note": "SQSEvent.model_validate; CREW_MAX_STEP_LIMIT, CREW_REQUEST_LEASE_SECONDS; create_repository"
+    },
+    {
+      "id": "handler-pg",
+      "from": "handler",
+      "to": "pg",
+      "y": 230,
+      "label": "open_checkpointer",
+      "variant": "default",
+      "note": "PostgresSaver do LangGraph (CREW_DATABASE_URL)"
+    },
+    {
+      "id": "handler-pg-2",
+      "from": "handler",
+      "to": "pg",
+      "y": 260,
+      "label": "claim_request (lease)",
+      "variant": "security",
+      "note": "por record: payload_hash + owner_id; já completed → ignora; outro dono → erro"
+    },
+    {
+      "id": "handler-pg-3",
+      "from": "handler",
+      "to": "pg",
+      "y": 290,
+      "label": "execution_scope · heartbeat",
+      "variant": "dashed",
+      "note": "_LeaseHeartbeat.start: renew_request periódico em thread"
+    },
+    {
+      "id": "handler-exec",
+      "from": "handler",
+      "to": "exec",
+      "y": 320,
+      "label": "execute_session(request)",
+      "variant": "emphasis"
+    },
+    {
+      "id": "exec-config",
+      "from": "exec",
+      "to": "config",
+      "y": 414,
+      "label": "load_catalog(squad_id)",
+      "variant": "default",
+      "note": "participants.json, squads/{id}/squad.json, método, dossiês, skills, memória"
+    },
+    {
+      "id": "exec-pg",
+      "from": "exec",
+      "to": "pg",
+      "y": 444,
+      "label": "create_session",
+      "variant": "default",
+      "note": "snapshot_catalog + snapshot_composition"
+    },
+    {
+      "id": "exec-llm",
+      "from": "exec",
+      "to": "llm",
+      "y": 474,
+      "label": "get_azure_chat_model × participante",
+      "variant": "default",
+      "note": "_create_model: um BaseChatModel por deployment"
+    },
+    {
+      "id": "exec-agente",
+      "from": "exec",
+      "to": "agente",
+      "y": 504,
+      "label": "create_agents · create_deep_agent",
+      "variant": "emphasis",
+      "note": "StateBackend, ToolBoundaryMiddleware, skills só leitura, response_format AgentResponse"
+    },
+    {
+      "id": "exec-grafo",
+      "from": "exec",
+      "to": "grafo",
+      "y": 534,
+      "label": "create_workflow",
+      "variant": "default",
+      "note": "validate_process; StateGraph com nós por fase + __collect; compile(checkpointer)"
+    },
+    {
+      "id": "exec-pg-2",
+      "from": "exec",
+      "to": "pg",
+      "y": 564,
+      "label": "workflow.get_state(thread_id)",
+      "variant": "default",
+      "note": "sessão failed com checkpoint → prepare_retry e invoke(None) retoma"
+    },
+    {
+      "id": "exec-grafo-2",
+      "from": "exec",
+      "to": "grafo",
+      "y": 594,
+      "label": "invoke(initial_state)",
+      "variant": "emphasis",
+      "note": "config.configurable.thread_id"
+    },
+    {
+      "id": "grafo-pg",
+      "from": "grafo",
+      "to": "pg",
+      "y": 688,
+      "label": "start · validate_thread + running",
+      "variant": "default",
+      "note": "update_status(running); entry_route → dispatch → Send por especialista"
+    },
+    {
+      "id": "grafo-pg-2",
+      "from": "grafo",
+      "to": "pg",
+      "y": 718,
+      "label": "_record_invocation",
+      "variant": "dashed",
+      "note": "_create_invocation com id estável (_stable_id)"
+    },
+    {
+      "id": "grafo-agente",
+      "from": "grafo",
+      "to": "agente",
+      "y": 748,
+      "label": "propose_alternative · _invoke_agent",
+      "variant": "emphasis",
+      "note": "expected=alternative; arquivos de skill via create_invocation_files"
+    },
+    {
+      "id": "agente-llm",
+      "from": "agente",
+      "to": "llm",
+      "y": 778,
+      "label": "agent.invoke",
+      "variant": "default",
+      "note": "recursion_limit = step_limit; LangChainTraceHandler"
+    },
+    {
+      "id": "llm-agente",
+      "from": "llm",
+      "to": "agente",
+      "y": 808,
+      "label": "tool calls + resposta",
+      "variant": "return"
+    },
+    {
+      "id": "agente-grafo",
+      "from": "agente",
+      "to": "grafo",
+      "y": 838,
+      "label": "structured_response",
+      "variant": "return",
+      "note": "AgentResponse validado; tipo errado → agent.structured_response.rejected"
+    },
+    {
+      "id": "grafo-pg-3",
+      "from": "grafo",
+      "to": "pg",
+      "y": 868,
+      "label": "_record_model(alternative)",
+      "variant": "emphasis",
+      "note": "_build_alternative v1; collect_alternatives exige um por especialista"
+    },
+    {
+      "id": "grafo-agente-2",
+      "from": "grafo",
+      "to": "agente",
+      "y": 962,
+      "label": "evaluate_alternatives · _invoke_agent",
+      "variant": "emphasis",
+      "note": "todas as alternativas + rubrica de perda (loss_scale)"
+    },
+    {
+      "id": "agente-llm-2",
+      "from": "agente",
+      "to": "llm",
+      "y": 992,
+      "label": "agent.invoke",
+      "variant": "default"
+    },
+    {
+      "id": "agente-grafo-2",
+      "from": "agente",
+      "to": "grafo",
+      "y": 1022,
+      "label": "assessments",
+      "variant": "return"
+    },
+    {
+      "id": "grafo-pg-4",
+      "from": "grafo",
+      "to": "pg",
+      "y": 1052,
+      "label": "_record_model(assessment)",
+      "variant": "emphasis",
+      "note": "_build_assessments round=initial"
+    },
+    {
+      "id": "grafo-agente-3",
+      "from": "grafo",
+      "to": "agente",
+      "y": 1146,
+      "label": "facilitate · _invoke_agent",
+      "variant": "emphasis",
+      "note": "facilitador; só os movimentos de phase.on (advance, review, end)"
+    },
+    {
+      "id": "agente-llm-3",
+      "from": "agente",
+      "to": "llm",
+      "y": 1176,
+      "label": "agent.invoke",
+      "variant": "default"
+    },
+    {
+      "id": "agente-grafo-3",
+      "from": "agente",
+      "to": "grafo",
+      "y": 1206,
+      "label": "action + questions",
+      "variant": "return",
+      "note": "_validate_review_questions; review exige max_revision_rounds ≥ 1"
+    },
+    {
+      "id": "grafo-pg-5",
+      "from": "grafo",
+      "to": "pg",
+      "y": 1236,
+      "label": "_record_model(facilitator_movement)",
+      "variant": "default",
+      "note": "phase_route → phase.on[action]"
+    },
+    {
+      "id": "grafo-agente-4",
+      "from": "grafo",
+      "to": "agente",
+      "y": 1330,
+      "label": "revise × especialistas questionados",
+      "variant": "emphasis",
+      "note": "dispatch filtra pelos target_participant_ids das perguntas"
+    },
+    {
+      "id": "agente-llm-4",
+      "from": "agente",
+      "to": "llm",
+      "y": 1360,
+      "label": "agent.invoke",
+      "variant": "default"
+    },
+    {
+      "id": "agente-grafo-4",
+      "from": "agente",
+      "to": "grafo",
+      "y": 1390,
+      "label": "alternativa revisada",
+      "variant": "return"
+    },
+    {
+      "id": "grafo-pg-6",
+      "from": "grafo",
+      "to": "pg",
+      "y": 1420,
+      "label": "_record_model(alternative v2)",
+      "variant": "default",
+      "note": "collect_revisions congela frozen_alternatives"
+    },
+    {
+      "id": "grafo-agente-5",
+      "from": "grafo",
+      "to": "agente",
+      "y": 1450,
+      "label": "reevaluate_alternatives",
+      "variant": "emphasis",
+      "note": "sobre frozen_alternatives"
+    },
+    {
+      "id": "agente-llm-5",
+      "from": "agente",
+      "to": "llm",
+      "y": 1480,
+      "label": "agent.invoke",
+      "variant": "default"
+    },
+    {
+      "id": "grafo-pg-7",
+      "from": "grafo",
+      "to": "pg",
+      "y": 1510,
+      "label": "_record_model(assessment final)",
+      "variant": "default",
+      "note": "round=final"
+    },
+    {
+      "id": "grafo-pg-8",
+      "from": "grafo",
+      "to": "pg",
+      "y": 1604,
+      "label": "select · select_alternatives",
+      "variant": "emphasis",
+      "note": "minimax determinístico; _record_model(selection_result); action end → end_early (inconclusive)"
+    },
+    {
+      "id": "grafo-pg-9",
+      "from": "grafo",
+      "to": "pg",
+      "y": 1634,
+      "label": "update_status(status, result)",
+      "variant": "default",
+      "note": "render_selection; completed, completed_with_divergence ou inconclusive"
+    },
+    {
+      "id": "grafo-exec",
+      "from": "grafo",
+      "to": "exec",
+      "y": 1664,
+      "label": "estado final",
+      "variant": "return",
+      "note": "o PostgresSaver gravou um checkpoint a cada passo"
+    },
+    {
+      "id": "exec-handler",
+      "from": "exec",
+      "to": "handler",
+      "y": 1694,
+      "label": "SelectionResult",
+      "variant": "return",
+      "note": "erro → tracer + record_failure(stage=execution)"
+    },
+    {
+      "id": "handler-pg-4",
+      "from": "handler",
+      "to": "pg",
+      "y": 1724,
+      "label": "stage_session_output",
+      "variant": "default"
+    },
+    {
+      "id": "handler-sqs",
+      "from": "handler",
+      "to": "sqs",
+      "y": 1754,
+      "label": "publish(SessionOutputEvent)",
+      "variant": "emphasis",
+      "note": "CREW_OUTPUT_QUEUE_URL; só se ainda não publicado"
+    },
+    {
+      "id": "handler-pg-5",
+      "from": "handler",
+      "to": "pg",
+      "y": 1784,
+      "label": "mark_session_output_published",
+      "variant": "default"
+    },
+    {
+      "id": "handler-pg-6",
+      "from": "handler",
+      "to": "pg",
+      "y": 1814,
+      "label": "complete_request",
+      "variant": "security",
+      "note": "heartbeat.stop; exceção → fail_request e o record volta para a fila"
+    },
+    {
+      "id": "handler-sqs-2",
+      "from": "handler",
+      "to": "sqs",
+      "y": 1844,
+      "label": "batch_response(falhas)",
+      "variant": "return",
+      "note": "batchItemFailures com os messageId que falharam"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Processo declarado no squad",
+      "items": [
+        "alternatives → evaluation → facilitation (technical-incident-triage)",
+        "facilitation decide: advance → selection, review → revision, end → end",
+        "revision → reevaluation → selection; selection e end vão ao END",
+        "A variante early-facilitation facilita antes de avaliar"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Contrato de cada invocação",
+      "items": [
+        "_create_invocation grava o InvocationRecord antes de chamar o agente",
+        "_invoke_agent só aceita artefatos do tipo permitido e ids na ordem declarada",
+        "Resposta estruturada AgentResponse do tipo esperado pela fase",
+        "Todo artefato passa por _record_model (tipo, autoria e ids validados)"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Falhas e retomada",
+      "items": [
+        "Erro num nó → _fail grava record_failure e relança",
+        "Lease com heartbeat: só um executor por request; falha → fail_request",
+        "Retentativa da SQS retoma do checkpoint (prepare_retry + invoke(None))",
+        "Sessão failed sem checkpoint pendente → RuntimeError"
+      ]
+    }
+  ]
+}

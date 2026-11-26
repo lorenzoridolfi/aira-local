@@ -1,0 +1,15 @@
+{
+  "name": "api-ai-squad-old",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/setup.mjs",
+    "start": "node scripts/start.mjs",
+    "migrate": "node scripts/migrate.mjs",
+    "test": "node scripts/test.mjs",
+    "test:coverage": "node scripts/test-coverage.mjs",
+    "clean": "node ../../scripts/clean.mjs .venv .ruff_cache .pytest_cache .turbo"
+  }
+}

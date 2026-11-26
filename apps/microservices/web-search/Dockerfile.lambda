@@ -1,0 +1,29 @@
+FROM public.ecr.aws/lambda/python:3.13 AS build
+
+COPY --from=ghcr.io/astral-sh/uv:0.12.13 /uv /usr/local/bin/uv
+
+WORKDIR ${LAMBDA_TASK_ROOT}
+ENV UV_PROJECT_ENVIRONMENT=${LAMBDA_TASK_ROOT}/.venv \
+    UV_PYTHON_DOWNLOADS=never \
+    TIKTOKEN_CACHE_DIR=${LAMBDA_TASK_ROOT}/tokenizer
+
+COPY pyproject.toml uv.lock ./
+RUN uv sync --frozen --no-dev --no-install-project --no-cache
+RUN ${LAMBDA_TASK_ROOT}/.venv/bin/python -c "import tiktoken; tiktoken.get_encoding('o200k_base')"
+
+FROM public.ecr.aws/lambda/python:3.13
+
+WORKDIR ${LAMBDA_TASK_ROOT}
+ENV UV_PROJECT_ENVIRONMENT=${LAMBDA_TASK_ROOT}/.venv \
+    UV_PYTHON_DOWNLOADS=never \
+    PYTHONPATH=${LAMBDA_TASK_ROOT}/src:${LAMBDA_TASK_ROOT}/.venv/lib/python3.13/site-packages \
+    WEB_SEARCH_HYDRA_DIR=${LAMBDA_TASK_ROOT}/config/hydra \
+    TIKTOKEN_CACHE_DIR=${LAMBDA_TASK_ROOT}/tokenizer
+
+COPY --from=build ${LAMBDA_TASK_ROOT}/.venv .venv/
+COPY --from=build ${LAMBDA_TASK_ROOT}/tokenizer tokenizer/
+COPY --chmod=755 pyproject.toml uv.lock ./
+COPY --chmod=755 src/ src/
+COPY --chmod=755 config/ config/
+
+CMD ["web_search_lambda.handler.handler"]

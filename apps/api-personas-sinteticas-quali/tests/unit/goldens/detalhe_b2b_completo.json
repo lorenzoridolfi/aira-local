@@ -1,0 +1,77 @@
+{
+  "atributosComportamentais": null,
+  "atributosDemograficos": null,
+  "atributosFirmograficos": null,
+  "axiomas": {
+    "antiValores": null,
+    "principiosEticos": null,
+    "prioridadesVida": null,
+    "resumo": null,
+    "valoresCentrais": null,
+    "visaoMundo": null
+  },
+  "b2b": {
+    "ambicaoEvolucao": "Diretoria",
+    "caracteristicasEmpresa": "Indústria média",
+    "exposicaoRisco": "Alta",
+    "processoDecisao": "Comitê",
+    "responsabilidadesProfissionais": "Aprovar orçamento; Definir fornecedor"
+  },
+  "badges": null,
+  "bairro": "",
+  "cargo": "",
+  "cidade": "",
+  "classe": "",
+  "clusterId": "g-9",
+  "comportamento": null,
+  "conhecimento": {
+    "conscienciaMarca": null,
+    "expertTopics": null,
+    "ignorantTopics": null,
+    "intermediateTopics": null,
+    "pontos": [],
+    "velocidadeAprendizado": null
+  },
+  "consumo": null,
+  "escolaridade": "",
+  "estadoCivil": "",
+  "filhos": 0,
+  "fraseAxioma": null,
+  "id": "p-1",
+  "idade": 45,
+  "idadeFilhos": null,
+  "identity": null,
+  "narrativa": {
+    "detalhesHumanizadores": null,
+    "expressaoComunicacao": null,
+    "geracao": null,
+    "referenciasCulturais": null,
+    "relacionamentos": null,
+    "resumo": null,
+    "statusAtual": null,
+    "timeline": null
+  },
+  "nome": "Marina Silva",
+  "personalidade": {
+    "comunicacao": null,
+    "estiloDecisao": null,
+    "ocean": {
+      "agreeableness": 0.5,
+      "conscientiousness": 0.5,
+      "extraversion": 0.5,
+      "neuroticism": 0.5,
+      "openness": 0.5
+    },
+    "racionalidade": null,
+    "resumo": null,
+    "toleranciaRisco": null,
+    "tomBase": null,
+    "valoresSchwartz": null
+  },
+  "profissao": "",
+  "psicologia": null,
+  "rendaFamiliar": "",
+  "resumo": "",
+  "resumoDemografico": null,
+  "sexo": ""
+}

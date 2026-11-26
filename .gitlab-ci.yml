@@ -1,0 +1,57 @@
+# CI/CD (GitLab) — build das imagens ARM64 -> ECR e deploy no EKS aira-staging.
+# Substitui o PipelineConstruct (GitHub CodeStar), que não se aplica ao GitLab self-hosted.
+#
+# Pré-requisitos (Settings > CI/CD > Variables, protegidas/masked):
+#   AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY  (ou role via OIDC do GitLab)
+#   AWS_REGION = us-east-1
+# Runner: precisa de Docker (com buildx/QEMU para arm64) e acesso ao ECR/EKS.
+
+stages: [build, deploy]
+
+variables:
+  REGISTRY: "465004565677.dkr.ecr.us-east-1.amazonaws.com"
+  CLUSTER: "aira-staging"
+  AWS_REGION: "us-east-1"
+
+# --- Build + push de uma imagem ARM64 ---
+.build_template: &build
+  stage: build
+  image: docker:27
+  services: [docker:27-dind]
+  before_script:
+    - apk add --no-cache aws-cli
+    - docker run --privileged --rm tonistiigi/binfmt --install arm64
+    - docker buildx create --use
+    - aws ecr get-login-password | docker login --username AWS --password-stdin "$REGISTRY"
+  script:
+    - docker buildx build --platform linux/arm64
+      -t "$REGISTRY/aira/$SERVICE:$CI_COMMIT_SHORT_SHA"
+      -t "$REGISTRY/aira/$SERVICE:latest"
+      -f "$DOCKERFILE" "$CONTEXT" --push
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+build:api-gateway:  { <<: *build, variables: { SERVICE: api-gateway,  DOCKERFILE: apps/api-gateway/Dockerfile,  CONTEXT: "." } }
+build:api-app:      { <<: *build, variables: { SERVICE: api-app,      DOCKERFILE: apps/api-app/Dockerfile,      CONTEXT: "." } }
+build:api-auth:     { <<: *build, variables: { SERVICE: api-auth,     DOCKERFILE: apps/api-auth/Dockerfile,     CONTEXT: "." } }
+build:api-personas: { <<: *build, variables: { SERVICE: api-personas, DOCKERFILE: apps/api-personas-sinteticas-quali/Dockerfile, CONTEXT: "." } }
+build:api-ai-squad: { <<: *build, variables: { SERVICE: api-ai-squad, DOCKERFILE: apps/api-ai-squad-old/Dockerfile, CONTEXT: "." } }
+
+# --- Deploy no EKS: atualiza a imagem de cada Deployment ---
+deploy:eks:
+  stage: deploy
+  image: alpine:3
+  before_script:
+    - apk add --no-cache aws-cli kubectl
+    - aws eks update-kubeconfig --name "$CLUSTER" --region "$AWS_REGION"
+  script:
+    # Primeiro deploy: kubectl apply -f infra/k8s/ (cria os recursos).
+    # Deploys seguintes: troca a imagem por commit (rollout).
+    - |
+      for s in api-gateway api-app api-auth api-personas api-ai-squad; do
+        kubectl -n aira set image deployment/$s $s=$REGISTRY/aira/$s:$CI_COMMIT_SHORT_SHA --record || true
+        kubectl -n aira rollout status deployment/$s --timeout=180s || true
+      done
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+  needs: [build:api-gateway, build:api-app, build:api-auth, build:api-personas, build:api-ai-squad]

@@ -1,0 +1,7 @@
+
+
+Rubrica de domínio adicional a aplicar:
+| Dimensão | Severidade | O que verificar |
+|---|---|---|
+| Recomendação acionável | alta | a primeira ação é única |
+| Matriz completa | media | toda célula de 1 a 5 |

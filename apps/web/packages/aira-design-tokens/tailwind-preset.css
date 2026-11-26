@@ -1,0 +1,857 @@
+/**
+ * ============================================================
+ * Aira 2.0 — Tailwind v4 Preset
+ * ============================================================
+ *
+ * Usage: @import "@aira/design-tokens/tailwind-preset.css";
+ *        (before @import "tailwindcss";)
+ *
+ * This file provides:
+ *   1. Google Fonts (DM Sans + Inter)
+ *   2. @theme definitions (fonts, animations)
+ *   3. CSS custom properties (OKLCH colors, radius, typography scale)
+ *   4. @theme inline mappings for Tailwind v4 color-mix()
+ *   5. Base typography rules
+ *   6. Component-layer classes (.btn, .tab-aira, .aira-card-interactive)
+ *
+ * IMPORTANT: All colors use raw OKLCH without wrapper functions.
+ * This ensures Tailwind v4's color-mix() works correctly with
+ * opacity modifiers (bg-primary/10, bg-accent/20, etc.)
+ * ============================================================
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+@custom-variant dark (&:is(.dark *));
+
+/* ── Theme: Fonts, Typography Scale & Animations ───────── */
+@theme {
+  --font-dm-sans: 'DM Sans', sans-serif;
+  --font-inter: 'Inter', sans-serif;
+  /*
+   * --font-mono: gera a utility `font-mono` no Tailwind v4 + token CSS.
+   * Stack system-only (não carrega webfont) — resolve em cascata:
+   *   • macOS/iOS  → ui-monospace (= SF Mono)
+   *   • Windows    → Consolas (slab-serif sutil em i/l/1/t)
+   *   • Linux      → Liberation Mono
+   *
+   * Aplicações:
+   *   • Variáveis `{{...}}` em editores de e-mail (HighlightedField, chips)
+   *   • <code> inline (.aira-inline-code) e blocos de código
+   *   • Atalhos de teclado (.aira-kbd)
+   *   • IDs e hashes em painéis admin (scenario IDs, tenant IDs, dígitos finais de cartão)
+   *   • Senha temporária no preview de convite
+   *   • Quaisquer dados tabulares onde alinhamento de caracteres importa
+   *
+   * NÃO usar em: corpo de texto, títulos, labels de UI — esses ficam em
+   * `--font-inter`/`--font-dm-sans`. Mono é exclusivo pra "código & dados".
+   */
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+
+  /* Typography Scale — generates text-h1, text-h2, ..., text-tiny utilities.
+     Paired --line-height keeps the rhythm consistent when used standalone
+     (h1-h4 elements still inherit line-height from @layer base, but any
+     non-heading element using text-h2 will get the right leading). */
+  --text-h1: 48px;
+  --text-h1--line-height: 1.2;
+  --text-h2: 30px;
+  --text-h2--line-height: 1.2;
+  --text-h3: 24px;
+  --text-h3--line-height: 1.3;
+  --text-h4: 20px;
+  --text-h4--line-height: 1.4;
+  --text-h5: 18px;
+  --text-h5--line-height: 1.4;
+  --text-h6: 14px;
+  --text-h6--line-height: 1.4;
+  --text-body: 16px;
+  --text-body--line-height: 1.6;
+  --text-small: 14px;
+  --text-small--line-height: 1.4;
+  --text-caption: 12px;
+  --text-caption--line-height: 1.4;
+  --text-tiny: 10px;
+  --text-tiny--line-height: 1.2;
+  /* Letter-spacing pareada — `text-tiny` aplica 0.05em automaticamente,
+     evitando ter que escrever `text-tiny tracking-wider` manual. Spec
+     do DS (tokens.json typography.letterSpacing.tiny). */
+  --text-tiny--letter-spacing: 0.05em;
+
+  --animate-shine-border: shine-border var(--duration) infinite linear;
+  --animate-shimmer: shimmer 1.8s ease-in-out infinite;
+  --animate-shimmer-text: shimmer-text 1.5s ease-in-out infinite;
+  --animate-fade-in: fadeIn 0.4s ease-out forwards;
+  --animate-pulse-glow: pulseGlow 2s ease-in-out infinite;
+
+  @keyframes shimmer {
+    0%   { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  @keyframes shimmer-text {
+    0%   { background-position: 100% 50%; }
+    100% { background-position: -100% 50%; }
+  }
+
+  @keyframes shine-border {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 0 0    color-mix(in oklch, var(--primary) 30%, transparent); }
+    50%      { box-shadow: 0 0 20px 4px color-mix(in oklch, var(--primary) 15%, transparent); }
+  }
+}
+
+/* ── Design Tokens: OKLCH Colors ───────────────────────── */
+@layer base {
+  :root {
+    /* Brand */
+    --aira-pink: #ED6BFF;
+
+    /* Base */
+    --background: oklch(98.5% 0.006 264.5);
+    --foreground: oklch(34.0% 0.013 264.4);
+    /* `--card` carrega 30% alpha por design — cards no produto têm
+     * presença suave sobre o background. Anteriormente surfaces faziam
+     * isso ad-hoc via `bg-card/30`; agora o token expressa essa intenção.
+     * Popover/dialog continuam opacos (`--popover`). */
+    --card: oklch(100% 0 0 / 0.3);
+    --card-foreground: oklch(34.0% 0.013 264.4);
+    --popover: oklch(100% 0 0);
+    --popover-foreground: oklch(34.0% 0.013 264.4);
+
+    /* Primary: Violet-500 */
+    --primary: oklch(62.35% 0.200 296.5);
+    --primary-foreground: oklch(100% 0 0);
+    --primary-hover: oklch(56% 0.205 296.5); /* Violet-600 — darker hover */
+
+    /* Brand spark: o fúcsia do asterisco do logo (#ED6BFF em `aira-logo.tsx`).
+       Cor de marca, não de ação: brilho e anéis da órbita da home. Igual nos
+       dois modes, como o logo. */
+    --brand-spark: oklch(72% 0.23 318);
+
+    /* Secondary: Indigo-500 (light) */
+    --secondary: oklch(61.8% 0.208 268.3);
+    --secondary-foreground: oklch(42.0% 0.020 264.0);
+
+    /* Muted */
+    --muted: oklch(92.9% 0.013 255.5);
+    --muted-foreground: oklch(53.0% 0.023 264.0);
+
+    /* Accent: Indigo-500 (same light & dark) */
+    --accent: oklch(61.8% 0.208 268.3);
+    --accent-foreground: oklch(30.5% 0.105 268.3);
+
+    /* Destructive: Red-600 */
+    --destructive: oklch(52.8% 0.211 27.3);
+    --destructive-foreground: oklch(100% 0 0);
+
+    /* UI Elements */
+    --border: oklch(89.5% 0.025 264.0);
+    --input: oklch(90.5% 0.010 264.0);
+    /* Usa o branco bruto (não `var(--card)`) pra não compor com o alpha
+     * do token. --card carrega 0.3 alpha; um color-mix com 50% disso
+     * produziria 15% — transparente demais pra input. */
+    --input-background: color-mix(in oklab, oklch(100% 0 0) 50%, transparent);
+    --ring: oklch(61.8% 0.208 268.3);
+    --radius: 0.375rem;
+
+    /* Radius Scale */
+    --radius-xl: 1.5rem;
+    --radius-lg: 1rem;
+    --radius-md: 0.75rem;
+    --radius-button-md: 0.5rem;
+    --radius-button-sm: 0.375rem;
+    --radius-button-xs: 0.25rem;
+    --radius-xs: 0.25rem;
+    --radius-xxs: 0.125rem;
+    --radius-full: 9999px;
+    --radius-nested: calc(var(--radius-lg) - 4px);
+
+    /* Shimmer */
+    --shimmer-highlight: oklch(100% 0 0 / 0.7);
+
+    /* Source Colors */
+    --source-news: oklch(52.8% 0.211 27.3);
+    --source-social: oklch(55.0% 0.180 250.0);
+    --source-research: oklch(61.8% 0.208 268.3);
+    --source-tech: oklch(51.8% 0.155 155.0);
+    --source-analytics: oklch(62.5% 0.200 290.0);
+
+    /* Status */
+    --success: oklch(51.8% 0.155 155.0);
+    --success-foreground: oklch(100% 0 0);
+    --warning: oklch(76.5% 0.170 70.0);
+    --warning-foreground: oklch(55.5% 0.144 66.5); /* Amber-700 — fonte canônica em tokens.json */
+    --info: oklch(61.8% 0.208 268.3);
+    --info-foreground: oklch(100% 0 0);
+
+    /* Charts */
+    --chart-1: oklch(65.0% 0.180 42.0);
+    --chart-2: oklch(58.0% 0.120 175.0);
+    --chart-3: oklch(40.0% 0.070 203.0);
+    --chart-4: oklch(75.0% 0.130 80.0);
+    --chart-5: oklch(72.0% 0.165 55.0);
+
+    /* Sidebar */
+    --sidebar: oklch(98.5% 0.006 264.5);
+    --sidebar-foreground: oklch(34.0% 0.013 264.4);
+    --sidebar-primary: oklch(62.35% 0.200 296.5);
+    --sidebar-primary-foreground: oklch(100% 0 0);
+    --sidebar-accent: oklch(61.8% 0.208 268.3 / 0.1);
+    --sidebar-accent-foreground: oklch(34.0% 0.013 264.4);
+    --sidebar-border: oklch(94.8% 0.030 264.0);
+    --sidebar-ring: oklch(62.35% 0.200 296.5);
+
+    /* Typography Scale moved to @theme block above to expose as Tailwind
+       utilities (text-h1, text-h2, etc.). Variables remain accessible
+       on :root via @theme — existing var(--text-*) references still work. */
+  }
+
+  .dark {
+    --background: oklch(13.0% 0.010 264.4);
+    --foreground: oklch(98.5% 0 0);
+    /* Ver nota em :root — alpha 30% intencional. */
+    --card: oklch(21% 0.006 285.885 / 0.3);
+    --card-foreground: oklch(98.5% 0 0);
+    --popover: oklch(13.0% 0.010 264.4);
+    --popover-foreground: oklch(98.5% 0 0);
+    /* primary-foreground é branco em ambos os modes — `--primary` é
+       violet-500 nos dois, então o texto sobre ele também é branco
+       (texto escuro em violet quebra contraste e destoa do esperado). */
+    --primary: oklch(62.35% 0.200 296.5);
+    --primary-foreground: oklch(100% 0 0);
+    --primary-hover: oklch(70% 0.180 296.5); /* Violet-400 — lighter hover on dark */
+    --brand-spark: oklch(72% 0.23 318);
+    /* Dark fix: bg-secondary/10 em chips ficava invisível com L=22.8%.
+       L=100% super-saturado produz cor perceptível mesmo a 10% opacity. */
+    --secondary: oklch(100% 0.18 264.4);
+    /* L=82% — sutilizado em relação a --foreground (98.5%) pra preservar
+       a hierarquia "texto principal vs texto secundário" também em dark.
+       Antes era 98.5% (idêntico a foreground), o que colapsava a hierarquia
+       prevista no light (foreground 34% / secondary 42%). */
+    --secondary-foreground: oklch(82% 0.012 264.4);
+    /* Bump pra slate-700 (35% L) — era 27.9% e ficava quase invisível
+       contra --background (13%) em estados como `disabled:bg-muted`. Mesma
+       motivação do --input dark fix abaixo. Hue 264.4 alinhado com o resto
+       da palette dark; chroma 0.022 mantém o caráter neutro. */
+    --muted: oklch(35% 0.022 264.4);
+    --muted-foreground: oklch(65.0% 0.010 264.4);
+    /* Dark fix: mesmo valor do light (61.8%) deixava hovers subtle demais.
+       75% aumenta contraste de bg-accent/10 e /20 no dark. */
+    --accent: oklch(75% 0.22 268.3);
+    --accent-foreground: oklch(98.5% 0.010 264.4);
+    --destructive: oklch(68.2% 0.211 27.3);
+    --destructive-foreground: oklch(98.5% 0 0);
+    --border: oklch(27% 0.006 264.4);
+    /* Dark fix: 22.8% era quase preto — border-input e dark:bg-input/30
+       desapareciam contra --background (13%). 42% garante visibilidade. */
+    --input: oklch(42% 0.012 264.4);
+    /* Ver nota em :root — usa o color literal dark direto pra evitar
+     * composição com o alpha 0.3 do --card. */
+    --input-background: color-mix(in oklab, oklch(21% 0.006 285.885) 50%, transparent);
+    --ring: oklch(61.8% 0.208 268.3);
+    --shimmer-highlight: oklch(100% 0 0 / 0.08);
+
+    --source-news: oklch(68.2% 0.211 27.3);
+    --source-social: oklch(62.0% 0.170 250.0);
+    --source-research: oklch(65.0% 0.208 268.3);
+    --source-tech: oklch(64.5% 0.155 155.0);
+    --source-analytics: oklch(66.0% 0.200 290.0);
+    --success: oklch(64.5% 0.155 155.0);
+    --success-foreground: oklch(13.0% 0.010 264.4);
+    --warning: oklch(81.0% 0.160 90.0);
+    --warning-foreground: oklch(22.0% 0.050 70.0);
+    --info: oklch(65.0% 0.208 268.3);
+    --info-foreground: oklch(13.0% 0.010 264.4);
+
+    --chart-1: oklch(57.0% 0.170 250.0);
+    --chart-2: oklch(62.0% 0.120 162.0);
+    --chart-3: oklch(68.0% 0.160 55.0);
+    --chart-4: oklch(65.0% 0.150 295.0);
+    --chart-5: oklch(60.0% 0.175 350.0);
+
+    --sidebar: oklch(13.0% 0.010 264.4);
+    --sidebar-foreground: oklch(98.5% 0 0);
+    --sidebar-primary: oklch(62.35% 0.200 296.5);
+    --sidebar-primary-foreground: oklch(98.5% 0 0);
+    --sidebar-accent: oklch(61.8% 0.208 268.3 / 0.1);
+    --sidebar-accent-foreground: oklch(98.5% 0 0);
+    --sidebar-border: oklch(22.8% 0.006 264.4);
+    --sidebar-ring: oklch(62.35% 0.200 296.5);
+  }
+}
+
+/* ── @theme inline: Expose to Tailwind v4 ──────────────── */
+@theme inline {
+  --color-aira-pink: var(--aira-pink);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-brand-spark: var(--brand-spark);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* ── Base Typography ───────────────────────────────────── */
+@layer base {
+  * { border-color: var(--border); }
+
+  /* Buttons + links keep the visible ring (interaction affordance).
+     Inputs/textareas/selects suppress the ring — the DS uses border-color
+     and bg-color shifts to communicate focus on form fields, not a halo. */
+  a:focus-visible, button:focus-visible {
+    @apply ring-ring/50 ring-[3px] outline-none;
+  }
+  input:focus-visible, textarea:focus-visible, select:focus-visible {
+    outline: none;
+  }
+
+  html, body, #root { min-height: 100vh; width: 100%; margin: 0; padding: 0; }
+  body { background-color: var(--background); color: var(--foreground); }
+
+  h1, h2, h3 {
+    font-family: var(--font-dm-sans);
+    font-weight: 600;
+    color: var(--foreground);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  h1 { font-size: var(--text-h1); }
+  h2 { font-size: var(--text-h2); }
+  h3 { font-size: var(--text-h3); line-height: 1.3; }
+
+  h4, p, span, div, li, a, button, input, label, small {
+    font-family: var(--font-inter);
+  }
+  h4 { font-size: var(--text-h4); font-weight: 600; line-height: 1.4; letter-spacing: -0.01em; }
+  p  { font-size: var(--text-body); font-weight: 400; line-height: 1.6; }
+
+  .text-sm, button, input { font-size: var(--text-small); font-weight: 500; }
+  .text-caption, small, .text-xs { font-size: var(--text-caption); font-weight: 400; line-height: 1.4; }
+  .text-tiny, .text-\[10px\] { font-size: var(--text-tiny); font-weight: 500; letter-spacing: 0.05em; }
+
+  input:disabled, textarea:disabled,
+  select:disabled, .disabled {
+    opacity: 0.5; cursor: not-allowed; pointer-events: none;
+  }
+
+  /* ── Scrollbar (webkit) ─────────────────────────────── */
+  /* Thin bar, neutro, só pro hover ganhar contraste. Firefox usa
+     scrollbar-width/color e o default neutro do DS é suficiente —
+     consumidor pode override via className="scrollbar-hover" se quiser. */
+  ::-webkit-scrollbar        { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track  { background: transparent; }
+  ::-webkit-scrollbar-thumb  { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--muted-foreground); }
+
+  /* ── Reduced Motion ─────────────────────────────────── */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ── Component Classes ─────────────────────────────────── */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center text-sm font-medium h-10 px-4 py-2 transition-colors;
+    border-radius: var(--radius-button-md);
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    border: none;
+  }
+  .btn:hover { @apply bg-primary-hover; }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center text-sm font-medium h-10 px-4 py-2 transition-colors;
+    border-radius: var(--radius-button-md);
+    @apply bg-secondary/10 text-secondary-foreground;
+  }
+  .btn-secondary:hover { @apply bg-secondary/20; }
+  .dark .btn-secondary { @apply bg-secondary/30; }
+  .dark .btn-secondary:hover { @apply bg-secondary/50; }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center text-sm font-medium h-10 px-4 py-2 transition-colors;
+    border-radius: var(--radius-button-md);
+    background-color: transparent;
+    @apply border border-border text-foreground;
+  }
+  .btn-outline:hover { @apply bg-accent/10 dark:bg-accent/20; }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center text-sm font-medium h-10 px-4 py-2 transition-colors;
+    border-radius: var(--radius-button-md);
+    background-color: transparent;
+    @apply text-foreground;
+    border: none;
+  }
+  .btn-ghost:hover { @apply bg-accent/10 dark:bg-accent/20; }
+
+  .btn-destructive {
+    @apply inline-flex items-center justify-center text-sm font-medium h-10 px-4 py-2 transition-colors;
+    border-radius: var(--radius-button-md);
+    @apply bg-destructive text-destructive-foreground;
+  }
+  .btn-destructive:hover { @apply bg-destructive/90; }
+
+  .btn-sm { @apply h-9 px-3; border-radius: var(--radius-button-sm); }
+  .btn-lg { @apply h-11 px-8; }
+  .btn-icon { @apply h-10 w-10 p-0 inline-flex items-center justify-center; }
+
+  .tab-aira {
+    @apply relative h-12 px-1 pb-1 transition-all flex items-center gap-2 text-sm font-medium text-secondary-foreground hover:text-primary focus-visible:outline-none cursor-pointer;
+  }
+  .tab-aira[data-state="active"] {
+    @apply text-primary border-b-2 border-primary shadow-none bg-transparent;
+  }
+
+  /* ── Tabs: Tray Variant (segmented pill container) ────
+     v2.0.0 — renomeado de `.tabs-list-default`/`.tabs-trigger-default`.
+     Migration: ver MIGRATION.md no @aira/ui. */
+
+  .tabs-list-tray {
+    @apply flex items-center shrink-0 bg-accent/10 p-1 gap-2 rounded-lg;
+  }
+  .tabs-list-tray.tabs-sm,
+  .tabs-list-tray.tabs-xs {
+    @apply rounded-md gap-1.5;
+  }
+
+  .tabs-trigger-tray {
+    @apply shrink-0 cursor-pointer whitespace-nowrap inline-flex justify-center items-center text-sm font-medium
+      text-muted-foreground bg-transparent rounded-md py-1.5 px-3
+      ring-offset-background transition-colors
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
+      disabled:pointer-events-none disabled:opacity-50;
+  }
+  .tabs-trigger-tray:hover { @apply text-foreground; }
+  .tabs-trigger-tray[data-state="active"] {
+    @apply bg-background text-foreground shadow-xs shadow-black/5;
+  }
+  .tabs-trigger-tray svg { @apply text-muted-foreground; }
+  .tabs-trigger-tray:hover svg,
+  .tabs-trigger-tray[data-state="active"] svg { @apply text-primary; }
+
+  /* ── Tabs: Underline Variant ───────────────────────────
+     v2.0.0 — renomeado de `.tabs-list-line`/`.tabs-trigger-line`. */
+
+  .tabs-list-underline {
+    @apply flex items-center shrink-0 border-b border-border gap-8;
+  }
+
+  .tabs-trigger-underline {
+    @apply shrink-0 cursor-pointer whitespace-nowrap inline-flex justify-center items-center text-sm font-medium
+      text-muted-foreground border-b-2 border-transparent py-2.5
+      transition-colors
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
+      disabled:pointer-events-none disabled:opacity-50;
+  }
+  .tabs-trigger-underline:hover { @apply text-primary; }
+  .tabs-trigger-underline[data-state="active"] {
+    @apply text-primary border-primary;
+  }
+  .tabs-trigger-underline svg { @apply text-muted-foreground; }
+  .tabs-trigger-underline:hover svg,
+  .tabs-trigger-underline[data-state="active"] svg { @apply text-primary; }
+
+  /* ── Tabs: Ghost Variant (loose buttons) ──────────────
+     v2.0.0 — renomeado de `.tabs-list-button`/`.tabs-trigger-button`.
+     CUIDADO: `ghost` mudou de significado no Tabs entre v1 e v2 — antes
+     era a "só texto" (agora `text`). Confira MIGRATION.md ao atualizar. */
+
+  .tabs-list-ghost {
+    @apply flex items-center shrink-0 gap-2;
+  }
+
+  .tabs-trigger-ghost {
+    @apply shrink-0 cursor-pointer whitespace-nowrap inline-flex justify-center items-center text-sm font-medium
+      text-accent-foreground bg-transparent rounded-lg py-2.5 px-3
+      transition-colors
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
+      disabled:pointer-events-none disabled:opacity-50;
+  }
+  .tabs-trigger-ghost:hover { @apply text-foreground; }
+  .tabs-trigger-ghost[data-state="active"] {
+    @apply text-foreground bg-accent/10;
+  }
+  .tabs-trigger-ghost svg { @apply text-muted-foreground; }
+  .tabs-trigger-ghost:hover svg,
+  .tabs-trigger-ghost[data-state="active"] svg { @apply text-primary; }
+
+  .aira-card-interactive {
+    @apply bg-card border border-border p-4 hover:bg-accent/10 dark:hover:bg-accent/20 hover:border-primary/30 transition-all duration-200 focus-visible:ring-2 focus-visible:ring-ring;
+    border-radius: var(--radius-md);
+  }
+
+  /* ── Input ──────────────────────────────────────────── */
+
+  .aira-input {
+    @apply flex h-9 w-full min-w-0 border border-input bg-transparent px-3 py-1 text-base
+      placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground
+      hover:border-accent hover:bg-accent/10
+      dark:bg-input/30 dark:hover:bg-accent/20
+      transition-[color,box-shadow,background-color] outline-none
+      disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50
+      aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive;
+    border-radius: var(--radius-md);
+  }
+
+  .aira-input[type="file"]::file-selector-button {
+    @apply inline-flex h-7 border-0 bg-transparent text-sm font-medium text-foreground;
+  }
+
+  /* ── Textarea ───────────────────────────────────────── */
+
+  .aira-textarea {
+    @apply flex min-h-16 w-full resize-none border border-input bg-transparent px-3 py-2 text-base
+      placeholder:text-muted-foreground
+      hover:border-accent hover:bg-accent/10
+      dark:bg-input/30 dark:hover:bg-accent/20
+      transition-[color,box-shadow,background-color] outline-none
+      disabled:cursor-not-allowed disabled:opacity-50
+      aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive;
+    border-radius: var(--radius-md);
+  }
+
+  /* ── Badge ──────────────────────────────────────────── */
+
+  .aira-badge,
+  .aira-badge-default {
+    @apply inline-flex items-center justify-center rounded-md border border-transparent px-2 py-0.5
+      text-xs font-medium w-fit whitespace-nowrap shrink-0 gap-1 overflow-hidden
+      transition-[color,box-shadow]
+      bg-primary text-primary-foreground;
+  }
+
+  .aira-badge-secondary {
+    @apply inline-flex items-center justify-center rounded-md border border-transparent px-2 py-0.5
+      text-xs font-medium w-fit whitespace-nowrap shrink-0 gap-1 overflow-hidden
+      transition-[color,box-shadow]
+      bg-secondary/10 text-secondary-foreground;
+  }
+
+  .aira-badge-destructive {
+    @apply inline-flex items-center justify-center rounded-md border border-transparent px-2 py-0.5
+      text-xs font-medium w-fit whitespace-nowrap shrink-0 gap-1 overflow-hidden
+      transition-[color,box-shadow]
+      bg-destructive text-white dark:bg-destructive/60;
+  }
+
+  .aira-badge-outline {
+    @apply inline-flex items-center justify-center rounded-md border px-2 py-0.5
+      text-xs font-medium w-fit whitespace-nowrap shrink-0 gap-1 overflow-hidden
+      transition-[color,box-shadow]
+      text-foreground;
+  }
+
+  .aira-badge-ghost {
+    @apply inline-flex items-center justify-center rounded-md border border-transparent px-2 py-0.5
+      text-xs font-medium w-fit whitespace-nowrap shrink-0 gap-1 overflow-hidden
+      transition-[color,box-shadow]
+      text-secondary-foreground hover:bg-secondary/10;
+  }
+
+  /* ── Dialog ──────────────────────────────────────────── */
+
+  .aira-dialog-overlay {
+    @apply fixed inset-0 z-50 bg-black/60;
+  }
+
+  .aira-dialog-content {
+    @apply fixed top-1/2 left-1/2 z-50 grid w-full max-w-lg -translate-x-1/2 -translate-y-1/2
+      gap-4 border bg-background p-6 shadow-lg duration-200;
+    border-radius: var(--radius-lg);
+  }
+
+  .aira-dialog-header {
+    @apply flex flex-col gap-2 text-center sm:text-left;
+  }
+
+  .aira-dialog-footer {
+    @apply flex flex-col-reverse gap-2 sm:flex-row sm:justify-end;
+  }
+
+  .aira-dialog-title {
+    @apply text-lg leading-none font-semibold;
+  }
+
+  .aira-dialog-description {
+    @apply text-muted-foreground text-sm;
+  }
+
+  /* ── Dropdown / Select Content ──────────────────────── */
+
+  .aira-dropdown-content,
+  .aira-select-content {
+    @apply bg-popover text-foreground border border-border shadow-md p-1 z-50
+      min-w-[8rem] overflow-x-hidden overflow-y-auto;
+    border-radius: var(--radius-lg);
+  }
+
+  .aira-dropdown-item,
+  .aira-select-item {
+    @apply flex items-center gap-2 px-2 py-1.5 text-sm cursor-pointer outline-none transition-colors;
+    border-radius: var(--radius-xs);
+  }
+
+  .aira-dropdown-item:hover,
+  .aira-dropdown-item:focus,
+  .aira-select-item:hover,
+  .aira-select-item:focus {
+    @apply bg-accent/10 dark:bg-accent/20;
+  }
+
+  .aira-dropdown-item[data-disabled],
+  .aira-select-item[data-disabled] {
+    @apply pointer-events-none opacity-50;
+  }
+
+  .aira-dropdown-separator,
+  .aira-select-separator {
+    @apply h-px -mx-1 my-1 bg-border;
+  }
+
+  .aira-dropdown-label,
+  .aira-select-label {
+    @apply px-2 py-1.5 text-xs font-semibold text-foreground;
+  }
+
+  /* ── Select Trigger ──────────────────────────────────── */
+
+  .aira-select-trigger {
+    @apply flex w-full items-center justify-between gap-2 border border-input bg-transparent
+      px-3 py-2 text-sm whitespace-nowrap transition-[color,box-shadow] outline-none h-9
+      hover:border-accent dark:bg-input/30
+      disabled:cursor-not-allowed disabled:opacity-50;
+    border-radius: var(--radius-md);
+  }
+
+  /* ── Alert ───────────────────────────────────────────── */
+
+  .aira-alert {
+    @apply relative w-full border border-border px-4 py-3 text-sm bg-card text-card-foreground;
+    border-radius: var(--radius-lg);
+  }
+
+  .aira-alert-destructive {
+    @apply border-destructive/20 bg-destructive/5 text-destructive dark:bg-destructive/10 dark:border-destructive/30;
+  }
+
+  .aira-alert-success {
+    @apply border-success/20 bg-success/5 text-success dark:bg-success/10 dark:border-success/30;
+  }
+
+  .aira-alert-warning {
+    @apply border-warning/20 bg-warning/5 text-warning-foreground dark:bg-warning/10 dark:text-warning dark:border-warning/30;
+  }
+
+  .aira-alert-info {
+    @apply border-info/20 bg-info/5 text-info dark:bg-info/10 dark:border-info/30;
+  }
+
+  /* ── Tooltip ─────────────────────────────────────────── */
+
+  .aira-tooltip-content {
+    @apply z-50 overflow-hidden bg-popover text-popover-foreground border border-border
+      px-3 py-1.5 text-xs shadow-md;
+    border-radius: var(--radius-md);
+  }
+
+  /* ── Table ───────────────────────────────────────────── */
+
+  .aira-table-container { @apply relative w-full overflow-x-auto; }
+
+  .aira-table { @apply w-full caption-bottom text-sm; }
+  .aira-table thead tr { @apply border-b; }
+  .aira-table tbody tr:last-child { @apply border-0; }
+  .aira-table tfoot { @apply bg-muted/50 border-t font-medium; }
+  .aira-table tr { @apply border-b transition-colors hover:bg-accent/10 dark:hover:bg-accent/20; }
+  .aira-table th { @apply text-foreground h-10 px-2 text-left align-middle font-medium whitespace-nowrap; }
+  .aira-table td { @apply p-2 align-middle whitespace-nowrap; }
+  .aira-table caption { @apply text-muted-foreground mt-4 text-sm; }
+
+  /* ── Skeleton ────────────────────────────────────────── */
+
+  .aira-skeleton {
+    @apply relative overflow-hidden rounded-md bg-muted;
+  }
+  .aira-skeleton::after {
+    content: "";
+    @apply absolute inset-0 -translate-x-full;
+    background: linear-gradient(90deg, transparent 0%, var(--shimmer-highlight) 50%, transparent 100%);
+    animation: shimmer 1.8s ease-in-out infinite;
+  }
+
+  /* ── Separator ───────────────────────────────────────── */
+
+  .aira-separator { @apply bg-border shrink-0 h-px w-full; }
+  .aira-separator-vertical { @apply bg-border shrink-0 w-px h-full; }
+
+  /* ── Avatar ──────────────────────────────────────────── */
+
+  .aira-avatar { @apply relative flex size-10 shrink-0 overflow-hidden rounded-full; }
+  .aira-avatar img { @apply aspect-square size-full object-cover; }
+  .aira-avatar-fallback { @apply bg-muted flex size-full items-center justify-center rounded-full text-sm font-medium; }
+
+  /* ── Progress ────────────────────────────────────────── */
+
+  .aira-progress { @apply bg-primary/20 relative h-2 w-full overflow-hidden rounded-full; }
+  .aira-progress-indicator { @apply bg-primary h-full w-full flex-1 transition-all; }
+
+  /* ── Switch ──────────────────────────────────────────── */
+
+  .aira-switch {
+    @apply inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full
+      border-2 border-transparent transition-colors
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
+      disabled:cursor-not-allowed disabled:opacity-50
+      data-[state=checked]:bg-primary data-[state=unchecked]:bg-input;
+  }
+  .aira-switch-thumb {
+    @apply pointer-events-none block h-4 w-4 rounded-full bg-white shadow-lg ring-0 transition-transform
+      data-[state=checked]:translate-x-4 data-[state=unchecked]:translate-x-0;
+  }
+
+  /* ── Checkbox ────────────────────────────────────────── */
+
+  .aira-checkbox {
+    @apply border-foreground dark:border-foreground/40 dark:bg-input/30 size-4 shrink-0 rounded-[4px] border shadow-xs
+      transition-shadow outline-none cursor-pointer
+      data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary
+      focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  /* ── Radio Group ─────────────────────────────────────── */
+
+  .aira-radio-group { @apply grid gap-3; }
+  .aira-radio-group-item {
+    @apply border-input text-primary dark:bg-input/30 aspect-square size-4 shrink-0 rounded-full border shadow-xs
+      transition-[color,box-shadow] outline-none cursor-pointer
+      focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  /* ── Spinner ─────────────────────────────────────────── */
+
+  .aira-spinner { @apply inline-flex items-center justify-center shrink-0 text-primary animate-spin; }
+  .aira-spinner-sm { @apply size-4; }
+  .aira-spinner-md { @apply size-6; }
+  .aira-spinner-lg { @apply size-8; }
+
+  /* ── Empty State ─────────────────────────────────────── */
+
+  .aira-empty { @apply flex flex-col items-center justify-center text-center py-12 px-4; }
+  .aira-empty-compact { @apply py-6 px-4; }
+  .aira-empty-full-page { @apply min-h-[60vh] py-16 px-4; }
+  .aira-empty-icon { @apply flex items-center justify-center size-12 rounded-full bg-muted text-muted-foreground mb-4 [&_svg]:size-6; }
+  .aira-empty-title { @apply text-lg font-semibold text-foreground mb-1; }
+  .aira-empty-description { @apply text-sm text-muted-foreground max-w-sm mb-4; }
+
+  /* ── Kbd ──────────────────────────────────────────────── */
+
+  .aira-kbd {
+    @apply inline-flex items-center justify-center h-5 min-w-5 px-1.5
+      rounded border border-border bg-muted text-muted-foreground
+      text-[10px] font-medium font-mono leading-none
+      shadow-[0_1px_0_1px] shadow-border/50;
+  }
+
+  /* ── Input Group ─────────────────────────────────────── */
+
+  .aira-input-group {
+    @apply flex items-center h-9 w-full rounded-md border border-input bg-transparent
+      hover:border-accent hover:bg-accent/10 dark:hover:bg-accent/20
+      focus-within:ring-2 focus-within:ring-ring/50 focus-within:border-ring
+      transition-[color,box-shadow,background-color]
+      dark:bg-input/30;
+  }
+  .aira-input-group-prefix { @apply flex items-center justify-center pl-3 text-muted-foreground [&_svg]:size-4; }
+  .aira-input-group-suffix { @apply flex items-center justify-center pr-3 text-muted-foreground [&_svg]:size-4; }
+
+  /* ── Button Group ────────────────────────────────────── */
+
+  .aira-button-group {
+    @apply inline-flex items-center
+      [&>*]:rounded-none [&>*]:border-r-0
+      [&>*:first-child]:rounded-l-[var(--radius-button-md)]
+      [&>*:last-child]:rounded-r-[var(--radius-button-md)] [&>*:last-child]:border-r;
+  }
+
+  /* ── Native Select ───────────────────────────────────── */
+
+  .aira-native-select {
+    @apply flex h-9 w-full items-center border border-input bg-transparent
+      px-3 py-1 pr-8 text-sm text-foreground appearance-none
+      transition-[color,box-shadow] outline-none
+      hover:border-accent dark:bg-input/30
+      focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]
+      disabled:cursor-not-allowed disabled:opacity-50;
+    border-radius: var(--radius-md);
+  }
+
+  /* ── Typography ──────────────────────────────────────── */
+
+  .aira-lead { @apply text-xl text-muted-foreground leading-relaxed; }
+  .aira-blockquote { @apply border-l-2 border-primary/30 pl-4 italic text-muted-foreground; }
+  .aira-inline-code { @apply relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm; }
+  .aira-muted { @apply text-sm text-muted-foreground; }
+
+  /* ── Scroll on hover ──────────────────────────────────── */
+
+  .scroll-on-hover { scrollbar-width: none; }
+  .scroll-on-hover::-webkit-scrollbar { width: 0; }
+  .scroll-on-hover:hover { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+  .scroll-on-hover:hover::-webkit-scrollbar { width: 5px; }
+  .scroll-on-hover:hover::-webkit-scrollbar-thumb { background-color: var(--border); border-radius: 9999px; }
+}

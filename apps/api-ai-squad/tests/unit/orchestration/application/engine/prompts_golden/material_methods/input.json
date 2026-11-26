@@ -1,0 +1,29 @@
+{
+  "legacy": "methods.resolve(...).text",
+  "config": {
+    "SPAWN_WORD_CAP": 0,
+    "ORCH_SECTION_MAX_CHARS": 2800,
+    "ORCH_CONTEXT_MAX_CHARS": 12000,
+    "PRIOR_DIRECT_MAX_CHARS": 8000,
+    "PRIOR_SUMMARY_MAX_CHARS": 3500,
+    "DOSSIER_FILE_MAX_CHARS": 45000,
+    "DOSSIER_AGENT_MAX_CHARS": 100000,
+    "METHOD_FILE_MAX_CHARS": 6500,
+    "METHOD_AGENT_MAX_CHARS": 9000,
+    "DOSSIER_MODE": "declared",
+    "METHODS_MODE": "declared",
+    "SPAWN_TOOLS": "auto",
+    "PHASE_JSON_SCHEMA": "off",
+    "AUDIT_LOG": false,
+    "PHASE_EFFORT": {},
+    "MAX_WORKERS": 1
+  },
+  "template": {
+    "name": "material_methods",
+    "vars": {
+      "mode_scope": "",
+      "lines": "- jobs-to-be-done: Entender o trabalho que a PME contrata\n- pre-mortem: Antecipar como a ideia falha",
+      "bodies": "### jobs-to-be-done\n1. Liste o progresso que o cliente busca.\n2. Separe o funcional do emocional.\n\n### pre-mortem\n1. Imagine que a ideia falhou em 12 meses.\n2. Liste as causas mais prováveis."
+    }
+  }
+}

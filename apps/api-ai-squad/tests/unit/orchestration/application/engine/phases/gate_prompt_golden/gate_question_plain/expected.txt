@@ -1,0 +1,15 @@
+## Pergunta do gate
+A sessão vai parar aqui para a pessoa decidir antes de o time seguir. Formule UMA pergunta objetiva sobre o que esta fase produziu e ofereça de 2 a 4 opções concretas, cada uma com um rótulo curto (até 8 palavras) e uma frase dizendo o que muda se ela for escolhida. A primeira opção é a que você recomenda. Não ofereça 'outro': a pessoa sempre pode responder em texto livre. `multi` é true só quando marcar várias faz sentido.
+Responda SÓ com JSON neste formato, sem texto em volta: {"prompt": "...", "multi": false, "options": [{"id": "a", "label": "...", "description": "..."}]}
+
+Desafio: "Como crescer no Nordeste sem abrir agências?".
+
+Registro da fase "Priorização" (pausa: validacao):
+## Resumo
+
+O problema é reter PMEs que já usam o app.
+
+## Critérios
+
+- Custo de aquisição
+- Tempo até a primeira transação

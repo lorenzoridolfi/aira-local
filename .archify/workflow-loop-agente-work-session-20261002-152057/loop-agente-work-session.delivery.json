@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "40050573-1c3f-4281-a178-97038d2ba7ff",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/Users/user/Projetos/Aira/Plataform/.archify/workflow-loop-agente-work-session-20261002-152057/candidate.json",
+  "output": "/Users/user/Projetos/Aira/Plataform/.archify/workflow-loop-agente-work-session-20261002-152057/loop-agente-work-session.html",
+  "specification": {
+    "sha256": "aa47c00e1cc2fe81f26452869660e2716a5c136d8abaf1fc9327501e9a64efe4",
+    "bytes": 15816
+  },
+  "artifact": {
+    "sha256": "2079a71541c91561bfbaa12c436b4bc80f686b61a06b874edc4abced7a87a3aa",
+    "bytes": 783027
+  }
+}

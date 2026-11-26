@@ -1,0 +1,25 @@
+---
+interface Props {
+  radix?: boolean | string;
+  pattern?: string;
+  incomplete?: boolean;
+}
+const { radix, pattern, incomplete } = Astro.props;
+---
+<div class="flex items-center gap-2 flex-wrap">
+  {radix && (
+    <span class="inline-flex items-center px-2 py-0.5 text-xs rounded-full border border-border text-muted-foreground">
+      Radix
+    </span>
+  )}
+  {pattern && (
+    <span class="inline-flex items-center px-2 py-0.5 text-xs rounded-full border border-border text-muted-foreground">
+      {pattern}
+    </span>
+  )}
+  {incomplete && (
+    <span class="inline-flex items-center px-2 py-0.5 text-xs rounded-full bg-warning/10 text-warning border border-warning/30">
+      Incomplete
+    </span>
+  )}
+</div>

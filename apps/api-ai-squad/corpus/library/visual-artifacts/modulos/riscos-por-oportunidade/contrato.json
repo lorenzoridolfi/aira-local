@@ -1,0 +1,17 @@
+{
+  "riscos": {
+    "por_conceito": [
+      {
+        "conceito": "Nome do conceito avaliado.",
+        "regulatorio": "Risco regulatório concreto (restrição que bloqueia, obrigação que exige redesenho) — herdado da lente Regulatória do analista de risco.",
+        "mercado": "Risco de mercado/competitivo (incumbente que copia, adoção fraca).",
+        "tecnico": "Risco técnico/operacional que pesa no custo de entrega — herdado da lente de Viabilidade (o Analista de Mercado, que registra risco de execução e monetização no refinamento).",
+        "nivel": "alto",
+        "mitigacao": "Mitigação sugerida — 'isso seria mitigado se…'."
+      }
+    ],
+    "premissas_criticas": [
+      "Premissa declarada por um agente em substituição a dado de dossier ausente."
+    ]
+  }
+}

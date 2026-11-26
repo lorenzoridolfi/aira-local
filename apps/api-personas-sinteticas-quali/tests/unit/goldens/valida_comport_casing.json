@@ -1,0 +1,32 @@
+[
+  {
+    "atributos_comportamentais": [
+      {
+        "id": "compra",
+        "nome": "Compra",
+        "valor": "Sempre"
+      }
+    ],
+    "nome_completo": "Ana"
+  },
+  {
+    "atributos_comportamentais": [
+      {
+        "id": "compra",
+        "nome": "Compra",
+        "valor": "Nunca"
+      }
+    ],
+    "nome_completo": "Bruno"
+  },
+  {
+    "atributos_comportamentais": [
+      {
+        "id": "compra",
+        "nome": "Compra",
+        "valor": "Sempre"
+      }
+    ],
+    "nome_completo": "Carla"
+  }
+]

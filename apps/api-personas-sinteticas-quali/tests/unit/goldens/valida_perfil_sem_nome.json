@@ -1,0 +1,21 @@
+[
+  {
+    "atributos_comportamentais": [
+      {
+        "id": "compra_online",
+        "nome": "Compra online",
+        "valor": "Sempre"
+      }
+    ],
+    "atributos_demograficos": [
+      {
+        "id": "hobby_favorito",
+        "nome": "Hobby",
+        "valor": "Corrida"
+      }
+    ],
+    "classe_social": "B2",
+    "genero": "Feminino",
+    "idade": 34
+  }
+]

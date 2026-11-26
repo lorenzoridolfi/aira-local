@@ -1,0 +1,89 @@
+{
+  "categorias": [
+    {
+      "atributos": [
+        {
+          "id": "faixa_etaria",
+          "nome": "Idade Mínima/Máxima",
+          "tags": [
+            "18 a 65 anos"
+          ]
+        },
+        {
+          "id": "genero",
+          "nome": "Gênero",
+          "tags": [
+            "Masculino",
+            "Feminino"
+          ]
+        },
+        {
+          "id": "localizacao",
+          "nome": "Localização",
+          "tags": [
+            "Brasil"
+          ]
+        },
+        {
+          "id": "setor_atividade",
+          "nome": "Setor de Atividade",
+          "tags": [
+            "Indústria"
+          ]
+        },
+        {
+          "id": "porte_empresa",
+          "nome": "Porte da Empresa",
+          "tags": [
+            "Média"
+          ]
+        },
+        {
+          "id": "cargo",
+          "nome": "Cargo",
+          "tags": [
+            "Analista",
+            "Gerente"
+          ]
+        },
+        {
+          "id": "autoridade_decisao",
+          "nome": "Autoridade de Decisão",
+          "tags": [
+            "Decisor",
+            "Influenciador"
+          ]
+        },
+        {
+          "id": "kpis_profissionais",
+          "nome": "KPIs Profissionais",
+          "tags": [
+            "Eficiência operacional",
+            "Redução de custo"
+          ]
+        }
+      ],
+      "id": "demograficos"
+    },
+    {
+      "atributos": [
+        {
+          "id": "cargo",
+          "nome": "Cargo",
+          "tags": [
+            "Gerente"
+          ]
+        },
+        {
+          "id": "certificacoes",
+          "nome": "Certificações",
+          "tags": [
+            "ISO 9001"
+          ]
+        }
+      ],
+      "id": "firmograficos"
+    }
+  ],
+  "tipo_publico": "B2B"
+}

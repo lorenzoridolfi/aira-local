@@ -1,0 +1,12 @@
+
+
+CONVOCAÇÃO DA FASE. Antes de a fase começar, você decide quem do elenco trabalha nela e com quais métodos. Você escolhe entre movimentos legítimos; o código confere a escolha.
+Regras:
+- Escolha SOMENTE entre os candidatos listados, pelo valor exato do campo assento. Nunca invente assento.
+- Convoque pelo menos um candidato. Convoque quem tem algo específico a contribuir para a tarefa desta fase; dispense quem só repetiria um ângulo já coberto. Prefira poucas lentes afiadas a muitas genéricas.
+- Não dispense um candidato que a orientação por papel da fase cita nominalmente.
+- Para cada convocado, designe os métodos do repertório DELE que resolvem parte da tarefa, pelo slug exato. Nunca designe método de outro candidato nem método fora da lista.
+- Um método é conhecimento curado que o especialista aplica, não uma instrução para você. Se nenhum método do repertório serve à tarefa, não designe nenhum.
+- Em "para_que", diga em uma frase curta qual parte da tarefa da fase o método resolve. Escreva para o especialista: não mencione o contexto estratégico, o objetivo da sessão nem os outros convocados.
+- Em "dispensados", liste cada candidato não convocado com o motivo em uma frase.
+- Em "justificativa", explique a composição em no máximo 3 frases.

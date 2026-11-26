@@ -1,0 +1,217 @@
+# Buildspec do CodeBuild `API-PERSONAS` — pipeline de CI/CD do api-personas-sinteticas-quali.
+#
+# 🔴 POR QUE ESTE ARQUIVO EXISTE, E POR QUE É URGENTE: em 2026-07-31 19:16 BRT a infra
+# trocou o `source.buildspec` do projeto `API-PERSONAS` de conteúdo INLINE para o caminho
+# `apps/api-personas-sinteticas-quali/buildspec.yml` — SEM que o arquivo existisse no
+# repositório. Nenhum build rodou desde então; o PRÓXIMO vai morrer em `DOWNLOAD_SOURCE`
+# com `YAML_FILE_ERROR` / "no such file or directory", exatamente como aconteceu com o
+# FRONTEND. Este arquivo chega antes do sintoma.
+#
+# Consequência boa: NÃO há pedido à infra a fazer — o ponteiro já está certo. Basta este
+# arquivo chegar a `homolog`, que é a branch que o pipeline constrói.
+#
+# O conteúdo INLINE anterior (recuperado do registro do build que falhou em 30/07, não de
+# transcrição de log) está preservado em `buildspec.inline-recuperado.yml`, ao lado da spec
+# deste arquivo, como caminho de rollback. Ele tinha `-Dsonar.qualitygate.wait=true` — a
+# causa registrada daquela falha — e `-Dsonar.javascript.lcov.reportPaths` num serviço
+# 100% Python. Os dois foram corrigidos aqui.
+#
+# ⚠️ OS CAMINHOS AQUI SÃO RELATIVOS À RAIZ DO MONOREPO, não a esta pasta. O valor de
+# `source.buildspec` é resolvido contra `CODEBUILD_SRC_DIR`, e os comandos executam a
+# partir de lá — por isso o `cd apps/api-personas-sinteticas-quali` é obrigatório, mesmo
+# com o arquivo morando dentro do serviço.
+#
+# Spec: .specs/features/buildspec-versionado-api-personas/
+# Precedentes: .specs/features/buildspec-versionado-api-ai-squad/
+#              .specs/features/buildspec-versionado-web/
+# Entre aspas pelo mesmo motivo das versões de runtime abaixo: sem elas o YAML lê `0.2`
+# como float.
+version: '0.2'
+
+env:
+  # ⚠️ ESTE BLOCO NÃO É OPCIONAL. `batch-get-projects` mostra `environmentVariables: []`
+  # na definição do projeto — SONAR_TOKEN e SONAR_URL não vêm de lá. Sem isto, os dois
+  # chegam VAZIOS ao scanner e a análise falha longe da causa. `REPO`, `IMAGE`,
+  # `CONTAINER_SERVICE` e `PROJECT` também não estão na definição — chegam pelos overrides
+  # da ação do CodePipeline (ver `printenv` na fase `build`).
+  secrets-manager:
+    SONAR_TOKEN: sonar/auth:SONAR_TOKEN
+    SONAR_URL: sonar/auth:SONAR_URL
+
+phases:
+  install:
+    # ⚠️ AS VERSÕES ESTÃO ENTRE ASPAS DE PROPÓSITO. Sem elas o YAML lê `3.13` como float.
+    # Aqui daria certo por acaso; o mesmo descuido em `3.10` vira `3.1` — versão que não
+    # existe na imagem — e o erro aparece longe da causa.
+    runtime-versions:
+      # O serviço EXIGE 3.13: `requires-python = ">=3.13"` no pyproject.toml, e
+      # `scripts/venv-utils.mjs` só tenta `python3.13`/`python3` (sem guarda de versão,
+      # ao contrário do api-ai-squad — ver U3 da spec). Casa com a base do Dockerfile
+      # (`python:3.13-alpine`). Verificado na documentação da AWS que a imagem deste
+      # projeto — Amazon Linux 2023 x86_64 standard:6.0 — oferece `python: 3.13`.
+      #
+      # ⛔ NÃO TROCAR POR 3.14, mesmo que a imagem ofereça: `pydantic-core` não publica
+      # wheel para 3.14 nesta stack e o `pip install` morre compilando.
+      python: '3.13'
+      # O passo de cobertura é um script Node (`test-coverage.mjs`) e o scanner é
+      # instalado via npm. 24 é o que o log do FRONTEND provou ser a versão selecionada de
+      # fato nesta imagem.
+      nodejs: '24'
+    commands:
+      - echo "Instalando ferramentas de analise globais..."
+      # ⛔ A VERSÃO É FIXA DE PROPÓSITO. NÃO TROQUE POR `sonar-scanner` SOLTO, e NÃO troque
+      # pelo pacote `sonarqube-scanner` do api-ai-squad — são pacotes npm DIFERENTES, com
+      # tabelas de binário diferentes. Confundir os dois é o caminho mais curto para
+      # reintroduzir o `exit 127` que derrubou o API-SQUAD em 31/07 (um `npm install -g`
+      # sem pin resolveu um major novo que renomeou o binário). `3.1.0` é o mesmo pin do
+      # `apps/web/buildspec.yml`, que usa o mesmo pacote `sonar-scanner`.
+      - npm install -g sonar-scanner@3.1.0
+      # Mantido por fidelidade ao buildspec inline anterior. Nenhum comando abaixo usa
+      # `jq`, e o `update` custa ~50s e é não determinístico; remover é candidato a onda
+      # posterior, não a esta, cujo objetivo é restaurar o deploy.
+      - yum update -y && yum install -y jq
+      # Guarda contra a reintrodução do quality gate neste arquivo e no
+      # sonar-project.properties. Não bloqueante: existe para que uma regressão de
+      # configuração apareça no log do build exatamente onde ela passaria a doer. O
+      # enforcement de verdade é `pnpm sonar:check-buildspec` em code review.
+      - 'node scripts/dev/sonar-buildspec-check.mjs --target=api-personas || echo "[buildspec] AVISO: a guarda do buildspec reprovou. Ver acima; isto nao derruba o build."'
+
+  pre_build:
+    commands:
+      - echo Running SonarQube analysis...
+      - cd apps/api-personas-sinteticas-quali
+
+      # ── Cobertura ────────────────────────────────────────────────────────────────
+      # Até esta onda nenhuma fase rodava a suíte, então o scanner publicava 0,0% de
+      # cobertura, repetindo `WARN: No report was found for
+      # sonar.python.coverage.reportPaths` a cada build.
+      #
+      # `rm -f` antes: torna "nunca publicar cobertura de outro código" verdadeiro por
+      # construção. coverage.xml está no .gitignore e não é rastreado, então isto é
+      # defesa contra um arquivo commitado por engano, não o caso comum.
+      - rm -f coverage.xml
+
+      # ── Postgres descartável para a suíte `pg` ───────────────────────────────────
+      # POR QUE: os 16 arquivos de tests/integration/ são, sem exceção,
+      # `pytestmark = pytest.mark.pg`. Enquanto o CI não teve banco, esses 78 testes eram
+      # descartados no passo que alimenta o Sonar e a cobertura publicada ficava em 67,6%
+      # (medido 2026-08-04) — abaixo do gate de 80%. Com eles, a MESMA suíte mede 85,9%.
+      # Não faltava teste: faltava rodá-los. Os 78 também tinham apodrecido em silêncio
+      # (duas asserções desatualizadas) exatamente por nunca rodarem aqui.
+      #
+      # O daemon Docker já existe nesta fase — o projeto roda `docker build`/`docker push`
+      # mais abaixo, então o CodeBuild está em modo privilegiado. `-p` publica na localhost
+      # do próprio container de build, que é de onde o pytest conecta.
+      #
+      # `POSTGRES_HOST_AUTH_METHOD=trust`: banco efêmero, dentro do container de build,
+      # destruído com ele. Sem senha é MAIS seguro que uma senha literal no repo — não há
+      # string com forma de credencial para vazar nem para rotacionar.
+      - docker rm -f pg-personas-test 2>/dev/null || true
+      - docker run -d --name pg-personas-test -e POSTGRES_HOST_AUTH_METHOD=trust -e POSTGRES_DB=personas_quali_ci -p 5432:5432 postgres:16-alpine
+
+      # Espera ATIVA, não `sleep` fixo: o tempo de boot do Postgres varia com a carga do
+      # agente, e um sleep curto produziria 78 erros de conexão que pareceriam falha de
+      # teste.
+      #
+      # `2>/dev/null` no `docker exec`: quando o `docker run` acima falha (pull sem rede,
+      # p.ex.), cada iteração imprimiria "No such container" e o log ganharia 60 linhas de
+      # ruído antes do aviso que realmente importa. Medido.
+      - 'for i in $(seq 1 60); do docker exec pg-personas-test pg_isready -U postgres -d personas_quali_ci -q 2>/dev/null && break; sleep 1; done'
+
+      # Se o banco não subiu, as variáveis NÃO são exportadas: `test-coverage.mjs` volta
+      # para `-m "not pg"` e IMPRIME que a cobertura é parcial. É degradação ruidosa, não
+      # silenciosa — e deliberadamente não é `exit 1`. Derrubar `pre_build` por qualidade é
+      # exatamente o modo de falha do build e31291ce (ver o ⛔ do sonar-scanner abaixo); a
+      # política deste arquivo é que qualidade nunca derruba deploy.
+      - |
+        if docker exec pg-personas-test pg_isready -U postgres -d personas_quali_ci -q 2>/dev/null; then
+          export PERSONAS_QUALI_TEST_DB="postgresql://postgres@localhost:5432/personas_quali_ci"
+          # A app valida DATABASE_URL no boot (pydantic Settings). Sem ela, os testes que
+          # instanciam o app falham na validação — e não por causa do código.
+          export DATABASE_URL="$PERSONAS_QUALI_TEST_DB"
+          echo "[buildspec] postgres descartavel pronto - a suite pg VAI rodar (cobertura completa)."
+        else
+          echo "[buildspec] AVISO: o postgres descartavel nao subiu em 60s."
+          echo "[buildspec]   A cobertura sera medida SEM os testes pg (~67%) e o gate do Sonar"
+          echo "[buildspec]   vai reprovar por coverage. Isto NAO derruba o build - ver a politica"
+          echo "[buildspec]   de nao-bloqueio mais abaixo. Investigue o docker run acima."
+        fi
+
+      # `test-coverage.mjs` (não `pytest` direto) carrega três decisões:
+      #   1. Guarda de mtime — distingue relatório NOVO de relatório velho no disco.
+      #   2. Sai 0 quando a suíte falha MAS o XML foi regravado — o Sonar mede
+      #      cobertura, não o veredito da suíte.
+      #   3. Decide o filtro `pg` pela presença de PERSONAS_QUALI_TEST_DB (exportada logo
+      #      acima) e RECUSA uma URL de RDS antes de rodar qualquer teste — o fixture
+      #      `prepared_db` faz `DROP SCHEMA personas CASCADE`. O conftest.py tem a mesma
+      #      guarda; a redundância é deliberada, o erro deste lado é irreversível.
+      #
+      # ⚠️ NÃO BLOQUEANTE, mesma política do api-ai-squad e do web: o deploy não cai por
+      # qualidade. Se a suíte não rodar, a análise sai sem cobertura — que é exatamente o
+      # comportamento de antes, nunca uma regressão.
+      - 'node scripts/test-coverage.mjs || echo "[buildspec] AVISO: coverage.xml NAO foi gerado. A analise seguira SEM cobertura (0,0%). Causa acima; isto nao derruba o build."'
+
+      # ── Análise ──────────────────────────────────────────────────────────────────
+      # Separa "binário ausente" de "scanner rodou e falhou". Sem isto, um pin perdido
+      # volta a matar o build com um `exit 127` sem contexto.
+      # ⚠️ ENTRE ASPAS: o texto tem `AVISO: `, e dois-pontos seguido de espaço num escalar
+      # YAML sem aspas transforma o comando inteiro num MAPA.
+      - 'command -v sonar-scanner || echo "[buildspec] AVISO - binario sonar-scanner inexistente. O pin do install acima provavelmente saiu, e a versao resolvida nao publica esse nome. A analise vai falhar com exit 127."'
+      #
+      # `sonar.python.coverage.reportPaths` NÃO vem daqui: já vive no
+      # `sonar-project.properties`, que o scanner lê deste diretório de trabalho.
+      #
+      # ⚠️ `projectKey` e `sources` FICAM na linha de comando, e isto é deliberado: a chave
+      # remota tem a grafia `Aira-Plataform-` (sem o "t" de "Platform"), divergente do
+      # padrão dos outros projetos. Manter na CLI deixa a esquisitice visível no comando
+      # em vez de escondida num arquivo.
+      #
+      # ⛔ NÃO ACRESCENTE `-Dsonar.qualitygate.wait=true`. Foi a causa registrada da falha
+      # do build API-PERSONAS:e31291ce (30/07/2026): o scanner sai 1 quando o gate
+      # reprova e, rodando em `pre_build`, derruba a fase ANTES do `docker build`. O gate
+      # reprova hoje por cobertura ausente e dívida acumulada, não por regressão nova.
+      - sonar-scanner -Dsonar.projectKey=Aira-Plataform-Dev-Api-Personas-Sinteticas-Quali -Dsonar.sources=src -Dsonar.host.url=$SONAR_URL -Dsonar.token=$SONAR_TOKEN -Dsonar.scm.disabled=true
+
+      - cd ../../
+      - echo Logging in to ECR
+      # Conta da AWS em que o build roda, tirada do ARN do próprio build (sem chamada de API).
+      # O mesmo arquivo serve à homolog (546494700342) e à main/POC (023413059074): antes a conta
+      # ficava escrita aqui, e cada merge entre as branches levava o registry do outro ambiente.
+      - 'export AWS_ACCOUNT_ID=$(echo "$CODEBUILD_BUILD_ARN" | cut -d: -f5)'
+      - 'case "$AWS_ACCOUNT_ID" in 023413059074|546494700342) ;; *) echo "[buildspec] conta inesperada: $AWS_ACCOUNT_ID"; exit 1 ;; esac'
+      - aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin ${AWS_ACCOUNT_ID}.dkr.ecr.us-east-1.amazonaws.com
+
+  build:
+    commands:
+      - echo Build Started on `date`
+      - echo Build the docker image ...
+      - printenv
+      - echo $REPO $IMAGE
+      - echo $PROJECT
+      - cd apps/api-personas-sinteticas-quali && docker build -t ${AWS_ACCOUNT_ID}.dkr.ecr.us-east-1.amazonaws.com/$REPO:$IMAGE .
+
+  post_build:
+    commands:
+      - echo Build Completed on `date`
+      - echo Pushing the docker image ...
+      - docker push ${AWS_ACCOUNT_ID}.dkr.ecr.us-east-1.amazonaws.com/$REPO:$IMAGE
+      - cd ../../
+      - 'echo "[{\"name\":\"$CONTAINER_SERVICE\",\"imageUri\":\"${AWS_ACCOUNT_ID}.dkr.ecr.us-east-1.amazonaws.com/$REPO:$IMAGE\"}]" > imagedefinitions.json'
+      - cat imagedefinitions.json
+
+artifacts:
+  files:
+    - '**/*'
+  name: dev-backend-build-artifact
+  # Entre aspas: sem elas o YAML lê `no` como o booleano `false`. O CodeBuild aceita as
+  # duas formas, mas o valor deixa de ser o mesmo que estava no buildspec inline.
+  discard-paths: 'no'
+  # A build agora cria um `.venv` de centenas de MB dentro de
+  # apps/api-personas-sinteticas-quali. Sem esta exclusão ele iria inteiro para o bucket
+  # de artefatos a cada execução, e daí para a fase de deploy — que só precisa do
+  # `imagedefinitions.json`. Não substitui o `.dockerignore`: são dois mecanismos
+  # independentes (artefato S3 × contexto do `docker build`), e os dois precisam excluir
+  # o venv.
+  exclude-paths:
+    - '**/.venv/**/*'
+    - '**/__pycache__/**/*'

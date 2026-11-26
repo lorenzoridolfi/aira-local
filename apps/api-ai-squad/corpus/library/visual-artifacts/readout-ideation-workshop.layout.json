@@ -1,0 +1,61 @@
+{
+  "nome": "Mural de ideias",
+  "cabecalho": "cabecalho-da-ideacao",
+  "modulos": [
+    "cabecalho-da-ideacao",
+    "recomendacao-da-ideacao",
+    "criterios-de-avaliacao",
+    "ranking-de-ideias",
+    "matriz-de-decisao",
+    "enquadramento-da-ideacao",
+    "ideias-por-lente",
+    "critica-por-pares",
+    "decisao-da-ideacao",
+    "plano-de-teste",
+    "verificacao",
+    "experts-da-sessao"
+  ],
+  "abas": [
+    {
+      "valor": "recomendacao",
+      "rotulo": "Recomendação",
+      "modulos": [
+        "recomendacao-da-ideacao"
+      ]
+    },
+    {
+      "valor": "ideias",
+      "rotulo": "Ideias",
+      "modulos": [
+        "ideias-por-lente"
+      ]
+    },
+    {
+      "valor": "priorizacao",
+      "rotulo": "Priorização",
+      "modulos": [
+        "ranking-de-ideias",
+        "matriz-de-decisao",
+        "criterios-de-avaliacao"
+      ]
+    },
+    {
+      "valor": "plano",
+      "rotulo": "Plano de ação",
+      "modulos": [
+        "plano-de-teste"
+      ]
+    },
+    {
+      "valor": "bastidores",
+      "rotulo": "Bastidores",
+      "modulos": [
+        "enquadramento-da-ideacao",
+        "critica-por-pares",
+        "decisao-da-ideacao",
+        "verificacao",
+        "experts-da-sessao"
+      ]
+    }
+  ]
+}

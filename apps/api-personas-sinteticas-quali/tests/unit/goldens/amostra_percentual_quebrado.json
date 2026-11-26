@@ -1,0 +1,37 @@
+{
+  "total": 3,
+  "attributes": [
+    {
+      "id": "sexo",
+      "label": "Gênero",
+      "value": "",
+      "type": "freetext",
+      "category": "demographic",
+      "source": "schema"
+    },
+    {
+      "id": "idade",
+      "label": "Faixa etária",
+      "value": "",
+      "type": "freetext",
+      "category": "demographic",
+      "source": "schema"
+    },
+    {
+      "id": "escolaridade",
+      "label": "Escolaridade",
+      "value": "",
+      "type": "freetext",
+      "category": "demographic",
+      "source": "schema"
+    },
+    {
+      "id": "compra",
+      "label": "Hábito de compra",
+      "value": "A (33%), B (33%), C (33%)",
+      "type": "list",
+      "category": "behavioral",
+      "source": "ai"
+    }
+  ]
+}

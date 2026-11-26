@@ -1,0 +1,45 @@
+{
+  "categorias": [
+    {
+      "atributos": [
+        {
+          "id": "c0",
+          "nome": "C0",
+          "tags": [
+            "—"
+          ]
+        },
+        {
+          "id": "c1",
+          "nome": "C1",
+          "tags": [
+            "—"
+          ]
+        },
+        {
+          "id": "c2",
+          "nome": "C2",
+          "tags": [
+            "—"
+          ]
+        },
+        {
+          "id": "c3",
+          "nome": "C3",
+          "tags": [
+            "—"
+          ]
+        },
+        {
+          "id": "c4",
+          "nome": "C4",
+          "tags": [
+            "—"
+          ]
+        }
+      ],
+      "id": "comportamentais"
+    }
+  ],
+  "tipo_publico": "B2C"
+}

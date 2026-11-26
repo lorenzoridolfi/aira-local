@@ -1,0 +1,1 @@
+Gere APENAS a linha da matriz do conceito «${name}»: um único item em matriz, com as ${n_cols} células DAQUELE conceito, na escala 1 a 5${lenses}. Extraia as notas das pontuações dos registros; total pode ficar null (será recomputado).

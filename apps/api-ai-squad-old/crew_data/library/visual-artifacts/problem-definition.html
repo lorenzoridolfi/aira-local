@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!--
+  ARTEFATO VISUAL: problem-definition
+  Método dono: methods/problem-definition.md (kind: technique)
+  Componentes: page-header · hmw-block · section-header · two-column · card-criteria · card-persona
+  Slots: {{NOME_DO_TIME}}, {{DATA_LEGIVEL}}, {{TIMESTAMP}}, {{ROTULO_DO_ARTEFATO}},
+         {{PROBLEM_STATEMENT_HMW}}, {{ROTULO}}, {{CONTEUDO}}, {{ITEM}},
+         {{N}}, {{CRITERIO}}, {{JUSTIFICATIVA}},
+         {{GRUPO_ALVO}}, {{NECESSIDADE}}, {{MAIOR_DOR}}, {{NN-nome}}
+-->
+<html lang="{{pt-BR}}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ROTULO_DO_ARTEFATO}} — {{NOME_DO_TIME}}</title>
+<style>
+  /* === TOKENS GLOBAIS (engine/design-system/tokens.md) === */
+  :root{--bg:#f8f7fb;--surface:#ffffff;--ink:#27272a;--ink-soft:#71717a;--line:#e4e4e7;--accent:#7c3aed;--p1:#4f46e5;--p2:#f97316;--p3:#8b5cf6;--p4:#14b8a6;--p5:#3b82f6;--p6:#d946ef;--h1:#f1f5f9;--h2:#ede9fe;--h3:#ddd6fe;--h4:#c4b5fd;--h5:#a78bfa;--tint-accent:#f5f3ff;--tint-accent-2:#ede9fe;--tint-accent-line:#c4b5fd;}
+  *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;font-size:16px}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 28px 80px}
+  @media print{body{background:#fff}}
+
+  /* === page-header (layout/page-header.html) === */
+  header{padding:48px 0 0}
+  .kicker{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+  .kicker .brand{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px}
+  .kicker .meta{font-size:12px;letter-spacing:.05em;color:var(--ink-soft);text-transform:uppercase}
+  .doc-title{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:26px 0 8px}
+  footer{margin-top:50px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer code{font-size:12px;background:var(--surface);border:1px solid var(--line);padding:1px 6px;border-radius:4px}
+
+  /* === hmw-block (text/hmw-block.html) === */
+  .hmw-block{background:var(--tint-accent);border:1px solid var(--tint-accent-line);border-left:5px solid var(--accent);padding:26px 30px;border-radius:10px;margin:20px 0 32px}
+  .hmw-block .label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}
+  .hmw-block p{font-size:clamp(20px,3vw,27px);font-weight:600;line-height:1.3;text-wrap:balance}
+
+  /* === section-header (layout/section-header.html) === */
+  .secnum{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin:44px 0 14px}
+
+  /* === two-column (layout/two-column.html) === */
+  .canvas{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+  .box.full{grid-column:1 / -1}
+  .box.hero-box{border-left:5px solid var(--accent);background:var(--tint-accent)}
+  .box.goal{border-left:5px solid var(--p4)}
+  .box .tag{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:inline-flex;align-items:center;gap:8px;margin-bottom:12px}
+  .box .tag .n{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border:1.5px solid var(--accent);border-radius:50%;font-size:11px;line-height:1}
+  .box p{margin-bottom:10px;max-width:62ch}.box p:last-child{margin-bottom:0}
+  ul.list{margin:0 0 0 20px}ul.list li{margin-bottom:7px}
+  ul.list.dash{list-style:none;margin-left:0}ul.list.dash li{position:relative;padding-left:18px}
+  ul.list.dash li::before{content:"—";position:absolute;left:0;color:var(--accent)}
+
+  /* === card-criteria (cards/card-criteria.html) === */
+  .criteria{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .crit{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--p3);border-radius:10px;padding:14px 16px}
+  .crit .num{font-size:26px;font-weight:700;color:var(--p3);line-height:1;flex-shrink:0}
+  .crit .t{font-weight:600}
+  .crit .why{font-size:13.5px;color:var(--ink-soft);font-style:italic;margin-top:3px}
+
+  /* === card-persona (cards/card-persona.html) === */
+  .personas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .persona{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--p1);border-radius:10px;padding:14px 16px}
+  .persona.p1{border-top-color:var(--p1)}.persona.p2{border-top-color:var(--p2)}.persona.p3{border-top-color:var(--p3)}
+  .persona h4{font-size:17px;font-weight:600;margin-bottom:8px}
+  .persona .row{font-size:14px;margin-bottom:6px}
+  .persona .row b{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);display:block}
+
+  @media(max-width:720px){.canvas,.criteria{grid-template-columns:1fr}}
+  @media print{.box,.persona,.crit{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">
+      <span class="brand">{{NOME_DO_TIME}} · Definição de Problema</span>
+      <span class="meta">{{DATA_LEGIVEL}} · Sessão {{TIMESTAMP}}</span>
+    </div>
+    <p class="doc-title">{{ROTULO_DO_ARTEFATO}}</p>
+  </header>
+
+  <div class="hmw-block">
+    <span class="label">Como podemos…?</span>
+    <p>{{PROBLEM_STATEMENT_HMW}}</p>
+  </div>
+
+  <span class="secnum">Mapa do problema</span>
+  <div class="canvas">
+    <div class="box hero-box full">
+      <span class="tag"><span class="n">01</span>{{ROTULO}}</span>
+      <p>{{CONTEUDO}}</p>
+    </div>
+    <div class="box">
+      <span class="tag"><span class="n">02</span>{{ROTULO}}</span>
+      <ul class="list dash"><li>{{ITEM}}</li></ul>
+    </div>
+    <div class="box goal">
+      <span class="tag"><span class="n">03</span>{{ROTULO}}</span>
+      <p>{{CONTEUDO}}</p>
+    </div>
+  </div>
+
+  <span class="secnum">Critérios-guia</span>
+  <div class="criteria">
+    <div class="crit"><span class="num">1</span><div><div class="t">{{CRITERIO}}</div><div class="why">{{JUSTIFICATIVA}}</div></div></div>
+    <div class="crit"><span class="num">2</span><div><div class="t">{{CRITERIO}}</div><div class="why">{{JUSTIFICATIVA}}</div></div></div>
+  </div>
+
+  <span class="secnum">Grupos-alvo e maiores dores</span>
+  <div class="personas">
+    <div class="persona p1">
+      <h4>{{GRUPO_ALVO}}</h4>
+      <div class="row"><b>Necessidade</b>{{NECESSIDADE}}</div>
+      <div class="row"><b>Maior dor</b>{{MAIOR_DOR}}</div>
+    </div>
+    <div class="persona p2">
+      <h4>{{GRUPO_ALVO}}</h4>
+      <div class="row"><b>Necessidade</b>{{NECESSIDADE}}</div>
+      <div class="row"><b>Maior dor</b>{{MAIOR_DOR}}</div>
+    </div>
+  </div>
+
+  <footer>
+    <span>Gerado por <strong>{{NOME_DO_TIME}}</strong> · {{TIMESTAMP}}</span>
+    <span>Fonte: <code>artifacts/{{NN-nome}}.md</code></span>
+  </footer>
+
+</div>
+</body>
+</html>

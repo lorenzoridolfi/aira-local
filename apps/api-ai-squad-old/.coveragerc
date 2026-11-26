@@ -1,0 +1,32 @@
+# Configuração do coverage.py para o Crew Engine.
+#
+# POR QUE ESTE ARQUIVO EXISTE: `relative_files`.
+# O relatório é consumido pelo sonar-scanner, que roda DENTRO de um container com a
+# raiz do projeto em `/usr/src` (ver serviço `sonar-scanner-squad` no docker-compose).
+# Por default o coverage.py grava no XML os caminhos ABSOLUTOS do host
+# (`/Users/.../apps/api-ai-squad-old/src/config.py`) via `<sources><source>`. Esses caminhos
+# não existem dentro do container: o sensor Python não casa nenhum arquivo e o Sonar
+# publica **0,0% de cobertura com o relatório presente** — falso negativo silencioso, que
+# é exatamente o que a análise local existe para NÃO repetir.
+#
+# Com `relative_files = true` o XML sai com `filename="src/config.py"`, que o scanner
+# resolve contra o base dir do projeto. Não há flag de linha de comando equivalente no
+# pytest-cov: precisa de arquivo de configuração — e o serviço não tem pyproject.toml,
+# setup.cfg nem tox.ini onde a seção pudesse morar.
+#
+# Verificação: `grep -c 'filename="src/' coverage.xml` > 0 e
+#              `grep -c 'filename="/Users' coverage.xml` == 0
+
+# FORMATO DO CAMINHO — medido em 2026-07-30, para não ser reinvestigado:
+# o XML sai com `<source>src</source>` + `filename="config.py"`, ou seja o caminho completo
+# do arquivo é a raiz de `<sources>` MAIS o filename. Isso é do escritor de XML do
+# coverage.py, que sempre fatora a raiz comum dos arquivos medidos — trocar por
+# `source = .` + `include = src/*` produz byte a byte o MESMO resultado (testado: mesmo
+# TOTAL, mesmo `<source>`). Não existe configuração que gere `filename="src/config.py"`.
+# O que importa e é o requisito: `<source>` é RELATIVO. Enquanto for, o scanner resolve
+# contra o base dir do projeto (`/usr/src` no container) e a cobertura chega.
+
+[run]
+source = src
+relative_files = true
+omit = */__pycache__/*

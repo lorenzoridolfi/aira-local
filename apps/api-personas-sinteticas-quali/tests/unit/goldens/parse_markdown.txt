@@ -1,0 +1,1 @@
+[{'bloco': 'Abertura', 'pergunta': 'Como você começou?'}, {'bloco': 'Abertura', 'pergunta': 'O que te motivou?'}, {'bloco': 'Uso do produto', 'pergunta': 'Com que frequência você usa?'}, {'bloco': 'Uso do produto', 'pergunta': 'Você recomendaria?'}, {'bloco': 'Encerramento', 'pergunta': 'Alguma coisa a acrescentar?'}]

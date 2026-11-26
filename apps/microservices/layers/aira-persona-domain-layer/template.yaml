@@ -1,0 +1,38 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  aira-persona-domain-layer — Lambda Layer (Python 3.13 / arm64) com o código
+  de domínio compartilhado entre as lambdas de persona
+  (`aira-persona-orchestration`/`aira-persona-generate`): perfis básicos,
+  construção de persona, client LLM e client Redis. Código-fonte próprio
+  (sem requirements.txt) — depende do `aira-deps-layer` estar também anexado
+  à função para as dependências de terceiros (openai/pydantic/redis). Exporta
+  o ARN da versão do layer para uso por outras stacks via Fn::ImportValue.
+
+Parameters:
+  Environment:
+    Type: String
+    Default: dev
+    AllowedValues: [dev, staging, prod]
+
+Resources:
+  AiraPersonaDomainLayer:
+    Type: AWS::Serverless::LayerVersion
+    Properties:
+      LayerName: !Sub "aira-persona-domain-${Environment}"
+      Description: >
+        Código de domínio da geração de personas (perfis básicos, construção
+        de persona, client LLM, client Redis) portado da api-personas.
+      ContentUri: python/
+      CompatibleRuntimes:
+        - python3.13
+      CompatibleArchitectures:
+        - arm64
+      RetentionPolicy: Retain # mantém versões antigas p/ rollback das funções
+
+Outputs:
+  LayerArn:
+    Description: "ARN da versão publicada do layer (use em Layers: das funções)"
+    Value: !Ref AiraPersonaDomainLayer
+    Export:
+      Name: !Sub "aira-persona-domain-layer-arn-${Environment}"

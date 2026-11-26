@@ -1,0 +1,29 @@
+{
+  "Comment": "RunResearch: fan-out de entrevistas + síntese automática ao final. Placeholder.",
+  "StartAt": "LoadResearch",
+  "States": {
+    "LoadResearch": {
+      "Type": "Pass",
+      "Next": "FanOutInterviews"
+    },
+    "FanOutInterviews": {
+      "Type": "Map",
+      "ItemsPath": "$.interviewRequests",
+      "MaxConcurrency": 5,
+      "Iterator": {
+        "StartAt": "RunOneInterview",
+        "States": {
+          "RunOneInterview": {
+            "Type": "Pass",
+            "End": true
+          }
+        }
+      },
+      "Next": "SynthesizeResearch"
+    },
+    "SynthesizeResearch": {
+      "Type": "Pass",
+      "End": true
+    }
+  }
+}

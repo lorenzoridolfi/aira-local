@@ -1,0 +1,38 @@
+---
+interface Props {
+  dos?: readonly string[];
+  donts?: readonly string[];
+}
+const { dos, donts } = Astro.props;
+const hasContent = (dos && dos.length > 0) || (donts && donts.length > 0);
+---
+{hasContent && (
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    {dos && dos.length > 0 && (
+      <section>
+        <h2 class="text-xl font-semibold text-success mb-3">Do</h2>
+        <ul class="space-y-2 text-sm font-normal">
+          {dos.map((d) => (
+            <li class="flex gap-2">
+              <span class="text-success shrink-0" aria-hidden="true">✓</span>
+              <span>{d}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+    {donts && donts.length > 0 && (
+      <section>
+        <h2 class="text-xl font-semibold text-destructive mb-3">Don't</h2>
+        <ul class="space-y-2 text-sm font-normal">
+          {donts.map((d) => (
+            <li class="flex gap-2">
+              <span class="text-destructive shrink-0" aria-hidden="true">✗</span>
+              <span>{d}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </div>
+)}

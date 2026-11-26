@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "2a166232-2d13-44b2-88a8-9f7fc6ab0ce5",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "/Users/user/Projetos/Aira/Plataform/.archify/sequence-agente-work-session-20261002-151251/candidate.json",
+  "output": "/Users/user/Projetos/Aira/Plataform/.archify/sequence-agente-work-session-20261002-151251/agente-work-session.html",
+  "specification": {
+    "sha256": "a737b3ae6738a458ab67026c8191aac82fd15d1b44b560d992e68456a083b1d5",
+    "bytes": 16549
+  },
+  "artifact": {
+    "sha256": "fffd81c21627ac2af569898d0a33d3304872c9fa591ebc30b2fcb93b0efca04e",
+    "bytes": 791533
+  }
+}

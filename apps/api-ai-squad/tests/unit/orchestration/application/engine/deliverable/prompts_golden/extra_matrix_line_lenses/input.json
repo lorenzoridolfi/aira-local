@@ -1,0 +1,24 @@
+{
+  "legacy": "deliverable._linha_da_matriz extra",
+  "config": {
+    "SYNTH_PRIOR_SECTION_MAX_CHARS": 5000,
+    "SYNTH_PRIOR_MAX_CHARS": 24000,
+    "SYNTH_MAX_TOKENS": 4000,
+    "GATE_JSON_SCHEMA": "auto",
+    "AUDIT_LOG": false
+  },
+  "template": {
+    "name": "extra_matrix_line",
+    "vars": {
+      "name": "Antecipação via Pix",
+      "n_cols": "6",
+      "lenses": ", na ordem das lentes: Especialista Setorial, Voz do Cliente"
+    }
+  },
+  "builder": "extra_matrix_line",
+  "args": {
+    "name": "Antecipação via Pix",
+    "n_cols": 6,
+    "lenses": "Especialista Setorial, Voz do Cliente"
+  }
+}

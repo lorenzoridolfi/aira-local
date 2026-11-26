@@ -1,0 +1,11 @@
+@import "@aira/design-tokens/tailwind-preset.css";
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@source "../../../../apps/web/packages/aira-ui/src/**/*.{ts,tsx}";
+
+@layer base {
+  body {
+    @apply antialiased;
+  }
+}

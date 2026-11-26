@@ -1,0 +1,1 @@
+Gere APENAS a linha da matriz do conceito «Antecipação via Pix»: um único item em matriz, com as 6 células DAQUELE conceito, na escala 1 a 5. Extraia as notas das pontuações dos registros; total pode ficar null (será recomputado).

@@ -1,0 +1,14 @@
+# Dependências SÓ para desenvolvimento/teste local deste layer.
+#
+# Este layer não tem requirements.txt de produção próprio (ver README.md):
+# em produção, `openai`/`pydantic`/`redis` vêm do `aira-deps-layer` anexado
+# junto às funções Lambda. Para rodar os testes unitários deste repositório
+# localmente, porém, o `openai`/`pydantic` usados aqui precisam estar
+# instalados no ambiente de teste — pinados na mesma versão do
+# `aira-deps-layer`/`api-personas-sinteticas-quali` para fidelidade de
+# comportamento (workarounds de `openai==1.58.1` testados são versão-específicos).
+pytest>=8.0
+openai==1.58.1
+pydantic==2.10.4
+redis>=5.0.0
+fakeredis>=2.20.0

@@ -1,0 +1,340 @@
+<!-- ARTEFATO: business-model-canvas
+     Método dono: library/knowledge/methods/business-model-canvas.md
+     Seções: cabeçalho · canvas 9 blocos (CSS Grid) · notas de iteração
+     Componentes usados: page-header · section-header
+
+     Layout do canvas (grade 5 colunas × 2 linhas + faixa de finanças):
+       Col 1        Col 2        Col 3        Col 4        Col 5
+       Parceiros    Atividades   Proposta     Relacionam.  Segmentos
+       (2 linhas)   Chave        de Valor     c/ Clientes  (2 linhas)
+                    Recursos     (2 linhas)   Canais
+                    Chave
+       ────────────────────────── Finanças ──────────────────────────
+       Estrutura de Custos (50%)            Fontes de Receita (50%)
+
+     Placeholders:
+       {{NOME_DO_TIME}}        — nome do time/crew
+       {{DATA_LEGIVEL}}        — ex.: 25 jun 2026
+       {{TIMESTAMP}}           — ex.: 2026-06-25T14:00
+       {{NN-nome}}             — ex.: 03-business-model-canvas
+       {{IDEIA}}               — nome da ideia/conceito analisado
+
+       — 9 blocos —
+       {{PARCEIROS}}           — lista de parceiros-chave
+       {{ATIVIDADES}}          — lista de atividades-chave
+       {{PROPOSTA}}            — proposta de valor (âncora do canvas)
+       {{RELACIONAMENTO}}      — tipo de relacionamento com clientes
+       {{SEGMENTOS}}           — segmentos de clientes atendidos
+       {{RECURSOS}}            — recursos-chave (físicos, intelectuais, humanos, financeiros)
+       {{CANAIS}}              — canais de distribuição/acesso
+       {{CUSTOS}}              — estrutura de custos (principais despesas)
+       {{RECEITAS}}            — fontes de receita (como e quanto)
+
+       — notas de iteração (opcional — até 3) —
+       {{NOTA_N}}              — observação de coerência entre blocos ou alternativa de modelo
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Business Model Canvas — {{IDEIA}}</title>
+<style>
+/* ── TOKENS ── */
+:root{
+  --bg:#f8f7fb; --surface:#ffffff; --ink:#27272a; --ink-soft:#71717a; --line:#e4e4e7; --accent:#7c3aed;
+  --p1:#4f46e5; --p2:#f97316; --p3:#8b5cf6; --p4:#14b8a6; --p5:#3b82f6; --p6:#d946ef;
+  --h1:#f1f5f9; --h2:#ede9fe; --h3:#ddd6fe; --h4:#c4b5fd; --h5:#a78bfa;
+  --tint-accent:#f5f3ff; --tint-accent-2:#ede9fe; --tint-accent-line:#c4b5fd;
+  --tint-neutral:#f4f4f5;
+  /* bloco accent colors */
+  --bmc-parceiros:   #f0fdfa; --bmc-parceiros-b:   #14b8a6;
+  --bmc-atividades:  #eef2ff; --bmc-atividades-b:  #4f46e5;
+  --bmc-proposta:    #f5f3ff; --bmc-proposta-b:    #7c3aed;
+  --bmc-relacionam:  #faf5ff; --bmc-relacionam-b:  #8b5cf6;
+  --bmc-segmentos:   #eff6ff; --bmc-segmentos-b:   #3b82f6;
+  --bmc-recursos:    #eef2ff; --bmc-recursos-b:    #4f46e5;
+  --bmc-canais:      #faf5ff; --bmc-canais-b:      #8b5cf6;
+  --bmc-custos:      #f0fdfa; --bmc-custos-b:      #14b8a6;
+  --bmc-receitas:    #fff7ed; --bmc-receitas-b:    #f97316;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);
+  font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px 80px}
+@media print{body{background:#fff}.wrap{max-width:100%}}
+
+/* ── PAGE HEADER ── */
+header{padding:48px 0 0}
+.kicker{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.kicker .brand{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px}
+.kicker .meta{font-size:12px;letter-spacing:.05em;color:var(--ink-soft);text-transform:uppercase}
+.doc-title{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:26px 0 4px}
+.doc-subtitle{font-size:22px;font-weight:700;line-height:1.2;margin-bottom:0}
+footer{margin-top:50px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer code{font-size:12px;background:var(--surface);border:1px solid var(--line);padding:1px 6px;border-radius:4px}
+
+/* ── SECTION HEADER ── */
+.secnum{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin:44px 0 16px}
+
+/* ── CLUSTER LEGEND ── */
+.cluster-legend{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:20px}
+.cl-item{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;letter-spacing:.05em}
+.cl-dot{width:12px;height:12px;border-radius:2px;flex-shrink:0}
+
+/* ── BMC GRID ── */
+.bmc{
+  display:grid;
+  grid-template-columns: 1fr 1fr 1.4fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr auto;
+  gap:0;
+  border:1px solid var(--line);
+  border-radius:10px;
+  overflow:hidden;
+  min-height:520px;
+}
+
+/* each block */
+.bmc-block{
+  border-right:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  padding:16px 18px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  background:var(--surface);
+}
+.bmc-block:last-child{border-right:none}
+
+/* grid placements */
+.bmc-parceiros  {grid-column:1; grid-row:1/3; border-bottom:1px solid var(--line)}
+.bmc-atividades {grid-column:2; grid-row:1}
+.bmc-proposta   {grid-column:3; grid-row:1/3; border-left:1px solid var(--line); border-right:1px solid var(--line)}
+.bmc-relacionam {grid-column:4; grid-row:1}
+.bmc-segmentos  {grid-column:5; grid-row:1/3; border-bottom:1px solid var(--line)}
+.bmc-recursos   {grid-column:2; grid-row:2}
+.bmc-canais     {grid-column:4; grid-row:2}
+.bmc-custos     {grid-column:1/4; grid-row:3; border-right:1px solid var(--line); border-top:2px solid var(--line); border-bottom:none}
+.bmc-receitas   {grid-column:4/6; grid-row:3; border-top:2px solid var(--line); border-right:none; border-bottom:none}
+
+/* block accent colors */
+.bmc-parceiros  {background:var(--bmc-parceiros)}
+.bmc-atividades {background:var(--bmc-atividades)}
+.bmc-proposta   {background:var(--bmc-proposta)}
+.bmc-relacionam {background:var(--bmc-relacionam)}
+.bmc-segmentos  {background:var(--bmc-segmentos)}
+.bmc-recursos   {background:var(--bmc-recursos)}
+.bmc-canais     {background:var(--bmc-canais)}
+.bmc-custos     {background:var(--bmc-custos)}
+.bmc-receitas   {background:var(--bmc-receitas)}
+
+/* block header */
+.bmc-block .blk-label{
+  font-size:9.5px;font-weight:800;letter-spacing:.1em;
+  text-transform:uppercase;display:flex;align-items:center;gap:6px;
+  padding-bottom:8px;border-bottom:1px solid rgba(0,0,0,.08);
+}
+.blk-label .blk-icon{font-size:14px;line-height:1;opacity:.8}
+.bmc-parceiros  .blk-label{color:var(--bmc-parceiros-b)}
+.bmc-atividades .blk-label{color:var(--bmc-atividades-b)}
+.bmc-proposta   .blk-label{color:var(--bmc-proposta-b)}
+.bmc-relacionam .blk-label{color:var(--bmc-relacionam-b)}
+.bmc-segmentos  .blk-label{color:var(--bmc-segmentos-b)}
+.bmc-recursos   .blk-label{color:var(--bmc-recursos-b)}
+.bmc-canais     .blk-label{color:var(--bmc-canais-b)}
+.bmc-custos     .blk-label{color:var(--bmc-custos-b)}
+.bmc-receitas   .blk-label{color:var(--bmc-receitas-b)}
+
+/* proposta de valor — destaque */
+.bmc-proposta .blk-label{font-size:10px;letter-spacing:.22em}
+.bmc-proposta .blk-content{font-size:15.5px;font-weight:600;line-height:1.5;flex:1}
+
+/* conteúdo geral */
+.blk-content{font-size:13.5px;line-height:1.55;color:var(--ink);flex:1}
+.blk-content ul{margin:0;padding:0;list-style:none}
+.blk-content ul li{position:relative;padding-left:14px;margin-bottom:6px}
+.blk-content ul li::before{content:"—";position:absolute;left:0;color:var(--ink-soft);font-weight:600}
+.blk-content ul li:last-child{margin-bottom:0}
+
+/* step tag */
+.step-tag{
+  font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  display:inline-block;padding:1px 7px;border-radius:3px;
+  background:rgba(0,0,0,.06);color:var(--ink-soft);
+  align-self:flex-start;margin-bottom:2px;
+}
+
+/* finance row labels */
+.bmc-custos  .blk-label::after{content:"50 % da largura"}
+.bmc-receitas .blk-label::after{content:"50 % da largura"}
+.bmc-custos  .blk-label::after,
+.bmc-receitas .blk-label::after{
+  display:none; /* remover as dicas após popular */
+}
+
+/* responsive fallback */
+@media(max-width:800px){
+  .bmc{grid-template-columns:1fr;grid-template-rows:auto}
+  .bmc-parceiros,.bmc-proposta,.bmc-segmentos,
+  .bmc-atividades,.bmc-recursos,.bmc-relacionam,.bmc-canais,
+  .bmc-custos,.bmc-receitas{grid-column:1;grid-row:auto;border-right:none}
+}
+@media print{
+  .bmc{min-height:0;page-break-inside:avoid}
+  .bmc-block{padding:10px 12px}
+  .blk-content{font-size:11.5px}
+}
+
+/* ── ITERATION NOTES ── */
+.notes-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.note-item{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:14px 18px;font-size:14.5px;max-width:76ch}
+.note-item .note-lbl{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- PAGE HEADER -->
+  <header>
+    <div class="kicker">
+      <span class="brand">{{NOME_DO_TIME}} · Modelo de Negócio</span>
+      <span class="meta">{{DATA_LEGIVEL}} · Sessão {{TIMESTAMP}}</span>
+    </div>
+    <p class="doc-title">Business Model Canvas</p>
+    <p class="doc-subtitle">{{IDEIA}}</p>
+  </header>
+
+  <!-- CLUSTER LEGEND -->
+  <span class="secnum">Canvas</span>
+  <div class="cluster-legend">
+    <div class="cl-item"><span class="cl-dot" style="background:var(--bmc-proposta-b)"></span>Oferta</div>
+    <div class="cl-item"><span class="cl-dot" style="background:var(--bmc-atividades-b)"></span>Atividades internas</div>
+    <div class="cl-item"><span class="cl-dot" style="background:var(--bmc-segmentos-b)"></span>Clientes externos</div>
+    <div class="cl-item"><span class="cl-dot" style="background:var(--bmc-custos-b)"></span>Finanças</div>
+  </div>
+
+  <!-- BMC GRID -->
+  <div class="bmc">
+
+    <!-- PARCEIROS-CHAVE -->
+    <div class="bmc-block bmc-parceiros">
+      <div class="blk-label"><span class="blk-icon">🤝</span>Parceiros-Chave</div>
+      <span class="step-tag">Step 2</span>
+      <div class="blk-content">
+        <ul>
+          <li>{{PARCEIROS}}</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ATIVIDADES-CHAVE -->
+    <div class="bmc-block bmc-atividades">
+      <div class="blk-label"><span class="blk-icon">⚙️</span>Atividades-Chave</div>
+      <span class="step-tag">Step 2</span>
+      <div class="blk-content">
+        <ul>
+          <li>{{ATIVIDADES}}</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PROPOSTA DE VALOR -->
+    <div class="bmc-block bmc-proposta">
+      <div class="blk-label"><span class="blk-icon">💡</span>Proposta de Valor</div>
+      <span class="step-tag">Step 1 — âncora</span>
+      <div class="blk-content">{{PROPOSTA}}</div>
+    </div>
+
+    <!-- RELACIONAMENTO COM CLIENTES -->
+    <div class="bmc-block bmc-relacionam">
+      <div class="blk-label"><span class="blk-icon">💬</span>Relacionamento</div>
+      <span class="step-tag">Step 3</span>
+      <div class="blk-content">
+        <ul>
+          <li>{{RELACIONAMENTO}}</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SEGMENTOS DE CLIENTES -->
+    <div class="bmc-block bmc-segmentos">
+      <div class="blk-label"><span class="blk-icon">👥</span>Segmentos de Clientes</div>
+      <span class="step-tag">Step 3</span>
+      <div class="blk-content">
+        <ul>
+          <li>{{SEGMENTOS}}</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- RECURSOS-CHAVE -->
+    <div class="bmc-block bmc-recursos">
+      <div class="blk-label"><span class="blk-icon">🏗️</span>Recursos-Chave</div>
+      <span class="step-tag">Step 2</span>
+      <div class="blk-content">
+        <ul>
+          <li>{{RECURSOS}}</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- CANAIS -->
+    <div class="bmc-block bmc-canais">
+      <div class="blk-label"><span class="blk-icon">📡</span>Canais</div>
+      <span class="step-tag">Step 3</span>
+      <div class="blk-content">
+        <ul>
+          <li>{{CANAIS}}</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ESTRUTURA DE CUSTOS -->
+    <div class="bmc-block bmc-custos">
+      <div class="blk-label"><span class="blk-icon">📉</span>Estrutura de Custos</div>
+      <span class="step-tag">Step 4</span>
+      <div class="blk-content">
+        <ul>
+          <li>{{CUSTOS}}</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- FONTES DE RECEITA -->
+    <div class="bmc-block bmc-receitas">
+      <div class="blk-label"><span class="blk-icon">📈</span>Fontes de Receita</div>
+      <span class="step-tag">Step 4</span>
+      <div class="blk-content">
+        <ul>
+          <li>{{RECEITAS}}</li>
+        </ul>
+      </div>
+    </div>
+
+  </div><!-- /.bmc -->
+
+  <!-- NOTAS DE ITERAÇÃO -->
+  <span class="secnum">Notas de iteração</span>
+  <div class="notes-list">
+    <div class="note-item">
+      <span class="note-lbl">Coerência entre blocos</span>
+      {{NOTA_1}}
+    </div>
+    <div class="note-item">
+      <span class="note-lbl">Modelo alternativo</span>
+      {{NOTA_2}}
+    </div>
+    <!-- adicione ou remova .note-item conforme necessário -->
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>Gerado por <strong>{{NOME_DO_TIME}}</strong> · {{TIMESTAMP}}</span>
+    <span>Fonte: <code>artifacts/{{NN-nome}}.md</code></span>
+  </footer>
+
+</div>
+</body>
+</html>

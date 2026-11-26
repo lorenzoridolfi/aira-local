@@ -1,0 +1,155 @@
+@import "@aira/design-tokens/tailwind-preset.css";
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* ── Tailwind v4: default border-color global ─────────────
+   Em v4, a utility `border` aplica só `border-width: 1px`; a cor
+   cai para `currentColor` (cor do texto) se nenhuma regra global
+   fornecer outra. O preset em @aira/design-tokens declara esta regra
+   dentro de `@layer base`, mas em alguns cenários (ordem de import,
+   processing Vite/PostCSS) ela não sobrevive ao bundle final. Reafirmamos
+   aqui DENTRO de `@layer base` para garantir que o token --border do DS
+   seja aplicado em todo uso de `border`, `border-t`, `border-b`, etc.
+   Usamos `:where()` para zerar especificidade — assim qualquer utility
+   `border-transparent`, `border-primary` etc. ganha sem precisar de !important.
+
+   IMPORTANTE: precisa ficar em @layer base. Fora de @layer, o cascade do
+   CSS v4 faz regras unlayered vencerem TODAS as @layer utilities, e as
+   utilities `data-[state=active]:border-primary` (tabs line variant),
+   `border-accent` etc. param de funcionar. */
+@layer base {
+  :where(*, ::before, ::after) {
+    border-color: var(--border);
+  }
+}
+
+@theme inline {
+  --color-input-background: var(--input-background);
+}
+
+/* Scanner oxide do Tailwind v4 não atravessa junctions no Windows — aponta
+   direto pro source vendored no monorepo. */
+@source "../packages/aira-ui/src";
+@source "../packages/aira-design-tokens";
+
+/* ── Entregável do agent-hub — tokens de data-viz ESCOPADOS ────────────────────
+   O entregável herda a paleta ORIGINAL do DS Flint (primary violeta, neutros,
+   DM Sans) — nenhuma sobrescrita de cor base aqui. Só adicionamos os tokens de
+   visualização (cores categóricas do scatter/ranking + semântica dos quadrantes),
+   que não têm equivalente 1:1 no DS base. */
+.deliverable-readout {
+  /* Paleta categórica — cor como informação (scatter, ranking, treemap,
+     quadrantes). A mesma --cat-N liga a ideia entre as leituras; o índice
+     cicla quando passa de 8, e a atribuição é por ordem fixa (nunca por rank).
+
+     Ordem e steps VALIDADOS com scripts/validate_palette.js da skill dataviz
+     (2026-07-21, superfícies #fafafd / #06070b): banda de luminosidade, piso
+     de croma, separação CVD adjacente (protan/deutan), piso de visão normal e
+     contraste ≥3:1 — a paleta anterior reprovava (blue↔violet ΔE 0.4 sob
+     deutan). A alternância claro/escuro entre vizinhos é o que garante a
+     separação sob daltonismo: não reordenar sem revalidar. */
+  --cat-1: #0d9488; /* teal 600 */
+  --cat-2: #d97706; /* amber 600 */
+  --cat-3: #4338ca; /* indigo 700 */
+  --cat-4: #ec4899; /* pink 500 */
+  --cat-5: #047857; /* emerald 700 */
+  --cat-6: #3b82f6; /* blue 500 */
+  --cat-7: #be123c; /* rose 700 */
+  --cat-8: #8b5cf6; /* violet 500 */
+
+  /* Semântica dos quadrantes da matriz impacto×viabilidade. O preenchimento
+     suave sai por color-mix sobre estas cores (não precisa de token extra). */
+  --q-prioritarias: #10b981; /* alto impacto + alta viabilidade */
+  --q-apostas: #f59e0b; /* alto impacto + baixa viabilidade */
+  --q-ganhos: #3b82f6; /* baixo impacto + alta viabilidade */
+  --q-reavaliar: #f43f5e; /* baixo impacto + baixa viabilidade */
+}
+
+/* ── PDF do entregável (print do navegador → "Salvar como PDF") ──────────────
+   O readout é montado num host fora da tela (readout-print.tsx) e o modo print
+   troca abas por capítulos (.readout-chapter). Aqui: esconder o host na tela,
+   e no print esconder o app, paginar A4 e PRESERVAR AS CORES (o pedido é um
+   PDF colorido, próximo ao entregável final). */
+.readout-print-host {
+  position: fixed;
+  left: -200vw;
+  top: 0;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  /* Só o entregável imprime; o app inteiro sai — e também tudo o que vive
+     fora do #root como filho direto do body: o selo do reCAPTCHA v3
+     (.grecaptcha-badge, injetado pelo GoogleReCaptchaProvider), portais de
+     toast/dialog etc. O selo é position:fixed e sairia em toda página. */
+  body.readout-printing > *:not(.readout-print-host),
+  body.readout-printing .grecaptcha-badge {
+    display: none !important;
+  }
+  body.readout-printing .readout-print-host {
+    position: static;
+    left: auto;
+    width: auto !important;
+  }
+  /* Cores exatas no papel: fundos de heat, tiles do treemap, quadrantes e
+     badges dependem disso (o default do navegador descarta backgrounds). */
+  .readout-print,
+  .readout-print * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  /* O padding de 12px do miolo (p-3 em readout-blocks.tsx) se repete no topo
+     e no pé de CADA página, não só na primeira e na última. */
+  .readout-print .readout-print-body {
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  /* Cada aba virou um capítulo: começa em página nova (menos o primeiro). */
+  .readout-print .readout-chapter {
+    break-before: page;
+  }
+  .readout-print .readout-chapter:first-child {
+    break-before: auto;
+  }
+  /* O título do capítulo nunca fica órfão no pé da página. */
+  .readout-print .readout-chapter > h2 {
+    break-after: avoid;
+  }
+  /* Tabela longa que quebra entre páginas repete o cabeçalho (rótulos dos
+     critérios) no topo da página seguinte. */
+  .readout-print thead {
+    display: table-header-group;
+  }
+  /* Unidades que não podem partir ao meio: cards, grupos de especialista,
+     linhas de tabela e itens de lista. Seções longas (matriz + tabela) fluem. */
+  .readout-print [data-slot="card"],
+  .readout-print article,
+  .readout-print tr,
+  .readout-print li {
+    break-inside: avoid;
+  }
+}
+
+/* Dark: steps PRÓPRIOS por slot (mesma família de matiz, luminosidade
+   recalibrada pra banda escura) — não é flip automático. Validado contra a
+   superfície #06070b; o único par na banda 6–8 (emerald↔pink sob deutan) é
+   legal porque todo mark categórico do readout carrega encoding secundário
+   (número no dot, rótulo direto e gêmeo em tabela). */
+.dark .deliverable-readout {
+  --cat-1: #0d9488; /* teal 600 */
+  --cat-2: #d97706; /* amber 600 */
+  --cat-3: #6366f1; /* indigo 500 */
+  --cat-4: #ec4899; /* pink 500 */
+  --cat-5: #059669; /* emerald 600 */
+  --cat-6: #3b82f6; /* blue 500 */
+  --cat-7: #f43f5e; /* rose 500 */
+  --cat-8: #8b5cf6; /* violet 500 */
+}
+
+/* O canvas do compor (malha de pontos `.aira-canvas-dots` e os tokens do
+   React Flow sob `.react-flow`) morou aqui até 2026-09-11, quando o canva saiu
+   da v1 e a vista Plano ficou sendo a única da aba Workflows. Para trazer de
+   volta: `git show 0f06c610:apps/web/src/index.css`. */

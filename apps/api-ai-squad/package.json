@@ -1,0 +1,10 @@
+{
+  "name": "api-ai-squad",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "migrate": "node scripts/migrate.mjs",
+    "test:coverage": "node scripts/test-coverage.mjs"
+  }
+}

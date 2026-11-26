@@ -1,0 +1,291 @@
+services:
+  postgres:
+    build:
+      context: ./docker/postgres
+    container_name: aira-postgres
+    environment:
+      POSTGRES_USER: aira
+      POSTGRES_PASSWORD: aira
+      POSTGRES_DB: aira
+    ports:
+      - '5432:5432'
+    volumes:
+      # pg18: a imagem guarda os dados em /var/lib/postgresql/18/docker e exige o mount na
+      # pasta-mãe. Volume NOVO porque o diretório de dados do pg16 (postgres-data) não abre no 18.
+      - postgres18-data:/var/lib/postgresql
+    healthcheck:
+      # -d garante que o DB específico está pronto, não só o servidor
+      # -h localhost força conexão TCP ao invés de socket Unix (mais realista)
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB} -h localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+    networks: [aira]
+
+  ministack:
+    image: ministackorg/ministack:latest  # ⚠️ evite :latest em prod - veja problemas abaixo
+    container_name: aira-ministack
+    ports:
+      - '4566:4566'
+    healthcheck:
+      # Usa endpoint HTTP de health ao invés de só TCP - garante que o serviço respondeu, não só abriu a porta.
+      # A imagem ministack é Python e NÃO traz curl/wget, então usamos
+      # urllib via o próprio python da imagem ao invés de curl (que dava "curl: not found" -> falso unhealthy).
+      test: ["CMD-SHELL", "python -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:4566/_localstack/health').status==200 else 1)\""]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+    restart: unless-stopped
+    networks: [aira]
+
+  redis:
+    image: redis:7-alpine
+    container_name: aira-redis
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis-data:/data  # persistência (faltava no original)
+    healthcheck:
+      # PING retorna PONG; valida resposta ao invés de só exit code
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+    networks: [aira]
+
+  mailhog:
+    image: mailhog/mailhog:v1.0.1
+    container_name: aira-mailhog
+    ports:
+      - '1025:1025'
+      - '8025:8025'
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8025/api/v2/messages"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks: [aira]
+
+  # ── SonarQube local (profiles `sonar` e `sonar-scan`) ──────────────────────
+  # Nada aqui sobe com `docker compose up`. Ver .specs/features/sonar-local-docker-compose/
+  #   profile `sonar`      → só o servidor (pnpm sonar:up)
+  #   profile `sonar-scan` → servidor + scanner one-shot (pnpm sonar:scan)
+  # Os 3 serviços do servidor pertencem aos DOIS profiles para que `--profile sonar-scan`
+  # seja autossuficiente; o scanner está só em `sonar-scan`, então `--profile sonar up`
+  # nunca dispara análise.
+
+  sonar-sysctl:
+    # O Elasticsearch embutido no SonarQube 26.x exige vm.max_map_count >= 524288.
+    # A VM do Docker Desktop vem com 262144 (medido) e o SonarQube morre no bootstrap
+    # check antes de abrir a porta.
+    # vm.max_map_count NÃO é namespaced por container: não há como setá-lo via `sysctls:`
+    # no serviço do SonarQube. Este container escreve no kernel da VM COMPARTILHADA e sai
+    # — o valor vale para os containers seguintes. Como ele volta ao default quando a VM
+    # reinicia, o serviço roda em todo `up` do profile (é idempotente e leva ~1s).
+    # É o ÚNICO lugar com privileged nesta stack.
+    image: busybox:1.37
+    container_name: aira-sonar-sysctl
+    profiles: [sonar, sonar-scan]
+    privileged: true
+    command: ["sh", "-c", "sysctl -w vm.max_map_count=524288"]
+    restart: "no"
+    network_mode: none
+
+  sonar-db:
+    # Postgres DEDICADO, e não o aira-postgres: o init de bancos daquele serviço
+    # (docker/postgres/init/01-create-databases.sh) só roda em volume novo, então
+    # acrescentar o banco `sonar` lá não alcançaria quem já tem o volume postgres-data
+    # — ou seja, ninguém receberia o banco com um `git pull`.
+    # A versão é 17 (e não o pg18 da aplicação) por ser a do exemplo oficial do
+    # SonarSource para a Community Build atual.
+    image: postgres:17-alpine
+    container_name: aira-sonar-db
+    profiles: [sonar, sonar-scan]
+    environment:
+      POSTGRES_USER: sonar
+      POSTGRES_PASSWORD: sonar
+      POSTGRES_DB: sonar
+    # SEM `ports`: o banco do Sonar só é acessado de dentro da rede aira. Publicar
+    # brigaria com a 5432 do aira-postgres sem nenhum ganho.
+    volumes:
+      - sonar-db-data:/var/lib/postgresql/data
+    healthcheck:
+      # Mesmo formato do serviço postgres acima (-d + -h localhost).
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB} -h localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+    networks: [aira]
+
+  sonarqube:
+    # Paridade EXATA com o sonarlab.mjv.com.br (SonarQube 26.2): mesma versão = mesmo
+    # conjunto de regras, então o placar local é comparável ao do painel oficial.
+    # NÃO trocar por :community (tag móvel) sem antes conferir a versão do remoto.
+    image: sonarqube:26.2.0.119303-community
+    container_name: aira-sonarqube
+    profiles: [sonar, sonar-scan]
+    depends_on:
+      sonar-db:
+        condition: service_healthy
+      sonar-sysctl:
+        condition: service_completed_successfully
+    environment:
+      SONAR_JDBC_URL: jdbc:postgresql://sonar-db:5432/sonar
+      SONAR_JDBC_USERNAME: sonar
+      SONAR_JDBC_PASSWORD: sonar
+    ports:
+      - '9000:9000'
+    volumes:
+      - sonarqube-data:/opt/sonarqube/data
+      - sonarqube-extensions:/opt/sonarqube/extensions
+      - sonarqube-logs:/opt/sonarqube/logs
+      - sonarqube-temp:/opt/sonarqube/temp
+    tmpfs:
+      - /tmp:size=256M,mode=1777
+    ulimits:
+      nofile:
+        soft: 131072
+        hard: 131072
+    healthcheck:
+      # `curl` FOI CONFERIDO dentro desta imagem (/usr/bin/curl) — ao contrário da
+      # imagem do ministack acima, que não tem curl nem wget. Não copiar este teste
+      # para outro serviço sem repetir a conferência.
+      # O /api/system/status é público (não exige token) e distingue STARTING de UP:
+      # só TCP na 9000 daria healthy com o Sonar ainda indexando.
+      test: ["CMD-SHELL", "curl -sf http://localhost:9000/api/system/status | grep -q '\"status\":\"UP\"'"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      # O primeiro boot cria o schema do banco e indexa: leva minutos, não segundos.
+      start_period: 120s
+    restart: unless-stopped
+    networks: [aira]
+
+  sonar-scanner:
+    # Pinado: o `npm i -g sonar-scanner` que o buildspec do CodeBuild usa não é
+    # reproduzível entre máquinas, e o brew desta não instala nada.
+    image: sonarsource/sonar-scanner-cli:12.1.0.3233_8.0.1
+    container_name: aira-sonar-scanner
+    # Profile PRÓPRIO: `--profile sonar up` não deve disparar análise. Este serviço é
+    # one-shot, invocado por `docker compose run --rm sonar-scanner` (ver pnpm sonar:scan).
+    profiles: [sonar-scan]
+    depends_on:
+      sonarqube:
+        condition: service_healthy
+    environment:
+      SONAR_HOST_URL: http://sonarqube:9000
+      # Default vazio de propósito: quem injeta o token é o scripts/dev/sonar-local.mjs,
+      # via `docker compose run -e`. O .env da raiz (env da APLICAÇÃO) não é tocado.
+      SONAR_TOKEN: ${SONAR_TOKEN:-}
+    volumes:
+      # wd = /usr/src: o scanner acha sozinho o apps/web/sonar-project.properties
+      # VERSIONADO, então as exclusões de CPD/cobertura do CI valem igual no local.
+      - ./apps/web:/usr/src
+      - sonar-scanner-cache:/opt/sonar-scanner/.sonar/cache
+    # Mesma flag do buildspec: sem .git montado, a detecção de SCM só geraria ruído.
+    command: ["-Dsonar.scm.disabled=true"]
+    networks: [aira]
+
+  sonar-scanner-squad:
+    # 2º alvo de análise: o api-ai-squad (Python). Serviço PRÓPRIO em vez de um mount
+    # parametrizado porque o compose não permite variar o volume por invocação sem uma
+    # variável na definição — e um `SONAR_SCAN_DIR` com default silencioso é o tipo de
+    # default de laboratório que já quebrou este serviço em produção. Dois serviços
+    # explícitos são legíveis no `docker compose config`. Ver D3 em
+    # .specs/features/sonar-local-api-ai-squad/context.md.
+    image: sonarsource/sonar-scanner-cli:12.1.0.3233_8.0.1
+    container_name: aira-sonar-scanner-squad
+    profiles: [sonar-scan]
+    depends_on:
+      sonarqube:
+        condition: service_healthy
+    environment:
+      SONAR_HOST_URL: http://sonarqube:9000
+      SONAR_TOKEN: ${SONAR_TOKEN:-}
+    volumes:
+      # wd = /usr/src: o scanner acha sozinho o sonar-project.properties VERSIONADO desta
+      # pasta, e o `coverage.xml` que ele referencia fica lado a lado.
+      - ./apps/api-ai-squad:/usr/src
+      # Cache COMPARTILHADO com o sonar-scanner do front de propósito: são os mesmos JARs
+      # de plugin, chaveados por hash. Os dois scanners nunca rodam ao mesmo tempo — a
+      # instância local é única e o sonar-local.mjs serializa as análises.
+      - sonar-scanner-cache:/opt/sonar-scanner/.sonar/cache
+    command: ["-Dsonar.scm.disabled=true"]
+    networks: [aira]
+
+  sonar-scanner-personas:
+    # 3º alvo de análise: o api-personas-sinteticas-quali (Python). Serviço próprio pelo
+    # mesmo motivo do sonar-scanner-squad — o volume não pode variar por invocação sem uma
+    # variável com default silencioso na definição.
+    image: sonarsource/sonar-scanner-cli:12.1.0.3233_8.0.1
+    container_name: aira-sonar-scanner-personas
+    profiles: [sonar-scan]
+    depends_on:
+      sonarqube:
+        condition: service_healthy
+    environment:
+      SONAR_HOST_URL: http://sonarqube:9000
+      SONAR_TOKEN: ${SONAR_TOKEN:-}
+    volumes:
+      # wd = /usr/src: o scanner acha sozinho o sonar-project.properties VERSIONADO desta
+      # pasta, e o `coverage.xml` que ele referencia fica lado a lado.
+      #
+      # ⚠️ O properties deste serviço declara `sonar.python.version=3.13`. A análise local
+      # só é comparável com a remota enquanto esse valor casar com o interpretador que
+      # gerou o coverage.xml — ver a nota sobre o venv em
+      # .specs/features/sonar-api-personas-high/spec.md.
+      - ./apps/api-personas-sinteticas-quali:/usr/src
+      # Cache compartilhado com os outros dois scanners: mesmos JARs de plugin, chaveados
+      # por hash. Os três nunca rodam ao mesmo tempo — o sonar-local.mjs serializa.
+      - sonar-scanner-cache:/opt/sonar-scanner/.sonar/cache
+    command: ["-Dsonar.scm.disabled=true"]
+    networks: [aira]
+
+  sonar-scanner-gateway:
+    # 4º alvo de análise: o api-gateway (TypeScript). Serviço próprio pelo mesmo motivo dos
+    # dois acima — o volume não pode variar por invocação sem uma variável com default
+    # silencioso na definição.
+    image: sonarsource/sonar-scanner-cli:12.1.0.3233_8.0.1
+    container_name: aira-sonar-scanner-gateway
+    profiles: [sonar-scan]
+    depends_on:
+      sonarqube:
+        condition: service_healthy
+    environment:
+      SONAR_HOST_URL: http://sonarqube:9000
+      SONAR_TOKEN: ${SONAR_TOKEN:-}
+    volumes:
+      # wd = /usr/src: o scanner acha sozinho o sonar-project.properties VERSIONADO desta
+      # pasta, e o `coverage/lcov.info` que ele referencia fica lado a lado.
+      #
+      # ⚠️ Este properties declara `sonar.test.inclusions=src/**/*.spec.ts`. É ELE que separa
+      # teste de produção — sem ele os 13 specs contam como código de produção e levam junto
+      # 100% da duplicação, 11 dos 12 hotspots e a "vulnerabilidade" que segura o rating em E.
+      # Ver .specs/features/sonar-api-gateway/design.md (D1).
+      - ./apps/api-gateway:/usr/src
+      # Cache compartilhado com os outros três scanners: mesmos JARs de plugin, chaveados
+      # por hash. Os quatro nunca rodam ao mesmo tempo — o sonar-local.mjs serializa.
+      - sonar-scanner-cache:/opt/sonar-scanner/.sonar/cache
+    command: ["-Dsonar.scm.disabled=true"]
+    networks: [aira]
+
+networks:
+  aira:
+    driver: bridge
+
+volumes:
+  postgres18-data:
+  redis-data:
+  sonar-db-data:
+  sonarqube-data:
+  sonarqube-extensions:
+  sonarqube-logs:
+  sonarqube-temp:
+  sonar-scanner-cache:

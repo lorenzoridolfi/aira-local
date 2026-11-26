@@ -1,0 +1,11 @@
+{
+  "bastidores": {
+    "critica_resumida": "Resumo da crítica cega por pares.",
+    "critica_por_participante": [
+      {
+        "nome": "Nome do participante",
+        "critica": "A crítica mais afiada dessa lente (ponto cego/risco que ela levantou)."
+      }
+    ]
+  }
+}

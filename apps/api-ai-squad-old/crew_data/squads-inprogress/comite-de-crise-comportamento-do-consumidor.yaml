@@ -1,0 +1,24 @@
+# Comitê de Crise (cenários de futuro) — lente de comportamento do consumidor.
+# Como pessoas reais reagem, adotam, resistem ou mudam de hábito diante do cenário.
+# Fonte de autoria: docs/_Testes_V1.7.../teams/comite-de-crise-comportamento-do-consumidor/team.md
+name: "Comitê de Crise: Comportamento do Consumidor"
+recipe: crisis-committee
+description: "Stress-test de um cenário fictício de futuro pela lente do consumidor (adoção, resistência, mudança de hábito) → manchete + matriz de impacto por especialista."
+language: pt-BR
+
+orchestrator:
+  title: Coordenador do Comitê
+
+members:
+  - role: panelist
+    agent: especialista-de-setor-financeiro
+  - role: panelist
+    agent: pesquisador-de-design
+  - role: panelist
+    agent: analista-de-mercado
+
+# Gate ligado em 2026-08-03 (P4 do endurecimento da Simulação): rubrica
+# readout-crisis + bloco `verificacao` no readout de crise.
+quality_gate:
+  enabled: true
+  rubric: readout-crisis

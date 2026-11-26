@@ -1,0 +1,166 @@
+<!-- ARTEFATO: backcasting
+     Método dono: library/knowledge/methods/backcasting.md
+     Seções: cabeçalho · futuro-alvo · condições necessárias · caminho reverso (marcos) · primeira ação · stress-test
+     Componentes usados: page-header · section-header · highlight-block · timeline-row (ordem invertida: futuro → presente) · kickoff-block
+
+     Placeholders:
+       {{NOME_DO_TIME}}        — nome do time/crew
+       {{DATA_LEGIVEL}}        — ex.: 25 jun 2026
+       {{TIMESTAMP}}           — ex.: 2026-06-25T14:00
+       {{NN-nome}}              — ex.: 05-backcasting
+       {{FUTURO_ALVO}}          — declaração do futuro desejável, com métrica/marco quando possível
+       {{CONDICAO_NECESSARIA}}  — condição que precisa ser verdade nesse futuro (repita <li> conforme necessário)
+
+       — caminho reverso (do horizonte mais distante ao mais próximo) —
+       {{HORIZONTE}}            — ex.: "Ano 5-10", "Ano 3-5", "Ano 1-3", "Meses 1-12"
+       {{MARCO}}                — o que precisa estar pronto até esse horizonte
+       {{RESPONSAVEL}}          — quem/área dona do marco
+
+       {{PRIMEIRA_ACAO}}        — a ação concreta de hoje, com responsável e prazo
+       {{STRESS_TEST}}          — quais marcos seguram sob diferentes cenários e quais são frágeis
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Backcasting — {{NOME_DO_TIME}}</title>
+<style>
+/* ── TOKENS ── */
+:root{
+  --bg:#f8f7fb; --surface:#ffffff; --ink:#27272a; --ink-soft:#71717a; --line:#e4e4e7; --accent:#7c3aed;
+  --p1:#4f46e5; --p2:#f97316; --p3:#8b5cf6; --p4:#14b8a6; --p5:#3b82f6;
+  --h2:#ede9fe; --h3:#ddd6fe; --h4:#c4b5fd; --h5:#a78bfa;
+  --tint-accent:#f5f3ff; --tint-accent-line:#c4b5fd;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);
+  font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 28px 80px}
+@media print{body{background:#fff}}
+
+/* ── PAGE HEADER ── */
+header{padding:48px 0 0}
+.kicker{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.kicker .brand{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px}
+.kicker .meta{font-size:12px;letter-spacing:.05em;color:var(--ink-soft);text-transform:uppercase}
+.doc-title{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:26px 0 8px}
+footer{margin-top:50px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer code{font-size:12px;background:var(--surface);border:1px solid var(--line);padding:1px 6px;border-radius:4px}
+
+/* ── SECTION HEADER ── */
+.secnum{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin:44px 0 14px}
+
+/* ── FUTURO-ALVO ── */
+.future{background:var(--tint-accent);border:1px solid var(--tint-accent-line);border-left:5px solid var(--accent);border-radius:10px;padding:22px 28px}
+.future .lbl{font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}
+.future p{font-size:19px;font-weight:700;line-height:1.4;max-width:72ch}
+
+/* ── CONDIÇÕES NECESSÁRIAS ── */
+.cond-list{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.cond-item{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 18px;font-size:14px;display:flex;align-items:baseline;gap:10px}
+.cond-item .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex-shrink:0}
+
+/* ── CAMINHO REVERSO (timeline invertida) ── */
+.timeline{display:flex;flex-direction:column;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:16px}
+.horizon{display:grid;grid-template-columns:130px 1fr;border-bottom:1px solid var(--line)}
+.horizon:last-child{border-bottom:none}
+.hlabel{padding:16px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;display:flex;align-items:center;background:var(--h2);border-right:1px solid var(--line)}
+.horizon.h2 .hlabel{background:var(--h2)} .horizon.h3 .hlabel{background:var(--h3)}
+.horizon.h4 .hlabel{background:var(--h4)} .horizon.h5 .hlabel{background:var(--h5)}
+.hcontent{padding:14px 20px;display:flex;flex-direction:column;gap:8px;background:var(--surface)}
+.hrow{display:flex;align-items:baseline;gap:12px}
+.hrow .hdot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:4px}
+.hrow .act{font-weight:600;line-height:1.4;flex:1;font-size:14.5px}
+.hrow .who{font-size:12px;font-weight:600;color:var(--ink-soft);white-space:nowrap}
+.arrow-down{text-align:center;font-size:20px;color:var(--ink-soft);padding:4px 0}
+
+/* ── PRIMEIRA AÇÃO ── */
+.kickoff{display:flex;gap:18px;align-items:flex-start;background:var(--ink);color:var(--bg);padding:22px 26px;border-radius:10px;margin-top:14px}
+.kickoff .n{font-size:26px;font-weight:700;line-height:1;color:var(--h5)}
+.kickoff .klabel{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.72;display:block;margin-bottom:5px}
+.kickoff p{margin:0;max-width:72ch}
+
+/* ── STRESS-TEST ── */
+.stress{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--p5);border-radius:10px;padding:18px 24px;margin-top:16px}
+.stress .lbl{font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--p5);display:block;margin-bottom:8px}
+.stress p{font-size:14.5px;line-height:1.55;max-width:74ch}
+
+@media print{.horizon,.kickoff,.cond-item{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- PAGE HEADER -->
+  <header>
+    <div class="kicker">
+      <span class="brand">{{NOME_DO_TIME}} · Do Futuro-Alvo à Ação de Hoje</span>
+      <span class="meta">{{DATA_LEGIVEL}} · Sessão {{TIMESTAMP}}</span>
+    </div>
+    <p class="doc-title">Backcasting</p>
+  </header>
+
+  <!-- FUTURO-ALVO -->
+  <span class="secnum">Futuro-alvo</span>
+  <div class="future">
+    <span class="lbl">O destino declarado</span>
+    <p>{{FUTURO_ALVO}}</p>
+  </div>
+
+  <!-- CONDIÇÕES NECESSÁRIAS -->
+  <span class="secnum">Condições necessárias para esse futuro ser verdade</span>
+  <div class="cond-list">
+    <div class="cond-item"><span class="dot"></span>{{CONDICAO_NECESSARIA}}</div>
+    <div class="cond-item"><span class="dot"></span>{{CONDICAO_NECESSARIA}}</div>
+    <!-- adicione ou remova .cond-item conforme necessário -->
+  </div>
+
+  <!-- CAMINHO REVERSO -->
+  <span class="secnum">Caminho reverso — do horizonte mais distante à ação de hoje</span>
+  <div class="timeline">
+    <div class="horizon h2">
+      <div class="hlabel">{{HORIZONTE}}</div>
+      <div class="hcontent"><div class="hrow"><span class="hdot"></span><span class="act">{{MARCO}}</span><span class="who">{{RESPONSAVEL}}</span></div></div>
+    </div>
+    <div class="horizon h3">
+      <div class="hlabel">{{HORIZONTE}}</div>
+      <div class="hcontent"><div class="hrow"><span class="hdot"></span><span class="act">{{MARCO}}</span><span class="who">{{RESPONSAVEL}}</span></div></div>
+    </div>
+    <div class="horizon h4">
+      <div class="hlabel">{{HORIZONTE}}</div>
+      <div class="hcontent"><div class="hrow"><span class="hdot"></span><span class="act">{{MARCO}}</span><span class="who">{{RESPONSAVEL}}</span></div></div>
+    </div>
+    <div class="horizon h5">
+      <div class="hlabel">{{HORIZONTE}}</div>
+      <div class="hcontent"><div class="hrow"><span class="hdot"></span><span class="act">{{MARCO}}</span><span class="who">{{RESPONSAVEL}}</span></div></div>
+    </div>
+  </div>
+
+  <!-- PRIMEIRA AÇÃO -->
+  <div class="kickoff">
+    <span class="n">→</span>
+    <div>
+      <span class="klabel">Primeira ação · presente</span>
+      <p>{{PRIMEIRA_ACAO}}</p>
+    </div>
+  </div>
+
+  <!-- STRESS-TEST -->
+  <span class="secnum">Stress-test contra cenários</span>
+  <div class="stress">
+    <span class="lbl">O que segura e o que é frágil</span>
+    <p>{{STRESS_TEST}}</p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>Gerado por <strong>{{NOME_DO_TIME}}</strong> · {{TIMESTAMP}}</span>
+    <span>Fonte: <code>artifacts/{{NN-nome}}.md</code></span>
+  </footer>
+
+</div>
+</body>
+</html>

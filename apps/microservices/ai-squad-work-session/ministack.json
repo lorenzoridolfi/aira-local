@@ -1,0 +1,14 @@
+{
+  "database_class": "db.t3.micro",
+  "database_storage_gib": 20,
+  "queue_visibility_seconds": 900,
+  "queue_max_receive_count": 3,
+  "lambda_role_arn": "arn:aws:iam::000000000000:role/crew-lambda-local",
+  "lambda_timeout_seconds": 900,
+  "lambda_memory_mb": 2048,
+  "event_batch_size": 1,
+  "readiness_timeout_seconds": 60,
+  "runtime_aws_endpoint_url": "http://localhost:4566",
+  "azure_env_path": "/run/crew-vault/.env.enc.azure",
+  "azure_key_path": "/run/crew-vault/openai.key"
+}

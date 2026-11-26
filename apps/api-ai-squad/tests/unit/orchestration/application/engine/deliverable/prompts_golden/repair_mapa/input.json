@@ -1,0 +1,16 @@
+{
+  "legacy": "deliverable._instrucoes_de_reparo (mapa_defect only)",
+  "config": {
+    "SYNTH_PRIOR_SECTION_MAX_CHARS": 5000,
+    "SYNTH_PRIOR_MAX_CHARS": 24000,
+    "SYNTH_MAX_TOKENS": 4000,
+    "GATE_JSON_SCHEMA": "auto",
+    "AUDIT_LOG": false
+  },
+  "template": {
+    "name": "repair_mapa",
+    "vars": {
+      "defect": "mapa de impactos com 3 item(ns) — o contrato exige de 5 a 8"
+    }
+  }
+}

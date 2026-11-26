@@ -1,0 +1,8 @@
+## Pergunta do gate
+A sessão vai parar aqui para a pessoa decidir antes de o time seguir. Formule UMA pergunta objetiva sobre o que esta fase produziu e ofereça de 2 a 4 opções concretas, cada uma com um rótulo curto (até 8 palavras) e uma frase dizendo o que muda se ela for escolhida. A primeira opção é a que você recomenda. Não ofereça 'outro': a pessoa sempre pode responder em texto livre. `multi` é true só quando marcar várias faz sentido.
+${conducao}Responda SÓ com JSON neste formato, sem texto em volta: {"prompt": "...", "multi": false, "options": [{"id": "a", "label": "...", "description": "..."}]}
+
+Desafio: "$challenge".
+
+Registro da fase "$fase" (pausa: $marco):
+$artefato

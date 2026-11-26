@@ -1,0 +1,80 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  aira-interview-generate — Lambda (Python 3.13) disparada por SQS para geração assíncrona de entrevistas.
+  Inclui a fila de origem, a DLQ e o event source mapping com falha parcial de lote.
+
+Parameters:
+  Environment:
+    Type: String
+    Default: dev
+    AllowedValues: [dev, staging, prod]
+  BatchSize:
+    Type: Number
+    Default: 10
+    Description: Mensagens por invocação da Lambda.
+  MaxReceiveCount:
+    Type: Number
+    Default: 5
+    Description: Tentativas antes de mover a mensagem para a DLQ.
+
+Globals:
+  Function:
+    Runtime: python3.13
+    Architectures: [arm64]
+    Timeout: 30
+    MemorySize: 256
+
+Resources:
+  # ------------------------------------------------------------------
+  # Filas: origem + DLQ
+  # ------------------------------------------------------------------
+  InterviewGenerateDLQ:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub "aira-interview-generate-dlq-${Environment}"
+      MessageRetentionPeriod: 1209600 # 14 dias
+
+  InterviewGenerateQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub "aira-interview-generate-${Environment}"
+      VisibilityTimeout: 180 # >= 6x o Timeout da função (recomendação AWS)
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt InterviewGenerateDLQ.Arn
+        maxReceiveCount: !Ref MaxReceiveCount
+
+  # ------------------------------------------------------------------
+  # Lambda
+  # ------------------------------------------------------------------
+  InterviewGenerateFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "aira-interview-generate-${Environment}"
+      CodeUri: src/
+      Handler: handler.lambda_handler
+      Environment:
+        Variables:
+          ENVIRONMENT: !Ref Environment
+      Events:
+        SqsTrigger:
+          Type: SQS
+          Properties:
+            Queue: !GetAtt InterviewGenerateQueue.Arn
+            BatchSize: !Ref BatchSize
+            FunctionResponseTypes:
+              - ReportBatchItemFailures
+
+Outputs:
+  QueueUrl:
+    Description: URL da fila SQS de origem
+    Value: !Ref InterviewGenerateQueue
+  QueueArn:
+    Description: ARN da fila SQS de origem
+    Value: !GetAtt InterviewGenerateQueue.Arn
+  DeadLetterQueueUrl:
+    Description: URL da DLQ
+    Value: !Ref InterviewGenerateDLQ
+  FunctionArn:
+    Description: ARN da função Lambda
+    Value: !GetAtt InterviewGenerateFunction.Arn

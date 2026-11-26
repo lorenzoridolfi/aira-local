@@ -1,0 +1,19 @@
+---
+credentials:
+  key_path: /home/lorenzo/keys/openai.key
+  vault_path: /home/lorenzo/crew/.env.enc.azure
+defaults:
+  - crew
+  - _self_
+embedding:
+  dimension: 1024
+  endpoint: http://192.168.1.20:11434
+  timeout_seconds: 300
+model:
+  name: gpt-5.4
+  timeout_seconds: 300
+postgres:
+  url: postgresql://postgres:postgres@127.0.0.1:5432/crew
+storage:
+  working_dir: /home/lorenzo/crew/src/lambda/runtime/rag-tests
+  workspace: full-revalidation

@@ -1,0 +1,36 @@
+/* SlashEditor — composer rico (Tiptap) com token de squad inline.
+   Só o essencial: tira o outline do contenteditable, firma o alinhamento à
+   esquerda (o contenteditable herda text-align de ancestrais como o hero
+   .text-center da Home, diferente do <textarea>) e pinta o placeholder do
+   parágrafo vazio (a extensão Placeholder marca com data-placeholder). */
+
+.slash-editor {
+  text-align: left;
+}
+
+.slash-editor .ProseMirror {
+  outline: none;
+  text-align: left;
+  white-space: pre-wrap;
+  word-break: break-word;
+  min-height: 24px;
+  line-height: 1.625;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.slash-editor .ProseMirror p {
+  margin: 0;
+}
+
+.slash-editor .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  /* Mesma cor do placeholder do <textarea> (text-muted-foreground/70). Os tokens
+     são oklch, não triplete HSL — então color-mix, igual o Tailwind v4 gera. */
+  color: color-mix(in oklab, var(--muted-foreground) 70%, transparent);
+  font-weight: 400;
+  font-style: normal;
+  float: left;
+  height: 0;
+  pointer-events: none;
+}

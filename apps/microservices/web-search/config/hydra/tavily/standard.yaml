@@ -1,0 +1,8 @@
+---
+base_url: https://api.tavily.com
+search_depth: basic
+topic: general
+include_answer: false
+include_raw_content: false
+include_images: false
+max_query_length: 400

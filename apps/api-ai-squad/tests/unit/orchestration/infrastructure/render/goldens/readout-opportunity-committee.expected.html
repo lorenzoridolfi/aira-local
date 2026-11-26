@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<!--
+  ARTEFATO VISUAL: readout-opportunity-committee (forma do motor — Jinja)
+  Receita: opportunity-committee (Qualificação + Pressão Setorial + Priorização)
+  Base/design-system compartilhado: _readout-base.css + macros _readout.html.
+  Navegação: abas em CSS puro (radio-input + :checked), sandbox-safe, sem JS.
+             No print/PDF todas as abas viram seções (display:block).
+  Slots: meta.*, titulo,
+    brief.{desafio_qualificado,como_podemos,contexto_de_mercado}
+    conceitos[{nome,conceito,justificativa,maturidade,sizing,proximo_passo,score,rank,
+      impacto,esforco,lentes{setorial,cliente,crescimento,viabilidade,parceria,regulatoria},parceiro_sugerido}]
+    decisao.{criterios[{nome}] — SEMPRE as 6 lentes canônicas, nesta ordem, peso igual: Setorial, Cliente,
+      Crescimento, Viabilidade, Parceria, Regulatória (nunca renomear/fundir/omitir),
+      ranking[{ideia,score,vencedora,impacto,esforco}],
+      matriz[{ideia,celulas[] — 6 valores, mesma ordem de decisao.criterios,total,vencedora}],
+      eliminados[{conceito,motivo}] — conceitos cortados pelo validator antes da
+      matriz por violação regulatória crítica sem mitigação; não entram em matriz nem ranking}
+    riscos.{por_conceito[{conceito,regulatorio,mercado,tecnico,nivel,mitigacao}],premissas_criticas[]}
+    recomendacao.{principal,racional,
+      primeira_acao{acao,responsavel,recursos} — a ÚNICA ação que destrava o vencedor
+      (a "próxima ação concreta, uma só, em destaque" da estrutura canônica de synthesis.md),
+      criterio_de_sucesso{hipotese,o_que_medir,comparado_a,direcao} — qualitativo por decisão
+      do designer (2026-08-06): a comparação e a direção, nunca número/limiar/prazo,
+      recomendados[{conceito,condicao}],
+      descartados[{conceito,motivo}],plano_de_acao[{oportunidade,acao,responsavel,parceiro}]
+      — as 4 colunas do briefing (Oportunidade | Ação | Responsável sugerido | Parceiro).
+      Prazo e nível de investimento saíram em 2026-08-05: a sessão não produz base
+      para nenhum dos dois e o valor era opinião com cara de estimativa.}
+    bastidores.{leitura_setorial,voz_cliente,inventario_conceitos,pressao,viabilidade,parcerias}
+
+  Normalização: todo "score" e "total" já vem normalizado numa escala /100, peso igual entre as 6 lentes —
+    score = round(100 × Σ célula_i / 30). Nunca a soma bruta das notas.
+
+  Impacto/esforço (scatter do Mapa de Oportunidades): o market-analyst da fase 5 converte suas
+    lentes de Crescimento (impacto) e Viabilidade invertida (esforço) para 0-100 por conceito.
+    Sem esses dois campos o scatter fica oculto (guarda "if scatter_pts"); o designer nunca
+    inventa esses valores.
+
+  Higiene de proveniência: slots de prosa passam pelo filtro `clean_refs` (registrado pelo motor
+    em engine/deliverable.py) — [fonte: …] sai do render, [premissa: X] vira "(premissa: X)".
+    O deliverable_data PRESERVA as tags (trilha de grounding do quality-gate); a limpeza é só
+    de apresentação. No caminho Claude Code (sem Jinja), o designer aplica a mesma regra à mão.
+
+  Join por oportunidade: os riscos aninham sob cada conceito por IGUALDADE EXATA de nome —
+    o motor normaliza os nomes da recomendação (remove prefixo de cluster "G<n>,") antes do
+    render (_reconcile_recomendacao). Risco cujo conceito não existe no mapa (eliminado pelo
+    validator) rende no bloco "Riscos de conceitos descartados antes da priorização".
+
+  Ordem de render (obrigatória — usada pelo designer no caminho Claude Code, ver
+  engine/ingest/readout-template.md; decisão-primeiro conforme synthesis.md):
+    1. Recomendação Estratégica (recomendacao.principal+racional → primeira_acao e
+       criterio_de_sucesso, lado a lado → avançar/descartar → plano_de_acao +
+       riscos.por_conceito aninhados por conceito) →
+    2. Mapa de Oportunidades (decisao.ranking/scatter, conceitos[], decisao.eliminados) →
+    3. Contexto e método (brief.*, decisao.criterios+matriz, bastidores.*, riscos.premissas_criticas,
+       verificação independente)
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Título curto e neutro do tema da sessão (4 a 8 palavras). Nomeie o assunto ou a tendência de origem; não repita a pergunta literal. · </title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+/* ============================================================================
+   Crew Engine readout — base / design-system compartilhado.
+   Incluído por todos os readout-*.html no topo do <style> via include do Jinja
+   (o @import de fontes precisa vir primeiro). As regras ESPECÍFICAS de cada
+   receita ficam no mesmo <style>, depois deste include.
+   Tokens: engine/design-system/tokens.md. Componentes: page-header, author-legend,
+   section, highlight-block (verdict/winner/dissent/first-action), collapsible,
+   author-block, two-column.
+   ============================================================================ */
+:root{--bg:#faf8f4;--surface:#ffffff;--ink:#1c1a17;--ink-soft:#5c564d;--line:#e4ded3;--accent:#9a6b2f;--p1:#0e7a6f;--p2:#c2611a;--p3:#34518c;--p4:#3f7d33;--p5:#9c2f3e;--p6:#6b4ea0;--h1:#eef1f4;--h2:#e7e6da;--h3:#f0e3c8;--h4:#f1d29e;--h5:#e8b465;}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Inter","Segoe UI",system-ui,sans-serif;line-height:1.65;font-size:17px;background-image:radial-gradient(rgba(28,26,23,.035) 1px,transparent 1px);background-size:22px 22px}
+.wrap{max-width:880px;margin:0 auto;padding:0 28px 90px}
+@media print{body{background:#fff;font-size:12.5pt}}
+
+/* === page-header === */
+header{padding:56px 0 0}
+.kicker{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:3px solid var(--ink);padding-bottom:10px}
+.kicker .brand{font-family:"Inter","Segoe UI",sans-serif;font-weight:700;letter-spacing:.18em;font-size:13px}
+.kicker .meta{font-family:"Inter","Segoe UI",sans-serif;font-size:12.5px;letter-spacing:.06em;color:var(--ink-soft)}
+.headline{font-size:clamp(28px,4.6vw,44px);line-height:1.2;font-weight:600;letter-spacing:-.012em;padding:32px 0 6px;text-wrap:balance}
+.q-sub{font-family:"Inter","Segoe UI",sans-serif;font-size:13.5px;color:var(--ink-soft);margin:4px 0 16px}
+.context-line{color:var(--ink-soft);font-size:16px;max-width:62ch;margin-bottom:24px}
+.hmw-label,.client-label{font-family:"Inter","Segoe UI",sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--accent);display:block;margin-bottom:6px}
+.hmw-statement{font-size:17px;font-style:italic;color:var(--ink-soft);max-width:62ch;margin-bottom:24px;line-height:1.5}
+footer{margin-top:80px;border-top:3px solid var(--ink);padding-top:18px;font-family:"Inter","Segoe UI",sans-serif;font-size:13px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer code{font-size:12px;background:var(--surface);border:1px solid var(--line);padding:1px 6px}
+
+/* === author-legend === */
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:0 0 4px}
+.dot{display:inline-flex;align-items:center;gap:7px;font-family:"Inter","Segoe UI",sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.02em;padding:5px 12px 5px 9px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.dot::before{content:"";display:block;width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.dot.p1::before{background:var(--p1)}.dot.p2::before{background:var(--p2)}.dot.p3::before{background:var(--p3)}
+.dot.p4::before{background:var(--p4)}.dot.p5::before{background:var(--p5)}.dot.p6::before{background:var(--p6)}
+.dot.orq::before{background:var(--ink)}
+
+/* === section structure === */
+section{margin-top:60px}
+.secnum{font-family:"Inter","Segoe UI",sans-serif;font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--accent);display:block;margin-bottom:6px}
+h2{font-size:26px;font-weight:600;letter-spacing:-.01em;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px}
+h3{font-size:18px;font-weight:600;margin:22px 0 8px}
+p{margin-bottom:14px;max-width:72ch}
+.lead{color:var(--ink-soft);font-size:15px;margin-bottom:18px}
+
+/* === highlight-block: verdict / winner / recommendation / dissent / first-action === */
+.verdict{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);padding:28px 32px;margin:12px 0 6px;box-shadow:0 1px 0 rgba(28,26,23,.04)}
+.verdict h3:first-child{margin-top:0}
+.winner,.recommendation{background:linear-gradient(180deg,#fdf6ea,#fbf1de);border:1px solid #ecd9b4;padding:24px 30px;margin:20px 0}
+.winner .wlabel,.recommendation .rlabel{font-family:"Inter","Segoe UI",sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.18em;color:var(--accent)}
+.winner h3,.recommendation h3{margin-top:6px;font-size:22px}
+.dissent{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--p5);padding:20px 24px;margin-top:16px;font-size:15px}
+.dissent .dlabel{font-family:"Inter","Segoe UI",sans-serif;font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--p5);display:block;margin-bottom:6px}
+.first-action{display:flex;gap:16px;align-items:flex-start;background:var(--ink);color:var(--bg);padding:22px 26px;margin-top:20px}
+.first-action .n{font-family:"Inter","Segoe UI",sans-serif;font-size:34px;font-weight:700;line-height:1;color:var(--accent)}
+.first-action p{margin:0;color:var(--bg)}
+.first-action .falabel{font-family:"Inter","Segoe UI",sans-serif;font-size:11px;font-weight:700;letter-spacing:.18em;opacity:.7;display:block;margin-bottom:4px}
+
+/* === collapsible + author-block === */
+details.col{background:var(--surface);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-bottom:10px}
+details.col summary{background:var(--h1);padding:14px 18px;font-family:"Inter","Segoe UI",sans-serif;font-weight:600;font-size:14.5px;cursor:pointer;display:flex;align-items:center;gap:10px;list-style:none;user-select:none}
+details.col summary::before{content:"▶";font-size:10px;color:var(--accent);transition:transform .2s;flex-shrink:0}
+details.col[open] summary::before{transform:rotate(90deg)}
+details.col summary::-webkit-details-marker{display:none}
+details.col .body{padding:18px 22px 22px;border-top:1px solid var(--line)}
+.author-block{border-left:4px solid var(--line);padding:4px 0 4px 16px;margin:16px 0}
+.author-block.p1{border-color:var(--p1)}.author-block.p2{border-color:var(--p2)}.author-block.p3{border-color:var(--p3)}
+.author-block.p4{border-color:var(--p4)}.author-block.p5{border-color:var(--p5)}.author-block.p6{border-color:var(--p6)}
+.author-block .who{font-family:"Inter","Segoe UI",sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.02em;margin-bottom:6px}
+
+/* === fontes consultadas (lista de referências no fim do documento) ===
+   Superfície IMPRESSA: aqui a fonte é bibliografia, não link — o chip clicável
+   é a versão de tela. O caminho fica visível de propósito: é o que permite
+   alguém achar a slice sem o app na mão. */
+.sources{margin-top:56px;border-top:1px solid var(--line);padding-top:20px}
+.sources h2{font-size:15px;letter-spacing:.02em;margin-bottom:12px}
+.sources ol{margin:0;padding-left:22px;font-family:"Inter","Segoe UI",sans-serif;font-size:14px}
+.sources li{margin-bottom:7px;line-height:1.5}
+.sources .src-label{color:var(--ink)}
+.sources .src-ref{display:block;font-size:12px;color:var(--ink-soft);word-break:break-word}
+@media print{.sources{break-inside:avoid}}
+
+/* === two-column (plano, convergência, sobreviveu/caiu) === */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;margin-top:6px}
+ul.plain{margin:0 0 12px 20px}ul.plain li{margin-bottom:6px}
+
+@media(max-width:680px){.two{grid-template-columns:1fr}}
+@media print{details.col,.first-action{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* Títulos e subtítulos em Space Mono (fallback monospace p/ offline/print) */
+h1,h2,h3{font-family:"Space Mono",ui-monospace,"Courier New",monospace}
+  /* === navegador de abas (radio-input, sem JS) === */
+  .tabnav{position:absolute;width:0;height:0;opacity:0;pointer-events:none}
+  .tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line);margin:28px 0 0}
+  .tabs label{font-family:"Inter","Segoe UI",sans-serif;font-size:13.5px;font-weight:600;letter-spacing:.01em;color:var(--ink-soft);padding:11px 15px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;user-select:none;white-space:nowrap}
+  .tabs label:hover{color:var(--ink)}
+  .panel{display:none;margin-top:8px;padding-top:14px}
+  #tab-recom:checked~.tabs label[for=tab-recom],
+  #tab-mapa:checked~.tabs label[for=tab-mapa],
+  #tab-metodo:checked~.tabs label[for=tab-metodo]{color:var(--accent);border-bottom-color:var(--accent)}
+  #tab-recom:checked~#p-recom,
+  #tab-mapa:checked~#p-mapa,
+  #tab-metodo:checked~#p-metodo{display:block}
+  /* === recomendação executiva === */
+  .exec{background:var(--ink);color:var(--bg);border-radius:8px;padding:26px 30px;margin-top:6px}
+  .exec .exl{font-family:"Inter","Segoe UI",sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}
+  .exec h3{font-size:22px;font-weight:600;color:var(--bg);margin:0 0 12px}
+  .exec p{color:var(--bg);margin-bottom:10px}
+  .exec-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+  .exec-cell{padding:14px 18px;border:1px solid rgba(255,255,255,.16);border-radius:6px}
+  .exec-cell .ecl{font-family:"Inter","Segoe UI",sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:6px}
+  .exec-cell ul{margin:0 0 0 16px}
+  .exec-cell ul li{margin-bottom:5px;font-size:14px;color:var(--bg)}
+  .exec-cell .exec-meta{font-size:12.5px;opacity:.8;margin:8px 0 0}
+  table.plano{width:100%;border-collapse:collapse;font-size:14px;margin-top:18px;table-layout:fixed}
+  table.plano th{font-family:"Inter","Segoe UI",sans-serif;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);padding:8px 10px;border-bottom:2px solid rgba(255,255,255,.16);text-align:left}
+  table.plano td{padding:10px 10px;border-bottom:1px solid rgba(255,255,255,.16);vertical-align:top;font-size:13.5px;color:var(--bg);overflow-wrap:anywhere}
+  table.plano tr:last-child td{border-bottom:none}
+  /* === riscos aninhados por oportunidade === */
+  .op-risk{border-top:1px solid var(--line);background:var(--h1);padding:14px 20px}
+  .op-risk .orl{font-family:"Inter","Segoe UI",sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .op-risk dl{margin:0;display:grid;grid-template-columns:118px 1fr;gap:5px 14px;font-size:13.5px}
+  .op-risk dt{font-family:"Inter","Segoe UI",sans-serif;font-size:11px;font-weight:700;letter-spacing:.03em;color:var(--ink-soft);text-transform:uppercase;padding-top:2px}
+  .op-risk dd{margin:0}
+  .risk-badge{display:inline-block;font-family:"Inter","Segoe UI",sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:3px;color:#fff;background:var(--ink-soft)}
+  .risk-badge.alto{background:var(--p5)}.risk-badge.medio{background:var(--p2)}.risk-badge.baixo{background:var(--p4)}
+  /* === score-bar === */
+  .bars{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+  .barrow{display:grid;grid-template-columns:200px 1fr 56px;align-items:center;gap:14px}
+  .barrow .name{font-weight:600;font-size:15px}
+  .barrow.win .name::after{content:" ★";color:var(--accent)}
+  .track{background:var(--surface);border:1px solid var(--line);border-radius:6px;height:28px;overflow:hidden}
+  .bar{height:100%;background:var(--h4)}
+  .barrow.win .bar{background:linear-gradient(90deg,var(--h4),var(--h5))}
+  .barrow .score{font-family:"Inter","Segoe UI",sans-serif;font-variant-numeric:tabular-nums;font-weight:700;font-size:17px;text-align:right}
+  .barrow.win .name{color:var(--accent)}
+  /* === scatter impacto × esforço === */
+  .scatter{display:grid;grid-template-columns:1fr 250px;gap:20px;align-items:center;margin:8px 0 4px}
+  .plot{position:relative;height:260px;border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden}
+  .plot .q{position:absolute;width:50%;height:50%}
+  .plot .q.tl{left:0;top:0;background:rgba(194,97,26,.08)}
+  .plot .q.tr{right:0;top:0;background:rgba(63,125,51,.09)}
+  .plot .q.bl{left:0;bottom:0;background:rgba(156,47,62,.07)}
+  .plot .q.br{right:0;bottom:0;background:rgba(52,81,140,.08)}
+  .plot .ql{position:absolute;font-family:"Inter","Segoe UI",sans-serif;font-size:10px;font-weight:600;color:var(--ink-soft);opacity:.85}
+  .plot .axis-v{position:absolute;top:8px;bottom:8px;left:50%;border-left:1px dashed var(--line)}
+  .plot .axis-h{position:absolute;left:8px;right:8px;top:50%;border-top:1px dashed var(--line)}
+  .plot .pt{position:absolute;width:24px;height:24px;border-radius:50%;transform:translate(-50%,50%);display:flex;align-items:center;justify-content:center;font-family:"Inter","Segoe UI",sans-serif;font-size:11px;font-weight:700;color:#fff}
+  .plot .pt.win{box-shadow:0 0 0 3px rgba(28,26,23,.28)}
+  .axis-label{font-family:"Inter","Segoe UI",sans-serif;font-size:10px;color:var(--ink-soft);text-align:center;margin-top:4px}
+  .scatter-legend{list-style:none}
+  .scatter-legend li{display:flex;align-items:center;gap:8px;font-size:13.5px;margin-bottom:7px}
+  .scatter-legend .num{width:20px;height:20px;border-radius:50%;color:#fff;font-family:"Inter","Segoe UI",sans-serif;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .scatter-legend .iv{color:var(--ink-soft);font-size:11px;font-variant-numeric:tabular-nums}
+  /* === lentes de avaliação (6-lens summary — as 5 do briefing primeiro, Setorial como extensão declarada) === */
+  .lens-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .lens-chip{font-family:"Inter","Segoe UI",sans-serif;font-size:11.5px;font-weight:600;background:var(--h3);border:1px solid var(--line);border-radius:4px;padding:3px 9px;display:flex;gap:5px;align-items:center}
+  .lens-chip .ll{color:var(--ink-soft);font-weight:400}
+  /* A nota por lente É a célula daquele conceito na matriz. Mesma nota, mesmo
+     tom: a rampa aqui é a MESMA da grade (1 frio → 5 quente), e não um segundo
+     código de cor que o leitor teria de aprender. */
+  .lens-chip.s1{background:var(--h1)}.lens-chip.s2{background:var(--h2)}.lens-chip.s3{background:var(--h3)}
+  .lens-chip.s4{background:var(--h4)}.lens-chip.s5{background:var(--h5)}
+  /* Impacto e esforço em barra: 84 só significa alguma coisa contra o 100 que a
+     régua desenha — a receita declara os dois em 0-100. Trilho fino, não o da
+     seção de ranking (aqui a barra é detalhe do card, não o assunto). */
+  .axis-rows{display:flex;flex-direction:column;gap:5px;margin-top:10px;width:fit-content}
+  .axis-row{display:grid;grid-template-columns:58px 132px 30px;align-items:center;gap:10px;font-family:"Inter","Segoe UI",sans-serif;font-size:11.5px;color:var(--ink-soft)}
+  .axis-row .atrack{background:var(--h1);border-radius:999px;height:6px;overflow:hidden}
+  .axis-row .abar{height:100%;border-radius:999px}
+  .axis-row .aval{font-variant-numeric:tabular-nums;font-weight:700;text-align:right;color:var(--ink)}
+  .partner-chip{font-family:"Inter","Segoe UI",sans-serif;font-size:12px;font-weight:600;background:var(--h5);border:1px solid var(--line);border-radius:4px;padding:4px 10px;margin-top:8px;display:inline-flex;gap:6px;align-items:center}
+  .partner-chip .pl{color:var(--ink-soft);font-weight:400}
+  /* === concept cards === */
+  .concept{background:var(--surface);border:1px solid var(--line);border-radius:6px;margin-bottom:16px;overflow:hidden}
+  .concept.win{border-top:3px solid var(--accent)}
+  .concept-head{display:flex;align-items:flex-start;gap:14px;padding:16px 20px 10px}
+  /* O marcador é o MESMO bullet do scatter e da legenda (círculo na cor
+     categórica): o conceito se reencontra pela cor, não pelo nome relido. */
+  .concept-rank{width:22px;height:22px;border-radius:50%;color:#fff;font-family:"Inter","Segoe UI",sans-serif;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+  .concept-name{font-size:18px;font-weight:600;flex:1}
+  .concept-pill{font-family:"Inter","Segoe UI",sans-serif;font-weight:700;font-size:13px;background:var(--h4);border-radius:999px;padding:4px 12px;white-space:nowrap;flex-shrink:0}
+  .concept-pill.rec{background:var(--h5)}
+  .concept-body{padding:0 20px 16px;border-top:1px solid var(--line)}
+  .concept-body p{font-size:14.5px;margin-top:10px}
+  /* Qualificação do conceito (maturidade, sizing): prosa com rótulo em negrito,
+     não chip. O filete separa o ARGUMENTO (síntese + por que) da qualificação —
+     era a única fronteira do card sem marca nenhuma. */
+  .concept-facts{border-top:1px solid var(--line);margin-top:14px;padding-top:4px}
+  .concept-facts p:first-child{margin-top:8px}
+  .next-step{background:var(--h2);border-top:1px solid var(--line);padding:10px 20px;font-size:14px;display:flex;gap:10px;align-items:baseline}
+  .next-step .nl{font-family:"Inter","Segoe UI",sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);flex-shrink:0}
+  /* === matriz de priorização (memória de cálculo — Contexto e método) === */
+  .weights{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+  /* Badge NEUTRA (o `default` do DS: preenchimento muted, sem stroke). A
+     legenda é rótulo de coluna: acesa no acento, competia com o calor da grade
+     logo abaixo. O código C1…Cn segue destacado por PESO da fonte. */
+  .weights .chip{font-family:"Inter","Segoe UI",sans-serif;font-size:12px;font-weight:500;background:var(--h1);border:1px solid transparent;border-radius:999px;padding:4px 12px;display:flex;align-items:center;gap:7px;color:var(--ink-soft)}
+  .weights .chip .cnum{font-size:10px;font-weight:700;letter-spacing:.03em}
+  .degraded{display:flex;align-items:center;gap:8px;margin-top:14px;padding:8px 14px;border:1px solid rgba(194,97,26,.45);border-radius:8px;background:rgba(194,97,26,.08);font-family:"Inter","Segoe UI",sans-serif;font-size:12.5px;font-weight:600;color:var(--ink)}
+  .table-wrap{overflow-x:auto;margin-top:4px}
+  table.matrix{width:100%;border-collapse:separate;border-spacing:3px;font-size:14px}
+  table.matrix caption{caption-side:bottom;font-size:13px;color:var(--ink-soft);text-align:left;padding-top:8px;font-style:italic}
+  table.matrix th{font-family:"Inter","Segoe UI",sans-serif;font-size:11px;font-weight:700;letter-spacing:.02em;color:var(--ink-soft);text-align:center;padding:6px 8px;vertical-align:bottom}
+  table.matrix th.rowh{text-align:left}
+  table.matrix td{text-align:center;padding:10px 8px;border-radius:5px;font-variant-numeric:tabular-nums;font-family:"Inter","Segoe UI",sans-serif;font-weight:600}
+  table.matrix td.rowh{text-align:left;font-family:"Inter","Segoe UI",sans-serif;font-weight:600;background:var(--surface);border:1px solid var(--line)}
+  td.s1{background:var(--h1)}td.s2{background:var(--h2)}td.s3{background:var(--h3)}td.s4{background:var(--h4)}td.s5{background:var(--h5)}
+  td.total{background:var(--ink);color:var(--bg);font-weight:700;font-size:15px}
+  table.matrix tr.win td.rowh{border-color:var(--accent);border-left:4px solid var(--accent)}
+  /* === contexto e método === */
+  .hmw{border-left:3px solid var(--accent);padding:2px 0 2px 18px;margin:6px 0 22px;font-size:18px;line-height:1.5;font-weight:500}
+  .brief-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+  .brief-cell{background:var(--surface);border:1px solid var(--line);padding:18px 20px;border-radius:6px}
+  .brief-cell .cell-label{font-family:"Inter","Segoe UI",sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}
+  .brief-cell p{margin:0;font-size:15px}
+  @media(max-width:680px){.brief-grid{grid-template-columns:1fr}.exec-grid{grid-template-columns:1fr}.barrow{grid-template-columns:120px 1fr 44px}.scatter{grid-template-columns:1fr}.op-risk dl{grid-template-columns:1fr}}
+  .premises{background:var(--h3);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin-top:18px}
+  .premises .pl{font-family:"Inter","Segoe UI",sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}
+  .premises ul{margin:0 0 0 18px;font-size:14px}
+  .premises ul li{margin-bottom:5px}
+  /* === verificação independente (quality-gate) === */
+  .verif-line{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:13.5px;color:var(--ink-soft)}
+  .verif-badge{display:inline-block;font-family:"Inter","Segoe UI",sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;padding:4px 11px;border-radius:999px;color:#fff;background:var(--ink-soft);white-space:nowrap}
+  .verif-badge.pass{background:var(--p4)}.verif-badge.ressalvas{background:var(--p2)}.verif-badge.fail{background:var(--p5)}
+  ul.verif-dims{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:14px}
+  ul.verif-dims li{display:flex;gap:9px;align-items:baseline}
+  ul.verif-dims .dot{width:8px;height:8px;border-radius:999px;background:var(--line);flex-shrink:0;transform:translateY(-1px)}
+  ul.verif-dims .dot.ok{background:var(--p4)}ul.verif-dims .dot.ressalva{background:var(--p2)}ul.verif-dims .dot.falha{background:var(--p5)}
+  ul.verif-items{margin:12px 0 0 18px;font-size:13.5px;color:var(--ink-soft)}
+  ul.verif-items li{margin-bottom:4px}
+  @media print{.tabs{display:none}.panel{display:block!important;margin-top:36px;break-inside:avoid}.exec,.concept,.premises{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  
+  
+  
+
+  <header>
+    <div class="kicker">
+      <span class="brand">Comitê de Oportunidades</span>
+      <span class="meta"></span>
+    </div>
+    <h1 class="headline">Título curto e neutro do tema da sessão (4 a 8 palavras). Nomeie o assunto ou a tendência de origem; não repita a pergunta literal.</h1>
+    <p class="q-sub">Desafio estratégico: </p>
+    <div class="legend">
+  <span class="dot orq"></span>
+  
+</div>
+    
+  </header>
+
+  <!-- Navegador de abas (radio-input + :checked, sem JS). Decisão-primeiro:
+       a recomendação é a aba default, conforme synthesis.md e o ingest. -->
+  <input class="tabnav" type="radio" name="nav" id="tab-recom" checked>
+  <input class="tabnav" type="radio" name="nav" id="tab-mapa">
+  <input class="tabnav" type="radio" name="nav" id="tab-metodo">
+
+  <nav class="tabs">
+    <label for="tab-recom">Recomendação Estratégica</label>
+    <label for="tab-mapa">Mapa de Oportunidades</label>
+    <label for="tab-metodo">Contexto e método</label>
+  </nav>
+
+  <!-- 01 · RECOMENDAÇÃO ESTRATÉGICA -->
+  <section class="panel" id="p-recom">
+    <span class="secnum">01 · Recomendação Estratégica</span>
+    <h2>O que o comitê recomenda</h2>
+    <div class="exec">
+      <span class="exl">Recomendação principal</span>
+      <h3>A oportunidade escolhida, o que ela é na prática e por que começar por ela agora.</h3>
+      <p>O argumento que sustenta a escolha: mecanismo, vantagem que decidiu e riscos que carrega.</p>
+      
+      
+      
+      
+      
+      
+      <div class="exec-grid">
+        
+        <div class="exec-cell">
+          <span class="ecl">Primeira ação</span>
+          <p>A única ação concreta que destrava o conceito vencedor agora.</p>
+          
+          
+          
+          <p class="exec-meta">Responsável: Papel ou área responsável (ex.: &#39;Diretoria de Produtos Digitais&#39;), nunca pessoa inventada. · Recursos: Recursos que a organização JÁ tem e que essa ação usa; nunca orçamento novo, prazo ou investimento.</p>
+        </div>
+        
+        
+        <div class="exec-cell">
+          <span class="ecl">Critério de sucesso</span>
+          <p>A hipótese central que a primeira ação coloca à prova.</p>
+          
+          
+          
+          
+          <p class="exec-meta">O que medir: A métrica observável que decide a hipótese (ex.: conversão sobre elegíveis acionados). · Comparado a: A referência contra a qual medir (ex.: o CRM atual da organização no mesmo público). · Direção: Para que lado o resultado prova a tese, sem número, meta ou prazo.</p>
+        </div>
+        
+      </div>
+      
+      <div class="exec-grid">
+        <div class="exec-cell">
+          <span class="ecl">Conceitos para avançar</span>
+          <ul><li>Conceito a avançar. — Condição/contingência de investimento, se houver.</li></ul>
+        </div>
+        <div class="exec-cell">
+          <span class="ecl">Conceitos descartados</span>
+          <ul><li>Conceito descartado. — Motivo sucinto do descarte.</li></ul>
+        </div>
+      </div>
+      
+      <table class="plano">
+        <thead><tr><th style="width:20%">Oportunidade</th><th style="width:36%">Ação</th><th style="width:20%">Responsável</th><th style="width:24%">Parceiro</th></tr></thead>
+        <tbody>
+          
+          <tr>
+            <td>Nome do conceito.</td>
+            <td>Ação concreta de próximo passo.</td>
+            <td>Responsável sugerido: papel ou área (ex.: &#39;Diretoria de Produtos Digitais&#39;), nunca pessoa inventada.</td>
+            <td>Parceiro envolvido, se houver, ou &#39;não aplicável&#39;.</td>
+          </tr>
+          
+        </tbody>
+      </table>
+      
+    </div>
+
+    
+    <h3>Riscos e restrições regulatórias por oportunidade</h3>
+    
+    
+    
+    
+
+    
+    
+    
+    <div class="premises">
+      <span class="pl">Riscos de conceitos descartados antes da priorização</span>
+      <ul><li><strong>Nome do conceito avaliado.</strong> — Risco regulatório concreto (restrição que bloqueia, obrigação que exige redesenho) — herdado da lente Regulatória do analista de risco.</li></ul>
+    </div>
+    
+    
+  </section>
+
+  <!-- 02 · MAPA DE OPORTUNIDADES -->
+  <section class="panel" id="p-mapa">
+    <span class="secnum">02 · Mapa de Oportunidades</span>
+    <h2>Mapa de Oportunidades — Título curto e neutro do tema da sessão (4 a 8 palavras). Nomeie o assunto ou a tendência de origem; não repita a pergunta literal.</h2>
+    
+    <div class="bars">
+      
+      <div class="barrow win">
+        <span class="name">Nome do conceito</span>
+        <div class="track"><div class="bar" style="width:100.0%"></div></div>
+        <span class="score">42</span>
+      </div>
+      
+    </div>
+
+    
+    
+    <h3>Matriz de priorização impacto × esforço</h3>
+    <div class="scatter">
+      <div>
+        <div class="plot">
+          <div class="q tl"></div><div class="q tr"></div><div class="q bl"></div><div class="q br"></div>
+          <span class="ql" style="left:10px;top:8px">Grandes apostas</span>
+          <span class="ql" style="right:10px;top:8px">Ganhos rápidos</span>
+          <span class="ql" style="left:10px;bottom:6px">Baixa prioridade</span>
+          <span class="ql" style="right:10px;bottom:6px">Reavaliar</span>
+          <div class="axis-v"></div><div class="axis-h"></div>
+          
+          <span class="pt win" style="left:65%;bottom:80%;background:var(--p1)" title="Nome do conceito">1</span>
+          
+        </div>
+        <div class="axis-label">← Mais esforço · Menos esforço →</div>
+      </div>
+      <ol class="scatter-legend">
+        
+        <li><span class="num" style="background:var(--p1)">1</span> Nome do conceito <span class="iv">(I80·E35)</span></li>
+        
+      </ol>
+    </div>
+    
+
+    <h3>Oportunidades priorizadas</h3>
+    
+    
+    <div class="concept win">
+      <div class="concept-head">
+        <span class="concept-rank" style="background:var(--p1)">1</span>
+        <span class="concept-name">Nome curto do conceito.</span>
+        <span class="concept-pill">Score 42</span>
+      </div>
+      <div class="concept-body">
+        <p>A síntese unificada da oportunidade (herdada e aprofundada desde o clustering, fase 3) em 2 a 4 frases — o que a organização efetivamente construiria, não uma lista de mecanismos do cluster.</p>
+        <p><strong>Por que:</strong> Por que este conceito tem mérito — ou por que lidera/perde posição.</p>
+        
+        
+        <div class="concept-facts">
+          <p><strong>Maturidade:</strong> Estágio: exploratório, validável ou pronto para piloto.</p>
+          <p><strong>Sizing:</strong> Tamanho de oportunidade estimado (TAM-SAM-SOM ou bottom-up) com a premissa central.</p>
+        </div>
+        
+        
+        
+        <div class="lens-row">
+          
+          <span class="lens-chip s4"><span class="ll">Cliente</span>4</span>
+          
+          <span class="lens-chip s5"><span class="ll">Crescimento</span>5</span>
+          
+          <span class="lens-chip s3"><span class="ll">Viabilidade</span>3</span>
+          
+          <span class="lens-chip s4"><span class="ll">Parceria</span>4</span>
+          
+          <span class="lens-chip s2"><span class="ll">Regulatória</span>2</span>
+          
+          <span class="lens-chip s4"><span class="ll">Setorial</span>4</span>
+          
+        </div>
+        
+        
+        <div class="axis-rows">
+          
+          
+          <div class="axis-row">
+            <span>Impacto</span>
+            <div class="atrack"><div class="abar" style="width:80%;background:var(--p1)"></div></div>
+            <span class="aval">80</span>
+          </div>
+          
+          
+          
+          <div class="axis-row">
+            <span>Esforço</span>
+            <div class="atrack"><div class="abar" style="width:35%;background:var(--p1)"></div></div>
+            <span class="aval">35</span>
+          </div>
+          
+          
+        </div>
+        
+        
+        <div class="partner-chip"><span class="pl">Parceiro sugerido</span>Nome do parceiro e modelo de parceria, ou &#39;nenhum parceiro necessário&#39; quando a lente de Parceria concluir que o conceito não depende de parceria.</div>
+        
+      </div>
+      
+      <div class="next-step"><span class="nl">Próximo passo</span><span>A próxima ação concreta para avançar este conceito.</span></div>
+      
+    </div>
+    
+
+    
+    <div class="premises">
+      <span class="pl">Eliminados por restrição regulatória (fora do mapa)</span>
+      <ul><li>Nome do conceito eliminado antes da matriz. — Violação regulatória crítica sem mitigação, apontada pela lente Regulatória.</li></ul>
+    </div>
+    
+  </section>
+
+  <!-- 03 · CONTEXTO E MÉTODO -->
+  <section class="panel" id="p-metodo">
+    <span class="secnum">03 · Contexto e método</span>
+    <h2>Como chegamos a essas oportunidades</h2>
+
+    
+    <p class="hmw">Uma frase &#39;Como podemos…&#39; que reenquadra o desafio a partir do que as lentes revelaram: curta, fechada o suficiente para ser acionável e aberta o suficiente para permitir ideação.</p>
+    
+
+    <div class="brief-grid">
+      <div class="brief-cell">
+        <span class="cell-label">Desafio qualificado</span>
+        <p>O desafio estratégico reescrito com precisão após a leitura setorial — o que se decide e por quê.</p>
+      </div>
+      <div class="brief-cell">
+        <span class="cell-label">Contexto de mercado</span>
+        <p>Síntese do ambiente: players, movimentos competitivos recentes e o contexto regulatório de referência (BCB, PIX, Open Finance).</p>
+      </div>
+    </div>
+
+    <h3>Critérios de priorização</h3>
+    
+    
+    <div class="weights">
+      <span class="chip"><span class="cnum">C1</span> Cliente</span><span class="chip"><span class="cnum">C2</span> Crescimento</span><span class="chip"><span class="cnum">C3</span> Viabilidade</span><span class="chip"><span class="cnum">C4</span> Parceria</span><span class="chip"><span class="cnum">C5</span> Regulatória</span><span class="chip"><span class="cnum">C6</span> Setorial</span>
+    </div>
+    <div class="table-wrap">
+      <table class="matrix">
+        <caption>C1–C6 = critérios da legenda acima, peso igual. Calor = pontuação por critério (1 frio → 5 quente). Total = score normalizado /100 — round(100 × Σ pontuação / 30).</caption>
+        <thead><tr><th class="rowh">Conceito</th><th title="Cliente">C1</th><th title="Crescimento">C2</th><th title="Viabilidade">C3</th><th title="Parceria">C4</th><th title="Regulatória">C5</th><th title="Setorial">C6</th><th>Total</th></tr></thead>
+        <tbody>
+          
+          <tr class="win"><td class="rowh">Nome do conceito</td><td class="s4">4</td><td class="s5">5</td><td class="s3">3</td><td class="s2">2</td><td class="s4">4</td><td class="s4">4</td><td class="total">76</td></tr>
+          
+        </tbody>
+      </table>
+    </div>
+
+    <h3>O caminho até aqui</h3>
+    <details class="col" open>
+  <summary>Leitura setorial e contexto competitivo</summary>
+  <div class="body"><p>Resumo da leitura setorial e do contexto competitivo.</p></div>
+</details>
+    <details class="col">
+  <summary>Voz do cliente — grupos e dores</summary>
+  <div class="body"><p>Resumo dos grupos-alvo e dores identificados.</p></div>
+</details>
+    <details class="col">
+  <summary>Inventário de conceitos gerados</summary>
+  <div class="body"><p>Resumo do inventário de conceitos gerados, por participante.</p></div>
+</details>
+    <details class="col">
+  <summary>Crítica e pressão (anonimizada)</summary>
+  <div class="body"><p>Resumo do desenvolvimento e pressão por lente sobre os conceitos, com nível de risco e mitigação por conceito.</p></div>
+</details>
+    <details class="col">
+  <summary>Análise de viabilidade — sizing e modelos</summary>
+  <div class="body"><p>Resumo da análise de viabilidade (sizing e modelos).</p></div>
+</details>
+    <details class="col">
+  <summary>Mapeamento de parcerias e ecossistema</summary>
+  <div class="body"><p>Resumo do mapeamento de parceiros potenciais e modelos de parceria avaliados.</p></div>
+</details>
+
+    
+    <div class="premises">
+      <span class="pl">Premissas críticas declaradas</span>
+      <ul><li>Premissa declarada por um agente em substituição a dado de dossier ausente.</li></ul>
+    </div>
+    
+
+    
+  </section>
+
+  
+
+  <footer>
+  <span>Gerado por <strong></strong> em </span>
+  <span>Crew Engine · opportunity-committee</span>
+</footer>
+</div>
+</body>
+</html>

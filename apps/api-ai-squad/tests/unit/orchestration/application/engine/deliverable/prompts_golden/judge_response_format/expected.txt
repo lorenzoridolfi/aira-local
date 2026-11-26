@@ -1,0 +1,95 @@
+{
+  "type": "json_schema",
+  "json_schema": {
+    "name": "veredito_do_verificador",
+    "strict": true,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "veredito": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "pass-com-ressalvas",
+            "fail"
+          ]
+        },
+        "dimensoes": {
+          "type": "array",
+          "description": "TODAS as dimensões da rubrica, uma vez cada",
+          "items": {
+            "type": "object",
+            "properties": {
+              "dimensao": {
+                "type": "string",
+                "enum": [
+                  "Completude vs. contrato",
+                  "Consistência interna",
+                  "Diversidade de lentes preservada",
+                  "Grounding e proveniência",
+                  "Pontos cegos preservados",
+                  "Acionabilidade"
+                ]
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "ok",
+                  "ressalva",
+                  "falha"
+                ]
+              },
+              "observacao": {
+                "type": "string",
+                "description": "1-2 linhas, específicas"
+              }
+            },
+            "required": [
+              "dimensao",
+              "status",
+              "observacao"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "itens": {
+          "type": "array",
+          "description": "só se houver ressalva ou falha",
+          "items": {
+            "type": "object",
+            "properties": {
+              "severidade": {
+                "type": "string",
+                "enum": [
+                  "alta",
+                  "media",
+                  "baixa"
+                ]
+              },
+              "item": {
+                "type": "string",
+                "description": "o que corrigir"
+              },
+              "citacao": {
+                "type": "string",
+                "description": "trecho LITERAL do entregável que sustenta isto"
+              }
+            },
+            "required": [
+              "severidade",
+              "item",
+              "citacao"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "veredito",
+        "dimensoes",
+        "itens"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "_opcionais": [
+    "recomendacao.recomendados.condicao"
+  ],
+  "recomendacao": {
+    "principal": "A oportunidade escolhida, o que ela é na prática e por que começar por ela agora.",
+    "racional": "O argumento que sustenta a escolha: mecanismo, vantagem que decidiu e riscos que carrega.",
+    "primeira_acao": {
+      "acao": "A única ação concreta que destrava o conceito vencedor agora.",
+      "responsavel": "Papel ou área responsável (ex.: 'Diretoria de Produtos Digitais'), nunca pessoa inventada.",
+      "recursos": "Recursos que a organização JÁ tem e que essa ação usa; nunca orçamento novo, prazo ou investimento."
+    },
+    "criterio_de_sucesso": {
+      "hipotese": "A hipótese central que a primeira ação coloca à prova.",
+      "o_que_medir": "A métrica observável que decide a hipótese (ex.: conversão sobre elegíveis acionados).",
+      "comparado_a": "A referência contra a qual medir (ex.: o CRM atual da organização no mesmo público).",
+      "direcao": "Para que lado o resultado prova a tese, sem número, meta ou prazo."
+    },
+    "recomendados": [
+      {
+        "conceito": "Conceito a avançar.",
+        "condicao": "Condição/contingência de investimento, se houver."
+      }
+    ]
+  }
+}

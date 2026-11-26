@@ -1,0 +1,37 @@
+# Overlay Kustomize para emular o EKS localmente no kind.
+# Reusa os manifestos de staging (../*.yaml) e sobrepõe o que é específico do local.
+# Aplique com:  kubectl apply -k infra/k8s/local
+#
+# Excluídos de propósito:
+#   ../01-config.yaml  -> substituído por local-config.yaml (endpoints host.docker.internal)
+#   ../10-ingress.yaml -> sem ALB local; gateway exposto via NodePort
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../00-namespace.yaml      # namespace aira + ServiceAccount api-app (IRSA ignorado pelo kind)
+  - ../api-gateway.yaml
+  - ../api-app.yaml
+  - ../api-auth.yaml
+  - ../api-personas.yaml
+  - ../05-migrate-job.yaml
+  - local-config.yaml         # ConfigMap aira-config + Secrets aira-db/aira-kc (valores de dev)
+
+# NÃO há remap de imagem: os manifestos seguem apontando para o ECR
+# (465004565677.dkr.ecr.us-east-1.amazonaws.com/aira/*:latest). O containerd do kind
+# espelha esse hostname para o registry local (kind-registry:5000) via hosts.toml
+# escrito por scripts/dev/eks-local.mjs — o build empurra as imagens pra lá.
+
+patches:
+  - path: patch-deployments.yaml
+  - path: patch-gateway-nodeport.yaml
+  # api-personas: o app (entrypoint.sh) sobe uvicorn FIXO em :5802 (igual ao ECS real),
+  # mas o manifesto base usa :8000 → probe/serviço não casam. Alinha tudo a 5802.
+  - target: { kind: Deployment, name: api-personas }
+    patch: |-
+      - { op: replace, path: /spec/template/spec/containers/0/ports/0/containerPort, value: 5802 }
+      - { op: replace, path: /spec/template/spec/containers/0/readinessProbe/tcpSocket/port, value: 5802 }
+      - { op: replace, path: /spec/template/spec/containers/0/livenessProbe/tcpSocket/port, value: 5802 }
+  - target: { kind: Service, name: api-personas }
+    patch: |-
+      - { op: replace, path: /spec/ports/0/targetPort, value: 5802 }

@@ -1,0 +1,1 @@
+Gere APENAS o card do conceito «${name}»: um único item na lista, com os dados DESSE conceito nos registros — nunca os do vencedor nem de outro conceito.

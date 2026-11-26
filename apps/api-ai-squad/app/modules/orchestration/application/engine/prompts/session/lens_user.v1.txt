@@ -1,0 +1,6 @@
+Desafio: "$challenge".
+
+${material}Registros das fases anteriores:
+$prior
+
+Sua tarefa nesta fase ($phase_name): $task

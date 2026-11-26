@@ -1,0 +1,24 @@
+Desafio: "Como um banco médio pode monetizar o Open Finance com crédito para PMEs em 2027".
+
+Registros das fases (única fonte de verdade):
+## Enquadramento
+## Resumo
+O banco quer receita nova com dados de Open Finance.
+
+## Priorização
+## Resumo
+Vencedora: limite pré-aprovado por fluxo de caixa, 90 [fonte: setor-financeiro/credito-pme.md].
+
+### Especialista Setorial (especialista-setorial)
+NOTA Especialista Setorial — Limite pré-aprovado: 5
+
+Você preenche UMA parte do entregável final: anexos.  Participantes (lentes) reais desta sessão, nesta ordem: Especialista Setorial, Voz do Cliente, Analista de Risco. Nos campos de nome/autor (ex.: ideias_por_participante, critica_por_participante), use EXATAMENTE estes nomes reais — NUNCA rótulos genéricos como 'Nome do participante 1'.
+
+Devolva SOMENTE um objeto JSON com EXATAMENTE as chaves e os tipos do bloco abaixo. O bloco é FORMA, não conteúdo: cada valor DESCREVE o que entra naquele campo. Nada de dentro de <schema> pode aparecer na sua resposta — nem as palavras, nem o desenho das frases. Substitua cada valor pelo que os registros trazem, ou null se faltar; em listas, inclua TODOS os itens, não só um. REGRA DE LASTRO: todo dado específico (número, valor, %, norma, métrica) que você copiar dos registros leva junto, no mesmo campo, a tag [fonte: …] ou [premissa: …] que o registro traz após o dado — nunca a descarte. A tag IDENTIFICA a origem — o arquivo do dossiê, ou a suposição em poucas palavras — e NUNCA repete a frase à qual está colada: tag que reescreve o próprio texto não acrescenta lastro nenhum e não deve ser escrita.
+<schema>
+{
+  "anexos": [
+    "item"
+  ]
+}
+</schema>

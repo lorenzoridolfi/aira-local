@@ -1,0 +1,196 @@
+{% import "_readout.html" as r -%}
+<!DOCTYPE html>
+<!--
+  ARTEFATO VISUAL: readout-concept-ideation-sprint (forma do motor: Jinja)
+  Receita: concept-ideation-sprint (reenquadramento empático + divergência multidisciplinar
+  + clustering + concept cards + priorização 360º)
+  Base/design-system compartilhado: _readout-base.css + macros _readout.html.
+  Slots: meta.*, titulo, pergunta_de_abertura, territorios, conceitos,
+  decisao com criterios / ranking / matriz,
+  recomendacao com principal / racional / proximos_passos,
+  processo com resumo_reenquadramento / divergencia_por_lente / criterio_de_clustering.
+  Contrato companheiro: readout-concept-ideation-sprint.context.json
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ titulo if titulo != "não disponível" else meta.question }} · {{ meta.squad }}</title>
+<style>
+{% include "_readout-base.css" %}
+  .wrap{max-width:940px}
+  /* === concept cards === */
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:12px}
+  .cc{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:4px;padding:18px 20px}
+  .cc h4{font-size:17px;font-weight:600;margin-bottom:4px}
+  .cc .terr{font-family:"Inter","Segoe UI",sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--ink-soft);display:block;margin-bottom:10px}
+  .cc .row{font-size:14px;margin-bottom:8px}
+  .cc .row b{font-family:"Inter","Segoe UI",sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--ink-soft);display:block}
+  /* === matriz 360 e ranking === */
+  .mx-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table.mx{width:100%;border-collapse:collapse;background:var(--surface);font-size:14px;border:1px solid var(--line)}
+  table.mx th{background:var(--h1);font-family:"Inter","Segoe UI",sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);padding:10px 12px;text-align:left;border-bottom:2px solid var(--line)}
+  table.mx td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.mx tr:last-child td{border-bottom:none}
+  table.mx tr.win td{background:#f4efe2;font-weight:600}
+  table.mx td.num{text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+  /* Colunas compactas: código C1…Cn no cabeçalho; nome completo na legenda de
+     chips acima (matriz larga espremia os títulos e quebrava no A4). */
+  .weights{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+  .weights .chip{font-family:"Inter","Segoe UI",sans-serif;font-size:12px;font-weight:600;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 12px;display:flex;align-items:center;gap:7px}
+  .weights .chip b{font-weight:700}
+  .weights .chip .cnum{font-size:10px;font-weight:700;color:var(--accent);letter-spacing:.03em}
+  table.mx th .thp{display:block;font-weight:600;font-size:10px;text-transform:none;letter-spacing:0}
+  .degraded{display:flex;align-items:center;gap:8px;margin-top:14px;padding:8px 14px;border:1px solid rgba(194,97,26,.45);border-radius:8px;background:rgba(194,97,26,.08);font-family:"Inter","Segoe UI",sans-serif;font-size:12.5px;font-weight:600;color:var(--ink)}
+  .rank{margin-top:14px}
+  .rank .rrow{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+  .rank .rname{flex:0 0 40%;font-size:14.5px}
+  .rank .rbar{flex:1;height:12px;background:var(--h1);border:1px solid var(--line);position:relative}
+  .rank .rbar i{position:absolute;inset:0;right:auto;background:var(--accent);display:block}
+  .rank .rscore{font-family:"Inter","Segoe UI",sans-serif;font-size:12.5px;font-weight:700;min-width:38px;text-align:right}
+  .rank .rrow.win .rname{font-weight:700}
+  .note{font-size:13.5px;color:var(--ink-soft);font-style:italic;margin-top:10px}
+  /* === territórios === */
+  .terrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:12px}
+  .tcard{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--p1);border-radius:4px;padding:16px 18px}
+  .tcard.p1{border-left-color:var(--p1)}.tcard.p2{border-left-color:var(--p2)}.tcard.p3{border-left-color:var(--p3)}
+  .tcard.p4{border-left-color:var(--p4)}.tcard.p5{border-left-color:var(--p5)}.tcard.p6{border-left-color:var(--p6)}
+  .tcard h4{font-size:16px;font-weight:600;margin-bottom:6px}
+  .tcard p{font-size:13.5px;color:var(--ink-soft);margin-bottom:8px}
+  .tcard ul{margin:0 0 0 18px;font-size:13.5px}
+  .tcard li{margin-bottom:4px}
+  @media print{.cc,.tcard,table.mx{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">
+      <span class="brand">{{ meta.squad }} · Sprint de Conceitos</span>
+      <span class="meta">{{ meta.date }} · {{ meta.timestamp }}</span>
+    </div>
+    <h1 class="headline">{{ titulo if titulo != "não disponível" else meta.question }}</h1>
+    <p class="q-sub">Desafio: {{ meta.question }}</p>
+    {% if pergunta_de_abertura and pergunta_de_abertura != "não disponível" %}
+    <span class="hmw-label">Pergunta de abertura</span>
+    <p class="hmw-statement">{{ pergunta_de_abertura }}</p>
+    {% endif %}
+    {{ r.legend(meta) }}
+    {% if degradacao and degradacao.degraded %}
+    <div class="degraded">⚠ Entregável parcial: {{ degradacao.panel_ok }}/{{ degradacao.panel_total }} contribuições do painel{% if degradacao.faltando %} · {{ degradacao.faltando }} campo(s) sem fonte{% endif %}. Considere reexecutar a sessão.</div>
+    {% endif %}
+  </header>
+
+  <!-- 01 · RECOMENDAÇÃO (executivo primeiro) -->
+  <section id="recomendacao">
+    <span class="secnum">01 · Recomendação</span>
+    <h2>O conceito que o sprint recomenda</h2>
+    {% call r.recommendation('Conceito recomendado', recomendacao.principal) %}
+      <p>{{ recomendacao.racional }}</p>
+    {% endcall %}
+    {% if recomendacao.proximos_passos %}
+    {% call r.verdict() %}
+      <h3>Próximos passos</h3>
+      <ul class="plain">
+        {% for p in recomendacao.proximos_passos %}<li>{{ p }}</li>{% endfor %}
+      </ul>
+    {% endcall %}
+    {% endif %}
+  </section>
+
+  <!-- 02 · CONCEPT CARDS -->
+  <section id="conceitos">
+    <span class="secnum">02 · Concept cards</span>
+    <h2>Os conceitos detalhados</h2>
+    <div class="cards">
+      {% for c in conceitos or [] %}
+      <div class="cc">
+        <h4>{{ c.nome }}</h4>
+        <span class="terr">{{ c.territorio }}</span>
+        <div class="row"><b>Proposta de valor</b>{{ c.proposta_de_valor }}</div>
+        <div class="row"><b>Tecnologia habilitadora</b>{{ c.tecnologia_habilitadora }}</div>
+        <div class="row"><b>Lógica financeira</b>{{ c.logica_financeira }}</div>
+        <div class="row"><b>Primeiro passo</b>{{ c.primeiro_passo }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- 03 · PRIORIZAÇÃO 360º -->
+  <section id="decisao">
+    <span class="secnum">03 · Priorização 360º</span>
+    <h2>Como os conceitos pontuaram</h2>
+    <div class="weights">
+      {% for cr in decisao.criterios or [] %}<span class="chip"><span class="cnum">C{{ loop.index }}</span> {{ cr.nome }}</span>{% endfor %}
+    </div>
+    <div class="mx-wrap">
+      <table class="mx">
+        <thead>
+          <tr>
+            <th>Conceito</th>
+            {% for cr in decisao.criterios or [] %}<th title="{{ cr.nome }}">C{{ loop.index }}</th>{% endfor %}
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in decisao.matriz or [] %}
+          <tr{% if row.vencedora %} class="win"{% endif %}>
+            <td>{{ row.ideia }}</td>
+            {% for cel in row.celulas or [] %}<td class="num">{{ cel if cel is not none else "·" }}</td>{% endfor %}
+            <td class="num">{{ row.total }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% if decisao.ranking %}
+    {% set maxscore = decisao.ranking | map(attribute='score') | select('number') | max | default(0) %}
+    <div class="rank">
+      {% for rk in decisao.ranking %}
+      <div class="rrow{% if rk.vencedora %} win{% endif %}">
+        <span class="rname">{{ rk.ideia }}</span>
+        <span class="rbar"><i style="width:{{ (100 * rk.score / maxscore) | round(1) if (rk.score is number and maxscore) else 0 }}%"></i></span>
+        <span class="rscore">{{ rk.score }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </section>
+
+  <!-- 04 · TERRITÓRIOS DE SOLUÇÃO -->
+  <section id="territorios">
+    <span class="secnum">04 · Territórios de solução</span>
+    <h2>Onde as ideias se agruparam</h2>
+    <div class="terrs">
+      {% for t in territorios or [] %}
+      <div class="tcard p{{ loop.index }}">
+        <h4>{{ t.nome }}</h4>
+        <p>{{ t.descricao }}</p>
+        <ul>{% for i in t.ideias or [] %}<li>{{ i }}</li>{% endfor %}</ul>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- 05 · BASTIDORES -->
+  <section id="bastidores">
+    <span class="secnum">05 · Bastidores</span>
+    <h2>Como o sprint chegou aqui</h2>
+    {% call r.collapsible('Do desafio à pergunta de abertura', open=true) %}
+      <p>{{ processo.resumo_reenquadramento }}</p>
+    {% endcall %}
+    {% call r.collapsible('O que cada lente trouxe na divergência') %}
+      {% for d in processo.divergencia_por_lente or [] %}
+      <div class="author-block p{{ loop.index }}"><div class="who">{{ d.nome }}</div><p>{{ d.contribuicao }}</p></div>
+      {% endfor %}
+    {% endcall %}
+    {% call r.collapsible('Critério de clustering') %}
+      <p>{{ processo.criterio_de_clustering }}</p>
+    {% endcall %}
+  </section>
+
+  {{ r.footer(meta, 'concept-ideation-sprint') }}
+</div>
+</body>
+</html>

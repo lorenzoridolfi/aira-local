@@ -1,0 +1,15 @@
+{
+  "_opcionais": [
+    "recomendacao.plano_de_acao.parceiro"
+  ],
+  "recomendacao": {
+    "plano_de_acao": [
+      {
+        "oportunidade": "Nome do conceito.",
+        "acao": "Ação concreta de próximo passo.",
+        "responsavel": "Responsável sugerido: papel ou área (ex.: 'Diretoria de Produtos Digitais'), nunca pessoa inventada.",
+        "parceiro": "Parceiro envolvido, se houver, ou 'não aplicável'."
+      }
+    ]
+  }
+}

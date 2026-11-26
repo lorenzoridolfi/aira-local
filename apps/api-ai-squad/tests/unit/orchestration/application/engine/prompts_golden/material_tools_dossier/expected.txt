@@ -1,0 +1,3 @@
+Seu dossiê (até 3 aberturas nesta fase). Abra pela ferramenta `abrir_dossie` o que a tarefa exigir, e só isso:
+- `setor-financeiro/credito-pme.md`, `setor-financeiro/inadimplencia.md` — Números de carteira e risco de PMEs
+- `setor-financeiro/open-finance.md` — Regras e adesão ao Open Finance

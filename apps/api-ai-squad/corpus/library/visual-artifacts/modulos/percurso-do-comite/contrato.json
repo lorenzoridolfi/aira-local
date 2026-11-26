@@ -1,0 +1,10 @@
+{
+  "bastidores": {
+    "leitura_setorial": "Resumo da leitura setorial e do contexto competitivo.",
+    "voz_cliente": "Resumo dos grupos-alvo e dores identificados.",
+    "inventario_conceitos": "Resumo do inventário de conceitos gerados, por participante.",
+    "pressao": "Resumo do desenvolvimento e pressão por lente sobre os conceitos, com nível de risco e mitigação por conceito.",
+    "viabilidade": "Resumo da análise de viabilidade (sizing e modelos).",
+    "parcerias": "Resumo do mapeamento de parceiros potenciais e modelos de parceria avaliados."
+  }
+}

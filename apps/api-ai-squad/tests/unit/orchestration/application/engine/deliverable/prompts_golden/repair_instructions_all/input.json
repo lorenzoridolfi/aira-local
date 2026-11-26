@@ -1,0 +1,31 @@
+{
+  "legacy": "deliverable._instrucoes_de_reparo (items, dimensions and every defect)",
+  "config": {
+    "SYNTH_PRIOR_SECTION_MAX_CHARS": 5000,
+    "SYNTH_PRIOR_MAX_CHARS": 24000,
+    "SYNTH_MAX_TOKENS": 4000,
+    "GATE_JSON_SCHEMA": "auto",
+    "AUDIT_LOG": false
+  },
+  "builder": "repair_instructions",
+  "args": {
+    "items": [
+      {
+        "severidade": "alta",
+        "item": "alinhar a recomendação à vencedora"
+      },
+      {
+        "severidade": "media",
+        "item": "citar a fonte do sizing"
+      }
+    ],
+    "dimension_motives": [
+      "dimensão «Consistência interna» reprovada: a recomendação nomeia outro conceito",
+      "dimensão «Acionabilidade» reprovada, sem observação do verificador"
+    ],
+    "matrix_defect": "matriz de decisão incompleta ou não numérica (linha «A» sem células)",
+    "parity_defect": "seção de conceitos incompleta: 1 card(s) para 2 conceito(s)",
+    "mapa_defect": "mapa de impactos com 3 item(ns) — o contrato exige de 5 a 8",
+    "fonte_defect": "fonte inexistente no dossiê: inventado.md"
+  }
+}

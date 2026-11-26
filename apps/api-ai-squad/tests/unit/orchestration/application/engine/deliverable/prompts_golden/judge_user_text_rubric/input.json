@@ -1,0 +1,35 @@
+{
+  "legacy": "verification._build_user (structured=False)",
+  "config": {
+    "SYNTH_PRIOR_SECTION_MAX_CHARS": 5000,
+    "SYNTH_PRIOR_MAX_CHARS": 24000,
+    "SYNTH_MAX_TOKENS": 4000,
+    "GATE_JSON_SCHEMA": "auto",
+    "AUDIT_LOG": false
+  },
+  "template": {
+    "name": "judge_user",
+    "vars": {
+      "challenge": "Como um banco médio pode monetizar o Open Finance com crédito para PMEs em 2027",
+      "body": "# Entregável\n\n## Recomendação\nLimite pré-aprovado por fluxo de caixa [fonte: setor-financeiro/credito-pme.md].\n\n## Matriz\n| Ideia | Total |\n|---|---|\n| Limite pré-aprovado | 90 |",
+      "dimensions": "- Completude vs. contrato\n    (o que verificar: todas as fases/seções prometidas estão presentes e preenchidas)\n- Consistência interna\n    (o que verificar: as partes não se contradizem; o vencedor é coerente com a matriz/critérios)\n- Diversidade de lentes preservada\n    (o que verificar: cada lente aparece como autor; nenhuma foi apagada na síntese)\n- Grounding e proveniência\n    (o que verificar: afirmações ancoradas no que a sessão produziu, sem confabulação)\n- Pontos cegos preservados\n    (o que verificar: riscos e dissidências não foram suavizados)\n- Acionabilidade\n    (o que verificar: recomendações e próximos passos são concretos e operáveis)\n\nEm `dimensao`, copie o nome EXATAMENTE como listado acima, sem a linha de 'o que verificar' e sem reescrever.",
+      "rubric": "\n\nRubrica de domínio adicional a aplicar:\n| Dimensão | Severidade | O que verificar |\n|---|---|---|\n| Recomendação acionável | alta | a primeira ação é única |\n| Matriz completa | media | toda célula de 1 a 5 |\n",
+      "closing": "Devolva SOMENTE este JSON (liste TODAS as dimensões avaliadas; inclua itens por severidade só se houver ressalva ou falha):\n{\n  \"veredito\": \"pass | pass-com-ressalvas | fail\",\n  \"dimensoes\": [\n    {\n      \"dimensao\": \"<nome da dimensão>\",\n      \"status\": \"ok | ressalva | falha\",\n      \"observacao\": \"<1-2 linhas>\"\n    }\n  ],\n  \"itens\": [\n    {\n      \"severidade\": \"alta | media | baixa\",\n      \"item\": \"<o que corrigir>\",\n      \"citacao\": \"<trecho LITERAL do entregável que sustenta isto>\"\n    }\n  ]\n}"
+    }
+  },
+  "builder": "judge_user",
+  "args": {
+    "challenge": "Como um banco médio pode monetizar o Open Finance com crédito para PMEs em 2027",
+    "deliverable_text": "# Entregável\n\n## Recomendação\nLimite pré-aprovado por fluxo de caixa [fonte: setor-financeiro/credito-pme.md].\n\n## Matriz\n| Ideia | Total |\n|---|---|\n| Limite pré-aprovado | 90 |",
+    "dimensions": [
+      "Completude vs. contrato",
+      "Consistência interna",
+      "Diversidade de lentes preservada",
+      "Grounding e proveniência",
+      "Pontos cegos preservados",
+      "Acionabilidade"
+    ],
+    "rubric_text": "| Dimensão | Severidade | O que verificar |\n|---|---|---|\n| Recomendação acionável | alta | a primeira ação é única |\n| Matriz completa | media | toda célula de 1 a 5 |",
+    "structured": false
+  }
+}

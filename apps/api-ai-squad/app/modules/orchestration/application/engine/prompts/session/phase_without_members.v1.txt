@@ -1,0 +1,6 @@
+$instruction$variant_hint
+
+ABRA o registro com uma seção '## Resumo' de no máximo 120 palavras, em texto corrido: o que esta fase concluiu, suficiente para quem só ler isso conseguir trabalhar em cima. Depois dela, o registro completo.
+
+Registros:
+$prior

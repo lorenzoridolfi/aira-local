@@ -1,0 +1,42 @@
+{
+  "_regras": [
+    {
+      "regra": "linha-da-matriz",
+      "dente": "matriz",
+      "caminho": "decisao.matriz[]",
+      "criterios": "decisao.criterios[]",
+      "celulas": "celulas",
+      "total": "total",
+      "escala": [
+        1,
+        5
+      ],
+      "nome": "ideia"
+    }
+  ],
+  "decisao": {
+    "matriz": [
+      {
+        "ideia": "Nome do conceito",
+        "vencedora": true,
+        "celulas": [
+          4,
+          4,
+          5,
+          3,
+          2,
+          4
+        ],
+        "justificativas": [
+          "Racional de 1 linha da lente Setorial para este conceito.",
+          "Racional de 1 linha da lente Cliente para este conceito.",
+          "Racional de 1 linha da lente Crescimento para este conceito.",
+          "Racional de 1 linha da lente Viabilidade para este conceito.",
+          "Racional de 1 linha da lente Parceria para este conceito.",
+          "Racional de 1 linha da lente Regulatória para este conceito."
+        ],
+        "total": 76
+      }
+    ]
+  }
+}

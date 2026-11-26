@@ -1,0 +1,125 @@
+---
+defaults:
+  - crew_services
+  -
+    memory: default
+  -
+    memory/store: default
+  -
+    memory/search: default
+  -
+    memory/experiential: default
+  -
+    memory/summary: default
+  -
+    memory/context: default
+  -
+    memory/processing: default
+  -
+    memory/optimization: default
+  -
+    memory/schemas: default
+  -
+    memory/execution: default
+  - _self_
+storage:
+  workspace: crew_lambda
+  working_dir: /tmp/crew-lightrag
+rag:
+  agent_bindings:
+    -
+      participant_id: problem_discovery
+      profile: padrao
+      tool_name: search_knowledge
+    -
+      participant_id: experiment_design
+      profile: padrao
+      tool_name: search_knowledge
+    -
+      participant_id: facilitator
+      profile: padrao
+      tool_name: search_knowledge
+memory:
+  agent_bindings:
+    -
+      operations:
+        - create_memory
+        - prepare_context
+        - replace_memory
+        - search_memories
+        - summarize_history
+      participant_id: problem_discovery
+      profile: combined
+      tool_names:
+        create_memory: create_memory
+        replace_memory: replace_memory
+        search_memories: search_memory
+    -
+      operations:
+        - create_memory
+        - prepare_context
+        - replace_memory
+        - search_memories
+        - summarize_history
+      participant_id: experiment_design
+      profile: combined
+      tool_names:
+        create_memory: create_memory
+        replace_memory: replace_memory
+        search_memories: search_memory
+    -
+      operations:
+        - create_memory
+        - prepare_context
+        - replace_memory
+        - search_memories
+        - summarize_history
+      participant_id: facilitator
+      profile: combined
+      tool_names:
+        create_memory: create_memory
+        replace_memory: replace_memory
+        search_memories: search_memory
+  context:
+    material_tokens: 32000
+    response_tokens: 4096
+    window_tokens: 64000
+  execution:
+    mode: immediate
+    shutdown: drain
+  experiential:
+    administrative_operations:
+      - expire_memories
+    comparison_model: problem_discovery
+  optimization:
+    model: problem_discovery
+    options:
+      max_reflection_steps: 1
+      min_reflection_steps: 1
+    strategy: metaprompt
+  processing:
+    actions:
+      - create
+      - update
+    extraction_instructions: 'Extract only the supplied conversation without inferring unsupported facts.'
+    extraction_model: problem_discovery
+    instructions: 'Extract only observed contextual experiences and preserve uncertainty.'
+    maximum_steps: 2
+    model: problem_discovery
+    search_model: problem_discovery
+    search_prompt: 'Recall experiences relevant to the supplied conversation as reference data.'
+  profile: combined
+  schemas:
+    identifiers:
+      - experience
+  store:
+    connection: application
+    dimension: 1024
+    embedding: application
+    fields:
+      - content
+  summary:
+    input_tokens: 12000
+    max_summary_tokens: 1200
+    model: problem_discovery
+    trigger_tokens: 30000

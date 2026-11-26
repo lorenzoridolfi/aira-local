@@ -1,0 +1,50 @@
+# NetworkPolicies (ARP — RBAC api-app): fecham o vetor intra-cluster do novo
+# modelo de confiança. Como o api-app NÃO valida mais o JWT e autoriza por
+# `x-app-roles` (header derivado pelo gateway), qualquer pod que alcance o
+# api-app direto poderia forjar roles. Estas policies restringem o INGRESS dos
+# serviços internos aos chamadores legítimos.
+#
+# Apenas regras de Ingress — egress (RDS/Redis/S3/DNS) permanece aberto.
+#
+# NB: enforcement depende do CNI. No EKS exige o AWS VPC CNI com Network Policy
+# habilitado (k8s 1.33). No kind (kindnet) não há enforcement — inócuo localmente
+# (por isso não está no overlay infra/k8s/local).
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: api-app-allow-gateway-auth
+  namespace: aira
+spec:
+  podSelector:
+    matchLabels: { app: api-app }
+  policyTypes: [Ingress]
+  ingress:
+    # gateway: proxy de /app/* e stream de /internal/documents/upload
+    # auth: provisionamento via /internal/users/provision (x-internal-token)
+    - from:
+        - podSelector:
+            matchLabels: { app: api-gateway }
+        - podSelector:
+            matchLabels: { app: api-auth }
+      ports:
+        - protocol: TCP
+          port: 3001
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: api-personas-allow-gateway
+  namespace: aira
+spec:
+  podSelector:
+    matchLabels: { app: api-personas }
+  policyTypes: [Ingress]
+  ingress:
+    # somente o gateway roteia /personas/* para o api-personas
+    - from:
+        - podSelector:
+            matchLabels: { app: api-gateway }
+      ports:
+        - protocol: TCP
+          port: 8000

@@ -1,0 +1,2 @@
+Seu dossiê (até $limit aberturas nesta fase). Abra pela ferramenta `abrir_dossie` o que a tarefa exigir, e só isso:
+$lines

@@ -1,0 +1,168 @@
+# Buildspec de deploy das lambdas serverless (SAM) — ROLL-04.
+#
+# ✅ O PROJETO CODEBUILD E O PIPELINE EXISTEM desde 27/08/2026 (o aviso anterior,
+# de que não existiam, ficou obsoleto). A infra também criou nesse dia os 2
+# secrets de dev pedidos em
+# `.specs/features/personas-orquestracao-rollout/PEDIDO-INFRA.md`.
+# A role SSO desta conta continua sem poder CRIAR nem EDITAR projeto do
+# CodeBuild — mudar o override `ENVIRONMENT` da ação segue dependendo da infra.
+#
+#   Projeto esperado : MICROSERVICES-LAMBDAS
+#   Branch de disparo: homolog (os 6 pipelines atuais disparam de homolog, NÃO
+#                      de develop — merge em develop não gera build)
+#   Variável exigida : ENVIRONMENT (dev | staging | prod), vinda do override da
+#                      ação do CodePipeline
+#
+# ⚠️ AMBIENTE ≠ BRANCH ≠ CONTA. Três nomes distintos que é fácil confundir:
+#
+#   branch `homolog`  →  ENVIRONMENT=staging  (override da ação do CodePipeline)
+#                     →  config-env do SAM = `dev`   ⬅ NORMALIZADO no pre_build
+#
+# 🔴 O `staging` do pipeline NÃO tem infra. A conta 546494700342 (AIRA-DEV) é
+# ambiente único: os secrets são `aira/dev/*`, o Redis é `aira-redis-dev` e a
+# task da api-personas é do `AiraPlatformDevStack`. Os 6 pipelines anteriores
+# também disparam de `homolog` e entregam NESTA conta. Deployar `--config-env
+# staging` criaria as stacks `*-staging` apontando para secrets inexistentes.
+#
+# Por isso o pre_build mapeia `staging` → `dev` e o `sam deploy` usa a variável
+# NORMALIZADA (`.sam_env`), nunca `$ENVIRONMENT` cru. Quando homolog ganhar infra
+# própria, apagar o mapeamento e preencher os blocos `[staging]` dos samconfig.
+#
+# ⚠️ OS CAMINHOS SÃO RELATIVOS À RAIZ DO MONOREPO: `source.buildspec` é resolvido
+# contra CODEBUILD_SRC_DIR e os comandos executam de lá. Por isso cada stack tem
+# seu `cd` explícito, mesmo com este arquivo morando dentro de apps/microservices.
+#
+# ORDEM DE DEPLOY — não é estética, é dependência real:
+#   1. aira-deps-layer  e  2. aira-persona-domain-layer
+#        As funções de persona os referenciam por `!ImportValue`; o CloudFormation
+#        RECUSA a stack da função enquanto o export não existir.
+#   3. aira-persona-generate
+#   4. aira-persona-orchestration  (resolve o nome de (3) por `!Sub`)
+#   5. aira-orchestration          (resolve o nome de (4) via Secrets Manager)
+#        De (3) em diante a dependência é INVISÍVEL para o CloudFormation: fora de
+#        ordem, as stacks sobem verdes e só quebram no primeiro job real.
+#
+# Entre aspas por decisão deliberada: sem elas o YAML lê `0.2` como float.
+version: '0.2'
+
+phases:
+  install:
+    runtime-versions:
+      # ENTRE ASPAS DE PROPÓSITO: sem isso o YAML lê 3.13 como float. Aqui daria
+      # certo por acaso; o mesmo descuido em '3.10' vira 3.1 — versão inexistente.
+      # 3.13 é o runtime declarado nos 5 templates.
+      python: '3.13'
+    commands:
+      - pip install --upgrade pip
+      - pip install aws-sam-cli cfn-lint
+  pre_build:
+    commands:
+      - |
+        if [ -z "$ENVIRONMENT" ]; then
+          echo "ENVIRONMENT não definido (dev|staging|prod). Abortando."; exit 1;
+        fi
+      # A variável NORMALIZADA vai para um arquivo, não para o ambiente do shell:
+      # o CodeBuild não garante que uma variável definida no pre_build sobreviva
+      # até o build (cada phase pode rodar em shell próprio). O `cd` entre linhas
+      # funciona por serem a MESMA phase — o que não vale entre phases.
+      - |
+        case "$ENVIRONMENT" in
+          staging) SAM_ENV=dev ;;
+          dev|prod) SAM_ENV="$ENVIRONMENT" ;;
+          *) echo "ENVIRONMENT inválido: '$ENVIRONMENT' (dev|staging|prod)."; exit 1 ;;
+        esac
+        echo "$SAM_ENV" > "$CODEBUILD_SRC_DIR/.sam_env"
+        echo "ENVIRONMENT=$ENVIRONMENT  ->  sam deploy --config-env $SAM_ENV"
+        if [ "$ENVIRONMENT" != "$SAM_ENV" ]; then
+          echo "AVISO: '$ENVIRONMENT' normalizado para '$SAM_ENV' — só a conta de dev existe hoje."
+        fi
+      # Falha ANTES de qualquer deploy se algum template estiver inválido: subir
+      # 3 stacks e quebrar na 4ª deixa o ambiente pela metade.
+      - cfn-lint apps/microservices/layers/aira-deps-layer/template.yaml
+      - cfn-lint apps/microservices/layers/aira-persona-domain-layer/template.yaml
+      - cfn-lint apps/microservices/persona/aira-persona-generate/template.yaml
+      - cfn-lint apps/microservices/persona/aira-persona-orchestration/template.yaml
+      - cfn-lint apps/microservices/aira-orchestration/template.yaml
+      # ⚠️ A EXISTÊNCIA VEM ANTES DO CONTEÚDO, e a ordem não é estética.
+      # A versão anterior desta guarda só procurava o placeholder. Com os
+      # samconfig FORA do repositório (cada stack tinha `samconfig.toml` no seu
+      # .gitignore, herdado do scaffold do SAM), o `grep` não achava arquivo
+      # nenhum, saía com 2, o `if` dava falso — e o build seguia alegremente
+      # para um `sam deploy --config-env` que não tinha o que ler. A rede de
+      # segurança contra deploy pela metade era um no-op, e não dava para
+      # perceber rodando na máquina de quem escreveu: lá os arquivos existem,
+      # ignorados mas presentes. Medido em checkout limpo (`git archive HEAD`).
+      - |
+        FALTANDO=""
+        for f in \
+          apps/microservices/layers/aira-deps-layer/samconfig.toml \
+          apps/microservices/layers/aira-persona-domain-layer/samconfig.toml \
+          apps/microservices/persona/aira-persona-generate/samconfig.toml \
+          apps/microservices/persona/aira-persona-orchestration/samconfig.toml \
+          apps/microservices/aira-orchestration/samconfig.toml ; do
+          [ -f "$f" ] || FALTANDO="$FALTANDO $f"
+        done
+        if [ -n "$FALTANDO" ]; then
+          echo "samconfig.toml ausente(s) no checkout:$FALTANDO"
+          echo "Sem eles o 'sam deploy --config-env' não tem parâmetros. Estão versionados?"
+          exit 1
+        fi
+      # Os samconfig nascem com placeholders <<PEDIR-INFRA>> (ROLL-03). Deixar o
+      # deploy tentar com eles produz stack meio-criada e erro obscuro; aqui a
+      # falha é imediata e diz o que falta.
+      #
+      # ⚠️ A GUARDA É ESCOPADA AO BLOCO DO AMBIENTE QUE VAI SUBIR. A versão
+      # anterior fazia `grep -r` no arquivo inteiro: bastava um placeholder em
+      # `[staging]` ou `[prod]` — ambientes que ainda não existem, e cujos
+      # placeholders são deliberados — para abortar o deploy de `dev`, que estava
+      # completo. Nessa forma nenhum build passava enquanto os TRÊS ambientes não
+      # fossem preenchidos, o que a infra de staging/prod não permite hoje.
+      # O `grep` também casava com os COMENTÁRIOS que explicam o marcador.
+      - |
+        SAM_ENV=$(cat "$CODEBUILD_SRC_DIR/.sam_env")
+        PENDENTES=""
+        SEM_BLOCO=""
+        for f in \
+          apps/microservices/layers/aira-deps-layer/samconfig.toml \
+          apps/microservices/layers/aira-persona-domain-layer/samconfig.toml \
+          apps/microservices/persona/aira-persona-generate/samconfig.toml \
+          apps/microservices/persona/aira-persona-orchestration/samconfig.toml \
+          apps/microservices/aira-orchestration/samconfig.toml ; do
+          BLOCO=$(awk -v env="$SAM_ENV" '
+            $0 == "[" env ".deploy.parameters]" { dentro=1; achou=1; next }
+            /^\[/ { dentro=0 }
+            dentro { print }
+            END { if (!achou) exit 3 }
+          ' "$f") || { SEM_BLOCO="$SEM_BLOCO $f"; continue; }
+          case "$BLOCO" in *"<<PEDIR-INFRA>>"*) PENDENTES="$PENDENTES $f" ;; esac
+        done
+        if [ -n "$SEM_BLOCO" ]; then
+          echo "Sem o bloco [$SAM_ENV.deploy.parameters] em:$SEM_BLOCO"
+          echo "O 'sam deploy --config-env $SAM_ENV' falharia com erro que não diz isso."
+          exit 1
+        fi
+        if [ -n "$PENDENTES" ]; then
+          echo "Parâmetros <<PEDIR-INFRA>> não preenchidos no bloco [$SAM_ENV] de:$PENDENTES"
+          echo "Ver .specs/features/personas-orquestracao-rollout/PEDIDO-INFRA.md."
+          exit 1
+        fi
+        echo "Bloco [$SAM_ENV] completo nos 5 samconfig."
+  build:
+    commands:
+      - cd $CODEBUILD_SRC_DIR/apps/microservices/layers/aira-deps-layer
+      - sam build --use-container && sam deploy --config-env "$(cat $CODEBUILD_SRC_DIR/.sam_env)" --no-confirm-changeset --no-fail-on-empty-changeset
+
+      - cd $CODEBUILD_SRC_DIR/apps/microservices/layers/aira-persona-domain-layer
+      - sam build && sam deploy --config-env "$(cat $CODEBUILD_SRC_DIR/.sam_env)" --no-confirm-changeset --no-fail-on-empty-changeset
+
+      - cd $CODEBUILD_SRC_DIR/apps/microservices/persona/aira-persona-generate
+      - sam build && sam deploy --config-env "$(cat $CODEBUILD_SRC_DIR/.sam_env)" --no-confirm-changeset --no-fail-on-empty-changeset
+
+      - cd $CODEBUILD_SRC_DIR/apps/microservices/persona/aira-persona-orchestration
+      - sam build && sam deploy --config-env "$(cat $CODEBUILD_SRC_DIR/.sam_env)" --no-confirm-changeset --no-fail-on-empty-changeset
+
+      - cd $CODEBUILD_SRC_DIR/apps/microservices/aira-orchestration
+      - sam build && sam deploy --config-env "$(cat $CODEBUILD_SRC_DIR/.sam_env)" --no-confirm-changeset --no-fail-on-empty-changeset
+  post_build:
+    commands:
+      - echo "Deploy das 5 stacks concluído — config-env $(cat $CODEBUILD_SRC_DIR/.sam_env) (ENVIRONMENT=$ENVIRONMENT)"

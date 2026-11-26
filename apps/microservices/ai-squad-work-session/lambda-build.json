@@ -1,0 +1,11 @@
+{
+  "python_version": "3.13",
+  "python_platform": "x86_64-manylinux_2_28",
+  "source_directory": "src",
+  "application_config_directory": "config",
+  "build_directory": "build",
+  "output_zip": "dist/crew-lambda.zip",
+  "output_manifest": "dist/crew-lambda-package.json",
+  "compressed_limit_bytes": 52428800,
+  "uncompressed_limit_bytes": 262144000
+}

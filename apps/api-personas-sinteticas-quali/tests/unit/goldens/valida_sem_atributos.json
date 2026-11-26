@@ -1,0 +1,20 @@
+[
+  {
+    "classe_social": "A",
+    "genero": "Masculino",
+    "idade": 60,
+    "nome_completo": "Ana"
+  },
+  {
+    "classe_social": "B2",
+    "genero": "Feminino",
+    "idade": 30,
+    "nome_completo": "Bruno"
+  },
+  {
+    "classe_social": "",
+    "genero": "Nao-binario",
+    "idade": "sem idade",
+    "nome_completo": "Carla"
+  }
+]

@@ -1,0 +1,111 @@
+{
+  "nome": "Mapa de oportunidades",
+  "cabecalho": "cabecalho-do-comite",
+  "modulos": [
+    "cabecalho-do-comite",
+    "enquadramento",
+    "cartoes-de-oportunidade",
+    "criterios-de-priorizacao",
+    "dispersao-impacto-esforco",
+    "matriz-de-priorizacao",
+    "eliminados",
+    "riscos-por-oportunidade",
+    "veredito-do-comite",
+    "ideias-descartadas",
+    "plano-de-acao",
+    "percurso-do-comite"
+  ],
+  "abas": [
+    {
+      "valor": "recomendacao",
+      "rotulo": "Recomendação",
+      "modulos": [
+        "veredito-do-comite",
+        "plano-de-acao",
+        "riscos-por-oportunidade",
+        "ideias-descartadas"
+      ]
+    },
+    {
+      "valor": "mapa",
+      "rotulo": "Mapa de oportunidades",
+      "modulos": [
+        "criterios-de-priorizacao",
+        "matriz-de-priorizacao",
+        "cartoes-de-oportunidade",
+        "eliminados",
+        "dispersao-impacto-esforco"
+      ]
+    },
+    {
+      "valor": "contexto",
+      "rotulo": "Processo",
+      "modulos": [
+        "enquadramento",
+        "percurso-do-comite"
+      ]
+    }
+  ],
+  "apresentacao": {
+    "slides": [
+      {
+        "valor": "capa",
+        "rotulo": "Capa",
+        "modulos": [
+          "capa-da-apresentacao"
+        ]
+      },
+      {
+        "valor": "veredito",
+        "rotulo": "Veredito",
+        "modulos": [
+          "veredito-em-slide"
+        ]
+      },
+      {
+        "valor": "ranking",
+        "rotulo": "Ranking",
+        "modulos": [
+          "titulo-em-slide",
+          "dispersao-impacto-esforco"
+        ],
+        "limites": {
+          "dispersao-impacto-esforco": 3
+        }
+      },
+      {
+        "valor": "evidencia",
+        "rotulo": "Evidência",
+        "modulos": [
+          "titulo-em-slide",
+          "matriz-de-priorizacao"
+        ],
+        "limites": {
+          "matriz-de-priorizacao": 3
+        }
+      },
+      {
+        "valor": "acao",
+        "rotulo": "Ação",
+        "modulos": [
+          "titulo-em-slide",
+          "plano-de-acao"
+        ],
+        "limites": {
+          "plano-de-acao": 3
+        }
+      },
+      {
+        "valor": "riscos",
+        "rotulo": "Riscos",
+        "modulos": [
+          "titulo-em-slide",
+          "riscos-por-oportunidade"
+        ],
+        "limites": {
+          "riscos-por-oportunidade": 2
+        }
+      }
+    ]
+  }
+}

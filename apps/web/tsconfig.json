@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    // ES2021 apenas para as DECLARAÇÕES (String.prototype.replaceAll). O `target`
+    // de emissão segue ES2020 e o Vite tem alvo próprio — nada muda no bundle.
+    // replaceAll é suportado por Chrome 85+, Firefox 77+ e Safari 13.1+.
+    "lib": ["ES2021", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "skipLibCheck": true,
+    "noEmit": true,
+    "allowJs": true,
+    "checkJs": false,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@aira/ui/*": ["./node_modules/@aira/ui/src/*"]
+    }
+  },
+  "include": ["src"]
+}

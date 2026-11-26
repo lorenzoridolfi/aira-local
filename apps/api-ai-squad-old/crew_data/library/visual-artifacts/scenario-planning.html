@@ -1,0 +1,165 @@
+<!-- ARTEFATO: scenario-planning
+     Método dono: library/knowledge/methods/scenario-planning.md
+     Seções: cabeçalho · foco · matriz 2x2 com eixos rotulados · 4 cenários narrados · implicações estratégicas
+     Componentes usados: page-header · section-header · highlight-block (foco) · matrix-2x2 (eixos + scenario-card ×4) · highlight-block (implicações)
+
+     Placeholders:
+       {{NOME_DO_TIME}}        — nome do time/crew
+       {{DATA_LEGIVEL}}        — ex.: 25 jun 2026
+       {{TIMESTAMP}}           — ex.: 2026-06-25T14:00
+       {{NN-nome}}              — ex.: 06-scenario-planning
+       {{FOCO}}                 — questão/decisão central que os cenários testam
+
+       — eixos da matriz —
+       {{EIXO_X_NOME}}          — nome da incerteza crítica no eixo horizontal
+       {{EIXO_X_BAIXO}}         — extremo esquerdo do eixo X
+       {{EIXO_X_ALTO}}          — extremo direito do eixo X
+       {{EIXO_Y_NOME}}          — nome da incerteza crítica no eixo vertical
+       {{EIXO_Y_BAIXO}}         — extremo inferior do eixo Y
+       {{EIXO_Y_ALTO}}          — extremo superior do eixo Y
+
+       — 4 cenários (um por quadrante) —
+       {{CENARIO_NOME_1..4}}    — nome memorável do cenário
+       {{CENARIO_NARRATIVA_1..4}} — narrativa coerente de como esse futuro se desenrola
+       {{CENARIO_IMPLICACAO_1..4}} — o que a estratégia precisaria fazer diferente nesse cenário
+
+       — síntese —
+       {{APOSTAS_ROBUSTAS}}     — movimentos que aparecem em 3+ dos 4 cenários
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scenario Planning — {{NOME_DO_TIME}}</title>
+<style>
+/* ── TOKENS ── */
+:root{
+  --bg:#f8f7fb; --surface:#ffffff; --ink:#27272a; --ink-soft:#71717a; --line:#e4e4e7; --accent:#7c3aed;
+  --p1:#4f46e5; --p2:#f97316; --p3:#8b5cf6; --p4:#14b8a6;
+  --p1-t:#eef2ff; --p2-t:#fff7ed; --p3-t:#f5f3ff; --p4-t:#f0fdfa;
+  --tint-accent:#f5f3ff; --tint-accent-line:#c4b5fd;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);
+  font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 28px 80px}
+@media print{body{background:#fff}}
+
+/* ── PAGE HEADER ── */
+header{padding:48px 0 0}
+.kicker{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.kicker .brand{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px}
+.kicker .meta{font-size:12px;letter-spacing:.05em;color:var(--ink-soft);text-transform:uppercase}
+.doc-title{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:26px 0 8px}
+footer{margin-top:50px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer code{font-size:12px;background:var(--surface);border:1px solid var(--line);padding:1px 6px;border-radius:4px}
+
+/* ── SECTION HEADER ── */
+.secnum{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin:44px 0 14px}
+
+/* ── FOCO ── */
+.focus{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--ink);border-radius:10px;padding:18px 24px}
+.focus .lbl{font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);display:block;margin-bottom:6px}
+.focus p{font-size:15.5px;line-height:1.5;max-width:74ch}
+
+/* ── MATRIZ 2x2 ── */
+.matrix-block{margin-top:18px}
+.axis-y-top{text-align:center;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
+.matrix-row{display:grid;grid-template-columns:28px 1fr 28px;align-items:stretch;gap:8px}
+.axis-x-label{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);display:flex;align-items:center;justify-content:center}
+.quad-2x2{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px}
+.axis-y-bottom{text-align:center;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-top:6px}
+.axis-caption{text-align:center;font-size:10px;color:var(--ink-soft);font-style:italic;margin-top:2px}
+
+.scenario-card{border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:8px;min-height:150px}
+.scenario-card .name{font-size:15.5px;font-weight:800;line-height:1.25}
+.scenario-card .narrative{font-size:13px;line-height:1.55;flex:1}
+.scenario-card .implication{font-size:11.5px;font-weight:600;padding-top:8px;border-top:1px solid rgba(0,0,0,.08)}
+.scenario-card .implication .lbl{display:block;font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.7;margin-bottom:3px}
+
+.sc-1{background:var(--p1-t);border:1px solid color-mix(in srgb,var(--p1) 35%,transparent)} .sc-1 .name{color:var(--p1)}
+.sc-2{background:var(--p2-t);border:1px solid color-mix(in srgb,var(--p2) 35%,transparent)} .sc-2 .name{color:var(--p2)}
+.sc-3{background:var(--p3-t);border:1px solid color-mix(in srgb,var(--p3) 35%,transparent)} .sc-3 .name{color:var(--p3)}
+.sc-4{background:var(--p4-t);border:1px solid color-mix(in srgb,var(--p4) 35%,transparent)} .sc-4 .name{color:var(--p4)}
+
+@media(max-width:620px){.quad-2x2{grid-template-columns:1fr}}
+@media print{.scenario-card{break-inside:avoid}}
+
+/* ── IMPLICAÇÕES / APOSTAS ROBUSTAS ── */
+.robust{background:var(--tint-accent);border:1px solid var(--tint-accent-line);border-left:5px solid var(--accent);border-radius:10px;padding:22px 28px;margin-top:20px}
+.robust .lbl{font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:10px}
+.robust p{font-size:16px;font-weight:600;line-height:1.55;max-width:72ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- PAGE HEADER -->
+  <header>
+    <div class="kicker">
+      <span class="brand">{{NOME_DO_TIME}} · Quatro Futuros Plausíveis</span>
+      <span class="meta">{{DATA_LEGIVEL}} · Sessão {{TIMESTAMP}}</span>
+    </div>
+    <p class="doc-title">Scenario Planning — Matriz 2x2</p>
+  </header>
+
+  <!-- FOCO -->
+  <span class="secnum">Foco testado</span>
+  <div class="focus">
+    <span class="lbl">Questão / decisão central</span>
+    <p>{{FOCO}}</p>
+  </div>
+
+  <!-- MATRIZ 2x2 -->
+  <span class="secnum">Matriz de incertezas críticas</span>
+  <div class="matrix-block">
+    <div class="axis-y-top">↑ {{EIXO_Y_ALTO}}</div>
+    <div class="matrix-row">
+      <div class="axis-x-label">← {{EIXO_X_BAIXO}}</div>
+      <div class="quad-2x2">
+        <div class="scenario-card sc-1">
+          <span class="name">{{CENARIO_NOME_1}}</span>
+          <p class="narrative">{{CENARIO_NARRATIVA_1}}</p>
+          <div class="implication"><span class="lbl">Implicação</span>{{CENARIO_IMPLICACAO_1}}</div>
+        </div>
+        <div class="scenario-card sc-2">
+          <span class="name">{{CENARIO_NOME_2}}</span>
+          <p class="narrative">{{CENARIO_NARRATIVA_2}}</p>
+          <div class="implication"><span class="lbl">Implicação</span>{{CENARIO_IMPLICACAO_2}}</div>
+        </div>
+        <div class="scenario-card sc-3">
+          <span class="name">{{CENARIO_NOME_3}}</span>
+          <p class="narrative">{{CENARIO_NARRATIVA_3}}</p>
+          <div class="implication"><span class="lbl">Implicação</span>{{CENARIO_IMPLICACAO_3}}</div>
+        </div>
+        <div class="scenario-card sc-4">
+          <span class="name">{{CENARIO_NOME_4}}</span>
+          <p class="narrative">{{CENARIO_NARRATIVA_4}}</p>
+          <div class="implication"><span class="lbl">Implicação</span>{{CENARIO_IMPLICACAO_4}}</div>
+        </div>
+      </div>
+      <div class="axis-x-label">{{EIXO_X_ALTO}} →</div>
+    </div>
+    <div class="axis-y-bottom">↓ {{EIXO_Y_BAIXO}}</div>
+    <p class="axis-caption">Eixo horizontal: {{EIXO_X_NOME}} · Eixo vertical: {{EIXO_Y_NOME}}</p>
+  </div>
+
+  <!-- APOSTAS ROBUSTAS -->
+  <span class="secnum">Apostas robustas — presentes em 3+ cenários</span>
+  <div class="robust">
+    <span class="lbl">O que fazer independente de qual futuro se realize</span>
+    <p>{{APOSTAS_ROBUSTAS}}</p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>Gerado por <strong>{{NOME_DO_TIME}}</strong> · {{TIMESTAMP}}</span>
+    <span>Fonte: <code>artifacts/{{NN-nome}}.md</code></span>
+  </footer>
+
+</div>
+</body>
+</html>

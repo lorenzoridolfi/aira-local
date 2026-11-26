@@ -1,0 +1,17 @@
+{
+  "matriz_impacto": [
+    {
+      "especialista": "Nome do especialista do painel.",
+      "lente": "A lente do especialista, em poucas palavras.",
+      "impactos": [
+        "Um item de impacto na área do especialista (máximo 4 itens curtos)."
+      ],
+      "efeitos": [
+        "Um item de efeito ou desdobramento (máximo 4 itens curtos)."
+      ],
+      "recomendacoes": [
+        "Um item de recomendação acionável (máximo 4 itens curtos)."
+      ]
+    }
+  ]
+}

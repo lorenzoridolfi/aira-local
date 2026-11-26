@@ -1,0 +1,770 @@
+{
+ "legacy": "v2.engine.deliverable.build_deliverable + verification.verify_deliverable",
+ "now": "2026-10-09T15:30:00+00:00",
+ "challenge": "Como um banco médio pode monetizar o Open Finance com crédito para PMEs em 2027?",
+ "squad_name": "Comitê de Oportunidades",
+ "orchestrator_title": "Facilitadora",
+ "gate": true,
+ "rubric": "# Rubrica do readout\n\n| Dimensão | O que verificar | Severidade se violada |\n|---|---|---|\n| Rastreabilidade dos trilhos | cada afirmação tem origem num NN-*.md | media |\n| Recomendação acionável | a primeira ação é única e concreta | alta |\n",
+ "acervo": [
+  [
+   "setor",
+   "credito-pme.md",
+   "# Crédito PME no SFN\nA carteira PME soma R$ 1,1 tri."
+  ],
+  [
+   "setor",
+   "outro.md",
+   "# Outro estudo — fintechs\nCorpo."
+  ],
+  [
+   "regulacao",
+   "open-finance.md",
+   "# Open Finance: fases e consentimento\nCorpo."
+  ]
+ ],
+ "phases": [
+  {
+   "key": "enquadrar",
+   "name": "Enquadramento",
+   "primitive": "frame-challenge",
+   "artifact": "01-enquadramento",
+   "text": "## Resumo\nO banco quer receita nova com crédito PME via Open Finance.\n\n## Desafio\nMonetizar dados de fluxo de caixa.",
+   "contributors_ok": 0,
+   "contributors_total": 0,
+   "phase_ok": true,
+   "lenses": []
+  },
+  {
+   "key": "ler-setor",
+   "name": "Leitura setorial",
+   "primitive": "parallel-inquiry",
+   "artifact": "02-leitura",
+   "text": "## Resumo\nCarteira PME de R$ 1,1 tri [fonte: setor/credito-pme.md]. Fintechs avançam.\n\n## Por lente\nCliente quer limite rápido.",
+   "contributors_ok": 2,
+   "contributors_total": 2,
+   "phase_ok": true,
+   "lenses": [
+    {
+     "name": "Especialista Setorial",
+     "role": "setorial",
+     "text": "Carteira PME de R$ 1,1 tri [fonte: setor/credito-pme.md].",
+     "ok": true,
+     "citations": [
+      "setor/credito-pme.md",
+      "credito-pme.md"
+     ]
+    },
+    {
+     "name": "Voz do Cliente",
+     "role": "cliente",
+     "text": "PMEs querem limite rápido e sem papelada.",
+     "ok": true,
+     "citations": [
+      "regulacao/open-finance.md",
+      "open-finance.md"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "agrupar",
+   "name": "Clusterização",
+   "primitive": "converge-cluster",
+   "artifact": "03-clusters",
+   "text": "## Resumo\nTrês grupos.\n\n## G1 — Limite pré-aprovado\nCrédito por fluxo de caixa.\n\n## G2 — Antecipação via Pix\nRecebíveis Pix.\n\n## G3 — Conta PJ integrada\nERP e conta.",
+   "contributors_ok": 1,
+   "contributors_total": 1,
+   "phase_ok": true,
+   "lenses": [
+    {
+     "name": "Especialista Setorial",
+     "role": "setorial",
+     "text": "G1, G2 e G3 agrupados.",
+     "ok": true,
+     "citations": []
+    }
+   ]
+  },
+  {
+   "key": "priorizar",
+   "name": "Priorização",
+   "primitive": "converge-decision-matrix",
+   "artifact": "05-priorizacao",
+   "text": "## Resumo\nVencedora: Limite pré-aprovado (G1), 90.\n\n## Matriz\n| Conceito | Total |\n|---|---|\n| Limite pré-aprovado | 90 |",
+   "contributors_ok": 2,
+   "contributors_total": 3,
+   "phase_ok": true,
+   "lenses": [
+    {
+     "name": "Especialista Setorial",
+     "role": "setorial",
+     "text": "NOTA Especialista Setorial — Limite pré-aprovado: 5\nNOTA Especialista Setorial — Antecipação via Pix: 3",
+     "ok": true,
+     "citations": []
+    },
+    {
+     "name": "Voz do Cliente",
+     "role": "cliente",
+     "text": "NOTA Voz do Cliente — Limite pré-aprovado: 4",
+     "ok": true,
+     "citations": []
+    },
+    {
+     "name": "Analista de Risco",
+     "role": "risco",
+     "text": "_(contribuição indisponível: timeout)_",
+     "ok": false,
+     "citations": []
+    }
+   ]
+  },
+  {
+   "key": "sintese",
+   "name": "Síntese Executiva",
+   "primitive": "synthesis",
+   "artifact": "07-sintese",
+   "text": "## Resumo\nRecomendamos o Limite pré-aprovado. Próximo passo: piloto com 500 PMEs.",
+   "contributors_ok": 0,
+   "contributors_total": 0,
+   "phase_ok": true,
+   "lenses": []
+  }
+ ],
+ "member_names": [
+  "Especialista Setorial",
+  "Voz do Cliente",
+  "Analista de Risco"
+ ],
+ "example": {
+  "_opcionais": [
+   "recomendacao.recomendados.condicao",
+   "recomendacao.plano_de_acao.parceiro"
+  ],
+  "titulo": "Título curto e neutro do tema da sessão (4 a 8 palavras). Nomeie o assunto ou a tendência de origem; não repita a pergunta literal.",
+  "brief": {
+   "desafio_qualificado": "O desafio estratégico reescrito com precisão após a leitura setorial — o que se decide e por quê.",
+   "como_podemos": "Uma frase 'Como podemos…' que reenquadra o desafio a partir do que as lentes revelaram: curta, fechada o suficiente para ser acionável e aberta o suficiente para permitir ideação.",
+   "contexto_de_mercado": "Síntese do ambiente: players, movimentos competitivos recentes e o contexto regulatório de referência (BCB, PIX, Open Finance)."
+  },
+  "conceitos": [
+   {
+    "nome": "Nome curto do conceito.",
+    "conceito": "A síntese unificada da oportunidade (herdada e aprofundada desde o clustering, fase 3) em 2 a 4 frases — o que a organização efetivamente construiria, não uma lista de mecanismos do cluster.",
+    "justificativa": "Por que este conceito tem mérito — ou por que lidera/perde posição.",
+    "maturidade": "Estágio: exploratório, validável ou pronto para piloto.",
+    "sizing": "Tamanho de oportunidade estimado (TAM-SAM-SOM ou bottom-up) com a premissa central.",
+    "proximo_passo": "A próxima ação concreta para avançar este conceito.",
+    "score": 42,
+    "rank": 1,
+    "impacto": 80,
+    "esforco": 35,
+    "lentes": {
+     "setorial": 4,
+     "cliente": 4,
+     "crescimento": 5,
+     "viabilidade": 3,
+     "parceria": 4,
+     "regulatoria": 2
+    },
+    "parceiro_sugerido": "Nome do parceiro e modelo de parceria, ou 'nenhum parceiro necessário' quando a lente de Parceria concluir que o conceito não depende de parceria."
+   }
+  ],
+  "decisao": {
+   "criterios": [
+    {
+     "nome": "Setorial"
+    },
+    {
+     "nome": "Cliente"
+    },
+    {
+     "nome": "Crescimento"
+    },
+    {
+     "nome": "Viabilidade"
+    },
+    {
+     "nome": "Parceria"
+    },
+    {
+     "nome": "Regulatória"
+    }
+   ],
+   "ranking": [
+    {
+     "ideia": "Nome do conceito",
+     "score": 42,
+     "vencedora": true,
+     "impacto": 80,
+     "esforco": 35
+    }
+   ],
+   "matriz": [
+    {
+     "ideia": "Nome do conceito",
+     "vencedora": true,
+     "celulas": [
+      4,
+      4,
+      5,
+      3,
+      2,
+      4
+     ],
+     "justificativas": [
+      "Racional de 1 linha da lente Setorial para este conceito.",
+      "Racional de 1 linha da lente Cliente para este conceito.",
+      "Racional de 1 linha da lente Crescimento para este conceito.",
+      "Racional de 1 linha da lente Viabilidade para este conceito.",
+      "Racional de 1 linha da lente Parceria para este conceito.",
+      "Racional de 1 linha da lente Regulatória para este conceito."
+     ],
+     "total": 76
+    }
+   ],
+   "eliminados": [
+    {
+     "conceito": "Nome do conceito eliminado antes da matriz.",
+     "motivo": "Violação regulatória crítica sem mitigação, apontada pela lente Regulatória."
+    }
+   ]
+  },
+  "riscos": {
+   "por_conceito": [
+    {
+     "conceito": "Nome do conceito avaliado.",
+     "regulatorio": "Risco regulatório concreto (restrição que bloqueia, obrigação que exige redesenho) — herdado da lente Regulatória do analista de risco.",
+     "mercado": "Risco de mercado/competitivo (incumbente que copia, adoção fraca).",
+     "tecnico": "Risco técnico/operacional que pesa no custo de entrega — herdado da lente de Viabilidade (o Analista de Mercado, que registra risco de execução e monetização no refinamento).",
+     "nivel": "alto",
+     "mitigacao": "Mitigação sugerida — 'isso seria mitigado se…'."
+    }
+   ],
+   "premissas_criticas": [
+    "Premissa declarada por um agente em substituição a dado de dossier ausente."
+   ]
+  },
+  "recomendacao": {
+   "principal": "A oportunidade escolhida, o que ela é na prática e por que começar por ela agora.",
+   "racional": "O argumento que sustenta a escolha: mecanismo, vantagem que decidiu e riscos que carrega.",
+   "primeira_acao": {
+    "acao": "A única ação concreta que destrava o conceito vencedor agora.",
+    "responsavel": "Papel ou área responsável (ex.: 'Diretoria de Produtos Digitais'), nunca pessoa inventada.",
+    "recursos": "Recursos que a organização JÁ tem e que essa ação usa; nunca orçamento novo, prazo ou investimento."
+   },
+   "criterio_de_sucesso": {
+    "hipotese": "A hipótese central que a primeira ação coloca à prova.",
+    "o_que_medir": "A métrica observável que decide a hipótese (ex.: conversão sobre elegíveis acionados).",
+    "comparado_a": "A referência contra a qual medir (ex.: o CRM atual da organização no mesmo público).",
+    "direcao": "Para que lado o resultado prova a tese, sem número, meta ou prazo."
+   },
+   "recomendados": [
+    {
+     "conceito": "Conceito a avançar.",
+     "condicao": "Condição/contingência de investimento, se houver."
+    }
+   ],
+   "descartados": [
+    {
+     "conceito": "Conceito descartado.",
+     "motivo": "Motivo sucinto do descarte."
+    }
+   ],
+   "plano_de_acao": [
+    {
+     "oportunidade": "Nome do conceito.",
+     "acao": "Ação concreta de próximo passo.",
+     "responsavel": "Responsável sugerido: papel ou área (ex.: 'Diretoria de Produtos Digitais'), nunca pessoa inventada.",
+     "parceiro": "Parceiro envolvido, se houver, ou 'não aplicável'."
+    }
+   ]
+  },
+  "bastidores": {
+   "leitura_setorial": "Resumo da leitura setorial e do contexto competitivo.",
+   "voz_cliente": "Resumo dos grupos-alvo e dores identificados.",
+   "inventario_conceitos": "Resumo do inventário de conceitos gerados, por participante.",
+   "pressao": "Resumo do desenvolvimento e pressão por lente sobre os conceitos, com nível de risco e mitigação por conceito.",
+   "viabilidade": "Resumo da análise de viabilidade (sizing e modelos).",
+   "parcerias": "Resumo do mapeamento de parceiros potenciais e modelos de parceria avaliados."
+  }
+ },
+ "calls": {
+  "1b8804d3c4a80ec043d363fcdb36a479ec69c4e1feab01ffcc43ba91249ebdf4": [
+   "```json\n{\n \"conceitos\": [\n  {\n   \"nome\": \"Limite pré-aprovado\",\n   \"conceito\": \"Conteúdo de conceitos[0].conceito na sessão.\",\n   \"justificativa\": \"Conteúdo de conceitos[0].justificativa na sessão.\",\n   \"maturidade\": \"Conteúdo de conceitos[0].maturidade na sessão.\",\n   \"sizing\": \"R$ 120 milhões [premissa: 40 mil PMEs × R$ 3.000]\",\n   \"proximo_passo\": \"Conteúdo de conceitos[0].proximo_passo na sessão.\",\n   \"score\": null,\n   \"rank\": 1,\n   \"impacto\": 3,\n   \"esforco\": 3,\n   \"lentes\": {\n    \"setorial\": 3,\n    \"cliente\": 3,\n    \"crescimento\": 3,\n    \"viabilidade\": 3,\n    \"parceria\": 3,\n    \"regulatoria\": 3\n   },\n   \"parceiro_sugerido\": \"Conteúdo de conceitos[0].parceiro_sugerido na sessão.\"\n  },\n  {\n   \"nome\": \"G2 — Antecipação via Pix\",\n   \"conceito\": \"Conteúdo de conceitos[0].conceito na sessão.\",\n   \"justificativa\": \"Conteúdo de conceitos[0].justificativa na sessão.\",\n   \"maturidade\": \"Conteúdo de conceitos[0].maturidade na sessão.\",\n   \"sizing\": \"R$ 120 milhões [premissa: 40 mil PMEs × R$ 3.000]\",\n   \"proximo_passo\": \"Conteúdo de conceitos[0].proximo_passo na sessão.\",\n   \"score\": null,\n   \"rank\": 2,\n   \"impacto\": 3,\n   \"esforco\": 3,\n   \"lentes\": {\n    \"setorial\": 3,\n    \"cliente\": 3,\n    \"crescimento\": 3,\n    \"viabilidade\": 3,\n    \"parceria\": 3,\n    \"regulatoria\": 3\n   },\n   \"parceiro_sugerido\": \"Conteúdo de conceitos[0].parceiro_sugerido na sessão.\"\n  }\n ]\n}\n```"
+  ],
+  "1ba3307002db2c3a82449e660d5d0a9e6073bee22850c35b219253170d036e19": [
+   "{\"claims\": [{\"claim\": \"Recomendação: Limite pré-aprovado: crédito por fluxo de caixa [fonte: setor/outro.md].. Racional: Limite pré-aprovado tem o maior score e a menor dependência de parceiro.\", \"suporte\": \"suportada\", \"fonte\": \"02-deliberacao.md\"}, {\"claim\": \"Score na matriz: «Limite pré-aprovado» = 90\", \"suporte\": \"parcial\", \"fonte\": \"02-deliberacao.md\"}, {\"claim\": \"Score na matriz: «G2, Antecipação via Pix» = 67\", \"suporte\": \"suportada\", \"fonte\": \"02-deliberacao.md\"}, {\"claim\": \"Score na matriz: «Conta PJ integrada» = 50\", \"suporte\": \"suportada\", \"fonte\": \"02-deliberacao.md\"}, {\"claim\": \"Sizing de «Limite pré-aprovado»: R$ 120 milhões [premissa: 40 mil PMEs × R$ 3.000]\", \"suporte\": \"suportada\", \"fonte\": \"02-deliberacao.md\"}, {\"claim\": \"Sizing de «G2, Antecipação via Pix»: R$ 120 milhões [premissa: 40 mil PMEs × R$ 3.000]\", \"suporte\": \"suportada\", \"fonte\": \"02-deliberacao.md\"}, {\"claim\": \"Sizing de «Conta PJ integrada»: R$ 120 milhões [premissa: 40 mil PMEs × R$ 3.000]\", \"suporte\": \"suportada\", \"fonte\": \"02-deliberacao.md\"}, {\"claim\": \"Risco (regulatorio) de «Conteúdo de.riscos.por_conceito[0].conceito na sessão.»: Conteúdo de.riscos.por_conceito[0].regulatorio na sessão.\", \"suporte\": \"suportada\", \"fonte\": \"02-deliberacao.md\"}, {\"claim\": \"Risco (mercado) de «Conteúdo de.riscos.por_conceito[0].conceito na sessão.»: Conteúdo de.riscos.por_conceito[0].mercado na sessão.\", \"suporte\": \"suportada\", \"fonte\": \"02-deliberacao.md\"}, {\"claim\": \"Risco (tecnico) de «Conteúdo de.riscos.por_conceito[0].conceito na sessão.»: Conteúdo de.riscos.por_conceito[0].tecnico na sessão.\", \"suporte\": \"suportada\", \"fonte\": \"02-deliberacao.md\"}]}",
+   "{\"claims\": [{\"claim\": \"Recomendação: Limite pré-aprovado: crédito por fluxo de caixa [fonte: setor/outro.md].. Racional: Limite pré-aprovado tem o maior score e a menor dependência de parceiro.\", \"suporte\": \"suportada\", \"fonte\": \"02-deliberacao.md\"}, {\"claim\": \"Score na matriz: «Limite pré-aprovado» = 90\", \"suporte\": \"parcial\", \"fonte\": \"02-deliberacao.md\"}, {\"claim\": \"Score na matriz: «G2, Antecipação via Pix» = 67\", \"suporte\": \"suportada\", \"fonte\": \"02-deliberacao.md\"}, {\"claim\": \"Score na matriz: «Conta PJ integrada» = 50\", \"suporte\": \"suportada\", \"fonte\": \"02-deliberacao.md\"}, {\"claim\": \"Sizing de «Limite pré-aprovado»: R$ 120 milhões [premissa: 40 mil PMEs × R$ 3.000]\", \"suporte\": \"suportada\", \"fonte\": \"02-deliberacao.md\"}, {\"claim\": \"Sizing de «G2, Antecipação via Pix»: R$ 120 milhões [premissa: 40 mil PMEs × R$ 3.000]\", \"suporte\": \"suportada\", \"fonte\": \"02-deliberacao.md\"}, {\"claim\": \"Sizing de «Conta PJ integrada»: R$ 120 milhões [premissa: 40 mil PMEs × R$ 3.000]\", \"suporte\": \"suportada\", \"fonte\": \"02-deliberacao.md\"}, {\"claim\": \"Risco (regulatorio) de «Conteúdo de.riscos.por_conceito[0].conceito na sessão.»: Conteúdo de.riscos.por_conceito[0].regulatorio na sessão.\", \"suporte\": \"suportada\", \"fonte\": \"02-deliberacao.md\"}, {\"claim\": \"Risco (mercado) de «Conteúdo de.riscos.por_conceito[0].conceito na sessão.»: Conteúdo de.riscos.por_conceito[0].mercado na sessão.\", \"suporte\": \"suportada\", \"fonte\": \"02-deliberacao.md\"}, {\"claim\": \"Risco (tecnico) de «Conteúdo de.riscos.por_conceito[0].conceito na sessão.»: Conteúdo de.riscos.por_conceito[0].tecnico na sessão.\", \"suporte\": \"suportada\", \"fonte\": \"02-deliberacao.md\"}]}"
+  ],
+  "29ea99caba9122958bf59269c915a17325b74154cf05344519a6d1f9b2470b63": [
+   "```json\n{\n \"titulo\": \"Conteúdo de .titulo na sessão.\"\n}\n```"
+  ],
+  "4ba38c7479e2fc544a884268477df264fa15afb46d48a0712dc87ebaeb6050a1": [
+   "Não consegui estruturar.",
+   "```json\n{\n \"riscos\": {\n  \"por_conceito\": [\n   {\n    \"conceito\": \"Conteúdo de .riscos.por_conceito[0].conceito na sessão.\",\n    \"regulatorio\": \"Conteúdo de .riscos.por_conceito[0].regulatorio na sessão.\",\n    \"mercado\": \"Conteúdo de .riscos.por_conceito[0].mercado na sessão.\",\n    \"tecnico\": \"Conteúdo de .riscos.por_conceito[0].tecnico na sessão.\",\n    \"nivel\": \"Conteúdo de .riscos.por_conceito[0].nivel na sessão.\",\n    \"mitigacao\": \"Conteúdo de .riscos.por_conceito[0].mitigacao na sessão.\"\n   },\n   {\n    \"conceito\": \"Conteúdo de .riscos.por_conceito[1].conceito na sessão.\",\n    \"regulatorio\": \"Conteúdo de .riscos.por_conceito[1].regulatorio na sessão.\",\n    \"mercado\": \"Conteúdo de .riscos.por_conceito[1].mercado na sessão.\",\n    \"tecnico\": \"Conteúdo de .riscos.por_conceito[1].tecnico na sessão.\",\n    \"nivel\": \"Conteúdo de .riscos.por_conceito[1].nivel na sessão.\",\n    \"mitigacao\": \"Conteúdo de .riscos.por_conceito[1].mitigacao na sessão.\"\n   }\n  ],\n  \"premissas_criticas\": [\n   \"Conteúdo de .riscos.premissas_criticas[0] na sessão.\",\n   \"Conteúdo de .riscos.premissas_criticas[1] na sessão.\"\n  ]\n }\n}\n```"
+  ],
+  "53595ce9f06a8fe296c8b565ddc6e24836f1958b3e9d26935140a3aab46e0d3f": [
+   "```json\n{\n \"riscos\": {\n  \"por_conceito\": [\n   {\n    \"conceito\": \"Conteúdo de .riscos.por_conceito[0].conceito na sessão.\",\n    \"regulatorio\": \"Conteúdo de .riscos.por_conceito[0].regulatorio na sessão.\",\n    \"mercado\": \"Conteúdo de .riscos.por_conceito[0].mercado na sessão.\",\n    \"tecnico\": \"Conteúdo de .riscos.por_conceito[0].tecnico na sessão.\",\n    \"nivel\": \"Conteúdo de .riscos.por_conceito[0].nivel na sessão.\",\n    \"mitigacao\": \"Conteúdo de .riscos.por_conceito[0].mitigacao na sessão.\"\n   },\n   {\n    \"conceito\": \"Conteúdo de .riscos.por_conceito[1].conceito na sessão.\",\n    \"regulatorio\": \"Conteúdo de .riscos.por_conceito[1].regulatorio na sessão.\",\n    \"mercado\": \"Conteúdo de .riscos.por_conceito[1].mercado na sessão.\",\n    \"tecnico\": \"Conteúdo de .riscos.por_conceito[1].tecnico na sessão.\",\n    \"nivel\": \"Conteúdo de .riscos.por_conceito[1].nivel na sessão.\",\n    \"mitigacao\": \"Conteúdo de .riscos.por_conceito[1].mitigacao na sessão.\"\n   }\n  ],\n  \"premissas_criticas\": [\n   \"Conteúdo de .riscos.premissas_criticas[0] na sessão.\",\n   \"Conteúdo de .riscos.premissas_criticas[1] na sessão.\"\n  ]\n }\n}\n```"
+  ],
+  "537dd1d5951e68d17297ba157a3e0c08a9a467406657ac4966c13c48cef64afb": [
+   "```json\n{\n \"bastidores\": {\n  \"leitura_setorial\": \"Conteúdo de .bastidores.leitura_setorial na sessão.\",\n  \"voz_cliente\": \"Conteúdo de .bastidores.voz_cliente na sessão.\",\n  \"inventario_conceitos\": \"Conteúdo de .bastidores.inventario_conceitos na sessão.\",\n  \"pressao\": \"Conteúdo de .bastidores.pressao na sessão.\",\n  \"viabilidade\": \"Conteúdo de .bastidores.viabilidade na sessão.\",\n  \"parcerias\": \"Conteúdo de .bastidores.parcerias na sessão.\"\n }\n}\n```"
+  ],
+  "61d9eadb7e2fbb2fdeb57a23b458ec6df42e6090e12572c0deb902e5f498f752": [
+   "```json\n{\n \"titulo\": \"Conteúdo de .titulo na sessão.\"\n}\n```"
+  ],
+  "69210485ea8fc6b80295e7f76a3ff1ad6a4acffde59e2d2720ef70124920e245": [
+   "```json\n{\n \"brief\": {\n  \"desafio_qualificado\": \"Conteúdo de .brief.desafio_qualificado na sessão.\",\n  \"como_podemos\": \"Conteúdo de .brief.como_podemos na sessão.\",\n  \"contexto_de_mercado\": \"Fintechs avançam — e a carteira soma R$ 1,1 tri [fonte: setor/credito-pme.md].\"\n }\n}\n```"
+  ],
+  "6c7f988579745037646ca2dcca271bc46f746525a45ceeeb0ede453922834821": [
+   "```json\n{\n \"recomendacao\": {\n  \"principal\": \"Limite pré-aprovado: crédito por fluxo de caixa [fonte: setor/outro.md].\",\n  \"racional\": \"G1 tem o maior score e a menor dependência de parceiro.\",\n  \"primeira_acao\": {\n   \"acao\": \"Conteúdo de .recomendacao.primeira_acao.acao na sessão.\",\n   \"responsavel\": \"Conteúdo de .recomendacao.primeira_acao.responsavel na sessão.\",\n   \"recursos\": \"Conteúdo de .recomendacao.primeira_acao.recursos na sessão.\"\n  },\n  \"criterio_de_sucesso\": {\n   \"hipotese\": \"Conteúdo de .recomendacao.criterio_de_sucesso.hipotese na sessão.\",\n   \"o_que_medir\": \"Conteúdo de .recomendacao.criterio_de_sucesso.o_que_medir na sessão.\",\n   \"comparado_a\": \"Conteúdo de .recomendacao.criterio_de_sucesso.comparado_a na sessão.\",\n   \"direcao\": \"Conteúdo de .recomendacao.criterio_de_sucesso.direcao na sessão.\"\n  },\n  \"recomendados\": [\n   {\n    \"conceito\": \"Conteúdo de .recomendacao.recomendados[0].conceito na sessão.\",\n    \"condicao\": \"Conteúdo de .recomendacao.recomendados[0].condicao na sessão.\"\n   },\n   {\n    \"conceito\": \"Conteúdo de .recomendacao.recomendados[1].conceito na sessão.\",\n    \"condicao\": \"Conteúdo de .recomendacao.recomendados[1].condicao na sessão.\"\n   }\n  ],\n  \"descartados\": [\n   {\n    \"conceito\": \"Conteúdo de .recomendacao.descartados[0].conceito na sessão.\",\n    \"motivo\": \"Conteúdo de .recomendacao.descartados[0].motivo na sessão.\"\n   },\n   {\n    \"conceito\": \"Conteúdo de .recomendacao.descartados[1].conceito na sessão.\",\n    \"motivo\": \"Conteúdo de .recomendacao.descartados[1].motivo na sessão.\"\n   }\n  ],\n  \"plano_de_acao\": [\n   {\n    \"oportunidade\": \"Conteúdo de .recomendacao.plano_de_acao[0].oportunidade na sessão.\",\n    \"acao\": \"Conteúdo de .recomendacao.plano_de_acao[0].acao na sessão.\",\n    \"responsavel\": \"Conteúdo de .recomendacao.plano_de_acao[0].responsavel na sessão.\",\n    \"parceiro\": \"Conteúdo de .recomendacao.plano_de_acao[0].parceiro na sessão.\"\n   },\n   {\n    \"oportunidade\": \"Conteúdo de .recomendacao.plano_de_acao[1].oportunidade na sessão.\",\n    \"acao\": \"Conteúdo de .recomendacao.plano_de_acao[1].acao na sessão.\",\n    \"responsavel\": \"Conteúdo de .recomendacao.plano_de_acao[1].responsavel na sessão.\",\n    \"parceiro\": \"Conteúdo de .recomendacao.plano_de_acao[1].parceiro na sessão.\"\n   }\n  ]\n }\n}\n```"
+  ],
+  "7f8f3a825bb31be9bb923ae58a2eed20b8598a7db17eb648db7adff2bf0d4593": [
+   "```json\n{\n \"decisao\": {\n  \"criterios\": [\n   {\n    \"nome\": \"Setorial\"\n   },\n   {\n    \"nome\": \"Cliente\"\n   },\n   {\n    \"nome\": \"Crescimento\"\n   },\n   {\n    \"nome\": \"Viabilidade\"\n   },\n   {\n    \"nome\": \"Parceria\"\n   },\n   {\n    \"nome\": \"Regulatória\"\n   }\n  ],\n  \"ranking\": [\n   {\n    \"ideia\": \"Limite pré-aprovado\",\n    \"score\": 90,\n    \"impacto\": 80,\n    \"esforco\": 30\n   },\n   {\n    \"ideia\": \"G2, Antecipação via Pix\",\n    \"score\": 70,\n    \"impacto\": 60,\n    \"esforco\": 40\n   },\n   {\n    \"ideia\": \"Conta PJ integrada\",\n    \"score\": 50,\n    \"impacto\": 40,\n    \"esforco\": 70\n   }\n  ],\n  \"matriz\": [\n   {\n    \"ideia\": \"Limite pré-aprovado\",\n    \"celulas\": [\n     5,\n     4,\n     5,\n     4,\n     4,\n     5\n    ],\n    \"total\": 90,\n    \"justificativas\": [\n     \"Mercado grande.\",\n     \"Mercado grande.\",\n     \"Mercado grande.\",\n     \"Mercado grande.\",\n     \"Mercado grande.\",\n     \"Mercado grande.\"\n    ]\n   },\n   {\n    \"ideia\": \"Antecipação via Pix\",\n    \"celulas\": [\n     3,\n     \"alto\",\n     3,\n     4,\n     3,\n     3\n    ],\n    \"total\": \"70\"\n   },\n   {\n    \"ideia\": \"Conta PJ integrada\",\n    \"celulas\": [\n     2,\n     3,\n     2,\n     3,\n     3,\n     2\n    ],\n    \"total\": 50\n   }\n  ],\n  \"eliminados\": [\n   {\n    \"conceito\": \"Cashback PME\",\n    \"motivo\": \"Sem base regulatória.\"\n   }\n  ]\n }\n}\n```"
+  ],
+  "93cdc9b432fbe12dc04ca64ce5989e1e155ad001c3cc6f637d7c988578ecc9a4": [
+   "```json\n{\n \"conceitos\": [\n  {\n   \"nome\": \"Limite pré-aprovado\",\n   \"conceito\": \"Conteúdo de conceitos[0].conceito na sessão.\",\n   \"justificativa\": \"Conteúdo de conceitos[0].justificativa na sessão.\",\n   \"maturidade\": \"Conteúdo de conceitos[0].maturidade na sessão.\",\n   \"sizing\": \"R$ 120 milhões [premissa: 40 mil PMEs × R$ 3.000]\",\n   \"proximo_passo\": \"Conteúdo de conceitos[0].proximo_passo na sessão.\",\n   \"score\": null,\n   \"rank\": 1,\n   \"impacto\": 3,\n   \"esforco\": 3,\n   \"lentes\": {\n    \"setorial\": 3,\n    \"cliente\": 3,\n    \"crescimento\": 3,\n    \"viabilidade\": 3,\n    \"parceria\": 3,\n    \"regulatoria\": 3\n   },\n   \"parceiro_sugerido\": \"Conteúdo de conceitos[0].parceiro_sugerido na sessão.\"\n  },\n  {\n   \"nome\": \"G2 — Antecipação via Pix\",\n   \"conceito\": \"Conteúdo de conceitos[0].conceito na sessão.\",\n   \"justificativa\": \"Conteúdo de conceitos[0].justificativa na sessão.\",\n   \"maturidade\": \"Conteúdo de conceitos[0].maturidade na sessão.\",\n   \"sizing\": \"R$ 120 milhões [premissa: 40 mil PMEs × R$ 3.000]\",\n   \"proximo_passo\": \"Conteúdo de conceitos[0].proximo_passo na sessão.\",\n   \"score\": null,\n   \"rank\": 2,\n   \"impacto\": 3,\n   \"esforco\": 3,\n   \"lentes\": {\n    \"setorial\": 3,\n    \"cliente\": 3,\n    \"crescimento\": 3,\n    \"viabilidade\": 3,\n    \"parceria\": 3,\n    \"regulatoria\": 3\n   },\n   \"parceiro_sugerido\": \"Conteúdo de conceitos[0].parceiro_sugerido na sessão.\"\n  }\n ]\n}\n```"
+  ],
+  "9603ff39fded257e2e4676a7df88c058e4ffdff225c955db2d94056406d70754": [
+   "```json\n{\n \"decisao\": {\n  \"criterios\": [\n   {\n    \"nome\": \"Setorial\"\n   },\n   {\n    \"nome\": \"Cliente\"\n   },\n   {\n    \"nome\": \"Crescimento\"\n   },\n   {\n    \"nome\": \"Viabilidade\"\n   },\n   {\n    \"nome\": \"Parceria\"\n   },\n   {\n    \"nome\": \"Regulatória\"\n   }\n  ],\n  \"ranking\": [\n   {\n    \"ideia\": \"Limite pré-aprovado\",\n    \"score\": 90,\n    \"impacto\": 80,\n    \"esforco\": 30\n   },\n   {\n    \"ideia\": \"G2, Antecipação via Pix\",\n    \"score\": 70,\n    \"impacto\": 60,\n    \"esforco\": 40\n   },\n   {\n    \"ideia\": \"Conta PJ integrada\",\n    \"score\": 50,\n    \"impacto\": 40,\n    \"esforco\": 70\n   }\n  ],\n  \"matriz\": [\n   {\n    \"ideia\": \"Limite pré-aprovado\",\n    \"celulas\": [\n     5,\n     4,\n     5,\n     4,\n     4,\n     5\n    ],\n    \"total\": 90,\n    \"justificativas\": [\n     \"Mercado grande.\",\n     \"Mercado grande.\",\n     \"Mercado grande.\",\n     \"Mercado grande.\",\n     \"Mercado grande.\",\n     \"Mercado grande.\"\n    ]\n   },\n   {\n    \"ideia\": \"Antecipação via Pix\",\n    \"celulas\": [\n     3,\n     \"alto\",\n     3,\n     4,\n     3,\n     3\n    ],\n    \"total\": \"70\"\n   },\n   {\n    \"ideia\": \"Conta PJ integrada\",\n    \"celulas\": [\n     2,\n     3,\n     2,\n     3,\n     3,\n     2\n    ],\n    \"total\": 50\n   }\n  ],\n  \"eliminados\": [\n   {\n    \"conceito\": \"Cashback PME\",\n    \"motivo\": \"Sem base regulatória.\"\n   }\n  ]\n }\n}\n```"
+  ],
+  "a1b3d9f182687baba1abd0318eb12e8a893bbbf8b1585b5b358d97eebbe8fe3a": [
+   "```json\n{\n \"decisao\": {\n  \"matriz\": [\n   {\n    \"ideia\": \"G2, Antecipação via Pix\",\n    \"celulas\": [\n     3,\n     4,\n     3,\n     4,\n     3,\n     3\n    ],\n    \"total\": null\n   }\n  ]\n }\n}\n```",
+   "```json\n{\n \"decisao\": {\n  \"matriz\": [\n   {\n    \"ideia\": \"G2, Antecipação via Pix\",\n    \"celulas\": [\n     3,\n     4,\n     3,\n     4,\n     3,\n     3\n    ],\n    \"total\": null\n   }\n  ]\n }\n}\n```"
+  ],
+  "ac230ecb04f2280f29c0ba77ae5496de17b63fdc64e55719c73c963399b40291": [
+   "{\"veredito\": \"fail\", \"dimensoes\": [{\"dimensao\": \"Consistência interna\", \"status\": \"falha\", \"observacao\": \"a recomendação cita fonte não injetada\"}, {\"dimensao\": \"Rastreabilidade dos trilhos\", \"status\": \"falha\", \"observacao\": \"sem trilho\"}, {\"dimensao\": \"Acionabilidade\", \"status\": \"ok\", \"observacao\": \"ok\"}], \"itens\": [{\"severidade\": \"alta\", \"item\": \"remover a fonte não injetada\", \"citacao\": \"isto não está no entregável\"}, {\"severidade\": \"media\", \"item\": \"citar os trilhos\", \"citacao\": \"\"}]}",
+   "{\"veredito\": \"pass\", \"dimensoes\": [{\"dimensao\": \"Completude vs. contrato\", \"status\": \"ok\", \"observacao\": \"ok\"}, {\"dimensao\": \"Consistência interna\", \"status\": \"ok\", \"observacao\": \"ok\"}, {\"dimensao\": \"Acionabilidade\", \"status\": \"ok\", \"observacao\": \"ok\"}], \"itens\": [{\"severidade\": \"baixa\", \"item\": \"encurtar o título\", \"citacao\": \"\"}]}"
+  ],
+  "c0f6789e9d485fde0716c942a4f3761802aa60d450c5d332b40faa3b11a24076": [
+   "```json\n{\n \"bastidores\": {\n  \"leitura_setorial\": \"Conteúdo de .bastidores.leitura_setorial na sessão.\",\n  \"voz_cliente\": \"Conteúdo de .bastidores.voz_cliente na sessão.\",\n  \"inventario_conceitos\": \"Conteúdo de .bastidores.inventario_conceitos na sessão.\",\n  \"pressao\": \"Conteúdo de .bastidores.pressao na sessão.\",\n  \"viabilidade\": \"Conteúdo de .bastidores.viabilidade na sessão.\",\n  \"parcerias\": \"Conteúdo de .bastidores.parcerias na sessão.\"\n }\n}\n```"
+  ],
+  "cd1573e47b882d7f1a1d75516d299b8217182db662e0b3002d80c3030d08364e": [
+   "```json\n{\n \"conceitos\": [\n  {\n   \"nome\": \"Conta PJ integrada\",\n   \"conceito\": \"Conteúdo de conceitos[0].conceito na sessão.\",\n   \"justificativa\": \"Conteúdo de conceitos[0].justificativa na sessão.\",\n   \"maturidade\": \"Conteúdo de conceitos[0].maturidade na sessão.\",\n   \"sizing\": \"R$ 120 milhões [premissa: 40 mil PMEs × R$ 3.000]\",\n   \"proximo_passo\": \"Conteúdo de conceitos[0].proximo_passo na sessão.\",\n   \"score\": null,\n   \"rank\": 3,\n   \"impacto\": 3,\n   \"esforco\": 3,\n   \"lentes\": {\n    \"setorial\": 3,\n    \"cliente\": 3,\n    \"crescimento\": 3,\n    \"viabilidade\": 3,\n    \"parceria\": 3,\n    \"regulatoria\": 3\n   },\n   \"parceiro_sugerido\": \"Conteúdo de conceitos[0].parceiro_sugerido na sessão.\"\n  }\n ]\n}\n```",
+   "```json\n{\n \"conceitos\": [\n  {\n   \"nome\": \"Conta PJ integrada\",\n   \"conceito\": \"Conteúdo de conceitos[0].conceito na sessão.\",\n   \"justificativa\": \"Conteúdo de conceitos[0].justificativa na sessão.\",\n   \"maturidade\": \"Conteúdo de conceitos[0].maturidade na sessão.\",\n   \"sizing\": \"R$ 120 milhões [premissa: 40 mil PMEs × R$ 3.000]\",\n   \"proximo_passo\": \"Conteúdo de conceitos[0].proximo_passo na sessão.\",\n   \"score\": null,\n   \"rank\": 3,\n   \"impacto\": 3,\n   \"esforco\": 3,\n   \"lentes\": {\n    \"setorial\": 3,\n    \"cliente\": 3,\n    \"crescimento\": 3,\n    \"viabilidade\": 3,\n    \"parceria\": 3,\n    \"regulatoria\": 3\n   },\n   \"parceiro_sugerido\": \"Conteúdo de conceitos[0].parceiro_sugerido na sessão.\"\n  }\n ]\n}\n```"
+  ],
+  "cdd085954343a22e5260f1850816ff26b3c92e2b9c81680bc0c254dc5c0b6977": [
+   "```json\n{\n \"recomendacao\": {\n  \"principal\": \"Limite pré-aprovado: crédito por fluxo de caixa [fonte: setor/outro.md].\",\n  \"racional\": \"G1 tem o maior score e a menor dependência de parceiro.\",\n  \"primeira_acao\": {\n   \"acao\": \"Conteúdo de .recomendacao.primeira_acao.acao na sessão.\",\n   \"responsavel\": \"Conteúdo de .recomendacao.primeira_acao.responsavel na sessão.\",\n   \"recursos\": \"Conteúdo de .recomendacao.primeira_acao.recursos na sessão.\"\n  },\n  \"criterio_de_sucesso\": {\n   \"hipotese\": \"Conteúdo de .recomendacao.criterio_de_sucesso.hipotese na sessão.\",\n   \"o_que_medir\": \"Conteúdo de .recomendacao.criterio_de_sucesso.o_que_medir na sessão.\",\n   \"comparado_a\": \"Conteúdo de .recomendacao.criterio_de_sucesso.comparado_a na sessão.\",\n   \"direcao\": \"Conteúdo de .recomendacao.criterio_de_sucesso.direcao na sessão.\"\n  },\n  \"recomendados\": [\n   {\n    \"conceito\": \"Conteúdo de .recomendacao.recomendados[0].conceito na sessão.\",\n    \"condicao\": \"Conteúdo de .recomendacao.recomendados[0].condicao na sessão.\"\n   },\n   {\n    \"conceito\": \"Conteúdo de .recomendacao.recomendados[1].conceito na sessão.\",\n    \"condicao\": \"Conteúdo de .recomendacao.recomendados[1].condicao na sessão.\"\n   }\n  ],\n  \"descartados\": [\n   {\n    \"conceito\": \"Conteúdo de .recomendacao.descartados[0].conceito na sessão.\",\n    \"motivo\": \"Conteúdo de .recomendacao.descartados[0].motivo na sessão.\"\n   },\n   {\n    \"conceito\": \"Conteúdo de .recomendacao.descartados[1].conceito na sessão.\",\n    \"motivo\": \"Conteúdo de .recomendacao.descartados[1].motivo na sessão.\"\n   }\n  ],\n  \"plano_de_acao\": [\n   {\n    \"oportunidade\": \"Conteúdo de .recomendacao.plano_de_acao[0].oportunidade na sessão.\",\n    \"acao\": \"Conteúdo de .recomendacao.plano_de_acao[0].acao na sessão.\",\n    \"responsavel\": \"Conteúdo de .recomendacao.plano_de_acao[0].responsavel na sessão.\",\n    \"parceiro\": \"Conteúdo de .recomendacao.plano_de_acao[0].parceiro na sessão.\"\n   },\n   {\n    \"oportunidade\": \"Conteúdo de .recomendacao.plano_de_acao[1].oportunidade na sessão.\",\n    \"acao\": \"Conteúdo de .recomendacao.plano_de_acao[1].acao na sessão.\",\n    \"responsavel\": \"Conteúdo de .recomendacao.plano_de_acao[1].responsavel na sessão.\",\n    \"parceiro\": \"Conteúdo de .recomendacao.plano_de_acao[1].parceiro na sessão.\"\n   }\n  ]\n }\n}\n```"
+  ],
+  "db75eeccb0ed6658e79273f3fa8ca741977c5cf103f7e91b97836e7477b5b8db": [
+   "```json\n{\n \"brief\": {\n  \"desafio_qualificado\": \"Conteúdo de .brief.desafio_qualificado na sessão.\",\n  \"como_podemos\": \"Conteúdo de .brief.como_podemos na sessão.\",\n  \"contexto_de_mercado\": \"Fintechs avançam — e a carteira soma R$ 1,1 tri [fonte: setor/credito-pme.md].\"\n }\n}\n```"
+  ]
+ },
+ "call_count": 23,
+ "expected": {
+  "data": {
+   "meta": {
+    "squad": "Comitê de Oportunidades",
+    "question": "Como um banco médio pode monetizar o Open Finance com crédito para PMEs em 2027?",
+    "orchestrator": "Facilitadora",
+    "date": "9 de outubro de 2026",
+    "timestamp": "2026-10-09 15:30 UTC",
+    "members": [
+     {
+      "name": "Especialista Setorial",
+      "lens": "p1"
+     },
+     {
+      "name": "Voz do Cliente",
+      "lens": "p2"
+     },
+     {
+      "name": "Analista de Risco",
+      "lens": "p3"
+     }
+    ]
+   },
+   "_opcionais": [],
+   "titulo": "Conteúdo de.titulo na sessão.",
+   "brief": {
+    "desafio_qualificado": "Conteúdo de.brief.desafio_qualificado na sessão.",
+    "como_podemos": "Conteúdo de.brief.como_podemos na sessão.",
+    "contexto_de_mercado": "Fintechs avançam, e a carteira soma R$ 1,1 tri [fonte: setor/credito-pme.md]."
+   },
+   "conceitos": [
+    {
+     "nome": "Limite pré-aprovado",
+     "conceito": "Conteúdo de conceitos[0].conceito na sessão.",
+     "justificativa": "Conteúdo de conceitos[0].justificativa na sessão.",
+     "maturidade": "Conteúdo de conceitos[0].maturidade na sessão.",
+     "sizing": "R$ 120 milhões [premissa: 40 mil PMEs × R$ 3.000]",
+     "proximo_passo": "Conteúdo de conceitos[0].proximo_passo na sessão.",
+     "score": 90,
+     "rank": 1,
+     "impacto": 80,
+     "esforco": 30,
+     "lentes": {
+      "setorial": 5,
+      "cliente": 4,
+      "crescimento": 5,
+      "viabilidade": 4,
+      "parceria": 4,
+      "regulatoria": 5
+     },
+     "parceiro_sugerido": "Conteúdo de conceitos[0].parceiro_sugerido na sessão."
+    },
+    {
+     "nome": "G2, Antecipação via Pix",
+     "conceito": "Conteúdo de conceitos[0].conceito na sessão.",
+     "justificativa": "Conteúdo de conceitos[0].justificativa na sessão.",
+     "maturidade": "Conteúdo de conceitos[0].maturidade na sessão.",
+     "sizing": "R$ 120 milhões [premissa: 40 mil PMEs × R$ 3.000]",
+     "proximo_passo": "Conteúdo de conceitos[0].proximo_passo na sessão.",
+     "score": 67,
+     "rank": 2,
+     "impacto": 60,
+     "esforco": 40,
+     "lentes": {
+      "setorial": 3,
+      "cliente": 4,
+      "crescimento": 3,
+      "viabilidade": 4,
+      "parceria": 3,
+      "regulatoria": 3
+     },
+     "parceiro_sugerido": "Conteúdo de conceitos[0].parceiro_sugerido na sessão."
+    },
+    {
+     "nome": "Conta PJ integrada",
+     "conceito": "Conteúdo de conceitos[0].conceito na sessão.",
+     "justificativa": "Conteúdo de conceitos[0].justificativa na sessão.",
+     "maturidade": "Conteúdo de conceitos[0].maturidade na sessão.",
+     "sizing": "R$ 120 milhões [premissa: 40 mil PMEs × R$ 3.000]",
+     "proximo_passo": "Conteúdo de conceitos[0].proximo_passo na sessão.",
+     "score": 50,
+     "rank": 3,
+     "impacto": 40,
+     "esforco": 70,
+     "lentes": {
+      "setorial": 2,
+      "cliente": 3,
+      "crescimento": 2,
+      "viabilidade": 3,
+      "parceria": 3,
+      "regulatoria": 2
+     },
+     "parceiro_sugerido": "Conteúdo de conceitos[0].parceiro_sugerido na sessão."
+    }
+   ],
+   "decisao": {
+    "criterios": [
+     {
+      "nome": "Setorial"
+     },
+     {
+      "nome": "Cliente"
+     },
+     {
+      "nome": "Crescimento"
+     },
+     {
+      "nome": "Viabilidade"
+     },
+     {
+      "nome": "Parceria"
+     },
+     {
+      "nome": "Regulatória"
+     }
+    ],
+    "ranking": [
+     {
+      "ideia": "Limite pré-aprovado",
+      "score": 90,
+      "vencedora": true,
+      "impacto": 80,
+      "esforco": 30
+     },
+     {
+      "ideia": "G2, Antecipação via Pix",
+      "score": 67,
+      "vencedora": false,
+      "impacto": 60,
+      "esforco": 40
+     },
+     {
+      "ideia": "Conta PJ integrada",
+      "score": 50,
+      "vencedora": false,
+      "impacto": 40,
+      "esforco": 70
+     }
+    ],
+    "matriz": [
+     {
+      "ideia": "Limite pré-aprovado",
+      "vencedora": true,
+      "celulas": [
+       5,
+       4,
+       5,
+       4,
+       4,
+       5
+      ],
+      "justificativas": [
+       "Mercado grande.",
+       "Mercado grande.",
+       "Mercado grande.",
+       "Mercado grande.",
+       "Mercado grande.",
+       "Mercado grande."
+      ],
+      "total": 90
+     },
+     {
+      "ideia": "G2, Antecipação via Pix",
+      "vencedora": false,
+      "celulas": [
+       3,
+       4,
+       3,
+       4,
+       3,
+       3
+      ],
+      "justificativas": [],
+      "total": 67
+     },
+     {
+      "ideia": "Conta PJ integrada",
+      "vencedora": false,
+      "celulas": [
+       2,
+       3,
+       2,
+       3,
+       3,
+       2
+      ],
+      "justificativas": [],
+      "total": 50
+     }
+    ],
+    "eliminados": [
+     {
+      "conceito": "Cashback PME",
+      "motivo": "Sem base regulatória."
+     }
+    ]
+   },
+   "riscos": {
+    "por_conceito": [
+     {
+      "conceito": "Conteúdo de.riscos.por_conceito[0].conceito na sessão.",
+      "regulatorio": "Conteúdo de.riscos.por_conceito[0].regulatorio na sessão.",
+      "mercado": "Conteúdo de.riscos.por_conceito[0].mercado na sessão.",
+      "tecnico": "Conteúdo de.riscos.por_conceito[0].tecnico na sessão.",
+      "nivel": "Conteúdo de.riscos.por_conceito[0].nivel na sessão.",
+      "mitigacao": "Conteúdo de.riscos.por_conceito[0].mitigacao na sessão."
+     },
+     {
+      "conceito": "Conteúdo de.riscos.por_conceito[1].conceito na sessão.",
+      "regulatorio": "Conteúdo de.riscos.por_conceito[1].regulatorio na sessão.",
+      "mercado": "Conteúdo de.riscos.por_conceito[1].mercado na sessão.",
+      "tecnico": "Conteúdo de.riscos.por_conceito[1].tecnico na sessão.",
+      "nivel": "Conteúdo de.riscos.por_conceito[1].nivel na sessão.",
+      "mitigacao": "Conteúdo de.riscos.por_conceito[1].mitigacao na sessão."
+     }
+    ],
+    "premissas_criticas": [
+     "Conteúdo de.riscos.premissas_criticas[0] na sessão.",
+     "Conteúdo de.riscos.premissas_criticas[1] na sessão."
+    ]
+   },
+   "recomendacao": {
+    "principal": "Limite pré-aprovado: crédito por fluxo de caixa [fonte: setor/outro.md].",
+    "racional": "Limite pré-aprovado tem o maior score e a menor dependência de parceiro.",
+    "primeira_acao": {
+     "acao": "Conteúdo de.recomendacao.primeira_acao.acao na sessão.",
+     "responsavel": "Conteúdo de.recomendacao.primeira_acao.responsavel na sessão.",
+     "recursos": "Conteúdo de.recomendacao.primeira_acao.recursos na sessão."
+    },
+    "criterio_de_sucesso": {
+     "hipotese": "Conteúdo de.recomendacao.criterio_de_sucesso.hipotese na sessão.",
+     "o_que_medir": "Conteúdo de.recomendacao.criterio_de_sucesso.o_que_medir na sessão.",
+     "comparado_a": "Conteúdo de.recomendacao.criterio_de_sucesso.comparado_a na sessão.",
+     "direcao": "Conteúdo de.recomendacao.criterio_de_sucesso.direcao na sessão."
+    },
+    "recomendados": [
+     {
+      "conceito": "Conteúdo de.recomendacao.recomendados[0].conceito na sessão.",
+      "condicao": "Conteúdo de.recomendacao.recomendados[0].condicao na sessão."
+     },
+     {
+      "conceito": "Conteúdo de.recomendacao.recomendados[1].conceito na sessão.",
+      "condicao": "Conteúdo de.recomendacao.recomendados[1].condicao na sessão."
+     }
+    ],
+    "descartados": [
+     {
+      "conceito": "Conteúdo de.recomendacao.descartados[0].conceito na sessão.",
+      "motivo": "Conteúdo de.recomendacao.descartados[0].motivo na sessão."
+     },
+     {
+      "conceito": "Conteúdo de.recomendacao.descartados[1].conceito na sessão.",
+      "motivo": "Conteúdo de.recomendacao.descartados[1].motivo na sessão."
+     }
+    ],
+    "plano_de_acao": [
+     {
+      "oportunidade": "Conteúdo de.recomendacao.plano_de_acao[0].oportunidade na sessão.",
+      "acao": "Conteúdo de.recomendacao.plano_de_acao[0].acao na sessão.",
+      "responsavel": "Conteúdo de.recomendacao.plano_de_acao[0].responsavel na sessão.",
+      "parceiro": "Conteúdo de.recomendacao.plano_de_acao[0].parceiro na sessão."
+     },
+     {
+      "oportunidade": "Conteúdo de.recomendacao.plano_de_acao[1].oportunidade na sessão.",
+      "acao": "Conteúdo de.recomendacao.plano_de_acao[1].acao na sessão.",
+      "responsavel": "Conteúdo de.recomendacao.plano_de_acao[1].responsavel na sessão.",
+      "parceiro": "Conteúdo de.recomendacao.plano_de_acao[1].parceiro na sessão."
+     }
+    ]
+   },
+   "bastidores": {
+    "leitura_setorial": "Conteúdo de.bastidores.leitura_setorial na sessão.",
+    "voz_cliente": "Conteúdo de.bastidores.voz_cliente na sessão.",
+    "inventario_conceitos": "Conteúdo de.bastidores.inventario_conceitos na sessão.",
+    "pressao": "Conteúdo de.bastidores.pressao na sessão.",
+    "viabilidade": "Conteúdo de.bastidores.viabilidade na sessão.",
+    "parcerias": "Conteúdo de.bastidores.parcerias na sessão."
+   },
+   "fontes": [
+    {
+     "id": "setor-credito-pme-md",
+     "rotulo": "Crédito PME no SFN",
+     "ref": "setor/credito-pme.md",
+     "dossie": "setor",
+     "arquivo": "credito-pme.md",
+     "tipo": "dossie",
+     "ancora": "02-leitura"
+    },
+    {
+     "id": "setor-outro-md",
+     "rotulo": "Outro estudo",
+     "ref": "setor/outro.md",
+     "dossie": "setor",
+     "arquivo": "outro.md",
+     "tipo": "dossie",
+     "ancora": null
+    }
+   ],
+   "degradacao": {
+    "degraded": true,
+    "panel_ok": 5,
+    "panel_total": 6,
+    "faltando": 0,
+    "motivo": "reprovado no quality-gate: fonte citada mas não injetada neste spawn: outro.md",
+    "motivos": [
+     "reprovado no quality-gate: fonte citada mas não injetada neste spawn: outro.md",
+     "painel incompleto: 5 de 6 membros"
+    ]
+   },
+   "verificacao": {
+    "veredito": "pass-com-ressalvas",
+    "dimensoes": [
+     {
+      "dimensao": "Completude vs. contrato",
+      "status": "ok",
+      "observacao": "ok",
+      "severidade": "alta"
+     },
+     {
+      "dimensao": "Consistência interna",
+      "status": "ok",
+      "observacao": "ok",
+      "severidade": "alta"
+     },
+     {
+      "dimensao": "Acionabilidade",
+      "status": "ok",
+      "observacao": "ok",
+      "severidade": "alta"
+     }
+    ],
+    "itens": [
+     {
+      "severidade": "baixa",
+      "item": "encurtar o título",
+      "citacao": ""
+     }
+    ],
+    "ok": true,
+    "veredito_llm": "pass",
+    "claims": [
+     {
+      "claim": "Recomendação: Limite pré-aprovado: crédito por fluxo de caixa [fonte: setor/outro.md].. Racional: Limite pré-aprovado tem o maior score e a menor dependência de parceiro.",
+      "suporte": "suportada",
+      "fonte": "02-deliberacao.md"
+     },
+     {
+      "claim": "Score na matriz: «Limite pré-aprovado» = 90",
+      "suporte": "parcial",
+      "fonte": "02-deliberacao.md"
+     },
+     {
+      "claim": "Score na matriz: «G2, Antecipação via Pix» = 67",
+      "suporte": "suportada",
+      "fonte": "02-deliberacao.md"
+     },
+     {
+      "claim": "Score na matriz: «Conta PJ integrada» = 50",
+      "suporte": "suportada",
+      "fonte": "02-deliberacao.md"
+     },
+     {
+      "claim": "Sizing de «Limite pré-aprovado»: R$ 120 milhões [premissa: 40 mil PMEs × R$ 3.000]",
+      "suporte": "suportada",
+      "fonte": "02-deliberacao.md"
+     },
+     {
+      "claim": "Sizing de «G2, Antecipação via Pix»: R$ 120 milhões [premissa: 40 mil PMEs × R$ 3.000]",
+      "suporte": "suportada",
+      "fonte": "02-deliberacao.md"
+     },
+     {
+      "claim": "Sizing de «Conta PJ integrada»: R$ 120 milhões [premissa: 40 mil PMEs × R$ 3.000]",
+      "suporte": "suportada",
+      "fonte": "02-deliberacao.md"
+     },
+     {
+      "claim": "Risco (regulatorio) de «Conteúdo de.riscos.por_conceito[0].conceito na sessão.»: Conteúdo de.riscos.por_conceito[0].regulatorio na sessão.",
+      "suporte": "suportada",
+      "fonte": "02-deliberacao.md"
+     },
+     {
+      "claim": "Risco (mercado) de «Conteúdo de.riscos.por_conceito[0].conceito na sessão.»: Conteúdo de.riscos.por_conceito[0].mercado na sessão.",
+      "suporte": "suportada",
+      "fonte": "02-deliberacao.md"
+     },
+     {
+      "claim": "Risco (tecnico) de «Conteúdo de.riscos.por_conceito[0].conceito na sessão.»: Conteúdo de.riscos.por_conceito[0].tecnico na sessão.",
+      "suporte": "suportada",
+      "fonte": "02-deliberacao.md"
+     }
+    ],
+    "grounding_ok": true,
+    "itens_rebaixados": 0,
+    "citacoes_conferiveis": null,
+    "itens_alta": 0,
+    "itens_alta_grounding": 0,
+    "corpus_grounding_cortado": 0,
+    "claims_rebaixadas_por_corte": 0,
+    "amostras_perdidas": 0,
+    "amostras_perdidas_motivo": "",
+    "amostras_relidas": 0,
+    "vereditos_por_amostra": [
+     "pass-com-ressalvas"
+    ],
+    "itens_por_amostra": [
+     1
+    ]
+   }
+  },
+  "degraded": true,
+  "degraded_reason": "reprovado no quality-gate: fonte citada mas não injetada neste spawn: outro.md",
+  "panel_ok": 5,
+  "panel_total": 6,
+  "missing_slots": []
+ }
+}

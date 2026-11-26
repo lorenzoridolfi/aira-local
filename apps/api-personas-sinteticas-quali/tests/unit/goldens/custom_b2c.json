@@ -1,0 +1,13 @@
+{
+  "demo_custom": [
+    {
+      "id": "hobby_favorito",
+      "nome": "Hobby",
+      "tags": [
+        "Corrida",
+        "Leitura"
+      ]
+    }
+  ],
+  "firmo_custom": []
+}

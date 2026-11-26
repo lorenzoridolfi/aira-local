@@ -1,0 +1,5 @@
+Seu dossiê (base factual desta lente). Estas são as ÚNICAS fontes que você pode citar em [fonte: …]:
+$lines
+Fora desta lista, declare premissa explícita — não cite fonte que você não recebeu.
+
+$bodies

@@ -1,0 +1,118 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Loop de invocação do agente — ai-squad-work-session",
+    "output": ".archify/workflow-loop-agente-work-session-20261002-152057/loop-agente-work-session.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://gitlab.mjv.com.br/mjv-aira/aira-plataform.git",
+      "link_mode": "local-only",
+      "revision": "1c7a4918049e7f23e387642ccc735a6b94d0c04a"
+    }
+  },
+  "lanes": [
+    { "id": "superficie", "label": "Superfície · SQS" },
+    { "id": "runtime", "label": "Runtime do agente" },
+    { "id": "politica", "label": "Fronteira de política" },
+    { "id": "ferramentas", "label": "Execução de ferramentas" },
+    { "id": "excecoes", "label": "Tratamento de exceções", "variant": "exception" },
+    { "id": "observabilidade", "label": "Observabilidade" }
+  ],
+  "phases": [
+    { "id": "receber", "label": "Receber", "fromCol": 0, "toCol": 1 },
+    { "id": "montar", "label": "Montar", "fromCol": 2, "toCol": 2 },
+    { "id": "loop", "label": "Loop de fases", "fromCol": 3, "toCol": 4, "variant": "emphasis" },
+    { "id": "entregar", "label": "Selecionar + publicar", "fromCol": 5, "toCol": 5, "variant": "dashed" }
+  ],
+  "groups": [
+    { "id": "aprovacao", "label": "Aprovação", "lane": "politica", "fromCol": 3, "toCol": 4, "variant": "security" },
+    { "id": "evidencia", "label": "Evidência", "lane": "observabilidade", "fromCol": 4, "toCol": 5, "variant": "dashed" }
+  ],
+  "mainPath": ["entrada", "lease", "montar", "fase", "contrato", "agente", "movimento", "selecao", "saida"],
+  "nodes": [
+    { "id": "entrada", "lane": "superficie", "col": 0, "type": "messagebus", "label": "SessionRequest", "sublabel": "handler(event)",
+      "sources": [{ "path": "apps/microservices/ai-squad-work-session/src/services/lambda_handler.py", "line": 98, "end_line": 133, "label": "handler" }] },
+    { "id": "saida", "lane": "superficie", "col": 5, "type": "messagebus", "label": "SessionOutput", "sublabel": "publish na SQS",
+      "sources": [{ "path": "apps/microservices/ai-squad-work-session/src/services/lambda_handler.py", "line": 242, "end_line": 264, "label": "stage + publish + complete" },
+                  { "path": "apps/microservices/ai-squad-work-session/src/infrastructure/output_queue.py", "line": 36, "end_line": 63, "label": "SQSOutputPublisher" }] },
+    { "id": "montar", "lane": "runtime", "col": 2, "type": "backend", "label": "execute_session", "sublabel": "catálogo + agentes", "tag": "create_workflow",
+      "sources": [{ "path": "apps/microservices/ai-squad-work-session/src/services/execution.py", "line": 23, "end_line": 140, "label": "execute_session" },
+                  { "path": "apps/microservices/ai-squad-work-session/src/services/catalog.py", "line": 405, "end_line": 491, "label": "create_agents" }] },
+    { "id": "fase", "lane": "runtime", "col": 3, "type": "backend", "label": "Nó da fase", "sublabel": "dispatch → Send", "tag": "LangGraph",
+      "sources": [{ "path": "apps/microservices/ai-squad-work-session/src/services/workflow.py", "line": 177, "end_line": 552, "label": "handlers das fases" },
+                  { "path": "apps/microservices/ai-squad-work-session/src/services/workflow.py", "line": 613, "end_line": 676, "label": "dispatch + rotas" }] },
+    { "id": "selecao", "lane": "runtime", "col": 5, "type": "backend", "label": "select", "sublabel": "minimax", "tag": "update_status",
+      "sources": [{ "path": "apps/microservices/ai-squad-work-session/src/services/workflow.py", "line": 554, "end_line": 600, "label": "select" },
+                  { "path": "apps/microservices/ai-squad-work-session/src/services/workflow.py", "line": 973, "end_line": 1058, "label": "select_alternatives" }] },
+    { "id": "lease", "lane": "politica", "col": 1, "type": "security", "label": "claim_request", "sublabel": "lease + heartbeat",
+      "sources": [{ "path": "apps/microservices/ai-squad-work-session/src/services/lambda_handler.py", "line": 183, "end_line": 216, "label": "claim" },
+                  { "path": "apps/microservices/ai-squad-work-session/src/infrastructure/postgres_repository.py", "line": 418, "end_line": 516, "label": "claim_request" }] },
+    { "id": "contrato", "lane": "politica", "col": 3, "type": "security", "label": "Contrato", "sublabel": "artefatos permitidos", "tag": "_create_invocation",
+      "sources": [{ "path": "apps/microservices/ai-squad-work-session/src/services/workflow.py", "line": 1192, "end_line": 1226, "label": "_create_invocation" },
+                  { "path": "apps/microservices/ai-squad-work-session/src/services/workflow.py", "line": 1270, "end_line": 1295, "label": "checagem de artefatos" }] },
+    { "id": "movimento", "lane": "politica", "col": 4, "type": "security", "label": "Resposta válida", "sublabel": "tipo + movimento", "tag": "phase.on",
+      "sources": [{ "path": "apps/microservices/ai-squad-work-session/src/services/workflow.py", "line": 1296, "end_line": 1330, "label": "structured_response" },
+                  { "path": "apps/microservices/ai-squad-work-session/src/services/workflow.py", "line": 336, "end_line": 341, "label": "movimento autorizado" }] },
+    { "id": "agente", "lane": "ferramentas", "col": 4, "type": "backend", "label": "Deep Agent", "sublabel": "tools + skills", "tag": "ToolBoundary",
+      "sources": [{ "path": "apps/microservices/ai-squad-work-session/src/services/catalog.py", "line": 350, "end_line": 403, "label": "ToolBoundaryMiddleware" },
+                  { "path": "apps/microservices/ai-squad-work-session/src/services/workflow.py", "line": 1228, "end_line": 1365, "label": "_invoke_agent" }] },
+    { "id": "llm", "lane": "ferramentas", "col": 5, "type": "external", "label": "Azure OpenAI", "sublabel": "um por participante",
+      "sources": [{ "path": "apps/microservices/ai-squad-work-session/src/infrastructure/azure_openai.py", "line": 86, "end_line": 130, "label": "get_azure_chat_model" }] },
+    { "id": "bloqueado", "lane": "excecoes", "col": 1, "type": "security", "label": "Bloqueado", "sublabel": "lease de outro dono",
+      "sources": [{ "path": "apps/microservices/ai-squad-work-session/src/services/lambda_handler.py", "line": 204, "end_line": 208, "label": "claim não adquirido" }] },
+    { "id": "retry", "lane": "excecoes", "col": 2, "type": "messagebus", "label": "Retry", "sublabel": "reentrega SQS", "tag": "prepare_retry",
+      "sources": [{ "path": "apps/microservices/ai-squad-work-session/src/services/lambda_handler.py", "line": 160, "end_line": 180, "label": "batchItemFailures" },
+                  { "path": "apps/microservices/ai-squad-work-session/src/services/execution.py", "line": 76, "end_line": 92, "label": "retoma do checkpoint" }] },
+    { "id": "falha", "lane": "excecoes", "col": 4, "type": "security", "label": "_fail", "sublabel": "record_failure", "tag": "fail_request",
+      "sources": [{ "path": "apps/microservices/ai-squad-work-session/src/services/workflow.py", "line": 1473, "end_line": 1495, "label": "_fail" },
+                  { "path": "apps/microservices/ai-squad-work-session/src/services/lambda_handler.py", "line": 249, "end_line": 261, "label": "fail_request" }] },
+    { "id": "checkpoint", "lane": "observabilidade", "col": 2, "type": "database", "label": "Checkpoints", "sublabel": "PostgresSaver",
+      "sources": [{ "path": "apps/microservices/ai-squad-work-session/src/infrastructure/postgres_checkpoints.py", "line": 12, "end_line": 42, "label": "open_checkpointer" }] },
+    { "id": "artefatos", "lane": "observabilidade", "col": 4, "type": "database", "label": "Artefatos", "sublabel": "record_artifact",
+      "sources": [{ "path": "apps/microservices/ai-squad-work-session/src/infrastructure/postgres_repository.py", "line": 276, "end_line": 388, "label": "record_artifact + failure" }] },
+    { "id": "tracer", "lane": "observabilidade", "col": 5, "type": "database", "label": "Tracer", "sublabel": "eventos agent.*",
+      "sources": [{ "path": "apps/microservices/ai-squad-work-session/src/infrastructure/tracing.py", "line": 121, "end_line": 230, "label": "Tracer + LangChain handler" }] }
+  ],
+  "edges": [
+    { "id": "e-claim", "from": "entrada", "to": "lease", "label": "claim", "variant": "emphasis", "role": "main" },
+    { "id": "e-adquirido", "from": "lease", "to": "montar", "label": "adquirido", "variant": "emphasis", "role": "main" },
+    { "id": "e-invoke", "from": "montar", "to": "fase", "label": "invoke", "variant": "emphasis", "role": "main" },
+    { "id": "e-contrato", "from": "fase", "to": "contrato", "variant": "emphasis", "role": "main" },
+    { "id": "e-aprovado", "from": "contrato", "to": "agente", "label": "aprovado", "variant": "emphasis", "role": "main" },
+    { "id": "e-resposta", "from": "agente", "to": "movimento", "variant": "emphasis", "role": "main" },
+    { "id": "e-advance", "from": "movimento", "to": "selecao", "label": "advance", "variant": "emphasis", "role": "main" },
+    { "id": "e-publicar", "from": "selecao", "to": "saida", "variant": "emphasis", "role": "main" },
+
+    { "id": "e-llm", "from": "agente", "to": "llm", "label": "invoke", "variant": "default", "role": "branch" },
+    { "id": "e-proxima", "from": "movimento", "to": "fase", "label": "próxima fase", "variant": "dashed", "role": "return" },
+
+    { "id": "e-outro-dono", "from": "lease", "to": "bloqueado", "label": "outro dono", "variant": "security", "role": "error" },
+    { "id": "e-negado", "from": "contrato", "to": "falha", "label": "não autorizado", "variant": "security", "role": "error" },
+    { "id": "e-excecao", "from": "agente", "to": "falha", "label": "inválida", "variant": "security", "role": "error" },
+    { "id": "e-bloq-retry", "from": "bloqueado", "to": "retry", "variant": "dashed", "role": "branch" },
+    { "id": "e-falha-retry", "from": "falha", "to": "retry", "label": "reentrega", "variant": "dashed", "role": "branch" },
+    { "id": "e-retoma", "from": "retry", "to": "montar", "label": "retoma", "variant": "dashed", "role": "return" },
+
+    { "id": "e-get-state", "from": "checkpoint", "to": "retry", "label": "get_state", "variant": "dashed", "role": "async" },
+    { "id": "e-registro-falha", "from": "falha", "to": "artefatos", "label": "registro", "variant": "dashed", "role": "async" },
+    { "id": "e-callbacks", "from": "llm", "to": "tracer", "label": "callbacks", "variant": "dashed", "role": "async" }
+  ],
+  "cards": [
+    { "dot": "emerald", "title": "Caminho de sucesso", "items": [
+      "SQS → claim_request → execute_session → invoke do grafo",
+      "Cada fase: _create_invocation → _invoke_agent → AgentResponse validada",
+      "Facilitador decide advance → select (minimax) → SessionOutput publicado",
+      "complete_request libera o lease no fim"] },
+    { "dot": "rose", "title": "Aprovação e bloqueio", "items": [
+      "Contrato: só artefatos do tipo permitido, na ordem dos prior_artifact_ids",
+      "ToolBoundaryMiddleware: só as tools e skills declaradas (skills só leitura)",
+      "Movimento do facilitador precisa estar em phase.on; review exige max_revision_rounds ≥ 1",
+      "Lease de outro dono bloqueia o record; end → end_early (inconclusive)"] },
+    { "dot": "amber", "title": "Retry e evidência", "items": [
+      "_fail grava record_failure; fail_request devolve o record como batchItemFailure",
+      "A reentrega retoma do checkpoint: prepare_retry + invoke(None)",
+      "Tracer emite agent.invocation.* e structured_response.*",
+      "Todo artefato (invocation, alternative, assessment, movement, selection) via record_artifact"] }
+  ]
+}

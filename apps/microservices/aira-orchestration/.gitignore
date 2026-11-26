@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# AWS SAM
+.aws-sam/
+# samconfig.toml NAO e ignorado nestes 5 stacks: os parametros por ambiente sao
+# versionados de proposito (ROLL-03), com o marcador <<PEDIR-INFRA>> no lugar dos
+# valores que so a infra tem. Sem o arquivo no repo o `sam deploy --config-env`
+# do CodeBuild nao tem o que ler, e a guarda de placeholder do buildspec vira
+# no-op (grep sem arquivo sai 2, o `if` da falso e o build SEGUE).
+# samconfig.toml
+
+# Dist
+*.zip

@@ -1,0 +1,69 @@
+name: crew-lambda
+
+services:
+  ministack:
+    image: ministackorg/ministack:1.5.15-full
+    ports:
+      - "127.0.0.1:4566:4566"
+    environment:
+      DOCKER_NETWORK: crew-lambda-network
+      LAMBDA_EXECUTOR: local
+      LOG_LEVEL: INFO
+      MINISTACK_HOST: host.docker.internal
+      MINISTACK_RDS_PUBLIC_ENDPOINT: "1"
+      PERSIST_STATE: "1"
+      RDS_PERSIST: "1"
+      SERVICES: sqs,lambda,rds
+      STATE_DIR: /var/lib/ministack/state
+    volumes:
+      - ministack-state:/var/lib/ministack/state
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./.env.enc.azure:/run/crew-vault/.env.enc.azure:ro
+      - /home/lorenzo/keys/openai.key:/run/crew-vault/openai.key:ro
+    networks:
+      - crew-lambda-network
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import urllib.request;
+          urllib.request.urlopen('http://localhost:4566/_ministack/ready')
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  test-runner:
+    profiles:
+      - tests
+    build:
+      context: .
+      dockerfile: Dockerfile.tests
+    working_dir: /workspace
+    volumes:
+      - .:/workspace:ro
+      - ./.env.enc.azure:/run/crew-vault/.env.enc.azure:ro
+      - /home/lorenzo/keys/openai.key:/run/crew-vault/openai.key:ro
+    environment:
+      PYTHONPATH: /workspace/src
+      CREW_AZURE_ENV_PATH: /run/crew-vault/.env.enc.azure
+      CREW_AI_KEY_PATH: /run/crew-vault/openai.key
+      CREW_DATABASE_URL: postgresql://${CREW_DATABASE_USER}:${CREW_DATABASE_PASSWORD}@host.docker.internal:15432/${CREW_DATABASE_NAME}
+    networks:
+      - crew-lambda-network
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      ministack:
+        condition: service_healthy
+
+networks:
+  crew-lambda-network:
+    name: crew-lambda-network
+
+volumes:
+  ministack-state:
+    name: crew-lambda-ministack-state

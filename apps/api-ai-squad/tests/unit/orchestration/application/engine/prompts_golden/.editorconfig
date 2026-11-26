@@ -1,0 +1,5 @@
+# Goldens rendered by scripts/legacy_prompt_goldens.py: expected.txt is the exact legacy string
+# (byte for byte, LG-21). Never add a final newline nor trim whitespace here.
+[*.txt]
+insert_final_newline = false
+trim_trailing_whitespace = false

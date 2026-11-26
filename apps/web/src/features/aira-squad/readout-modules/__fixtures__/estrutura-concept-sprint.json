@@ -1,0 +1,74 @@
+{
+  "cabecalho": {
+    "titulo": "Monetização da rede além da conectividade",
+    "linhas": [
+      "Inteligência estratégica",
+      "20 de julho de 2026",
+      "Como podemos transformar a capilaridade da rede em novas linhas de receita B2B?"
+    ]
+  },
+  "abasNaTela": [
+    "Recomendação",
+    "Conceitos priorizados",
+    "Territórios",
+    "Bastidores"
+  ],
+  "capitulos": [
+    {
+      "aba": "Recomendação",
+      "headings": [
+        "Avançar com Rede como sensor urbano, condicionado ao parecer de privacidade.",
+        "Ranking dos conceitos"
+      ],
+      "tabelas": 0,
+      "colunas": [],
+      "cardsExpansiveis": 0
+    },
+    {
+      "aba": "Conceitos priorizados",
+      "headings": [
+        "Matriz de impacto e viabilidade",
+        "Matriz de priorização 360º",
+        "Rede como sensor urbano",
+        "Edge para logística",
+        "Manutenção preditiva"
+      ],
+      "tabelas": 1,
+      "colunas": [
+        [
+          "Conceito",
+          "C1×3",
+          "C2×2",
+          "C3×2",
+          "C4×1",
+          "Total"
+        ]
+      ],
+      "cardsExpansiveis": 3
+    },
+    {
+      "aba": "Territórios",
+      "headings": [
+        "Mapa de territórios",
+        "Rede como plataforma",
+        "Dados como produto",
+        "Eficiência de campo"
+      ],
+      "tabelas": 0,
+      "colunas": [],
+      "cardsExpansiveis": 3
+    },
+    {
+      "aba": "Bastidores",
+      "headings": [
+        "Do desafio bruto à pergunta de abertura",
+        "Divergência por lente",
+        "Critério de agrupamento",
+        "Experts na sessão"
+      ],
+      "tabelas": 0,
+      "colunas": [],
+      "cardsExpansiveis": 0
+    }
+  ]
+}

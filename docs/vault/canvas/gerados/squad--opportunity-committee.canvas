@@ -1,0 +1,826 @@
+{
+ "nodes": [
+  {
+   "id": "n0001",
+   "type": "file",
+   "file": "40-acervo/squads/opportunity-committee.md",
+   "x": 0,
+   "y": 0,
+   "width": 360,
+   "height": 120,
+   "color": "6"
+  },
+  {
+   "id": "n0002",
+   "type": "group",
+   "label": "Processo",
+   "x": 430,
+   "y": -60,
+   "width": 2420,
+   "height": 260,
+   "color": "5"
+  },
+  {
+   "id": "n0003",
+   "type": "file",
+   "file": "40-acervo/fases/opportunity-committee--setup-e-enquadramento.md",
+   "x": 460,
+   "y": 0,
+   "width": 300,
+   "height": 120,
+   "color": "5"
+  },
+  {
+   "id": "n0005",
+   "type": "file",
+   "file": "40-acervo/fases/opportunity-committee--leitura-setorial-e-voz-do-cliente.md",
+   "x": 800,
+   "y": 0,
+   "width": 300,
+   "height": 120,
+   "color": "5"
+  },
+  {
+   "id": "n0007",
+   "type": "file",
+   "file": "40-acervo/fases/opportunity-committee--geracao-de-ideias.md",
+   "x": 1140,
+   "y": 0,
+   "width": 300,
+   "height": 120,
+   "color": "5"
+  },
+  {
+   "id": "n0009",
+   "type": "file",
+   "file": "40-acervo/fases/opportunity-committee--clustering-de-ideias.md",
+   "x": 1480,
+   "y": 0,
+   "width": 300,
+   "height": 120,
+   "color": "5"
+  },
+  {
+   "id": "n0011",
+   "type": "file",
+   "file": "40-acervo/fases/opportunity-committee--refinamento-e-viabilidade.md",
+   "x": 1820,
+   "y": 0,
+   "width": 300,
+   "height": 120,
+   "color": "5"
+  },
+  {
+   "id": "n0013",
+   "type": "file",
+   "file": "40-acervo/fases/opportunity-committee--priorizacao.md",
+   "x": 2160,
+   "y": 0,
+   "width": 300,
+   "height": 120,
+   "color": "5"
+  },
+  {
+   "id": "n0015",
+   "type": "file",
+   "file": "40-acervo/fases/opportunity-committee--sintese-executiva.md",
+   "x": 2500,
+   "y": 0,
+   "width": 300,
+   "height": 120,
+   "color": "5"
+  },
+  {
+   "id": "n0017",
+   "type": "group",
+   "label": "Elenco",
+   "x": 430,
+   "y": 260,
+   "width": 2080,
+   "height": 260,
+   "color": "4"
+  },
+  {
+   "id": "n0018",
+   "type": "file",
+   "file": "40-acervo/agentes/especialista-de-setor-financeiro.md",
+   "x": 460,
+   "y": 320,
+   "width": 300,
+   "height": 120,
+   "color": "4"
+  },
+  {
+   "id": "n0020",
+   "type": "file",
+   "file": "40-acervo/agentes/pesquisador-de-design.md",
+   "x": 800,
+   "y": 320,
+   "width": 300,
+   "height": 120,
+   "color": "4"
+  },
+  {
+   "id": "n0022",
+   "type": "file",
+   "file": "40-acervo/agentes/analista-de-mercado.md",
+   "x": 1140,
+   "y": 320,
+   "width": 300,
+   "height": 120,
+   "color": "4"
+  },
+  {
+   "id": "n0024",
+   "type": "file",
+   "file": "40-acervo/agentes/especialista-em-parcerias-e-ecossistema.md",
+   "x": 1480,
+   "y": 320,
+   "width": 300,
+   "height": 120,
+   "color": "4"
+  },
+  {
+   "id": "n0026",
+   "type": "file",
+   "file": "40-acervo/agentes/avaliador-critico.md",
+   "x": 1820,
+   "y": 320,
+   "width": 300,
+   "height": 120,
+   "color": "4"
+  },
+  {
+   "id": "n0028",
+   "type": "file",
+   "file": "40-acervo/agentes/analisador-de-padroes.md",
+   "x": 2160,
+   "y": 320,
+   "width": 300,
+   "height": 120,
+   "color": "4"
+  },
+  {
+   "id": "n0046",
+   "type": "file",
+   "file": "40-acervo/artefatos/readout-opportunity-committee.html.md",
+   "x": 0,
+   "y": 640,
+   "width": 360,
+   "height": 110,
+   "color": "1"
+  },
+  {
+   "id": "n0048",
+   "type": "file",
+   "file": "40-acervo/metodos/readout-workshop.md",
+   "x": 0,
+   "y": 800,
+   "width": 360,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "n0050",
+   "type": "file",
+   "file": "40-acervo/dossies/setor-financeiro.md",
+   "x": 460,
+   "y": 640,
+   "width": 300,
+   "height": 110,
+   "color": "2"
+  },
+  {
+   "id": "n0052",
+   "type": "group",
+   "label": "Entregável · módulos escolhidos (entregavel.modulos)",
+   "x": 430,
+   "y": 900,
+   "width": 4120,
+   "height": 240,
+   "color": "1"
+  },
+  {
+   "id": "n0053",
+   "type": "file",
+   "file": "40-acervo/modulos/modulo--cabecalho-do-comite.md",
+   "x": 460,
+   "y": 960,
+   "width": 300,
+   "height": 100,
+   "color": "1"
+  },
+  {
+   "id": "n0055",
+   "type": "file",
+   "file": "40-acervo/modulos/modulo--enquadramento.md",
+   "x": 800,
+   "y": 960,
+   "width": 300,
+   "height": 100,
+   "color": "1"
+  },
+  {
+   "id": "n0057",
+   "type": "file",
+   "file": "40-acervo/modulos/modulo--cartoes-de-oportunidade.md",
+   "x": 1140,
+   "y": 960,
+   "width": 300,
+   "height": 100,
+   "color": "1"
+  },
+  {
+   "id": "n0059",
+   "type": "file",
+   "file": "40-acervo/modulos/modulo--criterios-de-priorizacao.md",
+   "x": 1480,
+   "y": 960,
+   "width": 300,
+   "height": 100,
+   "color": "1"
+  },
+  {
+   "id": "n0061",
+   "type": "file",
+   "file": "40-acervo/modulos/modulo--dispersao-impacto-esforco.md",
+   "x": 1820,
+   "y": 960,
+   "width": 300,
+   "height": 100,
+   "color": "1"
+  },
+  {
+   "id": "n0063",
+   "type": "file",
+   "file": "40-acervo/modulos/modulo--matriz-de-priorizacao.md",
+   "x": 2160,
+   "y": 960,
+   "width": 300,
+   "height": 100,
+   "color": "1"
+  },
+  {
+   "id": "n0065",
+   "type": "file",
+   "file": "40-acervo/modulos/modulo--eliminados.md",
+   "x": 2500,
+   "y": 960,
+   "width": 300,
+   "height": 100,
+   "color": "1"
+  },
+  {
+   "id": "n0067",
+   "type": "file",
+   "file": "40-acervo/modulos/modulo--riscos-por-oportunidade.md",
+   "x": 2840,
+   "y": 960,
+   "width": 300,
+   "height": 100,
+   "color": "1"
+  },
+  {
+   "id": "n0069",
+   "type": "file",
+   "file": "40-acervo/modulos/modulo--veredito-do-comite.md",
+   "x": 3180,
+   "y": 960,
+   "width": 300,
+   "height": 100,
+   "color": "1"
+  },
+  {
+   "id": "n0071",
+   "type": "file",
+   "file": "40-acervo/modulos/modulo--ideias-descartadas.md",
+   "x": 3520,
+   "y": 960,
+   "width": 300,
+   "height": 100,
+   "color": "1"
+  },
+  {
+   "id": "n0073",
+   "type": "file",
+   "file": "40-acervo/modulos/modulo--plano-de-acao.md",
+   "x": 3860,
+   "y": 960,
+   "width": 300,
+   "height": 100,
+   "color": "1"
+  },
+  {
+   "id": "n0075",
+   "type": "file",
+   "file": "40-acervo/modulos/modulo--percurso-do-comite.md",
+   "x": 4200,
+   "y": 960,
+   "width": 300,
+   "height": 100,
+   "color": "1"
+  }
+ ],
+ "edges": [
+  {
+   "id": "n0004",
+   "fromNode": "n0001",
+   "fromSide": "right",
+   "toNode": "n0003",
+   "toSide": "left",
+   "label": "processo"
+  },
+  {
+   "id": "n0006",
+   "fromNode": "n0003",
+   "fromSide": "right",
+   "toNode": "n0005",
+   "toSide": "left"
+  },
+  {
+   "id": "n0008",
+   "fromNode": "n0005",
+   "fromSide": "right",
+   "toNode": "n0007",
+   "toSide": "left"
+  },
+  {
+   "id": "n0010",
+   "fromNode": "n0007",
+   "fromSide": "right",
+   "toNode": "n0009",
+   "toSide": "left"
+  },
+  {
+   "id": "n0012",
+   "fromNode": "n0009",
+   "fromSide": "right",
+   "toNode": "n0011",
+   "toSide": "left"
+  },
+  {
+   "id": "n0014",
+   "fromNode": "n0011",
+   "fromSide": "right",
+   "toNode": "n0013",
+   "toSide": "left"
+  },
+  {
+   "id": "n0016",
+   "fromNode": "n0013",
+   "fromSide": "right",
+   "toNode": "n0015",
+   "toSide": "left"
+  },
+  {
+   "id": "n0019",
+   "fromNode": "n0001",
+   "fromSide": "bottom",
+   "toNode": "n0018",
+   "toSide": "top",
+   "label": "assento 1"
+  },
+  {
+   "id": "n0021",
+   "fromNode": "n0001",
+   "fromSide": "bottom",
+   "toNode": "n0020",
+   "toSide": "top",
+   "label": "assento 2"
+  },
+  {
+   "id": "n0023",
+   "fromNode": "n0001",
+   "fromSide": "bottom",
+   "toNode": "n0022",
+   "toSide": "top",
+   "label": "assento 3"
+  },
+  {
+   "id": "n0025",
+   "fromNode": "n0001",
+   "fromSide": "bottom",
+   "toNode": "n0024",
+   "toSide": "top",
+   "label": "assento 4"
+  },
+  {
+   "id": "n0027",
+   "fromNode": "n0001",
+   "fromSide": "bottom",
+   "toNode": "n0026",
+   "toSide": "top",
+   "label": "assento 5"
+  },
+  {
+   "id": "n0029",
+   "fromNode": "n0001",
+   "fromSide": "bottom",
+   "toNode": "n0028",
+   "toSide": "top",
+   "label": "assento 6"
+  },
+  {
+   "id": "n0030",
+   "fromNode": "n0005",
+   "fromSide": "bottom",
+   "toNode": "n0018",
+   "toSide": "top",
+   "color": "5"
+  },
+  {
+   "id": "n0031",
+   "fromNode": "n0005",
+   "fromSide": "bottom",
+   "toNode": "n0020",
+   "toSide": "top",
+   "color": "5"
+  },
+  {
+   "id": "n0032",
+   "fromNode": "n0007",
+   "fromSide": "bottom",
+   "toNode": "n0018",
+   "toSide": "top",
+   "color": "5"
+  },
+  {
+   "id": "n0033",
+   "fromNode": "n0007",
+   "fromSide": "bottom",
+   "toNode": "n0020",
+   "toSide": "top",
+   "color": "5"
+  },
+  {
+   "id": "n0034",
+   "fromNode": "n0007",
+   "fromSide": "bottom",
+   "toNode": "n0022",
+   "toSide": "top",
+   "color": "5"
+  },
+  {
+   "id": "n0035",
+   "fromNode": "n0007",
+   "fromSide": "bottom",
+   "toNode": "n0024",
+   "toSide": "top",
+   "color": "5"
+  },
+  {
+   "id": "n0036",
+   "fromNode": "n0009",
+   "fromSide": "bottom",
+   "toNode": "n0028",
+   "toSide": "top",
+   "color": "5"
+  },
+  {
+   "id": "n0037",
+   "fromNode": "n0011",
+   "fromSide": "bottom",
+   "toNode": "n0018",
+   "toSide": "top",
+   "color": "5"
+  },
+  {
+   "id": "n0038",
+   "fromNode": "n0011",
+   "fromSide": "bottom",
+   "toNode": "n0020",
+   "toSide": "top",
+   "color": "5"
+  },
+  {
+   "id": "n0039",
+   "fromNode": "n0011",
+   "fromSide": "bottom",
+   "toNode": "n0022",
+   "toSide": "top",
+   "color": "5"
+  },
+  {
+   "id": "n0040",
+   "fromNode": "n0011",
+   "fromSide": "bottom",
+   "toNode": "n0024",
+   "toSide": "top",
+   "color": "5"
+  },
+  {
+   "id": "n0041",
+   "fromNode": "n0013",
+   "fromSide": "bottom",
+   "toNode": "n0018",
+   "toSide": "top",
+   "color": "5"
+  },
+  {
+   "id": "n0042",
+   "fromNode": "n0013",
+   "fromSide": "bottom",
+   "toNode": "n0020",
+   "toSide": "top",
+   "color": "5"
+  },
+  {
+   "id": "n0043",
+   "fromNode": "n0013",
+   "fromSide": "bottom",
+   "toNode": "n0022",
+   "toSide": "top",
+   "color": "5"
+  },
+  {
+   "id": "n0044",
+   "fromNode": "n0013",
+   "fromSide": "bottom",
+   "toNode": "n0024",
+   "toSide": "top",
+   "color": "5"
+  },
+  {
+   "id": "n0045",
+   "fromNode": "n0013",
+   "fromSide": "bottom",
+   "toNode": "n0026",
+   "toSide": "top",
+   "color": "5"
+  },
+  {
+   "id": "n0047",
+   "fromNode": "n0001",
+   "fromSide": "bottom",
+   "toNode": "n0046",
+   "toSide": "top",
+   "label": "entregável"
+  },
+  {
+   "id": "n0049",
+   "fromNode": "n0001",
+   "fromSide": "bottom",
+   "toNode": "n0048",
+   "toSide": "top",
+   "label": "verificação · rubrica"
+  },
+  {
+   "id": "n0051",
+   "fromNode": "n0018",
+   "fromSide": "bottom",
+   "toNode": "n0050",
+   "toSide": "top",
+   "label": "dossiê"
+  },
+  {
+   "id": "n0054",
+   "fromNode": "n0046",
+   "fromSide": "right",
+   "toNode": "n0053",
+   "toSide": "left",
+   "label": "compõe, nesta ordem",
+   "color": "1"
+  },
+  {
+   "id": "n0056",
+   "fromNode": "n0053",
+   "fromSide": "right",
+   "toNode": "n0055",
+   "toSide": "left",
+   "color": "1"
+  },
+  {
+   "id": "n0058",
+   "fromNode": "n0055",
+   "fromSide": "right",
+   "toNode": "n0057",
+   "toSide": "left",
+   "color": "1"
+  },
+  {
+   "id": "n0060",
+   "fromNode": "n0057",
+   "fromSide": "right",
+   "toNode": "n0059",
+   "toSide": "left",
+   "color": "1"
+  },
+  {
+   "id": "n0062",
+   "fromNode": "n0059",
+   "fromSide": "right",
+   "toNode": "n0061",
+   "toSide": "left",
+   "color": "1"
+  },
+  {
+   "id": "n0064",
+   "fromNode": "n0061",
+   "fromSide": "right",
+   "toNode": "n0063",
+   "toSide": "left",
+   "color": "1"
+  },
+  {
+   "id": "n0066",
+   "fromNode": "n0063",
+   "fromSide": "right",
+   "toNode": "n0065",
+   "toSide": "left",
+   "color": "1"
+  },
+  {
+   "id": "n0068",
+   "fromNode": "n0065",
+   "fromSide": "right",
+   "toNode": "n0067",
+   "toSide": "left",
+   "color": "1"
+  },
+  {
+   "id": "n0070",
+   "fromNode": "n0067",
+   "fromSide": "right",
+   "toNode": "n0069",
+   "toSide": "left",
+   "color": "1"
+  },
+  {
+   "id": "n0072",
+   "fromNode": "n0069",
+   "fromSide": "right",
+   "toNode": "n0071",
+   "toSide": "left",
+   "color": "1"
+  },
+  {
+   "id": "n0074",
+   "fromNode": "n0071",
+   "fromSide": "right",
+   "toNode": "n0073",
+   "toSide": "left",
+   "color": "1"
+  },
+  {
+   "id": "n0076",
+   "fromNode": "n0073",
+   "fromSide": "right",
+   "toNode": "n0075",
+   "toSide": "left",
+   "color": "1"
+  },
+  {
+   "id": "n0077",
+   "fromNode": "n0003",
+   "fromSide": "bottom",
+   "toNode": "n0055",
+   "toSide": "top",
+   "label": "brief.desafio_qualificado",
+   "color": "5"
+  },
+  {
+   "id": "n0078",
+   "fromNode": "n0005",
+   "fromSide": "bottom",
+   "toNode": "n0075",
+   "toSide": "top",
+   "label": "bastidores.leitura_setorial",
+   "color": "5"
+  },
+  {
+   "id": "n0079",
+   "fromNode": "n0005",
+   "fromSide": "bottom",
+   "toNode": "n0075",
+   "toSide": "top",
+   "label": "bastidores.voz_cliente",
+   "color": "5"
+  },
+  {
+   "id": "n0080",
+   "fromNode": "n0005",
+   "fromSide": "bottom",
+   "toNode": "n0055",
+   "toSide": "top",
+   "label": "brief.como_podemos",
+   "color": "5"
+  },
+  {
+   "id": "n0081",
+   "fromNode": "n0007",
+   "fromSide": "bottom",
+   "toNode": "n0075",
+   "toSide": "top",
+   "label": "bastidores.inventario_conceitos",
+   "color": "5"
+  },
+  {
+   "id": "n0082",
+   "fromNode": "n0009",
+   "fromSide": "bottom",
+   "toNode": "n0057",
+   "toSide": "top",
+   "label": "conceitos",
+   "color": "5"
+  },
+  {
+   "id": "n0083",
+   "fromNode": "n0011",
+   "fromSide": "bottom",
+   "toNode": "n0057",
+   "toSide": "top",
+   "label": "conceitos",
+   "color": "5"
+  },
+  {
+   "id": "n0084",
+   "fromNode": "n0011",
+   "fromSide": "bottom",
+   "toNode": "n0067",
+   "toSide": "top",
+   "label": "riscos.por_conceito",
+   "color": "5"
+  },
+  {
+   "id": "n0085",
+   "fromNode": "n0011",
+   "fromSide": "bottom",
+   "toNode": "n0075",
+   "toSide": "top",
+   "label": "bastidores.pressao",
+   "color": "5"
+  },
+  {
+   "id": "n0086",
+   "fromNode": "n0013",
+   "fromSide": "bottom",
+   "toNode": "n0059",
+   "toSide": "top",
+   "label": "decisao",
+   "color": "5"
+  },
+  {
+   "id": "n0087",
+   "fromNode": "n0013",
+   "fromSide": "bottom",
+   "toNode": "n0061",
+   "toSide": "top",
+   "label": "decisao",
+   "color": "5"
+  },
+  {
+   "id": "n0088",
+   "fromNode": "n0013",
+   "fromSide": "bottom",
+   "toNode": "n0063",
+   "toSide": "top",
+   "label": "decisao",
+   "color": "5"
+  },
+  {
+   "id": "n0089",
+   "fromNode": "n0013",
+   "fromSide": "bottom",
+   "toNode": "n0065",
+   "toSide": "top",
+   "label": "decisao",
+   "color": "5"
+  },
+  {
+   "id": "n0090",
+   "fromNode": "n0013",
+   "fromSide": "bottom",
+   "toNode": "n0057",
+   "toSide": "top",
+   "label": "conceitos[].score",
+   "color": "5"
+  },
+  {
+   "id": "n0091",
+   "fromNode": "n0015",
+   "fromSide": "bottom",
+   "toNode": "n0069",
+   "toSide": "top",
+   "label": "recomendacao",
+   "color": "5"
+  },
+  {
+   "id": "n0092",
+   "fromNode": "n0015",
+   "fromSide": "bottom",
+   "toNode": "n0071",
+   "toSide": "top",
+   "label": "recomendacao",
+   "color": "5"
+  },
+  {
+   "id": "n0093",
+   "fromNode": "n0015",
+   "fromSide": "bottom",
+   "toNode": "n0073",
+   "toSide": "top",
+   "label": "recomendacao",
+   "color": "5"
+  }
+ ]
+}

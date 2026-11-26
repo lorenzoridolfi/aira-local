@@ -1,0 +1,146 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  aira-persona-generate — Lambda (Python 3.13/arm64) que constrói 1 persona
+  completa (5 chamadas LLM) por invocação. Invocada DIRETAMENTE por
+  `aira-persona-orchestration` (boto3 lambda.invoke, InvocationType=Event) —
+  não há mais fila SQS própria (ver design.md, "Achado de infra" e Tech
+  Decisions #5: a fila/DLQ que o scaffold original provisionava ficou órfã
+  sob o modelo de invoke direto e foi removida deste template).
+
+Parameters:
+  Environment:
+    Type: String
+    Default: dev
+    AllowedValues: [dev, staging, prod]
+
+  # --------------------------------------------------------------------
+  # VPC — placeholder. Esta função precisa estar na MESMA VPC/subnets do
+  # ElastiCache (Redis) para ter reachability de rede (o Redis não é
+  # acessível fora da VPC) e de uma rota de saída (NAT Gateway) para as APIs
+  # OpenAI/Azure e para o callback HTTP da api-personas (ver design.md, Tech
+  # Decision "Rede das lambdas (VPC)"). Os valores REAIS de subnet/SG só
+  # existem no stack CDK que provisiona o ElastiCache
+  # (`infra/cdk/lib/elasticache-construct.ts`) — este template SAM é um
+  # projeto separado do CDK, então não pode importar esses IDs por
+  # Fn::ImportValue (nomes de export não confirmados nesta task). Ficam como
+  # Parameters a preencher no deploy (`--parameter-overrides`) até que exista
+  # um mecanismo de integração formal entre os dois projetos de infra.
+  # --------------------------------------------------------------------
+  VpcSubnetIds:
+    Type: CommaDelimitedList
+    Description: >
+      Subnet IDs da VPC do ElastiCache (CDK). Placeholder — preencher no
+      deploy com os valores reais do stack CDK.
+  VpcSecurityGroupIds:
+    Type: CommaDelimitedList
+    Description: >
+      Security Group IDs com acesso ao ElastiCache (CDK). Placeholder —
+      preencher no deploy com os valores reais do stack CDK.
+
+  # --------------------------------------------------------------------
+  # Redis / callback — mesma razão do bloco VPC acima: valores reais (host
+  # do ElastiCache, URL interna da api-personas) só existem no ambiente
+  # provisionado pelo CDK, não neste template SAM.
+  # --------------------------------------------------------------------
+  RedisHost:
+    Type: String
+    Description: Endpoint do ElastiCache (Redis), sem AUTH — só reachability de rede.
+  RedisPort:
+    Type: String
+    Default: "6379"
+  ApiInternalBaseUrl:
+    Type: String
+    Description: >
+      Base URL interna da api-personas (ex.: DNS do serviço ECS), usada para
+      o callback POST /personas/interno/orquestracao/{job_id}/concluido.
+
+  # --------------------------------------------------------------------
+  # Secrets Manager
+  # --------------------------------------------------------------------
+  LlmSecretArn:
+    Type: String
+    Description: >
+      ARN do secret Secrets Manager com as credenciais do provider LLM
+      (OPENAI_API_KEY / AZURE_OPENAI_*). Referenciado só na Policy abaixo
+      (secretsmanager:GetSecretValue) — o mapeamento de chaves do secret
+      para env vars específicas está fora do escopo desta task (T18).
+  InternalOrchestrationTokenSecretArn:
+    Type: String
+    Description: >
+      ARN do secret Secrets Manager que guarda o valor de
+      INTERNAL_ORCHESTRATION_TOKEN (chave JSON "token"). Usado via dynamic
+      reference do CloudFormation (ver a env var INTERNAL_ORCHESTRATION_TOKEN
+      abaixo) para o token nunca existir como texto puro neste template
+      versionado. Nota: o literal "resolve:secretsmanager" não é repetido
+      aqui de propósito — cfn-lint escaneia strings de Description em busca
+      desse padrão e o sinaliza como erro por não estar dentro de uma
+      resource property (falso positivo já confirmado neste template).
+
+Globals:
+  Function:
+    Runtime: python3.13
+    Architectures: [arm64] # precisa bater com os 2 layers (aira-deps-layer + aira-persona-domain-layer)
+    # Timeout herdado do scaffold original (30s) fazia sentido para um
+    # handler-fila simples; agora cada invocação faz até 5 chamadas LLM
+    # obrigatórias (narrativa, personalidade/axiomas, conhecimento/ignorância,
+    # âncoras/mídia, resumo) + 1 opcional (prompt_simulacao) para construir
+    # UMA persona. `camada_psicografica.LLM_TIMEOUT` (domain layer) já é
+    # 120s de timeout por chamada individual, com até 3 retries — ou seja,
+    # mesmo 1 única etapa com 1 retry por timeout já esgotaria um Timeout de
+    # 120s sozinha. 300s dá margem para o caso comum (5-7 chamadas
+    # sequenciais bem-sucedidas, tipicamente dezenas de segundos cada) sem
+    # chegar perto do teto de 900s do Lambda. Isso não elimina o risco: se a
+    # função for morta por timeout no meio de uma etapa, o `finally` que
+    # decrementa `pendentes` pode não rodar (ver design.md, Error Handling
+    # Strategy) — risco aceito, mesma linha do risco já documentado para
+    # Redis indisponível.
+    Timeout: 300
+    MemorySize: 256
+
+Resources:
+  PersonaGenerateFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "aira-persona-generate-${Environment}"
+      CodeUri: src/
+      Handler: handler.lambda_handler
+      VpcConfig:
+        SubnetIds: !Ref VpcSubnetIds
+        SecurityGroupIds: !Ref VpcSecurityGroupIds
+      Layers:
+        - !ImportValue
+            "Fn::Sub": "aira-deps-layer-arn-${Environment}"
+        - !ImportValue
+            "Fn::Sub": "aira-persona-domain-layer-arn-${Environment}"
+      Environment:
+        Variables:
+          ENVIRONMENT: !Ref Environment
+          REDIS_HOST: !Ref RedisHost
+          REDIS_PORT: !Ref RedisPort
+          API_INTERNAL_BASE_URL: !Ref ApiInternalBaseUrl
+          # Dynamic reference: CloudFormation resolve o valor do secret no
+          # momento do deploy e injeta o resultado na configuração da
+          # função — nunca fica texto puro neste template. Limitação
+          # conhecida (documentada aqui por instrução da task): o valor
+          # resolvido vira uma env var comum (plaintext) na configuração da
+          # Lambda a partir desse ponto, visível a quem tiver permissão de
+          # leitura da função (ex.: `GetFunctionConfiguration`/console) —
+          # não é "buscado em runtime" a cada invocação. Ainda assim atende
+          # o requisito de não versionar o token em texto no git.
+          INTERNAL_ORCHESTRATION_TOKEN: !Sub "{{resolve:secretsmanager:${InternalOrchestrationTokenSecretArn}:SecretString:token}}"
+      Policies:
+        # Só leitura do secret de credenciais LLM. NENHUMA permissão de
+        # invoke: esta lambda não chama outra lambda (quem faz o fan-out é
+        # aira-persona-orchestration; esta é sempre a última do pipeline,
+        # falando só com Redis, LLM e o callback HTTP da api-personas — ver
+        # design.md, Tech Decision "Acesso a dados das lambdas de persona").
+        - Statement:
+            - Effect: Allow
+              Action: secretsmanager:GetSecretValue
+              Resource: !Ref LlmSecretArn
+
+Outputs:
+  FunctionArn:
+    Description: ARN da função Lambda
+    Value: !GetAtt PersonaGenerateFunction.Arn

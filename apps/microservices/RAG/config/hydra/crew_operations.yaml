@@ -1,0 +1,43 @@
+---
+aws:
+  access_key_id: test
+  dead_letter_queue_name: crew-sessions-dlq
+  deployment_directory: /home/lorenzo/crew/src/lambda/deployment
+  endpoint_url: http://127.0.0.1:4566
+  function_name: crew-session-worker
+  input_queue_name: crew-sessions
+  input_queue_url: http://127.0.0.1:4566/000000000000/crew-sessions
+  output_queue_name: crew-session-results
+  region: us-east-1
+  secret_access_key: test
+defaults:
+  - crew_application
+  -
+    aws: default
+  -
+    runtime: default
+  - _self_
+image:
+  dockerfile: Dockerfile.lambda
+  integration_tag: crew-lambda:integration
+  platform: linux/amd64
+  production_tag: crew-lambda:local
+  uncompressed_limit_bytes: 10737418240
+provision:
+  azure_env_path: /run/crew-vault/.env.enc.azure
+  azure_key_path: /run/crew-vault/openai.key
+  database_host: 127.0.0.1
+  database_port: 5432
+  event_batch_size: 1
+  lambda_memory_mb: 2048
+  lambda_role_arn: arn:aws:iam::000000000000:role/crew-lambda-local
+  lambda_timeout_seconds: 900
+  queue_max_receive_count: 3
+  queue_visibility_seconds: 900
+  readiness_timeout_seconds: 60
+  runtime_aws_endpoint_url: http://crew-lambda-ministack-1:4566
+  runtime_database_host: postgres
+runtime:
+  aws_endpoint_url: http://127.0.0.1:4566
+  aws_region: us-east-1
+  output_queue_url: http://127.0.0.1:4566/000000000000/crew-session-results

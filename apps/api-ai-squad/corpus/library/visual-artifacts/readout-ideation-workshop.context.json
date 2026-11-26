@@ -1,0 +1,78 @@
+{
+  "titulo": "Título curto e neutro do tema da sessão (4 a 8 palavras). Nomeie o assunto; não repita a pergunta literal.",
+  "problem_statement_hmw": "Como podemos…? (o problema reenquadrado em uma frase)",
+  "sintese": {
+    "concordancias": "Onde a equipe concorda.",
+    "divergencias": "Onde diverge.",
+    "pontos_cegos": "Pontos cegos capturados.",
+    "nome_da_recomendacao": "Título curto da ideia/conceito vencedor.",
+    "descricao_recomendacao": "Descrição concreta do conceito.",
+    "racional": "Por que esse venceu.",
+    "primeira_acao": "A próxima ação concreta (o teste mais barato)."
+  },
+  "decisao": {
+    "criterios": [
+      {
+        "nome": "Critério"
+      }
+    ],
+    "ranking": [
+      {
+        "ideia": "Nome da ideia",
+        "score": 42,
+        "vencedora": true,
+        "impacto": 80,
+        "viabilidade": 65
+      }
+    ],
+    "matriz": [
+      {
+        "ideia": "Nome da ideia",
+        "vencedora": true,
+        "celulas": [
+          5,
+          4
+        ],
+        "total": 42
+      }
+    ]
+  },
+  "bastidores": {
+    "resumo_problem_definition": "Resumo do enquadramento e definição do problema.",
+    "ideias_por_participante": [
+      {
+        "nome": "Nome do participante",
+        "ideias": [
+          "Ideia 1",
+          "Ideia 2"
+        ]
+      }
+    ],
+    "critica_resumida": "Resumo da crítica cega por pares.",
+    "critica_por_participante": [
+      {
+        "nome": "Nome do participante",
+        "critica": "A crítica mais afiada dessa lente (ponto cego/risco que ela levantou)."
+      }
+    ],
+    "resumo_decisao": "Resumo do racional da decisão final."
+  },
+  "plano": {
+    "hipotese_central": "Acreditamos que [ação] para [grupo-alvo] vai gerar [resultado mensurável]; saberemos que erramos se [sinal/limiar concreto].",
+    "formato_teste": "O formato mais barato e rápido de testar (protótipo de papel, carta-teste, piloto).",
+    "com_quem": "Com quem testar: perfil e quantidade.",
+    "o_que_medir": "O sinal concreto que diz se a hipótese se sustenta.",
+    "responsaveis": [
+      {
+        "quem": "Papel ou pessoa",
+        "o_que": "A parte do plano que essa pessoa toca."
+      }
+    ],
+    "recursos": [
+      "Recurso necessário para rodar o teste."
+    ],
+    "riscos_adocao": [
+      "Risco que pode travar a adoção da solução."
+    ]
+  }
+}

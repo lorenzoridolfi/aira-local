@@ -1,0 +1,30 @@
+---
+import type { MetaProp } from "@aira/ui/lib/catalog-meta";
+
+interface Props {
+  props: readonly MetaProp[];
+}
+const { props } = Astro.props;
+---
+<div class="overflow-x-auto rounded-[var(--radius-lg)] border border-border">
+  <table class="w-full text-sm">
+    <thead class="bg-muted/50">
+      <tr>
+        <th class="px-4 py-2 text-left font-semibold w-[14ch]">Prop</th>
+        <th class="px-4 py-2 text-left font-semibold w-[28ch]">Type</th>
+        <th class="px-4 py-2 text-left font-semibold w-[12ch]">Default</th>
+        <th class="px-4 py-2 text-left font-semibold">Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      {props.map((p) => (
+        <tr class="border-t border-border">
+          <td class="px-4 py-2 font-mono text-sm text-primary align-top">{p.name}</td>
+          <td class="px-4 py-2 font-mono text-xs text-muted-foreground align-top break-words">{p.type}</td>
+          <td class="px-4 py-2 font-mono text-xs align-top">{p.default ?? "—"}</td>
+          <td class="px-4 py-2 text-sm text-muted-foreground align-top leading-relaxed whitespace-normal">{p.description ?? ""}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

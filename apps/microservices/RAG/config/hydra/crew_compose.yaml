@@ -1,0 +1,106 @@
+defaults:
+  - crew_operations
+  - _self_
+
+docker_compose:
+  name: crew-lambda
+  services:
+    postgres:
+      image: pgvector/pgvector:pg17
+      restart: unless-stopped
+      ports:
+        - '${provision.database_host}:${provision.database_port}:5432'
+      volumes:
+        - postgres-data:/var/lib/postgresql/data
+      networks:
+        - crew-lambda-network
+      healthcheck:
+        test: [CMD-SHELL, 'pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB']
+        interval: 5s
+        timeout: 5s
+        retries: 12
+    ministack:
+      image: ministackorg/ministack:1.5.15-full
+      ports:
+        - 127.0.0.1:4566:4566
+      environment:
+        DOCKER_NETWORK: crew-lambda-network
+        LAMBDA_EXECUTOR: local
+        LAMBDA_DOCKER_NETWORK: crew-lambda-network
+        LAMBDA_DOCKER_FLAGS: >-
+          --add-host host.docker.internal:host-gateway
+          -v ${aws.deployment_directory}:/run/crew-config:ro
+          -v ${credentials.vault_path}:${provision.azure_env_path}:ro
+          -v ${credentials.key_path}:${provision.azure_key_path}:ro
+        LOG_LEVEL: INFO
+        MINISTACK_HOST: host.docker.internal
+        PERSIST_STATE: '1'
+        SERVICES: sqs,lambda
+        STATE_DIR: /var/lib/ministack/state
+      volumes:
+        - ministack-state:/var/lib/ministack/state
+        - /var/run/docker.sock:/var/run/docker.sock
+        - type: bind
+          source: '${credentials.vault_path}'
+          target: '${provision.azure_env_path}'
+          read_only: true
+          bind:
+            create_host_path: false
+        - type: bind
+          source: '${credentials.key_path}'
+          target: '${provision.azure_key_path}'
+          read_only: true
+          bind:
+            create_host_path: false
+      networks:
+        - crew-lambda-network
+      extra_hosts:
+        - host.docker.internal:host-gateway
+      healthcheck:
+        test:
+          - CMD
+          - python
+          - -c
+          - "import urllib.request; urllib.request.urlopen('http://localhost:4566/_ministack/ready')"
+        interval: 5s
+        timeout: 3s
+        retries: 20
+    test-runner:
+      profiles: [tests]
+      build:
+        context: .
+        dockerfile: Dockerfile.tests
+      working_dir: /workspace
+      volumes:
+        - .:/workspace:ro
+        - type: bind
+          source: '${credentials.vault_path}'
+          target: '${provision.azure_env_path}'
+          read_only: true
+          bind:
+            create_host_path: false
+        - type: bind
+          source: '${credentials.key_path}'
+          target: '${provision.azure_key_path}'
+          read_only: true
+          bind:
+            create_host_path: false
+      environment:
+        PYTHONPATH: /workspace/src
+      networks:
+        - crew-lambda-network
+      extra_hosts:
+        - host.docker.internal:host-gateway
+      depends_on:
+        postgres:
+          condition: service_healthy
+        ministack:
+          condition: service_healthy
+  networks:
+    crew-lambda-network:
+      name: crew-lambda-network
+  volumes:
+    postgres-data:
+      name: crew-postgres-data
+    ministack-state:
+      name: crew-lambda-ministack-state

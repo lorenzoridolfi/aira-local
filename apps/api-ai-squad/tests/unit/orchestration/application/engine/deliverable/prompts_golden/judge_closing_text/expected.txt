@@ -1,0 +1,18 @@
+Devolva SOMENTE este JSON (liste TODAS as dimensões avaliadas; inclua itens por severidade só se houver ressalva ou falha):
+{
+  "veredito": "pass | pass-com-ressalvas | fail",
+  "dimensoes": [
+    {
+      "dimensao": "<nome da dimensão>",
+      "status": "ok | ressalva | falha",
+      "observacao": "<1-2 linhas>"
+    }
+  ],
+  "itens": [
+    {
+      "severidade": "alta | media | baixa",
+      "item": "<o que corrigir>",
+      "citacao": "<trecho LITERAL do entregável que sustenta isto>"
+    }
+  ]
+}

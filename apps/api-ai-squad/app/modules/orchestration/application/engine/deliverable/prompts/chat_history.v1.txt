@@ -1,0 +1,4 @@
+Conversa até agora:
+${history}
+
+

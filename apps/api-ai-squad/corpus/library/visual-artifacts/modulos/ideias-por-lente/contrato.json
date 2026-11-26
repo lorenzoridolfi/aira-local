@@ -1,0 +1,13 @@
+{
+  "bastidores": {
+    "ideias_por_participante": [
+      {
+        "nome": "Nome do participante",
+        "ideias": [
+          "Ideia 1",
+          "Ideia 2"
+        ]
+      }
+    ]
+  }
+}

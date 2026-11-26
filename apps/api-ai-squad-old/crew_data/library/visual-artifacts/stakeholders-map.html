@@ -1,0 +1,496 @@
+<!-- ARTEFATO: stakeholders-map
+     Método dono: library/knowledge/methods/stakeholders-map.md
+     Seções: cabeçalho · diagrama de anéis concêntricos (SVG) · tabela de priorização por aspecto · observações
+     Componentes usados: page-header · section-header · highlight-block
+     (O diagrama de anéis é SVG autocontido — não há componente atômico equivalente no design system)
+
+     Placeholders obrigatórios:
+       {{NOME_DO_TIME}}        — nome do time/crew que gerou o artefato
+       {{DATA_LEGIVEL}}        — ex.: 25 jun 2026
+       {{TIMESTAMP}}           — ex.: 2026-06-25T14:00
+       {{NN-nome}}             — ex.: 01-stakeholders-map
+       {{PROJETO}}             — nome ou descrição curta do projeto
+       {{FOCAL_NOME}}          — nome do stakeholder focal (centro)
+       {{FOCAL_PAPEL}}         — papel/função do focal
+
+     Anéis — cada stakeholder tem nome e papel:
+       Anel 1 (Direto):            {{A1_SN}}, {{A1_SP}} — até 6 stakeholders
+       Anel 2 (Indireto próximo):  {{A2_SN}}, {{A2_SP}} — até 8 stakeholders
+       Anel 3 (Periférico):        {{A3_SN}}, {{A3_SP}} — até 8 stakeholders
+
+     Tabela de priorização (stakeholder × aspecto):
+       Aspectos:    {{ASP_1}} .. {{ASP_5}}         — dimensões do projeto (ex.: Custo, Regulação)
+       Linhas:      {{TS_NOME_N}}, {{TS_A1_N}} .. {{TS_A5_N}}  — nome do stakeholder + prioridade por aspecto (A=Alta M=Média B=Baixa)
+
+     Observações:
+       {{OBS_N_NOME}}, {{OBS_N_TEXTO}} — até 4 observações de atenção especial
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stakeholders Map — {{PROJETO}}</title>
+<style>
+/* ── TOKENS ── */
+:root{
+  --bg:#f8f7fb; --surface:#ffffff; --ink:#27272a; --ink-soft:#71717a; --line:#e4e4e7; --accent:#7c3aed;
+  --p1:#4f46e5; --p2:#f97316; --p3:#8b5cf6; --p4:#14b8a6; --p5:#3b82f6; --p6:#d946ef;
+  --tint-accent:#f5f3ff; --tint-accent-2:#ede9fe; --tint-accent-line:#c4b5fd;
+  --tint-neutral:#f4f4f5; --tint-alert:#fef2f2; --tint-alert-line:#fca5a5;
+  /* anel colors — mapeados para nova paleta */
+  --ring-focal-fill:#27272a; --ring-focal-text:#f8f7fb;
+  --ring1-fill:#eef2ff; --ring1-stroke:#4f46e5; --ring1-text:#4f46e5;
+  --ring2-fill:#f5f3ff; --ring2-stroke:#8b5cf6; --ring2-text:#8b5cf6;
+  --ring3-fill:#f4f4f5; --ring3-stroke:#71717a; --ring3-text:#71717a;
+  /* priority badge */
+  --pri-a-bg:#f0fdf4; --pri-a-ink:#16a34a;
+  --pri-m-bg:#f5f3ff; --pri-m-ink:#7c3aed;
+  --pri-b-bg:#f4f4f5; --pri-b-ink:#71717a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);
+  font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 28px 80px}
+@media print{body{background:#fff}}
+
+/* ── PAGE HEADER ── */
+header{padding:48px 0 0}
+.kicker{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.kicker .brand{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px}
+.kicker .meta{font-size:12px;letter-spacing:.05em;color:var(--ink-soft);text-transform:uppercase}
+.doc-title{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:26px 0 8px}
+footer{margin-top:50px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer code{font-size:12px;background:var(--surface);border:1px solid var(--line);padding:1px 6px;border-radius:4px}
+
+/* ── SECTION HEADER ── */
+.secnum{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin:44px 0 14px}
+
+/* ── CONTEXT BLOCK ── */
+.context-block{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:22px 26px}
+.context-block .label{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:6px}
+.context-block p{margin-bottom:6px;max-width:72ch}.context-block p:last-child{margin-bottom:0}
+
+/* ── RING LEGEND ── */
+.ring-legend{display:flex;gap:20px;flex-wrap:wrap;margin:16px 0 0}
+.ring-legend-item{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.06em}
+.ring-swatch{width:14px;height:14px;border-radius:50%;flex-shrink:0}
+.rs-focal{background:var(--ring-focal-fill)}
+.rs-1{background:var(--ring1-fill);border:2px solid var(--ring1-stroke)}
+.rs-2{background:var(--ring2-fill);border:2px solid var(--ring2-stroke)}
+.rs-3{background:var(--ring3-fill);border:2px solid var(--ring3-stroke)}
+
+/* ── DIAGRAM CONTAINER ── */
+.diagram-wrap{width:100%;margin-top:24px;overflow:visible}
+.diagram-wrap svg{width:100%;height:auto;display:block}
+
+/* ── STAKEHOLDER NODES (foreignObject labels handled via SVG text) ── */
+
+/* ── PRIORITY TABLE ── */
+.pri-table-wrap{overflow-x:auto;margin-top:16px}
+table.pri{width:100%;border-collapse:collapse;font-size:13.5px}
+table.pri th{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);text-align:left;padding:8px 12px;border-bottom:2px solid var(--line);white-space:nowrap}
+table.pri th.asp{text-align:center}
+table.pri td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.pri td.sname{font-weight:600;white-space:nowrap}
+table.pri td.ring-tag{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+table.pri td.ring-tag.r1{color:var(--ring1-text)}
+table.pri td.ring-tag.r2{color:var(--ring2-text)}
+table.pri td.ring-tag.r3{color:var(--ring3-text)}
+table.pri td.center{text-align:center}
+.pri-badge{display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;letter-spacing:.06em;padding:2px 10px;border-radius:999px;min-width:32px}
+.pri-badge.A{background:var(--pri-a-bg);color:var(--pri-a-ink)}
+.pri-badge.M{background:var(--pri-m-bg);color:var(--pri-m-ink)}
+.pri-badge.B{background:var(--pri-b-bg);color:var(--pri-b-ink)}
+.pri-badge.empty{background:transparent;color:var(--ink-soft)}
+table.pri tr:last-child td{border-bottom:none}
+@media print{table.pri{font-size:12px}}
+
+/* ── OBSERVATIONS ── */
+.obs-list{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.obs-item{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:16px 20px}
+.obs-item .obs-who{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.obs-item p{font-size:14.5px;max-width:70ch;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- PAGE HEADER -->
+  <header>
+    <div class="kicker">
+      <span class="brand">{{NOME_DO_TIME}} · Mapeamento de Stakeholders</span>
+      <span class="meta">{{DATA_LEGIVEL}} · Sessão {{TIMESTAMP}}</span>
+    </div>
+    <p class="doc-title">Stakeholders Map</p>
+  </header>
+
+  <!-- CONTEXTO -->
+  <span class="secnum">Contexto do projeto</span>
+  <div class="context-block">
+    <span class="label">Projeto</span>
+    <p><strong>{{PROJETO}}</strong></p>
+    <p><strong>Stakeholder focal:</strong> {{FOCAL_NOME}} — {{FOCAL_PAPEL}}</p>
+  </div>
+
+  <!-- RING LEGEND -->
+  <div class="ring-legend">
+    <div class="ring-legend-item"><span class="ring-swatch rs-focal"></span>Focal</div>
+    <div class="ring-legend-item"><span class="ring-swatch rs-1"></span>Anel 1 — Direto</div>
+    <div class="ring-legend-item"><span class="ring-swatch rs-2"></span>Anel 2 — Indireto próximo</div>
+    <div class="ring-legend-item"><span class="ring-swatch rs-3"></span>Anel 3 — Periférico</div>
+  </div>
+
+  <!-- DIAGRAM -->
+  <span class="secnum">Mapa de proximidade</span>
+  <div class="diagram-wrap">
+    <!--
+      SVG de anéis concêntricos.
+      viewBox 900×900 — centro em (450,450).
+      Raios: focal=52, anel1=160, anel2=290, anel3=420.
+      Cada nó de stakeholder é um círculo + texto de duas linhas (nome + papel).
+      Os nós são posicionados por ângulo uniforme dentro de cada anel.
+      Para popular: substitua os {{PLACEHOLDER}} abaixo.
+      Adicione ou remova blocos <g class="node"> conforme o número de stakeholders.
+
+      ANEL 1 — máx. 6 nós — ângulos distribuídos automaticamente no SVG
+        Posições pré-calculadas para até 6 nós (r=160):
+          n=1: 90°         → (450, 290)
+          n=2: 30°,150°    → (530,370),(370,370)  [exemplos — ajuste conforme n real]
+        Use a tabela abaixo para n stakeholders uniformemente distribuídos:
+          1: 90
+          2: 60,120  [ou qualquer par simétrico]
+          3: 30,150,270
+          4: 45,135,225,315
+          5: 18,90,162,234,306
+          6: 30,90,150,210,270,330
+        x = 450 + r*cos(θ-90°), y = 450 + r*sin(θ-90°)
+
+      ANEL 2 — máx. 8 nós — r=290
+      ANEL 3 — máx. 8 nós — r=420
+    -->
+    <svg viewBox="0 0 900 900" xmlns="http://www.w3.org/2000/svg" aria-label="Mapa de stakeholders concêntrico">
+      <defs>
+        <style>
+          .ring-area{fill:none}
+          .ring3-area{fill:#f4f4f5;stroke:#71717a;stroke-width:1.5;stroke-dasharray:6 4;opacity:.55}
+          .ring2-area{fill:#f5f3ff;stroke:#8b5cf6;stroke-width:1.5;stroke-dasharray:4 3;opacity:.6}
+          .ring1-area{fill:#eef2ff;stroke:#4f46e5;stroke-width:2;opacity:.7}
+          .focal-circle{fill:#27272a;stroke:none}
+          /* node circles */
+          .n1-circle{fill:#eef2ff;stroke:#4f46e5;stroke-width:2}
+          .n2-circle{fill:#f5f3ff;stroke:#8b5cf6;stroke-width:1.5}
+          .n3-circle{fill:#f4f4f5;stroke:#71717a;stroke-width:1.5;stroke-dasharray:4 3}
+          /* node text */
+          .node-name{font-size:10.5px;font-weight:700;text-anchor:middle;dominant-baseline:middle}
+          .node-role{font-size:9px;font-weight:400;text-anchor:middle;dominant-baseline:middle;opacity:.75}
+          .focal-name{font-size:11px;font-weight:800;fill:#f8f7fb;text-anchor:middle;dominant-baseline:middle}
+          .focal-role{font-size:9px;fill:#f8f7fb;text-anchor:middle;dominant-baseline:middle;opacity:.8}
+          /* ring label */
+          .ring-lbl{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-anchor:middle;fill-opacity:.5}
+        </style>
+      </defs>
+
+      <!-- ── RING AREAS ── -->
+      <circle cx="450" cy="450" r="420" class="ring3-area"/>
+      <circle cx="450" cy="450" r="290" class="ring2-area"/>
+      <circle cx="450" cy="450" r="160" class="ring1-area"/>
+
+      <!-- ── RING LABELS (inline, top of each band) ── -->
+      <text x="450" y="52"  class="ring-lbl" fill="#71717a">Periférico</text>
+      <text x="450" y="178" class="ring-lbl" fill="#8b5cf6">Indireto próximo</text>
+      <text x="450" y="308" class="ring-lbl" fill="#4f46e5">Direto</text>
+
+      <!-- ── FOCAL (centro) ── -->
+      <circle cx="450" cy="450" r="52" class="focal-circle"/>
+      <text x="450" y="443" class="focal-name">{{FOCAL_NOME}}</text>
+      <text x="450" y="459" class="focal-role">{{FOCAL_PAPEL}}</text>
+
+      <!--
+        ══════════════════════════════════════════
+        ANEL 1 — Direto (r=160)
+        Posicione um <g class="node"> por stakeholder.
+        cx/cy calculados conforme ângulo (ver comentário acima).
+        Exemplo abaixo: 4 stakeholders em 45°,135°,225°,315°
+        ══════════════════════════════════════════
+      -->
+
+      <!-- Anel 1 · nó 1 — ângulo 45° → cx≈563, cy≈337 -->
+      <g class="node">
+        <circle cx="563" cy="337" r="44" class="n1-circle"/>
+        <text x="563" y="330" class="node-name" fill="#4f46e5">{{A1_S1N}}</text>
+        <text x="563" y="346" class="node-role" fill="#4f46e5">{{A1_S1P}}</text>
+      </g>
+
+      <!-- Anel 1 · nó 2 — ângulo 135° → cx≈563, cy≈563 -->
+      <g class="node">
+        <circle cx="563" cy="563" r="44" class="n1-circle"/>
+        <text x="563" y="556" class="node-name" fill="#4f46e5">{{A1_S2N}}</text>
+        <text x="563" y="572" class="node-role" fill="#4f46e5">{{A1_S2P}}</text>
+      </g>
+
+      <!-- Anel 1 · nó 3 — ângulo 225° → cx≈337, cy≈563 -->
+      <g class="node">
+        <circle cx="337" cy="563" r="44" class="n1-circle"/>
+        <text x="337" y="556" class="node-name" fill="#4f46e5">{{A1_S3N}}</text>
+        <text x="337" y="572" class="node-role" fill="#4f46e5">{{A1_S3P}}</text>
+      </g>
+
+      <!-- Anel 1 · nó 4 — ângulo 315° → cx≈337, cy≈337 -->
+      <g class="node">
+        <circle cx="337" cy="337" r="44" class="n1-circle"/>
+        <text x="337" y="330" class="node-name" fill="#4f46e5">{{A1_S4N}}</text>
+        <text x="337" y="346" class="node-role" fill="#4f46e5">{{A1_S4P}}</text>
+      </g>
+
+      <!-- Anel 1 · nós 5–6 — descomentar se necessário
+           nó 5 — ângulo 18°  → cx≈602, cy≈401
+           nó 6 — ângulo 306° → cx≈382, cy≈321
+      <g class="node">
+        <circle cx="602" cy="401" r="44" class="n1-circle"/>
+        <text x="602" y="394" class="node-name" fill="#4f46e5">{{A1_S5N}}</text>
+        <text x="602" y="410" class="node-role" fill="#4f46e5">{{A1_S5P}}</text>
+      </g>
+      <g class="node">
+        <circle cx="382" cy="321" r="44" class="n1-circle"/>
+        <text x="382" y="314" class="node-name" fill="#4f46e5">{{A1_S6N}}</text>
+        <text x="382" y="330" class="node-role" fill="#4f46e5">{{A1_S6P}}</text>
+      </g>
+      -->
+
+      <!--
+        ══════════════════════════════════════════
+        ANEL 2 — Indireto próximo (r=290)
+        Exemplo abaixo: 5 stakeholders em 18°,90°,162°,234°,306°
+        ══════════════════════════════════════════
+      -->
+
+      <!-- Anel 2 · nó 1 — ângulo 18° → cx≈726, cy≈360 -->
+      <g class="node">
+        <circle cx="726" cy="360" r="44" class="n2-circle"/>
+        <text x="726" y="353" class="node-name" fill="#8b5cf6">{{A2_S1N}}</text>
+        <text x="726" y="369" class="node-role" fill="#8b5cf6">{{A2_S1P}}</text>
+      </g>
+
+      <!-- Anel 2 · nó 2 — ângulo 90° → cx≈450, cy≈740 -->
+      <g class="node">
+        <circle cx="450" cy="740" r="44" class="n2-circle"/>
+        <text x="450" y="733" class="node-name" fill="#8b5cf6">{{A2_S2N}}</text>
+        <text x="450" y="749" class="node-role" fill="#8b5cf6">{{A2_S2P}}</text>
+      </g>
+
+      <!-- Anel 2 · nó 3 — ângulo 162° → cx≈174, cy≈540 -->
+      <g class="node">
+        <circle cx="174" cy="540" r="44" class="n2-circle"/>
+        <text x="174" y="533" class="node-name" fill="#8b5cf6">{{A2_S3N}}</text>
+        <text x="174" y="549" class="node-role" fill="#8b5cf6">{{A2_S3P}}</text>
+      </g>
+
+      <!-- Anel 2 · nó 4 — ângulo 234° → cx≈174, cy≈360 -->
+      <g class="node">
+        <circle cx="174" cy="360" r="44" class="n2-circle"/>
+        <text x="174" y="353" class="node-name" fill="#8b5cf6">{{A2_S4N}}</text>
+        <text x="174" y="369" class="node-role" fill="#8b5cf6">{{A2_S4P}}</text>
+      </g>
+
+      <!-- Anel 2 · nó 5 — ângulo 306° → cx≈726, cy≈540 -->
+      <g class="node">
+        <circle cx="726" cy="540" r="44" class="n2-circle"/>
+        <text x="726" y="533" class="node-name" fill="#8b5cf6">{{A2_S5N}}</text>
+        <text x="726" y="549" class="node-role" fill="#8b5cf6">{{A2_S5P}}</text>
+      </g>
+
+      <!-- Anel 2 · nós 6–8 — descomentar se necessário
+           nó 6 — ângulo 30°  → cx≈701, cy≈305
+           nó 7 — ângulo 150° → cx≈199, cy≈305  [para 8 nós use 0°,45°,90°,135°,180°,225°,270°,315°]
+           nó 8 — ângulo 270° → cx≈450, cy≈160
+      <g class="node">
+        <circle cx="701" cy="305" r="44" class="n2-circle"/>
+        <text x="701" y="298" class="node-name" fill="#8b5cf6">{{A2_S6N}}</text>
+        <text x="701" y="314" class="node-role" fill="#8b5cf6">{{A2_S6P}}</text>
+      </g>
+      -->
+
+      <!--
+        ══════════════════════════════════════════
+        ANEL 3 — Periférico (r=420)
+        Exemplo abaixo: 4 stakeholders em 45°,135°,225°,315°
+        ══════════════════════════════════════════
+      -->
+
+      <!-- Anel 3 · nó 1 — ângulo 45° → cx≈747, cy≈153 -->
+      <g class="node">
+        <circle cx="747" cy="153" r="44" class="n3-circle"/>
+        <text x="747" y="146" class="node-name" fill="#71717a">{{A3_S1N}}</text>
+        <text x="747" y="162" class="node-role" fill="#71717a">{{A3_S1P}}</text>
+      </g>
+
+      <!-- Anel 3 · nó 2 — ângulo 135° → cx≈747, cy≈747 -->
+      <g class="node">
+        <circle cx="747" cy="747" r="44" class="n3-circle"/>
+        <text x="747" y="740" class="node-name" fill="#71717a">{{A3_S2N}}</text>
+        <text x="747" y="756" class="node-role" fill="#71717a">{{A3_S2P}}</text>
+      </g>
+
+      <!-- Anel 3 · nó 3 — ângulo 225° → cx≈153, cy≈747 -->
+      <g class="node">
+        <circle cx="153" cy="747" r="44" class="n3-circle"/>
+        <text x="153" y="740" class="node-name" fill="#71717a">{{A3_S3N}}</text>
+        <text x="153" y="756" class="node-role" fill="#71717a">{{A3_S3P}}</text>
+      </g>
+
+      <!-- Anel 3 · nó 4 — ângulo 315° → cx≈153, cy≈153 -->
+      <g class="node">
+        <circle cx="153" cy="153" r="44" class="n3-circle"/>
+        <text x="153" y="146" class="node-name" fill="#71717a">{{A3_S4N}}</text>
+        <text x="153" y="162" class="node-role" fill="#71717a">{{A3_S4P}}</text>
+      </g>
+
+      <!-- Anel 3 · nós 5–8 — descomentar se necessário
+           nó 5 — ângulo 0°   → cx≈870, cy≈450
+           nó 6 — ângulo 90°  → cx≈450, cy≈870
+           nó 7 — ângulo 180° → cx≈30,  cy≈450
+           nó 8 — ângulo 270° → cx≈450, cy≈30
+      <g class="node">
+        <circle cx="870" cy="450" r="44" class="n3-circle"/>
+        <text x="870" y="443" class="node-name" fill="#71717a">{{A3_S5N}}</text>
+        <text x="870" y="459" class="node-role" fill="#71717a">{{A3_S5P}}</text>
+      </g>
+      -->
+
+    </svg>
+  </div>
+
+  <!-- PRIORIZAÇÃO POR ASPECTO -->
+  <span class="secnum">Priorização por aspecto do projeto</span>
+  <p style="font-size:14px;color:var(--ink-soft);margin-bottom:16px">
+    <strong>A</strong> = Alta influência/interesse &nbsp;·&nbsp; <strong>M</strong> = Média &nbsp;·&nbsp; <strong>B</strong> = Baixa
+  </p>
+  <div class="pri-table-wrap">
+    <table class="pri">
+      <thead>
+        <tr>
+          <th>Stakeholder</th>
+          <th>Anel</th>
+          <th class="asp">{{ASP_1}}</th>
+          <th class="asp">{{ASP_2}}</th>
+          <th class="asp">{{ASP_3}}</th>
+          <th class="asp">{{ASP_4}}</th>
+          <th class="asp">{{ASP_5}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Anel 1 -->
+        <tr>
+          <td class="sname">{{TS_NOME_1}}</td>
+          <td class="ring-tag r1">Direto</td>
+          <td class="center"><span class="pri-badge {{TS_A1_1}}">{{TS_A1_1}}</span></td>
+          <td class="center"><span class="pri-badge {{TS_A2_1}}">{{TS_A2_1}}</span></td>
+          <td class="center"><span class="pri-badge {{TS_A3_1}}">{{TS_A3_1}}</span></td>
+          <td class="center"><span class="pri-badge {{TS_A4_1}}">{{TS_A4_1}}</span></td>
+          <td class="center"><span class="pri-badge {{TS_A5_1}}">{{TS_A5_1}}</span></td>
+        </tr>
+        <tr>
+          <td class="sname">{{TS_NOME_2}}</td>
+          <td class="ring-tag r1">Direto</td>
+          <td class="center"><span class="pri-badge {{TS_A1_2}}">{{TS_A1_2}}</span></td>
+          <td class="center"><span class="pri-badge {{TS_A2_2}}">{{TS_A2_2}}</span></td>
+          <td class="center"><span class="pri-badge {{TS_A3_2}}">{{TS_A3_2}}</span></td>
+          <td class="center"><span class="pri-badge {{TS_A4_2}}">{{TS_A4_2}}</span></td>
+          <td class="center"><span class="pri-badge {{TS_A5_2}}">{{TS_A5_2}}</span></td>
+        </tr>
+        <tr>
+          <td class="sname">{{TS_NOME_3}}</td>
+          <td class="ring-tag r1">Direto</td>
+          <td class="center"><span class="pri-badge {{TS_A1_3}}">{{TS_A1_3}}</span></td>
+          <td class="center"><span class="pri-badge {{TS_A2_3}}">{{TS_A2_3}}</span></td>
+          <td class="center"><span class="pri-badge {{TS_A3_3}}">{{TS_A3_3}}</span></td>
+          <td class="center"><span class="pri-badge {{TS_A4_3}}">{{TS_A4_3}}</span></td>
+          <td class="center"><span class="pri-badge {{TS_A5_3}}">{{TS_A5_3}}</span></td>
+        </tr>
+        <tr>
+          <td class="sname">{{TS_NOME_4}}</td>
+          <td class="ring-tag r1">Direto</td>
+          <td class="center"><span class="pri-badge {{TS_A1_4}}">{{TS_A1_4}}</span></td>
+          <td class="center"><span class="pri-badge {{TS_A2_4}}">{{TS_A2_4}}</span></td>
+          <td class="center"><span class="pri-badge {{TS_A3_4}}">{{TS_A3_4}}</span></td>
+          <td class="center"><span class="pri-badge {{TS_A4_4}}">{{TS_A4_4}}</span></td>
+          <td class="center"><span class="pri-badge {{TS_A5_4}}">{{TS_A5_4}}</span></td>
+        </tr>
+        <!-- Anel 2 -->
+        <tr>
+          <td class="sname">{{TS_NOME_5}}</td>
+          <td class="ring-tag r2">Indireto</td>
+          <td class="center"><span class="pri-badge {{TS_A1_5}}">{{TS_A1_5}}</span></td>
+          <td class="center"><span class="pri-badge {{TS_A2_5}}">{{TS_A2_5}}</span></td>
+          <td class="center"><span class="pri-badge {{TS_A3_5}}">{{TS_A3_5}}</span></td>
+          <td class="center"><span class="pri-badge {{TS_A4_5}}">{{TS_A4_5}}</span></td>
+          <td class="center"><span class="pri-badge {{TS_A5_5}}">{{TS_A5_5}}</span></td>
+        </tr>
+        <tr>
+          <td class="sname">{{TS_NOME_6}}</td>
+          <td class="ring-tag r2">Indireto</td>
+          <td class="center"><span class="pri-badge {{TS_A1_6}}">{{TS_A1_6}}</span></td>
+          <td class="center"><span class="pri-badge {{TS_A2_6}}">{{TS_A2_6}}</span></td>
+          <td class="center"><span class="pri-badge {{TS_A3_6}}">{{TS_A3_6}}</span></td>
+          <td class="center"><span class="pri-badge {{TS_A4_6}}">{{TS_A4_6}}</span></td>
+          <td class="center"><span class="pri-badge {{TS_A5_6}}">{{TS_A5_6}}</span></td>
+        </tr>
+        <tr>
+          <td class="sname">{{TS_NOME_7}}</td>
+          <td class="ring-tag r2">Indireto</td>
+          <td class="center"><span class="pri-badge {{TS_A1_7}}">{{TS_A1_7}}</span></td>
+          <td class="center"><span class="pri-badge {{TS_A2_7}}">{{TS_A2_7}}</span></td>
+          <td class="center"><span class="pri-badge {{TS_A3_7}}">{{TS_A3_7}}</span></td>
+          <td class="center"><span class="pri-badge {{TS_A4_7}}">{{TS_A4_7}}</span></td>
+          <td class="center"><span class="pri-badge {{TS_A5_7}}">{{TS_A5_7}}</span></td>
+        </tr>
+        <!-- Anel 3 -->
+        <tr>
+          <td class="sname">{{TS_NOME_8}}</td>
+          <td class="ring-tag r3">Periférico</td>
+          <td class="center"><span class="pri-badge {{TS_A1_8}}">{{TS_A1_8}}</span></td>
+          <td class="center"><span class="pri-badge {{TS_A2_8}}">{{TS_A2_8}}</span></td>
+          <td class="center"><span class="pri-badge {{TS_A3_8}}">{{TS_A3_8}}</span></td>
+          <td class="center"><span class="pri-badge {{TS_A4_8}}">{{TS_A4_8}}</span></td>
+          <td class="center"><span class="pri-badge {{TS_A5_8}}">{{TS_A5_8}}</span></td>
+        </tr>
+        <tr>
+          <td class="sname">{{TS_NOME_9}}</td>
+          <td class="ring-tag r3">Periférico</td>
+          <td class="center"><span class="pri-badge {{TS_A1_9}}">{{TS_A1_9}}</span></td>
+          <td class="center"><span class="pri-badge {{TS_A2_9}}">{{TS_A2_9}}</span></td>
+          <td class="center"><span class="pri-badge {{TS_A3_9}}">{{TS_A3_9}}</span></td>
+          <td class="center"><span class="pri-badge {{TS_A4_9}}">{{TS_A4_9}}</span></td>
+          <td class="center"><span class="pri-badge {{TS_A5_9}}">{{TS_A5_9}}</span></td>
+        </tr>
+        <!-- adicione ou remova linhas conforme o número total de stakeholders -->
+      </tbody>
+    </table>
+  </div>
+
+  <!-- OBSERVAÇÕES DE ATENÇÃO ESPECIAL -->
+  <span class="secnum">Observações de atenção especial</span>
+  <div class="obs-list">
+    <div class="obs-item">
+      <div class="obs-who">{{OBS_1_NOME}}</div>
+      <p>{{OBS_1_TEXTO}}</p>
+    </div>
+    <div class="obs-item">
+      <div class="obs-who">{{OBS_2_NOME}}</div>
+      <p>{{OBS_2_TEXTO}}</p>
+    </div>
+    <!-- adicione ou remova blocos .obs-item conforme necessário -->
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>Gerado por <strong>{{NOME_DO_TIME}}</strong> · {{TIMESTAMP}}</span>
+    <span>Fonte: <code>artifacts/{{NN-nome}}.md</code></span>
+  </footer>
+
+</div>
+</body>
+</html>

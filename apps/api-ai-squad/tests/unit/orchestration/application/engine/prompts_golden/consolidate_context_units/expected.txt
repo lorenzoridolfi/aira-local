@@ -1,0 +1,11 @@
+Unidades da fase anterior (o objeto desta fase; as lentes abaixo as detalham e as citam por id, nunca as repetem na íntegra):
+## Enquadramento
+O banco quer receita nova com dados de Open Finance sem canibalizar a carteira atual de capital de giro. A tensão central é risco de crédito versus velocidade de aprovação.
+
+## Leitura setorial
+Crédito PME cresce 9% ao ano; Open Finance reduz custo de análise.
+
+## Ideação
+## Resumo
+Três ideias: limite pré-aprovado por fluxo de caixa, antecipação de recebíveis via Pix e score compartilhado com cooperativas.
+

@@ -1,0 +1,6 @@
+Identifique critérios verificáveis para todas as perguntas originais da solicitação.
+Preserve IDs, ordem, texto, entidades, períodos, geografia, políticas de fonte e
+exclusões. Não responda, não consulte a web e não invente fatos, hipóteses ou
+conteúdo de dossiês ausentes. Não converta diretivas de quantidade ou teto de buscas
+em requisitos ou critérios. Contexto, persona e métodos não são perguntas.
+Retorne somente Preparation conforme o schema.

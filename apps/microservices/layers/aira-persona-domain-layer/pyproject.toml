@@ -1,0 +1,10 @@
+[project]
+name = "aira-persona-domain-layer"
+version = "0.1.0"
+description = "Lambda Layer de domínio (código de persona) compartilhado entre aira-persona-orchestration e aira-persona-generate."
+requires-python = ">=3.13"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["python"]
+addopts = "-ra"

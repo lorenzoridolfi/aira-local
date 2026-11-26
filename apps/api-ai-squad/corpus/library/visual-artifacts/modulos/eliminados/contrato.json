@@ -1,0 +1,10 @@
+{
+  "decisao": {
+    "eliminados": [
+      {
+        "conceito": "Nome do conceito eliminado antes da matriz.",
+        "motivo": "Violação regulatória crítica sem mitigação, apontada pela lente Regulatória."
+      }
+    ]
+  }
+}

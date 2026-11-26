@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "paths": {
+      "@aira/ui": ["./src/index.ts"],
+      "@aira/ui/components/*": ["./src/components/*"],
+      "@aira/ui/patterns/*": ["./src/patterns/*"],
+      "@aira/ui/lib/*": ["./src/lib/*"]
+    }
+  },
+  "include": ["src"]
+}

@@ -1,0 +1,49 @@
+{
+  "version": "0.2",
+  "env": {
+    "secrets-manager": {
+      "SONAR_TOKEN": "sonar/auth:SONAR_TOKEN",
+      "SONAR_URL": "sonar/auth:SONAR_URL"
+    }
+  },
+  "phases": {
+    "install": {
+      "commands": ["echo Installing SonarQube Scanner...", "npm install -g sonarqube-scanner"]
+    },
+    "pre_build": {
+      "commands": [
+        "echo Running SonarQube analysis...",
+        "cd apps/api-ai-squad",
+        "sonar-scanner -Dsonar.projectKey=Aira-Platform-Dev-API-Squad -Dsonar.sources=src -Dsonar.host.url=$SONAR_URL -Dsonar.token=$SONAR_TOKEN -Dsonar.scm.disabled=true",
+        "cd ../../",
+        "echo Logging in to ECR",
+        "aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 546494700342.dkr.ecr.us-east-1.amazonaws.com"
+      ]
+    },
+    "build": {
+      "commands": [
+        "echo Build Started on `date`",
+        "echo Build the docker image ...",
+        "printenv",
+        "echo $REPO $IMAGE",
+        "echo $PROJECT",
+        "cd apps/api-ai-squad && docker build -t 546494700342.dkr.ecr.us-east-1.amazonaws.com/$REPO:$IMAGE ."
+      ]
+    },
+    "post_build": {
+      "commands": [
+        "echo Build Completed on `date`",
+        "echo Pushing the docker image ...",
+        "docker push 546494700342.dkr.ecr.us-east-1.amazonaws.com/$REPO:$IMAGE",
+        "cd ../../",
+        "echo \"[{\\\"name\\\":\\\"$CONTAINER_SERVICE\\\",\\\"imageUri\\\":\\\"546494700342.dkr.ecr.us-east-1.amazonaws.com/$REPO:$IMAGE\\\"}]\" > imagedefinitions.json",
+        "cat imagedefinitions.json"
+      ]
+    }
+  },
+  "artifacts": {
+    "files": ["**/*"],
+    "name": "dev-backend-build-artifact",
+    "discard-paths": "no"
+  }
+}

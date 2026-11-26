@@ -1,0 +1,1 @@
+Modo autônomo, sem usuário presente para responder: derive o resultado desta fase diretamente do desafio e dos registros anteriores, em uma única passada. Não faça perguntas, não proponha turnos de conversa e não aguarde confirmação.

@@ -1,0 +1,4 @@
+[
+  "dimensão «Consistência interna» reprovada: a recomendação nomeia outro conceito",
+  "dimensão «Acionabilidade» reprovada, sem observação do verificador"
+]

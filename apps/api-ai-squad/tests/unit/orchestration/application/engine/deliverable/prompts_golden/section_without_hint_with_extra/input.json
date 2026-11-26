@@ -1,0 +1,33 @@
+{
+  "legacy": "deliverable._section_prompt",
+  "config": {
+    "SYNTH_PRIOR_SECTION_MAX_CHARS": 5000,
+    "SYNTH_PRIOR_MAX_CHARS": 24000,
+    "SYNTH_MAX_TOKENS": 4000,
+    "GATE_JSON_SCHEMA": "auto",
+    "AUDIT_LOG": false
+  },
+  "template": {
+    "name": "section",
+    "vars": {
+      "challenge": "Como um banco médio pode monetizar o Open Finance com crédito para PMEs em 2027",
+      "prior": "## Enquadramento\n## Resumo\nO banco quer receita nova com dados de Open Finance.\n\n## Priorização\n## Resumo\nVencedora: limite pré-aprovado por fluxo de caixa, 90 [fonte: setor-financeiro/credito-pme.md].\n\n### Especialista Setorial (especialista-setorial)\nNOTA Especialista Setorial — Limite pré-aprovado: 5",
+      "keys": "anexos",
+      "hint": "Extra solto.",
+      "members_line": "",
+      "schema": "{\n  \"anexos\": [\n    \"item\"\n  ]\n}"
+    }
+  },
+  "builder": "section_prompt",
+  "args": {
+    "challenge": "Como um banco médio pode monetizar o Open Finance com crédito para PMEs em 2027",
+    "fragment": {
+      "anexos": [
+        "item"
+      ]
+    },
+    "prior": "## Enquadramento\n## Resumo\nO banco quer receita nova com dados de Open Finance.\n\n## Priorização\n## Resumo\nVencedora: limite pré-aprovado por fluxo de caixa, 90 [fonte: setor-financeiro/credito-pme.md].\n\n### Especialista Setorial (especialista-setorial)\nNOTA Especialista Setorial — Limite pré-aprovado: 5",
+    "members": null,
+    "extra": "Extra solto."
+  }
+}

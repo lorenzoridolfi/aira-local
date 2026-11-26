@@ -1,0 +1,20 @@
+{
+  "plano": {
+    "hipotese_central": "Acreditamos que [ação] para [grupo-alvo] vai gerar [resultado mensurável]; saberemos que erramos se [sinal/limiar concreto].",
+    "formato_teste": "O formato mais barato e rápido de testar (protótipo de papel, carta-teste, piloto).",
+    "com_quem": "Com quem testar: perfil e quantidade.",
+    "o_que_medir": "O sinal concreto que diz se a hipótese se sustenta.",
+    "responsaveis": [
+      {
+        "quem": "Papel ou pessoa",
+        "o_que": "A parte do plano que essa pessoa toca."
+      }
+    ],
+    "recursos": [
+      "Recurso necessário para rodar o teste."
+    ],
+    "riscos_adocao": [
+      "Risco que pode travar a adoção da solução."
+    ]
+  }
+}

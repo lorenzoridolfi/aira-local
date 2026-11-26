@@ -1,0 +1,42 @@
+{
+  "legacy": "deliverable._section_prompt",
+  "config": {
+    "SYNTH_PRIOR_SECTION_MAX_CHARS": 5000,
+    "SYNTH_PRIOR_MAX_CHARS": 24000,
+    "SYNTH_MAX_TOKENS": 4000,
+    "GATE_JSON_SCHEMA": "auto",
+    "AUDIT_LOG": false
+  },
+  "template": {
+    "name": "section",
+    "vars": {
+      "challenge": "Como um banco médio pode monetizar o Open Finance com crédito para PMEs em 2027",
+      "prior": "## Enquadramento\n## Resumo\nO banco quer receita nova com dados de Open Finance.\n\n## Priorização\n## Resumo\nVencedora: limite pré-aprovado por fluxo de caixa, 90 [fonte: setor-financeiro/credito-pme.md].\n\n### Especialista Setorial (especialista-setorial)\nNOTA Especialista Setorial — Limite pré-aprovado: 5",
+      "keys": "conceitos",
+      "hint": "ESCRITA (vale para todo campo de texto desta seção): escreva para quem NÃO esteve na sessão e não conhece o jargão do time. NOMEIE as coisas — o público, o gatilho, o mecanismo, o canal — em vez de qualificá-las; elogio abstrato não conta como conteúdo, e frase que serviria para qualquer outro conceito deve ser reescrita. Cada frase tem um sujeito que AGE e um verbo de ação: quem faz o quê. Verbo de ligação seguido de lista de atributos ('é uma X com A, B e C') é o que produz a frase de sessenta palavras que ninguém lê — não use. Nenhuma frase passa de 30 palavras. Um item por conceito clusterizado/priorizado nos registros, na ordem do ranking (rank 1 = vencedor; score da matriz de priorização). conceito usa o **resumo_do_conceito:** do refinamento quando os registros o trouxerem — é o texto já escrito para o leitor —, condensado ao tamanho do campo; na falta dele, a síntese unificada da oportunidade do clustering. justificativa vem do texto real daquele conceito. maturidade usa exatamente um destes valores, conforme a avaliação de refinamento: exploratório, validável ou pronto para piloto. sizing usa a estimativa E a premissa central citadas nos registros, NUNCA números sem fonte. proximo_passo é a ação concreta citada para aquele conceito. Em lentes, as notas 1 a 5 DAQUELE conceito por lente, iguais às células da matriz de priorização. impacto e esforco são 0 a 100 conforme a estimativa dos registros. parceiro_sugerido usa o parceiro e modelo citados, ou 'nenhum parceiro necessário' quando os registros o disserem. Em sizing, copie junto da estimativa a tag [fonte: …] ou [premissa: …] que o registro traz. Campo sem fonte fica null. Gere APENAS o card do conceito «Antecipação via Pix»: um único item na lista, com os dados DESSE conceito nos registros — nunca os do vencedor nem de outro conceito.",
+      "members_line": " Participantes (lentes) reais desta sessão, nesta ordem: Especialista Setorial, Voz do Cliente, Analista de Risco. Nos campos de nome/autor (ex.: ideias_por_participante, critica_por_participante), use EXATAMENTE estes nomes reais — NUNCA rótulos genéricos como 'Nome do participante 1'.",
+      "schema": "{\n  \"conceitos\": [\n    {\n      \"nome\": \"Nome do conceito\",\n      \"conceito\": \"O que o conceito é, para o leitor\",\n      \"sizing\": \"estimativa [premissa: …]\",\n      \"maturidade\": \"exploratório | validável | pronto para piloto\"\n    }\n  ]\n}"
+    }
+  },
+  "builder": "section_prompt",
+  "args": {
+    "challenge": "Como um banco médio pode monetizar o Open Finance com crédito para PMEs em 2027",
+    "fragment": {
+      "conceitos": [
+        {
+          "nome": "Nome do conceito",
+          "conceito": "O que o conceito é, para o leitor",
+          "sizing": "estimativa [premissa: …]",
+          "maturidade": "exploratório | validável | pronto para piloto"
+        }
+      ]
+    },
+    "prior": "## Enquadramento\n## Resumo\nO banco quer receita nova com dados de Open Finance.\n\n## Priorização\n## Resumo\nVencedora: limite pré-aprovado por fluxo de caixa, 90 [fonte: setor-financeiro/credito-pme.md].\n\n### Especialista Setorial (especialista-setorial)\nNOTA Especialista Setorial — Limite pré-aprovado: 5",
+    "members": [
+      "Especialista Setorial",
+      "Voz do Cliente",
+      "Analista de Risco"
+    ],
+    "extra": "Gere APENAS o card do conceito «Antecipação via Pix»: um único item na lista, com os dados DESSE conceito nos registros — nunca os do vencedor nem de outro conceito."
+  }
+}

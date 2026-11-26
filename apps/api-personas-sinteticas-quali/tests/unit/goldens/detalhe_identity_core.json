@@ -1,0 +1,73 @@
+{
+  "atributosComportamentais": null,
+  "atributosDemograficos": null,
+  "atributosFirmograficos": null,
+  "axiomas": {
+    "antiValores": null,
+    "principiosEticos": null,
+    "prioridadesVida": null,
+    "resumo": null,
+    "valoresCentrais": null,
+    "visaoMundo": "Devagar se vai longe"
+  },
+  "b2b": null,
+  "badges": null,
+  "bairro": "",
+  "cargo": "",
+  "cidade": "",
+  "classe": "",
+  "clusterId": "g-9",
+  "comportamento": null,
+  "conhecimento": {
+    "conscienciaMarca": null,
+    "expertTopics": [
+      "Marcenaria"
+    ],
+    "ignorantTopics": null,
+    "intermediateTopics": null,
+    "pontos": [],
+    "velocidadeAprendizado": null
+  },
+  "consumo": null,
+  "escolaridade": "",
+  "estadoCivil": "",
+  "filhos": 0,
+  "fraseAxioma": null,
+  "id": "p-1",
+  "idade": 51,
+  "idadeFilhos": null,
+  "identity": null,
+  "narrativa": {
+    "detalhesHumanizadores": null,
+    "expressaoComunicacao": null,
+    "geracao": null,
+    "referenciasCulturais": null,
+    "relacionamentos": null,
+    "resumo": "Aposentado",
+    "statusAtual": null,
+    "timeline": null
+  },
+  "nome": "Marina Silva",
+  "personalidade": {
+    "comunicacao": null,
+    "estiloDecisao": null,
+    "ocean": {
+      "agreeableness": 0.5,
+      "conscientiousness": 0.5,
+      "extraversion": 0.5,
+      "neuroticism": 0.5,
+      "openness": 0.5
+    },
+    "racionalidade": null,
+    "resumo": null,
+    "toleranciaRisco": null,
+    "tomBase": "pausado",
+    "valoresSchwartz": null
+  },
+  "profissao": "",
+  "psicologia": null,
+  "rendaFamiliar": "",
+  "resumo": "Aposentado",
+  "resumoDemografico": null,
+  "sexo": "Masculino"
+}

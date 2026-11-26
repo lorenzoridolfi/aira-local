@@ -1,0 +1,17 @@
+{
+  "legacy": "verification._build_user one dimension with help (sliced)",
+  "config": {
+    "SYNTH_PRIOR_SECTION_MAX_CHARS": 5000,
+    "SYNTH_PRIOR_MAX_CHARS": 24000,
+    "SYNTH_MAX_TOKENS": 4000,
+    "GATE_JSON_SCHEMA": "auto",
+    "AUDIT_LOG": false
+  },
+  "template": {
+    "name": "judge_dimension",
+    "vars": {
+      "name": "Completude vs. contrato",
+      "help": "todas as fases/seções prometidas estão presentes e preenchidas"
+    }
+  }
+}

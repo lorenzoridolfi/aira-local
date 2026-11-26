@@ -1,0 +1,18 @@
+Desafio: "Como um banco médio pode monetizar o Open Finance com crédito para PMEs em 2027".
+
+Contexto das fases anteriores:
+(nenhum)
+
+Debate até agora nesta fase:
+
+
+### [abertura] Especialista Setorial (especialista-setorial)
+Fala A1
+
+### [abertura] Voz do Cliente (voz-do-cliente)
+Fala B1
+
+### [réplica] Especialista Setorial (especialista-setorial)
+Fala A2
+
+Rodada «réplica» — sua vez. Apresente sua posição pela sua lente, com o argumento concreto que a sustenta. Responda à luz do que já foi dito, seja específico e mantenha sua posição (não mude de lado sem argumento novo).

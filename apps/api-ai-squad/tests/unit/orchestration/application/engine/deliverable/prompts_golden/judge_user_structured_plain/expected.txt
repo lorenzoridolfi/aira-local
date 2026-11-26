@@ -1,0 +1,25 @@
+Desafio original da sessão: "Como um banco médio pode monetizar o Open Finance com crédito para PMEs em 2027".
+
+Entregável a verificar (a única coisa que você vê, como o receptor final veria):
+"""
+# Entregável
+
+## Recomendação
+Limite pré-aprovado por fluxo de caixa [fonte: setor-financeiro/credito-pme.md].
+
+## Matriz
+| Ideia | Total |
+|---|---|
+| Limite pré-aprovado | 90 |
+"""
+
+Aplique cada dimensão abaixo, atribuindo ok/ressalva/falha e uma observação curta e específica (registre status 'falha' com observação 'não avaliado' se faltar base):
+- Completude vs. contrato
+    (o que verificar: todas as fases/seções prometidas estão presentes e preenchidas)
+- Consistência interna
+    (o que verificar: as partes não se contradizem; o vencedor é coerente com a matriz/critérios)
+- Dimensão sem ajuda
+
+REGRA DE CITAÇÃO: todo item que você apontar carrega em `citacao` o trecho LITERAL do entregável que sustenta a acusação — copiado, não parafraseado. Item sem citação verificável é rebaixado automaticamente e não reprova nada. E NUNCA afirme que o desafio, o briefing ou os registros EXIGEM algo sem citar o trecho onde isso está escrito: não encontrou o trecho, a exigência não existe — não a invente para sustentar um apontamento.
+
+Liste TODAS as dimensões avaliadas; inclua itens por severidade só se houver ressalva ou falha.

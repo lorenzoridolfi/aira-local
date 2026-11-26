@@ -1,0 +1,284 @@
+{% import "_readout.html" as r -%}
+<!DOCTYPE html>
+<!--
+  ARTEFATO VISUAL: readout-crisis-committee (forma do motor: Jinja)
+  Receita: crisis-committee (enquadramento em dois turnos + deliberação paralela + síntese em manchete e matriz)
+  Base/design-system compartilhado: _readout-base.css + macros _readout.html.
+  Slots: meta.*, titulo, contexto_uma_linha,
+  cenario com cenario_original / preocupacao_central / reenquadramento,
+  matriz_impacto (lista por especialista: especialista, lente, impactos, efeitos, recomendacoes),
+  mapa_impactos (lista de impactos priorizados: area, descricao, horizonte, severidade,
+  probabilidade, acao_dependencia — renderizada como grade horizonte x severidade),
+  leitura_transversal (lista flexivel),
+  recomendacao_estrategica com postura / sintese_executiva / acoes_prioritarias
+  (acao, responsavel, prazo, esforco) / custo_de_inacao / confianca,
+  processo com resumo_enquadramento / dinamica_do_painel,
+  verificacao (opcional, injetada pelo motor quando o quality-gate roda: ok, veredito,
+  dimensoes, itens — rubrica readout-crisis).
+  Contrato companheiro: readout-crisis-committee.context.json
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ titulo if titulo != "não disponível" else meta.question }} · {{ meta.squad }}</title>
+<style>
+{% include "_readout-base.css" %}
+  .wrap{max-width:940px}
+  /* === cenário reenquadrado (header) === */
+  .scenario{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--p5);padding:20px 24px;margin:6px 0 24px}
+  .scenario .slabel{font-family:"Inter","Segoe UI",sans-serif;font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--p5);display:block;margin-bottom:6px}
+  .scenario p{margin-bottom:10px;font-size:15px}
+  .scenario p:last-child{margin-bottom:0}
+  /* === impact-matrix === */
+  .imx-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table.imx{width:100%;border-collapse:collapse;background:var(--surface);font-size:14px;border:1px solid var(--line)}
+  table.imx th{background:var(--h1);font-family:"Inter","Segoe UI",sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);padding:10px 12px;text-align:left;border-bottom:2px solid var(--line)}
+  table.imx td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.imx tr:last-child td{border-bottom:none}
+  table.imx td.who{font-weight:600;white-space:nowrap;border-left:4px solid var(--line)}
+  table.imx td.who .lens{display:block;font-size:11.5px;font-weight:500;color:var(--ink-soft);letter-spacing:.02em;margin-top:2px;white-space:normal;max-width:180px}
+  table.imx tr.p1 td.who{border-left-color:var(--p1)}
+  table.imx tr.p2 td.who{border-left-color:var(--p2)}
+  table.imx tr.p3 td.who{border-left-color:var(--p3)}
+  table.imx tr.p4 td.who{border-left-color:var(--p4)}
+  table.imx tr.p5 td.who{border-left-color:var(--p5)}
+  table.imx tr.p6 td.who{border-left-color:var(--p6)}
+  ul.cell-list{margin:0;padding-left:16px}
+  ul.cell-list li{margin-bottom:5px}
+  ul.cell-list li:last-child{margin-bottom:0}
+  table.imx caption{caption-side:bottom;font-size:13px;color:var(--ink-soft);text-align:left;padding-top:8px;font-style:italic}
+  @media print{table.imx{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+  /* === mapa de impactos (grade horizonte × severidade) === */
+  table.mapa{width:100%;border-collapse:collapse;background:var(--surface);font-size:13px;border:1px solid var(--line);table-layout:fixed}
+  table.mapa th{background:var(--h1);font-family:"Inter","Segoe UI",sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);padding:9px 10px;text-align:left;border-bottom:2px solid var(--line)}
+  table.mapa th.sev{width:110px;border-right:2px solid var(--line);background:var(--h1);vertical-align:top}
+  table.mapa td{padding:8px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);vertical-align:top}
+  table.mapa tr:last-child td{border-bottom:none}
+  .impact-card{border:1px solid var(--line);border-left:4px solid var(--line);background:var(--h1);padding:9px 11px;margin-bottom:8px}
+  .impact-card:last-child{margin-bottom:0}
+  .impact-card.prob-alta{border-left-color:var(--p5)}
+  .impact-card.prob-media{border-left-color:var(--p2)}
+  .impact-card.prob-baixa{border-left-color:var(--p3)}
+  .impact-card .iarea{display:block;font-family:"Inter","Segoe UI",sans-serif;font-size:12px;font-weight:700;margin-bottom:3px}
+  .impact-card p{margin:0 0 5px;font-size:12.5px;line-height:1.45}
+  .impact-card .idep{display:block;font-size:11.5px;color:var(--ink-soft)}
+  .impact-card .iprob{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin-top:4px}
+  table.mapa caption{caption-side:bottom;font-size:13px;color:var(--ink-soft);text-align:left;padding-top:8px;font-style:italic}
+  /* === recomendação estratégica === */
+  .badge{display:inline-flex;align-items:center;font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:2px 9px;border-radius:999px;white-space:nowrap}
+  .badge.bold{background:var(--tint-warm);color:var(--p2);border:1px solid var(--tint-warm-line)}
+  .badge.alert{background:var(--tint-alert);color:var(--p5);border:1px solid var(--tint-alert-line)}
+  .badge.neutral{background:var(--tint-neutral);color:var(--ink-soft);border:1px solid var(--line)}
+  .postura-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .postura-row .plabel{font-family:"Inter","Segoe UI",sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+  table.acoes{width:100%;border-collapse:collapse;background:var(--surface);font-size:14px;border:1px solid var(--line);margin-top:14px}
+  table.acoes th{background:var(--h1);font-family:"Inter","Segoe UI",sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);padding:10px 12px;text-align:left;border-bottom:2px solid var(--line)}
+  table.acoes td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.acoes tr:last-child td{border-bottom:none}
+  .custo-inacao{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--p2);padding:14px 18px;margin-top:14px}
+  .custo-inacao .clabel{font-family:"Inter","Segoe UI",sans-serif;font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--p2);display:block;margin-bottom:6px}
+  /* === verificação independente (quality-gate) === */
+  .verif-line{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:13.5px;color:var(--ink-soft)}
+  .verif-badge{display:inline-block;font-family:"Inter","Segoe UI",sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;padding:4px 11px;border-radius:999px;color:#fff;background:var(--ink-soft);white-space:nowrap}
+  .verif-badge.pass{background:var(--p4)}.verif-badge.ressalvas{background:var(--p2)}.verif-badge.fail{background:var(--p5)}
+  ul.verif-dims{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:14px}
+  ul.verif-dims li{display:flex;gap:9px;align-items:baseline}
+  ul.verif-dims .dot{width:8px;height:8px;border-radius:999px;background:var(--line);flex-shrink:0;transform:translateY(-1px)}
+  ul.verif-dims .dot.ok{background:var(--p4)}ul.verif-dims .dot.ressalva{background:var(--p2)}ul.verif-dims .dot.falha{background:var(--p5)}
+  ul.verif-items{margin:12px 0 0 18px;font-size:13.5px;color:var(--ink-soft)}
+  ul.verif-items li{margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">
+      <span class="brand">{{ meta.squad }} · Comitê de Crise</span>
+      <span class="meta">{{ meta.date }} · {{ meta.timestamp }}</span>
+    </div>
+    <h1 class="headline">{{ titulo if titulo != "não disponível" else meta.question }}</h1>
+    <p class="context-line">{{ contexto_uma_linha }}</p>
+    {{ r.legend(meta) }}
+    <div class="scenario">
+      <span class="slabel">Cenário reenquadrado</span>
+      <p>{{ cenario.reenquadramento }}</p>
+      {% if cenario.preocupacao_central and cenario.preocupacao_central != "não disponível" %}
+      <p><strong>Preocupação central:</strong> {{ cenario.preocupacao_central }}</p>
+      {% endif %}
+    </div>
+  </header>
+
+  <!-- 01 · MATRIZ DE IMPACTO: o entregável central, uma linha por lente -->
+  <section id="matriz">
+    <span class="secnum">01 · Matriz de impacto</span>
+    <h2>Como o comitê lê o cenário</h2>
+    <div class="imx-wrap">
+      <table class="imx">
+        <caption>Deliberação independente do painel sobre o cenário reenquadrado. A autoria de cada lente é preservada lado a lado.</caption>
+        <thead>
+          <tr>
+            <th>Especialista · Lente</th>
+            <th>Impacto</th>
+            <th>Efeito</th>
+            <th>Recomendação</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in matriz_impacto or [] %}
+          <tr class="p{{ loop.index }}">
+            <td class="who">{{ row.especialista }}<span class="lens">{{ row.lente }}</span></td>
+            <td><ul class="cell-list">{% for i in row.impactos or [] %}<li>{{ i }}</li>{% endfor %}</ul></td>
+            <td><ul class="cell-list">{% for e in row.efeitos or [] %}<li>{{ e }}</li>{% endfor %}</ul></td>
+            <td><ul class="cell-list">{% for c in row.recomendacoes or [] %}<li>{{ c }}</li>{% endfor %}</ul></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 02 · MAPA DE IMPACTOS PRIORIZADO: grade horizonte × severidade (briefing Febraban 2026) -->
+  {% if mapa_impactos %}
+  <section id="mapa">
+    <span class="secnum">02 · Mapa de impactos priorizado</span>
+    <h2>Onde e quando o cenário atinge a organização</h2>
+    {% set hcols = [(['imediat'], 'Imediato (0–30 dias)'), (['curto'], 'Curto prazo (1–6 meses)'), (['dio', 'longo'], 'Médio-longo prazo (6–12+ meses)')] %}
+    {% set sevs = [(['alta'], 'Severidade alta'), (['méd', 'med'], 'Severidade média'), (['baix'], 'Severidade baixa')] %}
+    <div class="imx-wrap">
+      <table class="mapa">
+        <caption>Cor do card = probabilidade (confiança da simulação). Impactos sem horizonte ou severidade classificáveis aparecem na lista abaixo da grade.</caption>
+        <thead><tr><th class="sev"></th>{% for _, hlabel in hcols %}<th>{{ hlabel }}</th>{% endfor %}</tr></thead>
+        <tbody>
+          {% for ssubs, slabel in sevs %}
+          <tr><th class="sev">{{ slabel }}</th>
+            {% for hsubs, _hl in hcols %}
+            <td>
+              {% for i in mapa_impactos %}
+              {% set h = (i.horizonte if i.horizonte is string else '') | lower %}
+              {% set s = (i.severidade if i.severidade is string else '') | lower %}
+              {% if (hsubs | select('in', h) | list) and (ssubs | select('in', s) | list) %}
+              {% set p = (i.probabilidade if i.probabilidade is string else '') | lower %}
+              <div class="impact-card prob-{{ 'alta' if 'alta' in p else ('baixa' if 'baix' in p else 'media') }}">
+                <span class="iarea">{{ i.area }}</span>
+                <p>{{ i.descricao }}</p>
+                <span class="idep">{{ i.acao_dependencia }}</span>
+                <span class="iprob">Probabilidade {{ i.probabilidade }}</span>
+              </div>
+              {% endif %}
+              {% endfor %}
+            </td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% set ns = namespace(rest=[]) %}
+    {% for i in mapa_impactos %}
+      {% set h = (i.horizonte if i.horizonte is string else '') | lower %}
+      {% set s = (i.severidade if i.severidade is string else '') | lower %}
+      {% if not (['imediat', 'curto', 'dio', 'longo'] | select('in', h) | list) or not (['alta', 'méd', 'med', 'baix'] | select('in', s) | list) %}
+        {% set ns.rest = ns.rest + [i] %}
+      {% endif %}
+    {% endfor %}
+    {% if ns.rest %}
+    <p style="margin-top:10px"><strong>Sem classificação completa:</strong></p>
+    <ul class="plain">
+      {% for i in ns.rest %}<li><strong>{{ i.area }}</strong>: {{ i.descricao }} ({{ i.horizonte }} · severidade {{ i.severidade }} · probabilidade {{ i.probabilidade }})</li>{% endfor %}
+    </ul>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  <!-- 03 · RECOMENDAÇÃO ESTRATÉGICA: direção executiva, não relatório analítico -->
+  {% if recomendacao_estrategica %}
+  <section id="recomendacao">
+    <span class="secnum">03 · Recomendação estratégica</span>
+    <h2>Direção para o comitê executivo</h2>
+    <div class="postura-row">
+      <span class="plabel">Postura recomendada</span>
+      {% set postura = recomendacao_estrategica.postura %}
+      <span class="badge {{ 'bold' if postura == 'Proativa' else ('alert' if postura == 'Defensiva-Preventiva' else 'neutral') }}">{{ postura }}</span>
+    </div>
+    <p>{{ recomendacao_estrategica.sintese_executiva }}</p>
+    {% if recomendacao_estrategica.acoes_prioritarias %}
+    <div class="imx-wrap">
+      <table class="acoes">
+        <thead>
+          <tr><th>Ação</th><th>Responsável</th><th>Prazo</th><th>Esforço</th></tr>
+        </thead>
+        <tbody>
+          {% for a in recomendacao_estrategica.acoes_prioritarias %}
+          <tr><td>{{ a.acao }}</td><td>{{ a.responsavel }}</td><td>{{ a.prazo }}</td><td>{{ a.esforco }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+    <div class="custo-inacao">
+      <span class="clabel">Custo de inação</span>
+      <p>{{ recomendacao_estrategica.custo_de_inacao }}</p>
+    </div>
+    <p><strong>Confiança da recomendação:</strong> {{ recomendacao_estrategica.confianca }}</p>
+  </section>
+  {% endif %}
+
+  <!-- 04 · LEITURA TRANSVERSAL: só o que a sessão de fato revelou -->
+  {% if leitura_transversal %}
+  <section id="processo">
+    <span class="secnum">04 · O que o comitê revelou</span>
+    <h2>Leitura transversal do painel</h2>
+    {% call r.verdict() %}
+      <ul class="plain">
+        {% for ponto in leitura_transversal %}<li>{{ ponto }}</li>{% endfor %}
+      </ul>
+    {% endcall %}
+  </section>
+  {% endif %}
+
+  <!-- 05 · BASTIDORES: enquadramento e dinâmica -->
+  <section id="bastidores">
+    <span class="secnum">05 · Bastidores</span>
+    <h2>Como o comitê chegou aqui</h2>
+    {% call r.collapsible('Do cenário bruto ao reenquadramento', open=true) %}
+      <p>{{ processo.resumo_enquadramento }}</p>
+      {% if cenario.cenario_original and cenario.cenario_original != "não disponível" %}
+      <p><strong>Cenário original:</strong> {{ cenario.cenario_original }}</p>
+      {% endif %}
+    {% endcall %}
+    {% call r.collapsible('Dinâmica do painel') %}
+      <p>{{ processo.dinamica_do_painel }}</p>
+    {% endcall %}
+
+    {% if verificacao and verificacao.ok %}
+    {% set vlabel = {'pass': 'Aprovado', 'pass-com-ressalvas': 'Aprovado com ressalvas', 'fail': 'Reprovado'} %}
+    {% set vclass = {'pass': 'pass', 'pass-com-ressalvas': 'ressalvas', 'fail': 'fail'} %}
+    {% call r.collapsible('Verificação independente do entregável', open=true) %}
+      <p class="verif-line">
+        <span class="verif-badge {{ vclass.get(verificacao.veredito, '') }}">{{ vlabel.get(verificacao.veredito, verificacao.veredito) }}</span>
+        Conferido por um verificador de contexto fresco, dimensão a dimensão.
+      </p>
+      {% if verificacao.dimensoes %}
+      <ul class="verif-dims">
+        {% for d in verificacao.dimensoes %}
+        <li><span class="dot {{ d.status }}"></span><span><strong>{{ d.dimensao }}</strong>{% if d.observacao %}: {{ d.observacao }}{% endif %}</span></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      {% if verificacao.itens %}
+      <ul class="verif-items">
+        {% for it in verificacao.itens %}<li>[{{ it.severidade }}] {{ it.item }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    {% endcall %}
+    {% endif %}
+  </section>
+
+  {{ r.sources(fontes) }}
+
+  {{ r.footer(meta, 'crisis-committee') }}
+</div>
+</body>
+</html>

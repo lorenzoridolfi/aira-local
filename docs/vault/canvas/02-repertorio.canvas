@@ -1,0 +1,218 @@
+{
+ "nodes": [
+  {
+   "id": "c0001",
+   "type": "file",
+   "file": "10-entidades/agente.md",
+   "x": 0,
+   "y": 150,
+   "width": 280,
+   "height": 90,
+   "color": "4"
+  },
+  {
+   "id": "c0002",
+   "type": "text",
+   "text": "**Lente**\no ponto de vista do agente: é o prompt de sistema dele",
+   "x": 340,
+   "y": 0,
+   "width": 280,
+   "height": 90,
+   "color": "4"
+  },
+  {
+   "id": "c0003",
+   "type": "file",
+   "file": "10-entidades/metodo.md",
+   "x": 340,
+   "y": 150,
+   "width": 280,
+   "height": 90,
+   "color": "3"
+  },
+  {
+   "id": "c0004",
+   "type": "file",
+   "file": "10-entidades/dossie.md",
+   "x": 340,
+   "y": 300,
+   "width": 280,
+   "height": 90,
+   "color": "2"
+  },
+  {
+   "id": "c0005",
+   "type": "file",
+   "file": "10-entidades/recorte.md",
+   "x": 680,
+   "y": 300,
+   "width": 280,
+   "height": 90,
+   "color": "2"
+  },
+  {
+   "id": "c0010",
+   "type": "text",
+   "text": "**Na fase**\no autor corta os métodos que as lentes recebem: todos, nenhum ou até N",
+   "x": 1020,
+   "y": 75,
+   "width": 320,
+   "height": 110,
+   "color": "5"
+  },
+  {
+   "id": "c0011",
+   "type": "text",
+   "text": "**Na sessão**\no especialista escolhe o método e abre o material que precisa",
+   "x": 1360,
+   "y": 150,
+   "width": 320,
+   "height": 110,
+   "color": "4"
+  },
+  {
+   "id": "c0015",
+   "type": "text",
+   "text": "**O método gera componentes** 🧪\no Studio usa para dizer quem traz cada parte do entregável",
+   "x": 680,
+   "y": 480,
+   "width": 340,
+   "height": 110,
+   "color": "3"
+  },
+  {
+   "id": "c0016",
+   "type": "file",
+   "file": "10-entidades/modulo.md",
+   "x": 1020,
+   "y": 480,
+   "width": 280,
+   "height": 90,
+   "color": "3"
+  },
+  {
+   "id": "c0019",
+   "type": "file",
+   "file": "10-entidades/acervo.md",
+   "x": 0,
+   "y": 480,
+   "width": 280,
+   "height": 90,
+   "color": "4"
+  },
+  {
+   "id": "c0021",
+   "type": "file",
+   "file": "20-chaves/chaves-do-agente.md",
+   "x": 0,
+   "y": 690,
+   "width": 280,
+   "height": 90
+  },
+  {
+   "id": "c0022",
+   "type": "file",
+   "file": "20-chaves/chaves-do-metodo.md",
+   "x": 340,
+   "y": 690,
+   "width": 280,
+   "height": 90
+  },
+  {
+   "id": "c0023",
+   "type": "file",
+   "file": "20-chaves/chaves-do-dossie.md",
+   "x": 680,
+   "y": 690,
+   "width": 280,
+   "height": 90
+  },
+  {
+   "id": "c0024",
+   "type": "file",
+   "file": "30-chains/02-repertorio.md",
+   "x": 1360,
+   "y": 690,
+   "width": 280,
+   "height": 90,
+   "color": "4"
+  }
+ ],
+ "edges": [
+  {
+   "id": "c0006",
+   "fromNode": "c0001",
+   "fromSide": "top",
+   "toNode": "c0002",
+   "toSide": "left"
+  },
+  {
+   "id": "c0007",
+   "fromNode": "c0001",
+   "fromSide": "right",
+   "toNode": "c0003",
+   "toSide": "left",
+   "label": "domina, com para quê"
+  },
+  {
+   "id": "c0008",
+   "fromNode": "c0001",
+   "fromSide": "bottom",
+   "toNode": "c0004",
+   "toSide": "left",
+   "label": "pode consultar"
+  },
+  {
+   "id": "c0009",
+   "fromNode": "c0004",
+   "fromSide": "right",
+   "toNode": "c0005",
+   "toSide": "left",
+   "label": "contém"
+  },
+  {
+   "id": "c0012",
+   "fromNode": "c0003",
+   "fromSide": "right",
+   "toNode": "c0010",
+   "toSide": "left"
+  },
+  {
+   "id": "c0013",
+   "fromNode": "c0010",
+   "fromSide": "right",
+   "toNode": "c0011",
+   "toSide": "left"
+  },
+  {
+   "id": "c0014",
+   "fromNode": "c0005",
+   "fromSide": "right",
+   "toNode": "c0011",
+   "toSide": "bottom",
+   "label": "abrir documento"
+  },
+  {
+   "id": "c0017",
+   "fromNode": "c0003",
+   "fromSide": "bottom",
+   "toNode": "c0015",
+   "toSide": "top"
+  },
+  {
+   "id": "c0018",
+   "fromNode": "c0015",
+   "fromSide": "right",
+   "toNode": "c0016",
+   "toSide": "left"
+  },
+  {
+   "id": "c0020",
+   "fromNode": "c0019",
+   "fromSide": "top",
+   "toNode": "c0001",
+   "toSide": "bottom",
+   "label": "guarda, com versão"
+  }
+ ]
+}

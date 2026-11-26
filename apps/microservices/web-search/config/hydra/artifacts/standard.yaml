@@ -1,0 +1,27 @@
+---
+timestamp_format: "%Y%m%dT%H%M%S.%fZ"
+run_directory_pattern: "{timestamp}-{run_id}"
+serialization:
+  encoding: utf-8
+  json_indent: 2
+filenames:
+  trace: trace.jsonl
+  result: result.json
+  manifest: manifest.json
+  raw_report: raw-report.md
+  sources: sources.json
+  search_responses: search-responses.json
+  adapted_request: adapted-request.json
+  structured_report: structured-report.json
+  final_report: final-report.md
+  stage_drops: stage-4-drops.json
+  validation_report: validation-report.json
+  research_plan_preview: research-plan-preview.json
+  raw_response_pattern: "{trace}-{model_run_id}-{uuid}.json"
+  stage_output_pattern: "stage-{stage}-output.json"
+  stage_metadata_pattern: "stage-{stage}-metadata.json"
+  stage_draft_pattern: "stage-{stage}-draft.json"
+  stage_trace_pattern: "stage-{stage}-trace.jsonl"
+  stage_provider_events_pattern: "stage-{stage}-provider-events.jsonl"
+  stage_response_pattern: "stage-{stage}-response.json"
+  stage_pending_directory_pattern: ".stage-{stage}-pending-{nonce}"

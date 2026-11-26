@@ -1,0 +1,163 @@
+<!-- ARTEFATO: design-fiction
+     Método dono: library/knowledge/methods/design-fiction.md
+     Seções: cabeçalho · premissa especulativa · formato escolhido · artefato diegético (moldura) · consequência revelada · reação registrada
+     Componentes usados: page-header · section-header · highlight-block (premissa) · format-tag · diegetic-frame · highlight-block (consequência) · reaction-quote
+
+     Placeholders:
+       {{NOME_DO_TIME}}        — nome do time/crew
+       {{DATA_LEGIVEL}}        — ex.: 25 jun 2026
+       {{TIMESTAMP}}           — ex.: 2026-06-25T14:00
+       {{NN-nome}}              — ex.: 10-design-fiction
+       {{PREMISSA}}             — a mudança/tecnologia/ruptura especulada
+       {{FORMATO}}              — tipo de artefato diegético (ex.: Notícia, Manual, Anúncio, Comunicado interno)
+       {{ANO_MUNDO}}            — ano fictício do mundo do artefato
+
+       — artefato diegético —
+       {{ARTEFATO_MASTHEAD}}     — cabeçalho do artefato (ex.: nome do veículo/marca/documento)
+       {{ARTEFATO_TITULO}}       — título/manchete do artefato
+       {{ARTEFATO_CORPO}}        — corpo do artefato, com detalhe cotidiano e banal (nome, preço, gíria)
+
+       — síntese —
+       {{CONSEQUENCIA_REVELADA}} — o que o artefato tornou visível ao ser levado ao extremo
+       {{REACAO_CLASSE}}        — r-desconforto | r-desejo | r-rejeicao (classe CSS do bloco .reaction)
+       {{REACAO_TIPO}}           — desconforto | desejo | rejeição | outra (rótulo exibido)
+       {{REACAO_TEXTO}}          — a reação genuína registrada ao apresentar o artefato
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design Fiction — {{NOME_DO_TIME}}</title>
+<style>
+/* ── TOKENS ── */
+:root{
+  --bg:#f8f7fb; --surface:#ffffff; --ink:#27272a; --ink-soft:#71717a; --line:#e4e4e7; --accent:#7c3aed;
+  --p5:#3b82f6;
+  --tint-accent:#f5f3ff; --tint-accent-line:#c4b5fd;
+  --tint-win:#f0fdf4; --tint-win-line:#86efac;
+  --tint-alert:#fef2f2; --tint-alert-line:#fca5a5;
+  --tint-neutral:#f4f4f5;
+  --score1:#dc2626; --score5:#15803d;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);
+  font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 28px 80px}
+@media print{body{background:#fff}}
+
+/* ── PAGE HEADER ── */
+header{padding:48px 0 0}
+.kicker{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.kicker .brand{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px}
+.kicker .meta{font-size:12px;letter-spacing:.05em;color:var(--ink-soft);text-transform:uppercase}
+.doc-title{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:26px 0 8px}
+footer{margin-top:50px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer code{font-size:12px;background:var(--surface);border:1px solid var(--line);padding:1px 6px;border-radius:4px}
+
+/* ── SECTION HEADER ── */
+.secnum{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin:44px 0 14px}
+
+/* ── PREMISSA ── */
+.premise{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--ink);border-radius:10px;padding:20px 26px}
+.premise .lbl{font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);display:block;margin-bottom:8px}
+.premise p{font-size:16px;line-height:1.5;max-width:74ch}
+
+/* ── FORMAT TAG ── */
+.format-row{display:flex;align-items:center;gap:12px;margin-top:16px}
+.format-tag{display:inline-flex;align-items:center;gap:8px;background:var(--tint-accent);border:1px solid var(--tint-accent-line);border-radius:20px;padding:6px 14px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.format-tag .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+
+/* ── DIEGETIC FRAME (o artefato) ── */
+.diegetic-frame{background:var(--surface);border:2px solid var(--ink);border-radius:6px;padding:0;margin-top:16px;overflow:hidden}
+.diegetic-masthead{background:var(--ink);color:var(--bg);padding:12px 24px;display:flex;justify-content:space-between;align-items:baseline;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.diegetic-body{padding:30px 32px 34px}
+.diegetic-title{font-size:clamp(20px,3vw,28px);font-weight:800;line-height:1.25;margin-bottom:16px;text-wrap:balance}
+.diegetic-text{font-size:15px;line-height:1.7;max-width:70ch;white-space:pre-line}
+
+/* ── CONSEQUÊNCIA ── */
+.reveal{background:var(--tint-accent);border:1px solid var(--tint-accent-line);border-left:5px solid var(--accent);border-radius:10px;padding:22px 28px;margin-top:16px}
+.reveal .lbl{font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:10px}
+.reveal p{font-size:16px;font-weight:600;line-height:1.55;max-width:72ch}
+
+/* ── REAÇÃO ── */
+.reaction{border-radius:10px;padding:18px 24px;margin-top:16px;display:flex;gap:14px;align-items:flex-start}
+.reaction .quote-mark{font-size:32px;font-weight:900;line-height:1;flex-shrink:0}
+.reaction .body{flex:1}
+.reaction .tag{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:4px}
+.reaction p{font-size:14.5px;line-height:1.55;font-style:italic}
+.reaction.r-desconforto{background:var(--tint-alert);border:1px solid var(--tint-alert-line)}
+.reaction.r-desconforto .quote-mark,.reaction.r-desconforto .tag{color:var(--score1)}
+.reaction.r-desejo{background:var(--tint-win);border:1px solid var(--tint-win-line)}
+.reaction.r-desejo .quote-mark,.reaction.r-desejo .tag{color:var(--score5)}
+.reaction.r-rejeicao{background:var(--tint-neutral);border:1px solid var(--line)}
+.reaction.r-rejeicao .quote-mark,.reaction.r-rejeicao .tag{color:var(--ink-soft)}
+
+@media print{.diegetic-frame,.reaction{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- PAGE HEADER -->
+  <header>
+    <div class="kicker">
+      <span class="brand">{{NOME_DO_TIME}} · Protótipo Diegético</span>
+      <span class="meta">{{DATA_LEGIVEL}} · Sessão {{TIMESTAMP}}</span>
+    </div>
+    <p class="doc-title">Design Fiction</p>
+  </header>
+
+  <!-- PREMISSA -->
+  <span class="secnum">Premissa especulativa</span>
+  <div class="premise">
+    <span class="lbl">O que estamos tornando concreto</span>
+    <p>{{PREMISSA}}</p>
+  </div>
+
+  <!-- FORMATO -->
+  <div class="format-row">
+    <div class="format-tag"><span class="dot"></span>{{FORMATO}} · {{ANO_MUNDO}}</div>
+  </div>
+
+  <!-- O ARTEFATO -->
+  <span class="secnum">O artefato</span>
+  <div class="diegetic-frame">
+    <div class="diegetic-masthead">
+      <span>{{ARTEFATO_MASTHEAD}}</span>
+      <span>{{ANO_MUNDO}}</span>
+    </div>
+    <div class="diegetic-body">
+      <p class="diegetic-title">{{ARTEFATO_TITULO}}</p>
+      <p class="diegetic-text">{{ARTEFATO_CORPO}}</p>
+    </div>
+  </div>
+
+  <!-- CONSEQUÊNCIA REVELADA -->
+  <span class="secnum">Consequência revelada</span>
+  <div class="reveal">
+    <span class="lbl">O que o extremo tornou visível</span>
+    <p>{{CONSEQUENCIA_REVELADA}}</p>
+  </div>
+
+  <!-- REAÇÃO REGISTRADA -->
+  <span class="secnum">Reação registrada</span>
+  <div class="reaction {{REACAO_CLASSE}}">
+    <span class="quote-mark">"</span>
+    <div class="body">
+      <span class="tag">{{REACAO_TIPO}}</span>
+      <p>{{REACAO_TEXTO}}</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>Gerado por <strong>{{NOME_DO_TIME}}</strong> · {{TIMESTAMP}}</span>
+    <span>Fonte: <code>artifacts/{{NN-nome}}.md</code></span>
+  </footer>
+
+</div>
+</body>
+</html>

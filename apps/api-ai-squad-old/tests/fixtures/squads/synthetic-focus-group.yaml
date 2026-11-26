@@ -1,0 +1,26 @@
+# Grupo Focal Sintético — antecipa como múltiplos stakeholders reais reagiriam e
+# negociariam um tema. Vários agentes no papel "stakeholder" (debate NOMINAL: quem
+# sustenta a posição é o ponto). Reativado: os 5 personas stakeholder voltaram a
+# crew_data/library/agents/ (layout flat V1.3); antes estavam em _disabled-v1.2/.
+name: Grupo Focal Sintético
+recipe: synthetic-focus-group
+description: "Antecipa como múltiplos stakeholders reagiriam, negociariam e convergiriam sobre um tema → mapa de acordo + leitura pro cliente."
+language: pt-BR
+
+orchestrator:
+  title: Moderador
+
+# papel (socket da receita) -> agente (slug em library/agents/). O papel stakeholder
+# admite 4-6 instâncias (min 4, max 6 na receita); aqui um ecossistema de decisão
+# genérico de 5 lentes com tensões mapeadas e pontos cegos autênticos preservados.
+members:
+  - role: stakeholder
+    agent: cliente-usuario
+  - role: stakeholder
+    agent: diretor-financeiro
+  - role: stakeholder
+    agent: lider-de-operacoes
+  - role: stakeholder
+    agent: regulador-compliance
+  - role: stakeholder
+    agent: parceiro-comercial

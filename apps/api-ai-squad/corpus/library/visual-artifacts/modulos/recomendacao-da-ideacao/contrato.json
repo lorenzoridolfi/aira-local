@@ -1,0 +1,11 @@
+{
+  "sintese": {
+    "concordancias": "Onde a equipe concorda.",
+    "divergencias": "Onde diverge.",
+    "pontos_cegos": "Pontos cegos capturados.",
+    "nome_da_recomendacao": "Título curto da ideia/conceito vencedor.",
+    "descricao_recomendacao": "Descrição concreta do conceito.",
+    "racional": "Por que esse venceu.",
+    "primeira_acao": "A próxima ação concreta (o teste mais barato)."
+  }
+}

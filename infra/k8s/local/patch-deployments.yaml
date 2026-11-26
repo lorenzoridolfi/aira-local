@@ -1,0 +1,33 @@
+# Patches (strategic merge) que sobrescrevem APENAS as env vars hardcoded nos
+# Deployments de staging que apontam para recursos AWS reais. O merge é por `name`:
+# variáveis existentes são substituídas, as demais permanecem.
+#
+# api-gateway: Keycloak -> host; CORS -> web local. (API_*_URL continuam in-cluster.)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-gateway
+  namespace: aira
+spec:
+  template:
+    spec:
+      containers:
+        - name: api-gateway
+          env:
+            - { name: KEYCLOAK_BASE_URL, value: "http://host.docker.internal:8080" }
+            - { name: CORS_ORIGIN, value: "http://localhost:5173" }
+---
+# api-auth: Redis (era rediss:// staging) -> redis local; frontend local.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-auth
+  namespace: aira
+spec:
+  template:
+    spec:
+      containers:
+        - name: api-auth
+          env:
+            - { name: REDIS_URL, value: "redis://host.docker.internal:6379" }
+            - { name: FRONTEND_URL, value: "http://localhost:5173" }

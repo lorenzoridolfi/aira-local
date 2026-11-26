@@ -1,0 +1,27 @@
+# Manifesto do time — variante v2 (revisão de qualidade do entregável).
+# Mesma mesa de agentes do innovation-crew, mas plugada na receita ideation-workshop-v2
+# (tarefas por fase mais rigorosas: antítese, matriz grade-completa, hipótese falsificável).
+# Existe para rodar LADO A LADO com o innovation-crew e comparar os entregáveis.
+name: Innovation squad v2
+recipe: ideation-workshop-v2
+description: "Mesma mesa do Innovation squad, receita endurecida (antítese, matriz grade-completa, hipótese falsificável) — para comparar a qualidade do entregável."
+language: pt-BR
+
+orchestrator:
+  title: Facilitador
+
+# papel (socket da receita) -> agente (slug em library/agents/)
+members:
+  - role: researcher
+    agent: pesquisador-de-design
+  - role: strategist
+    agent: estrategista-de-negocio
+  - role: provocateur
+    agent: catalisador-criativo
+  - role: executor
+    agent: especialista-de-viabilidade
+  - role: critic
+    agent: avaliador-critico
+
+# Papel interno de consolidação (clusterização/síntese).
+synthesizer: analisador-de-padroes

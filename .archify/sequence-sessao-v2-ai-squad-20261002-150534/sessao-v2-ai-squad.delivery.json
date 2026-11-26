@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "57fa6f36-2c97-41ea-ae54-4a5611c97baa",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "/Users/user/Projetos/Aira/Plataform/.archify/sequence-sessao-v2-ai-squad-20261002-150534/candidate.json",
+  "output": "/Users/user/Projetos/Aira/Plataform/.archify/sequence-sessao-v2-ai-squad-20261002-150534/sessao-v2-ai-squad.html",
+  "specification": {
+    "sha256": "124622b7acd2a964f07d875e5c43874b892a5fa93b53f9e385f5af3bdd57f6dd",
+    "bytes": 18674
+  },
+  "artifact": {
+    "sha256": "42143ec7db41203fecba050efc4fc6871580785d31c741f9146545cb1aab1177",
+    "bytes": 799210
+  }
+}

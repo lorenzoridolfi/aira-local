@@ -1,0 +1,87 @@
+{
+  "legacy": "runner._uma_lente user (tool path, provider supports tools)",
+  "config": {
+    "SPAWN_WORD_CAP": 0,
+    "ORCH_SECTION_MAX_CHARS": 2800,
+    "ORCH_CONTEXT_MAX_CHARS": 12000,
+    "PRIOR_DIRECT_MAX_CHARS": 8000,
+    "PRIOR_SUMMARY_MAX_CHARS": 3500,
+    "DOSSIER_FILE_MAX_CHARS": 45000,
+    "DOSSIER_AGENT_MAX_CHARS": 100000,
+    "METHOD_FILE_MAX_CHARS": 6500,
+    "METHOD_AGENT_MAX_CHARS": 9000,
+    "DOSSIER_MODE": "declared",
+    "METHODS_MODE": "declared",
+    "SPAWN_TOOLS": "auto",
+    "PHASE_JSON_SCHEMA": "off",
+    "AUDIT_LOG": false,
+    "PHASE_EFFORT": {},
+    "MAX_WORKERS": 1
+  },
+  "template": {
+    "name": "lens_user",
+    "vars": {
+      "challenge": "Como um banco médio pode monetizar o Open Finance com crédito para PMEs em 2027",
+      "material": "Material disponível para esta tarefa. Nada dele está neste prompt: você abre o que precisar, uma chamada por item, antes de responder. O que você NÃO abrir não pode ser citado como fonte — nesse caso declare premissa explícita.\n\nSeu dossiê (até 3 aberturas nesta fase). Abra pela ferramenta `abrir_dossie` o que a tarefa exigir, e só isso:\n- `setor-financeiro/credito-pme.md`, `setor-financeiro/inadimplencia.md` — Números de carteira e risco de PMEs\n- `setor-financeiro/open-finance.md` — Regras e adesão ao Open Finance\n\nSeu repertório de métodos (até 2 aberturas). Abra pela ferramenta `abrir_metodo` o que melhor servir à tarefa e EXECUTE-O de fato, não o descreva:\n- `jobs-to-be-done` — Entender o trabalho que a PME contrata\n- `pre-mortem` — Antecipar como a ideia falha\nAo final do output, numa linha isolada: 'método-usado: <slug>' (ou 'método-usado: nenhum' se nenhum ajudou).\n\n",
+      "prior": "## Enquadramento\nO banco quer receita nova com dados de Open Finance sem canibalizar a carteira atual de capital de giro. A tensão central é risco de crédito versus velocidade de aprovação.\n\n## Leitura setorial\nCrédito PME cresce 9% ao ano; Open Finance reduz custo de análise.\n\n## Ideação\n## Resumo\nTrês ideias: limite pré-aprovado por fluxo de caixa, antecipação de recebíveis via Pix e score compartilhado com cooperativas.",
+      "phase_name": "Leitura setorial",
+      "task": "Leia o desafio pela ótica de crédito e risco de PMEs."
+    }
+  },
+  "builder": "lens_user",
+  "args": {
+    "challenge": "Como um banco médio pode monetizar o Open Finance com crédito para PMEs em 2027",
+    "prior": "## Enquadramento\nO banco quer receita nova com dados de Open Finance sem canibalizar a carteira atual de capital de giro. A tensão central é risco de crédito versus velocidade de aprovação.\n\n## Leitura setorial\nCrédito PME cresce 9% ao ano; Open Finance reduz custo de análise.\n\n## Ideação\n## Resumo\nTrês ideias: limite pré-aprovado por fluxo de caixa, antecipação de recebíveis via Pix e score compartilhado com cooperativas.",
+    "phase_name": "Leitura setorial",
+    "primitive": "parallel-inquiry",
+    "role": "especialista-setorial",
+    "agent_key": "especialista-setorial",
+    "tasks": {
+      "especialista-setorial": "Leia o desafio pela ótica de crédito e risco de PMEs."
+    },
+    "material": {
+      "path": "tools",
+      "mode": "",
+      "dossier_slices": [
+        {
+          "ref": "setor-financeiro/credito-pme.md",
+          "purpose": "Números de carteira e risco de PMEs"
+        },
+        {
+          "ref": "setor-financeiro/inadimplencia.md",
+          "purpose": "Números de carteira e risco de PMEs"
+        },
+        {
+          "ref": "setor-financeiro/open-finance.md",
+          "purpose": "Regras e adesão ao Open Finance"
+        }
+      ],
+      "methods": [
+        {
+          "slug": "jobs-to-be-done",
+          "purpose": "Entender o trabalho que a PME contrata",
+          "modes": [
+            "inquiry",
+            "divergence"
+          ]
+        },
+        {
+          "slug": "pre-mortem",
+          "purpose": "Antecipar como a ideia falha",
+          "modes": []
+        }
+      ],
+      "dossier_limit": null,
+      "methods_limit": null,
+      "slice_bodies": {
+        "setor-financeiro/credito-pme.md": "---\ntitulo: Crédito PME\n---\n# Crédito para PMEs\n\nCarteira PME no SFN: R$ 1,1 tri em 2026.",
+        "setor-financeiro/inadimplencia.md": "# Inadimplência\n\nInadimplência PME acima de 90 dias: 4,8%.",
+        "setor-financeiro/open-finance.md": "# Open Finance\n\n45 milhões de consentimentos ativos."
+      },
+      "method_bodies": {
+        "jobs-to-be-done": "1. Liste o progresso que o cliente busca.\n2. Separe o funcional do emocional.",
+        "pre-mortem": "1. Imagine que a ideia falhou em 12 meses.\n2. Liste as causas mais prováveis."
+      }
+    }
+  }
+}

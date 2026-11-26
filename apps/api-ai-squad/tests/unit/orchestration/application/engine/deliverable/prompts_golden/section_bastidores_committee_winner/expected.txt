@@ -1,0 +1,26 @@
+Desafio: "Como um banco médio pode monetizar o Open Finance com crédito para PMEs em 2027".
+
+Registros das fases (única fonte de verdade):
+## Enquadramento
+## Resumo
+O banco quer receita nova com dados de Open Finance.
+
+## Priorização
+## Resumo
+Vencedora: limite pré-aprovado por fluxo de caixa, 90 [fonte: setor-financeiro/credito-pme.md].
+
+### Especialista Setorial (especialista-setorial)
+NOTA Especialista Setorial — Limite pré-aprovado: 5
+
+Você preenche UMA parte do entregável final: bastidores. Esta seção CONTA O PERCURSO da sessão para quem não participou dela. Cada campo narra uma fase: o que ela fez e o que ela DESCOBRIU — não o inventário do que ela emitiu. Onde as lentes convergiram, onde colidiram e o que a colisão mudou é o conteúdo desta seção; o que a fase apenas listou pertence às outras. leitura_setorial: o que a leitura do setor revelou de contexto competitivo e regulatório. voz_cliente: quem é o público e qual dor decidiu o enquadramento. inventario_conceitos: de onde vieram as ideias e que padrão elas formaram. pressao: onde as lentes concordaram, onde colidiram e o que a crítica mudou nos conceitos. viabilidade: o que sustenta ou derruba os modelos avaliados. parcerias (quando o campo existir): que tipo de parceiro o desafio exige, e por quê. NÃO REPITA o que outra seção do mesmo entregável já mostra — o leitor tem o documento inteiro à frente, e a segunda vez que um dado aparece não acrescenta nada e ainda arrisca divergir da primeira. Aqui isso significa: a nota de cada conceito está na matriz, o risco por conceito está na seção de riscos, e o racional de cada célula está na própria matriz. Chamada nominal conceito a conceito, lente a lente ('Em <conceito>, <Lente> defendeu…, <Lente> apontou…'), reescreve a matriz em prosa: não faça. Cite uma lente pelo nome só quando a posição DELA, especificamente, mudou a decisão. NENHUMA NOTA nesta seção: não escreva score, total nem posição de ranking — número de matriz vive na matriz, e a prosa que o repete envelhece quando a matriz é recalculada. Campo sem fase correspondente nos registros fica null. A ideia vencedora da priorização desta sessão é «Limite pré-aprovado por fluxo de caixa». A recomendação, o plano e qualquer campo que nomeie a vencedora devem se referir a ELA, com exatamente esta grafia. Participantes (lentes) reais desta sessão, nesta ordem: Especialista Setorial, Voz do Cliente, Analista de Risco. Nos campos de nome/autor (ex.: ideias_por_participante, critica_por_participante), use EXATAMENTE estes nomes reais — NUNCA rótulos genéricos como 'Nome do participante 1'.
+
+Devolva SOMENTE um objeto JSON com EXATAMENTE as chaves e os tipos do bloco abaixo. O bloco é FORMA, não conteúdo: cada valor DESCREVE o que entra naquele campo. Nada de dentro de <schema> pode aparecer na sua resposta — nem as palavras, nem o desenho das frases. Substitua cada valor pelo que os registros trazem, ou null se faltar; em listas, inclua TODOS os itens, não só um. REGRA DE LASTRO: todo dado específico (número, valor, %, norma, métrica) que você copiar dos registros leva junto, no mesmo campo, a tag [fonte: …] ou [premissa: …] que o registro traz após o dado — nunca a descarte. A tag IDENTIFICA a origem — o arquivo do dossiê, ou a suposição em poucas palavras — e NUNCA repete a frase à qual está colada: tag que reescreve o próprio texto não acrescenta lastro nenhum e não deve ser escrita.
+<schema>
+{
+  "bastidores": {
+    "leitura_setorial": "o que a leitura revelou",
+    "voz_cliente": "público e dor",
+    "pressao": "onde as lentes colidiram"
+  }
+}
+</schema>

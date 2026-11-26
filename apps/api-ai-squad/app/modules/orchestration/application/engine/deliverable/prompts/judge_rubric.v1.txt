@@ -1,0 +1,5 @@
+
+
+Rubrica de domínio adicional a aplicar:
+${rubric}
+

@@ -1,0 +1,16 @@
+{
+  "legacy": "deliverable._talvez_reparar repair wave extra",
+  "config": {
+    "SYNTH_PRIOR_SECTION_MAX_CHARS": 5000,
+    "SYNTH_PRIOR_MAX_CHARS": 24000,
+    "SYNTH_MAX_TOKENS": 4000,
+    "GATE_JSON_SCHEMA": "auto",
+    "AUDIT_LOG": false
+  },
+  "template": {
+    "name": "extra_gate_repair",
+    "vars": {
+      "fixes": "alinhar a recomendação à vencedora; citar a fonte do sizing; dimensão «Consistência interna» reprovada: a recomendação nomeia outro conceito; dimensão «Acionabilidade» reprovada, sem observação do verificador"
+    }
+  }
+}

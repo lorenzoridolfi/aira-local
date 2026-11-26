@@ -1,0 +1,110 @@
+# BUILDSPEC INLINE ANTERIOR DO CODEBUILD `API-PERSONAS` — cópia de rollback.
+#
+# ⚠️ ESTE ARQUIVO NÃO É PARA SER USADO. Ele documenta o que o CI FAZIA até 31/07/2026
+# 19:16 BRT, quando a infra trocou `source.buildspec` de conteúdo inline para o caminho
+# `apps/api-personas-sinteticas-quali/buildspec.yml`. Existe por dois motivos: caminho de
+# rollback, e prova de que o buildspec vigente foi escrito a partir do que estava no ar —
+# e não a partir de suposição.
+#
+# ── PROCEDÊNCIA: fiel, não transcrita ───────────────────────────────────────────────────
+# Diferença importante em relação ao caso do `apps/web`: lá a troca APAGOU o inline, e a
+# recuperação teve de ser feita lendo `Running command <cmd>` do log — uma transcrição, com
+# trechos que o log nunca chegou a provar.
+#
+# Aqui não. O CodeBuild guarda em cada REGISTRO DE BUILD uma cópia do buildspec que aquele
+# build usou, e ela sobrevive à troca da definição do projeto. Este conteúdo é byte a byte
+# o que veio de:
+#
+#   aws codebuild batch-get-builds --ids API-PERSONAS:e31291ce-1e40-45dd-93c7-9cca0e5f0d10 \
+#       --region us-east-1 --query 'builds[0].source.buildspec' --output text
+#
+#   build     API-PERSONAS:e31291ce  (30/07/2026 01:06 BRT)
+#   commit    3975be30
+#   resultado FAILED em PRE_BUILD
+#
+# ⚠️ O original tem terminadores CRLF (`\r\n`). Esta cópia preserva o texto; um diff cru
+# contra o buildspec novo vai acusar TODA linha como diferente por causa disso. Comparar
+# com `diff --strip-trailing-cr` ou `git diff --ignore-cr-at-eol`. Mesma armadilha já
+# registrada no `web-mock` do aira-squad.
+#
+# ── O QUE ESTE ARQUIVO PROVA, e que motivou a spec ──────────────────────────────────────
+#
+# 1. `-Dsonar.qualitygate.wait=true` — É A CAUSA da falha do build e31291ce. O CodeBuild
+#    registrou a razão sem ambiguidade:
+#      "Error while executing command: sonar-scanner -Dsonar.projectKey=... . Reason: exit
+#       status 1"
+#    O scanner sai 1 quando o gate reprova; rodando em `pre_build`, derruba a fase ANTES do
+#    `docker build`. É o mesmo mecanismo que manteve o api-ai-squad parado de 28/07 a 31/07
+#    e o front de 28/07 a 31/07.
+#
+# 2. `-Dsonar.javascript.lcov.reportPaths` NUM PROJETO PYTHON. A propriedade é do sensor
+#    JavaScript; o serviço é 100% Python. Nenhum `coverage/lcov.info` jamais existiu neste
+#    repositório para este serviço, e nenhuma fase abaixo roda a suíte. Ou seja: a análise
+#    publicava 0,0% de cobertura, e a linha que deveria consertar isso aponta para o sensor
+#    errado. Herança de copiar/colar do buildspec do FRONTEND.
+#
+# 3. `npm install -g sonar-scanner` SEM PIN. Mesmo pacote npm do FRONTEND (`sonar-scanner`,
+#    NÃO o `sonarqube-scanner` do api-ai-squad) e mesma exposição: um major novo que renomeie
+#    o binário mata o build com `exit 127`. Foi o que aconteceu no API-SQUAD em 31/07.
+#
+# 4. Não há `cd` para a pasta do serviço em `pre_build`. O scanner roda da RAIZ do source,
+#    com `sonar.sources=apps/api-personas-sinteticas-quali/src` no caminho completo. Por
+#    isso um `sonar-project.properties` dentro do serviço NÃO seria lido: o scanner procura
+#    o arquivo no diretório de trabalho.
+#
+# 5. `runtime-versions` declara SÓ `nodejs: 24`. Nenhum Python é selecionado, então a suíte
+#    nunca teve como rodar mesmo que alguém a tivesse invocado.
+#
+# 6. Sem `artifacts.exclude-paths`: `files: ['**/*']` manda a árvore inteira para o S3 a
+#    cada build.
+#
+# ── Ver ────────────────────────────────────────────────────────────────────────────────
+# Spec: .specs/features/buildspec-versionado-api-personas/spec.md
+# Precedentes: .specs/features/buildspec-versionado-api-ai-squad/
+#              .specs/features/buildspec-versionado-web/
+# ────────────────────────────────────────────────────────────────────────────────────────
+
+version: 0.2
+
+env:
+  secrets-manager:
+    SONAR_TOKEN: "sonar/auth:SONAR_TOKEN"
+    SONAR_URL: "sonar/auth:SONAR_URL"
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 24
+    commands:
+      - echo "Instalando ferramentas de analise globais..."
+      - npm install -g sonar-scanner
+      - yum update -y && yum install -y jq
+  pre_build:
+    commands:
+      - echo "Iniciando analise estatica com SonarQube..."
+      # Caminhos e projectKey atualizados para apontar para o api-personas-sinteticas-quali
+      - sonar-scanner -Dsonar.projectKey=Aira-Plataform-Dev-Api-Personas-Sinteticas-Quali -Dsonar.sources=apps/api-personas-sinteticas-quali/src -Dsonar.host.url=$SONAR_URL -Dsonar.token=$SONAR_TOKEN -Dsonar.javascript.lcov.reportPaths=apps/api-personas-sinteticas-quali/coverage/lcov.info -Dsonar.qualitygate.wait=true -Dsonar.scm.disabled=true
+
+      - echo Logging in to ECR
+      - aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 546494700342.dkr.ecr.us-east-1.amazonaws.com
+  build:
+    commands:
+       - echo Build Started on `date`
+       - echo Build the docker image ...
+       - printenv
+       - echo $REPO $IMAGE
+       - echo $PROJECT
+       # O build entra na pasta da aplicação e faz o build
+       - cd apps/api-personas-sinteticas-quali && docker build -t 546494700342.dkr.ecr.us-east-1.amazonaws.com/$REPO:$IMAGE .
+  post_build:
+    commands:
+      - echo Build Completed on `date`
+      - echo Pushing the docker image ...
+      - docker push 546494700342.dkr.ecr.us-east-1.amazonaws.com/$REPO:$IMAGE
+      - cd ../../
+      - echo "[{\"name\":\"$CONTAINER_SERVICE\",\"imageUri\":\"546494700342.dkr.ecr.us-east-1.amazonaws.com/$REPO:$IMAGE\"}]" > imagedefinitions.json
+artifacts:
+  files:
+    - '**/*'
+  name: dev-backend-build-artifact
+  discard-paths: no

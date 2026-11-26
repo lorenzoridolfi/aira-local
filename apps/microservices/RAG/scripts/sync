@@ -1,0 +1,44 @@
+#!/bin/sh
+# Sincronização fixa Mac -> Linux. Proteger com root e modo 0555.
+set -eu
+if [ "$#" -ne 0 ]; then
+  printf '%s\n' 'Este script não aceita argumentos.' >&2
+  exit 1
+fi
+if [ "$(stat -f '%u' "$0")" -ne 0 ] || \
+  [ "$(stat -f '%Lp' "$0")" != 555 ] || [ -w "$0" ]; then
+  printf '%s\n' 'Este script deve pertencer a root e ter modo 0555.' >&2
+  exit 1
+fi
+crew_script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
+crew_repository=$(CDPATH= cd -- "$crew_script_dir/../../.." && pwd -P)
+rsync -a --checksum --delete -e 'ssh -o BatchMode=yes' \
+  --rsync-path='mkdir -p /home/lorenzo/crew && rsync' \
+  --exclude=.DS_Store --exclude=.git --exclude=.agents --exclude=.codex \
+  --exclude=.aws --exclude=.secrets --exclude=.serena \
+  --exclude=.env --exclude='.env.enc.*' \
+  --exclude=.pytest_cache --exclude=.ruff_cache --exclude='.venv/' \
+  --exclude=__pycache__ --exclude=build --exclude=dist \
+  --exclude=deployment --exclude=runtime --exclude=runtime.env \
+  --exclude=outputs --exclude=traces --exclude=.coverage --exclude=coverage.json \
+  --exclude=nao_mexe_nessa_porra.zip --exclude='*.pyc' \
+  --exclude=/docs/ --exclude=/src/lambda/docs/ \
+  "$crew_repository/" lorenzo@192.168.1.20:/home/lorenzo/crew/
+crew_difference=$(rsync --dry-run --itemize-changes \
+  -a --checksum --delete -e 'ssh -o BatchMode=yes' \
+  --rsync-path='mkdir -p /home/lorenzo/crew && rsync' \
+  --exclude=.DS_Store --exclude=.git --exclude=.agents --exclude=.codex \
+  --exclude=.aws --exclude=.secrets --exclude=.serena \
+  --exclude=.env --exclude='.env.enc.*' \
+  --exclude=.pytest_cache --exclude=.ruff_cache --exclude='.venv/' \
+  --exclude=__pycache__ --exclude=build --exclude=dist \
+  --exclude=deployment --exclude=runtime --exclude=runtime.env \
+  --exclude=outputs --exclude=traces --exclude=.coverage --exclude=coverage.json \
+  --exclude=nao_mexe_nessa_porra.zip --exclude='*.pyc' \
+  --exclude=/docs/ --exclude=/src/lambda/docs/ \
+  "$crew_repository/" lorenzo@192.168.1.20:/home/lorenzo/crew/)
+if [ -n "$crew_difference" ]; then
+  printf '%s\n' "$crew_difference" >&2
+  exit 1
+fi
+printf '%s\n' 'Réplica conferida por checksum, incluindo arquivos não commitados.'

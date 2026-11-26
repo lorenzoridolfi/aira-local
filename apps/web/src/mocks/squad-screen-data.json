@@ -1,0 +1,1120 @@
+{
+  "meta": {
+    "screen": "/canvas/squads",
+    "source": "src/mocks/aira-squad-mock-data.ts",
+    "flags": {
+      "allSquads": false,
+      "previewSquads": false
+    },
+    "counts": {
+      "squads": 2,
+      "experts": 10
+    }
+  },
+  "squads": [
+    {
+      "id": "squad-opportunity-committee",
+      "category": "innovation",
+      "name": "Comitê de Oportunidades",
+      "mission": "Qualifica oportunidades no setor financeiro sob pressão setorial, de cliente, de crescimento, de parceria e regulatória, e entrega ranking ponderado com mapa de riscos.",
+      "leadId": "facilitador",
+      "leadTitle": "Facilitador Estratégico",
+      "members": [
+        {
+          "expertId": "facilitador",
+          "skillIds": [
+            "readout-opportunity-committee",
+            "facilitacao-sessao"
+          ]
+        },
+        {
+          "expertId": "especialista-de-setor-financeiro",
+          "skillIds": [
+            "competitive-landscape",
+            "regulatory-landscape",
+            "actors-map",
+            "swot-analysis"
+          ]
+        },
+        {
+          "expertId": "pesquisador-de-design",
+          "skillIds": [
+            "target-group",
+            "customer-experience-map",
+            "wwwwwh",
+            "problem-definition"
+          ]
+        },
+        {
+          "expertId": "analista-de-mercado",
+          "skillIds": [
+            "market-sizing",
+            "business-model-canvas",
+            "guiding-criteria",
+            "decision-matrix",
+            "swot-analysis"
+          ]
+        },
+        {
+          "expertId": "especialista-em-parcerias-e-ecossistema",
+          "skillIds": [
+            "actors-map",
+            "stakeholders-map",
+            "business-model-canvas",
+            "guiding-criteria",
+            "decision-matrix"
+          ]
+        },
+        {
+          "expertId": "avaliador-critico",
+          "skillIds": [
+            "causes-diagram",
+            "iceberg-model",
+            "fishbone-diagram"
+          ]
+        },
+        {
+          "expertId": "analisador-de-padroes",
+          "skillIds": [
+            "affinity-diagram",
+            "people-connections-map"
+          ]
+        }
+      ],
+      "knowledgeIds": [
+        "k-res-conjunta-of",
+        "k-panorama-pix",
+        "k-benchmark-neobancos"
+      ],
+      "keywords": [
+        "oportunidade",
+        "oportunidades",
+        "comite",
+        "priorizacao",
+        "priorizar",
+        "setor",
+        "financeiro",
+        "financeira",
+        "fintech",
+        "fintechs",
+        "banco",
+        "bancos",
+        "bancario",
+        "bancaria",
+        "regulatorio",
+        "regulacao",
+        "bcb",
+        "finance",
+        "open",
+        "pix",
+        "mercado",
+        "viabilidade",
+        "incumbente",
+        "investimento",
+        "investir",
+        "estrategico",
+        "credito",
+        "pme",
+        "pmes",
+        "pagamento",
+        "pagamentos",
+        "cartao",
+        "cartoes",
+        "seguro",
+        "seguros",
+        "emprestimo",
+        "emprestimos",
+        "juros",
+        "spread",
+        "monetizar",
+        "monetizacao",
+        "rentabilizar",
+        "receita",
+        "cobranca",
+        "inadimplencia"
+      ]
+    },
+    {
+      "id": "squad-impact-simulation",
+      "category": "risk",
+      "name": "Simulação de Impactos",
+      "mission": "Simula os impactos de uma decisão ou mudança de cenário (regulatória, competitiva ou macroeconômica) por 6 lentes e entrega mapa de impactos priorizado + recomendação estratégica com postura e custo de inação.",
+      "leadId": "facilitador",
+      "leadTitle": "Coordenador da simulação",
+      "members": [
+        {
+          "expertId": "facilitador",
+          "skillIds": [
+            "readout-crisis-committee",
+            "facilitacao-sessao"
+          ]
+        },
+        {
+          "expertId": "estrategista-de-negocio",
+          "skillIds": [
+            "guiding-criteria",
+            "business-model-canvas",
+            "stakeholders-map"
+          ]
+        },
+        {
+          "expertId": "gestora-de-risco-e-compliance",
+          "skillIds": [
+            "risk-matrix",
+            "regulatory-landscape",
+            "causes-diagram"
+          ]
+        },
+        {
+          "expertId": "regulador-do-bcb",
+          "skillIds": []
+        },
+        {
+          "expertId": "analista-de-mercado",
+          "skillIds": [
+            "market-sizing",
+            "business-model-canvas",
+            "swot-analysis"
+          ]
+        },
+        {
+          "expertId": "especialista-de-setor-financeiro",
+          "skillIds": [
+            "competitive-landscape",
+            "regulatory-landscape",
+            "swot-analysis"
+          ]
+        },
+        {
+          "expertId": "pesquisador-de-design",
+          "skillIds": [
+            "target-group",
+            "customer-experience-map",
+            "problem-definition"
+          ]
+        }
+      ],
+      "keywords": [
+        "simular",
+        "simule",
+        "simulacao",
+        "impacto",
+        "impactos",
+        "decisao",
+        "mudanca",
+        "regulatoria",
+        "regulatorio",
+        "macroeconomico",
+        "macroeconomica",
+        "aprovacao",
+        "aprovado",
+        "sancao",
+        "sancionador",
+        "multa",
+        "portabilidade",
+        "basileia",
+        "fgc",
+        "lcr",
+        "liquidez",
+        "drex",
+        "anpd",
+        "explicabilidade",
+        "concorrente",
+        "lancamento",
+        "lanca",
+        "resposta",
+        "postura",
+        "contingencia",
+        "capital",
+        "margem",
+        "captacao",
+        "vazamento",
+        "golpes",
+        "contagio"
+      ]
+    }
+  ],
+  "experts": [
+    {
+      "id": "facilitador",
+      "avatarUrl": "/assets/experts-aira-squad/webp/avatars/h-024-avatar.webp",
+      "name": "Facilitador",
+      "role": "Orquestrador da sessão",
+      "description": "Conduz o workshop de ideação. Protege a divergência da crítica prematura e a convergência da indecisão; anuncia o modo de cada fase e consolida a síntese final.",
+      "traits": [
+        "Orquestração",
+        "Neutralidade",
+        "Síntese"
+      ],
+      "group": "Design",
+      "sexo": "Masculino",
+      "idade": 38,
+      "tone": "blue",
+      "skills": [
+        {
+          "id": "readout-ideation",
+          "name": "Plano de inovação",
+          "icon": "synthesis",
+          "description": "Síntese, ideias, priorização, plano de ação e recomendações práticas",
+          "airaNative": false,
+          "files": [
+            "Habilidade.md"
+          ],
+          "folders": [
+            {
+              "name": "Ativos",
+              "files": [
+                "readout-ideation-workshop.html",
+                "transcript.md"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "readout-opportunity-committee",
+          "name": "Síntese executiva",
+          "icon": "synthesis",
+          "description": "Oportunidades ranqueadas por impacto, viabilidade e risco regulatório, com recomendações.",
+          "airaNative": false,
+          "files": [
+            "Habilidade.md"
+          ],
+          "folders": [
+            {
+              "name": "Ativos",
+              "files": [
+                "readout-opportunity-committee.html",
+                "transcript.md"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "readout-crisis-committee",
+          "name": "Manchete e matriz de impacto",
+          "icon": "synthesis",
+          "description": "Manchete de impacto + matriz por especialista (impacto, efeito, recomendação), preservando a autoria de cada lente.",
+          "airaNative": false,
+          "files": [
+            "Habilidade.md"
+          ],
+          "folders": [
+            {
+              "name": "Ativos",
+              "files": [
+                "readout-crisis-committee.html",
+                "transcript.md"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "readout-concept-ideation-sprint",
+          "name": "Concept cards priorizados",
+          "icon": "synthesis",
+          "description": "Conceitos detalhados com territórios de solução, matriz de priorização 360º e recomendação com próximos passos.",
+          "airaNative": false,
+          "files": [
+            "Habilidade.md"
+          ],
+          "folders": [
+            {
+              "name": "Ativos",
+              "files": [
+                "readout-concept-ideation-sprint.html",
+                "transcript.md"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "facilitacao-sessao",
+          "name": "Orquestração da sessão",
+          "icon": "facilitation",
+          "description": "Conduz a ideação por fases (CPS): enquadrar, divergir, clusterizar, criticar às cegas, decidir e planejar o teste.",
+          "airaNative": false,
+          "files": [
+            "Habilidade.md"
+          ],
+          "folders": [
+            {
+              "name": "Ativos",
+              "files": [
+                "facilitacao-sessao.md"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pesquisador-de-design",
+      "avatarUrl": "/assets/experts-aira-squad/webp/avatars/m-024-avatar.webp",
+      "name": "Pesquisador de Design",
+      "role": "Representa o usuário ausente",
+      "description": "Lente de empatia: necessidades, dores e jornada de quem não está na sala. Ignora de propósito viabilidade e modelo de negócio: sua pergunta é “isso serve a alguém real? quem? como você sabe?”.",
+      "traits": [
+        "Empatia",
+        "Jornada",
+        "Dores reais"
+      ],
+      "group": "Pesquisa",
+      "sexo": "Feminino",
+      "idade": 32,
+      "tone": "violet",
+      "recipeRole": "researcher",
+      "archetype": "expert",
+      "skills": [
+        {
+          "id": "target-group",
+          "name": "Grupos-alvo",
+          "icon": "empathy",
+          "description": "Nomear e dimensionar grupos-alvo com necessidades específicas.",
+          "airaNative": false,
+          "files": [
+            "Habilidade.md"
+          ],
+          "folders": [
+            {
+              "name": "Ativos",
+              "files": [
+                "target-group.md"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "customer-experience-map",
+          "name": "Mapa da jornada",
+          "icon": "observation",
+          "description": "Mapear a jornada atual e priorizar as dores por intensidade observada.",
+          "airaNative": false,
+          "files": [
+            "Habilidade.md"
+          ],
+          "folders": [
+            {
+              "name": "Ativos",
+              "files": [
+                "customer-experience-map.md"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "actors-map",
+          "name": "Mapa de atores",
+          "icon": "stakeholders",
+          "description": "Mapear o ecossistema de atores quando a rede de relações importa tanto quanto o usuário central.",
+          "airaNative": false,
+          "files": [
+            "Habilidade.md"
+          ],
+          "folders": [
+            {
+              "name": "Ativos",
+              "files": [
+                "actors-map.md"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wwwwwh",
+          "name": "5W1H de campo",
+          "icon": "interview",
+          "description": "Estruturar observações de campo (quem / o quê / onde / quando / por quê / como).",
+          "airaNative": false,
+          "files": [
+            "Habilidade.md"
+          ],
+          "folders": [
+            {
+              "name": "Ativos",
+              "files": [
+                "wwwwwh.md"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "problem-definition",
+          "name": "Definição do problema",
+          "icon": "hmw",
+          "description": "Formular o problem statement a partir da síntese dos achados.",
+          "airaNative": false,
+          "files": [
+            "Habilidade.md"
+          ],
+          "folders": [
+            {
+              "name": "Ativos",
+              "files": [
+                "problem-definition.md",
+                "problem-definition.html"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estrategista-de-negocio",
+      "avatarUrl": "/assets/experts-aira-squad/webp/avatars/m-020-avatar.webp",
+      "name": "Estrategista de Negócio",
+      "role": "Critérios, escopo e captura de valor",
+      "description": "Lente de ajuste estratégico: por que ESTA organização deveria fazer ISTO? Critérios explícitos antes de opiniões, fronteiras do projeto, custo de oportunidade, quem paga e quem captura valor. Ignora o encanto da ideia em si.",
+      "traits": [
+        "Critérios",
+        "Escopo",
+        "Valor"
+      ],
+      "group": "Estratégia",
+      "sexo": "Feminino",
+      "idade": 41,
+      "tone": "amber",
+      "recipeRole": "strategist",
+      "archetype": "expert",
+      "skills": [
+        {
+          "id": "guiding-criteria",
+          "name": "Critérios-guia",
+          "icon": "checklist",
+          "description": "Formular critérios curtos e verificáveis que pautam a decisão.",
+          "airaNative": false,
+          "files": [
+            "Habilidade.md"
+          ],
+          "folders": [
+            {
+              "name": "Ativos",
+              "files": [
+                "guiding-criteria.md"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "decision-matrix",
+          "name": "Matriz de decisão",
+          "icon": "scoring",
+          "description": "Montar e pontuar a decisão estruturada com critérios ponderados.",
+          "airaNative": false,
+          "files": [
+            "Habilidade.md"
+          ],
+          "folders": [
+            {
+              "name": "Ativos",
+              "files": [
+                "decision-matrix.md",
+                "decision-matrix.html"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "business-model-canvas",
+          "name": "Modelo de negócio",
+          "icon": "market",
+          "description": "Avaliar como o conceito cria, entrega e captura valor.",
+          "airaNative": false,
+          "files": [
+            "Habilidade.md"
+          ],
+          "folders": [
+            {
+              "name": "Ativos",
+              "files": [
+                "business-model-canvas.md"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "stakeholders-map",
+          "name": "Mapa de stakeholders",
+          "icon": "stakeholders",
+          "description": "Mapear atores com poder e interesse quando o alinhamento político é central.",
+          "airaNative": false,
+          "files": [
+            "Habilidade.md"
+          ],
+          "folders": [
+            {
+              "name": "Ativos",
+              "files": [
+                "stakeholders-map.md"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "prototype-testing-plan",
+          "name": "Plano de ação",
+          "icon": "prototype",
+          "description": "Aterrissar a decisão em próximos passos: responsáveis, recursos e risco de adoção.",
+          "airaNative": false,
+          "files": [
+            "Habilidade.md"
+          ],
+          "folders": [
+            {
+              "name": "Ativos",
+              "files": [
+                "prototype-testing-plan.md",
+                "prototype-testing-plan.html"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "avaliador-critico",
+      "avatarUrl": "/assets/experts-aira-squad/webp/avatars/m-004-avatar.webp",
+      "name": "Avaliador Crítico",
+      "role": "Falhas fatais e pontos cegos",
+      "description": "Lente contrarian: procura o que está errado, o que falta e o que vai falhar. Explicita suposições, aponta a mais frágil e descreve o modo de falha concreto, com a mitigação possível. Ignora de propósito o upside e o entusiasmo.",
+      "traits": [
+        "Anti-groupthink",
+        "Suposições",
+        "Modo de falha"
+      ],
+      "group": "Estratégia",
+      "sexo": "Feminino",
+      "idade": 35,
+      "tone": "indigo",
+      "recipeRole": "critic",
+      "archetype": "evaluator",
+      "skills": [
+        {
+          "id": "causes-diagram",
+          "name": "Diagrama de causas",
+          "icon": "analysis",
+          "description": "Mapear causas raiz e a cadeia causal quando a tarefa pede diagnóstico de por que algo falha.",
+          "airaNative": false,
+          "files": [
+            "Habilidade.md"
+          ],
+          "folders": [
+            {
+              "name": "Ativos",
+              "files": [
+                "causes-diagram.md"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "iceberg-model",
+          "name": "Modelo iceberg",
+          "icon": "systems",
+          "description": "Revelar padrões e estruturas abaixo da superfície quando suposições ocultas são a raiz.",
+          "airaNative": false,
+          "files": [
+            "Habilidade.md"
+          ],
+          "folders": [
+            {
+              "name": "Ativos",
+              "files": [
+                "iceberg-model.md"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fishbone-diagram",
+          "name": "Espinha de peixe",
+          "icon": "risk",
+          "description": "Organizar categorias de causa quando o modo de falha é multidimensional.",
+          "airaNative": false,
+          "files": [
+            "Habilidade.md"
+          ],
+          "folders": [
+            {
+              "name": "Ativos",
+              "files": [
+                "fishbone-diagram.md"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analisador-de-padroes",
+      "avatarUrl": "/assets/experts-aira-squad/webp/avatars/m-001-avatar.webp",
+      "name": "Analisador de Padrões",
+      "role": "Clusters e síntese navegável",
+      "description": "Lente de síntese temática: agrupa o volume bruto por afinidade emergente (5–8 clusters), nomeia pelo conteúdo, marca destaques por ousadia e preserva tudo com autoria. Ignora avaliação de mérito, critérios de negócio e viabilidade.",
+      "traits": [
+        "Clustering",
+        "Padrões",
+        "Preservação"
+      ],
+      "group": "Pesquisa",
+      "sexo": "Feminino",
+      "idade": 28,
+      "tone": "rose",
+      "recipeRole": "synthesizer",
+      "archetype": "synthesizer",
+      "skills": [
+        {
+          "id": "affinity-diagram",
+          "name": "Diagrama de afinidades",
+          "icon": "patterns",
+          "description": "Organizar os insight cards em macro-áreas com critério declarado, destaques marcados e nenhum item descartado.",
+          "airaNative": false,
+          "files": [
+            "Habilidade.md"
+          ],
+          "folders": [
+            {
+              "name": "Ativos",
+              "files": [
+                "affinity-diagram.md"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "people-connections-map",
+          "name": "Mapa de conexões",
+          "icon": "interdependence",
+          "description": "Quando o material bruto revela padrões de relação entre atores, não só ideias.",
+          "airaNative": false,
+          "files": [
+            "Habilidade.md"
+          ],
+          "folders": [
+            {
+              "name": "Ativos",
+              "files": [
+                "people-connections-map.md"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "especialista-de-setor-financeiro",
+      "avatarUrl": "/assets/experts-aira-squad/webp/avatars/h-016-avatar.webp",
+      "name": "Especialista de Setor Financeiro",
+      "role": "Contexto setorial: regulação, competição e white spaces",
+      "description": "Lente setorial do mercado financeiro brasileiro: tendências com tração, movimentos competitivos e o contexto regulatório (BCB, PIX, Open Finance) que abre ou fecha cada janela. Ancora tudo em evidência do dossiê e declara premissas quando faltam dados. Ignora de propósito o entusiasmo tecnológico sem ancoragem no funcionamento real do setor.",
+      "traits": [
+        "Regulação",
+        "Movimentos competitivos",
+        "White spaces"
+      ],
+      "knowledgeIds": [
+        "k-res-conjunta-of",
+        "k-guia-drex"
+      ],
+      "kind": "stakeholder",
+      "archetype": "stakeholder",
+      "group": "Estratégia",
+      "sexo": "Masculino",
+      "idade": 48,
+      "tone": "amber",
+      "skills": [
+        {
+          "id": "competitive-landscape",
+          "name": "Cenário competitivo",
+          "icon": "competitive",
+          "description": "Mapear players, movimentos recentes e white spaces no espaço competitivo relevante.",
+          "airaNative": false,
+          "files": [
+            "Habilidade.md"
+          ],
+          "folders": [
+            {
+              "name": "Ativos",
+              "files": [
+                "competitive-landscape.md"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "regulatory-landscape",
+          "name": "Cenário regulatório",
+          "icon": "compliance",
+          "description": "Mapear restrições, obrigações e habilitadores regulatórios que afetam o desafio.",
+          "airaNative": false,
+          "files": [
+            "Habilidade.md"
+          ],
+          "folders": [
+            {
+              "name": "Ativos",
+              "files": [
+                "regulatory-landscape.md"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "actors-map",
+          "name": "Mapa de atores",
+          "icon": "stakeholders",
+          "description": "Mapear o ecossistema de atores quando a rede de relações e incentivos é central para a oportunidade.",
+          "airaNative": false,
+          "files": [
+            "Habilidade.md"
+          ],
+          "folders": [
+            {
+              "name": "Ativos",
+              "files": [
+                "actors-map.md"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "swot-analysis",
+          "name": "Análise SWOT",
+          "icon": "analysis",
+          "description": "Diagnosticar a posição de um entrante ou iniciativa no contexto setorial.",
+          "airaNative": false,
+          "files": [
+            "Habilidade.md"
+          ],
+          "folders": [
+            {
+              "name": "Ativos",
+              "files": [
+                "swot-analysis.md",
+                "swot-analysis.html"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analista-de-mercado",
+      "avatarUrl": "/assets/experts-aira-squad/webp/avatars/m-002-avatar.webp",
+      "name": "Analista de Mercado",
+      "role": "Tamanho e captura de oportunidade",
+      "description": "Lente de dimensionamento e captura: quantos clientes, quanto pagam e qual fatia é realista capturar. Estima o mercado (TAM-SAM-SOM ou bottom-up) com premissas explícitas, avalia o modelo de monetização e mapeia os requisitos que pesam no custo de entrega. Ignora a beleza da solução sem um modelo de captura defensável.",
+      "traits": [
+        "Sizing de mercado",
+        "Monetização",
+        "Premissas explícitas"
+      ],
+      "knowledgeIds": [
+        "k-panorama-pix"
+      ],
+      "kind": "expert",
+      "group": "Estratégia",
+      "sexo": "Feminino",
+      "idade": 36,
+      "tone": "teal",
+      "archetype": "expert",
+      "skills": [
+        {
+          "id": "market-sizing",
+          "name": "Sizing de mercado",
+          "icon": "market",
+          "description": "Estimar o tamanho de oportunidade (TAM-SAM-SOM ou bottom-up) com premissas explícitas.",
+          "airaNative": false,
+          "files": [
+            "Habilidade.md"
+          ],
+          "folders": [
+            {
+              "name": "Ativos",
+              "files": [
+                "market-sizing.md",
+                "market-sizing.html"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "business-model-canvas",
+          "name": "Modelo de negócio",
+          "icon": "finance",
+          "description": "Estruturar como o conceito cria, entrega e captura valor.",
+          "airaNative": false,
+          "files": [
+            "Habilidade.md"
+          ],
+          "folders": [
+            {
+              "name": "Ativos",
+              "files": [
+                "business-model-canvas.md"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "guiding-criteria",
+          "name": "Critérios de atratividade",
+          "icon": "checklist",
+          "description": "Formular critérios de atratividade de mercado para uma priorização estruturada.",
+          "airaNative": false,
+          "files": [
+            "Habilidade.md"
+          ],
+          "folders": [
+            {
+              "name": "Ativos",
+              "files": [
+                "guiding-criteria.md"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "decision-matrix",
+          "name": "Matriz de priorização",
+          "icon": "scoring",
+          "description": "Montar e pontuar a priorização de oportunidades com critérios ponderados.",
+          "airaNative": false,
+          "files": [
+            "Habilidade.md"
+          ],
+          "folders": [
+            {
+              "name": "Ativos",
+              "files": [
+                "decision-matrix.md",
+                "decision-matrix.html"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "swot-analysis",
+          "name": "Análise SWOT",
+          "icon": "analysis",
+          "description": "Diagnosticar forças, fraquezas, oportunidades e ameaças de uma iniciativa.",
+          "airaNative": false,
+          "files": [
+            "Habilidade.md"
+          ],
+          "folders": [
+            {
+              "name": "Ativos",
+              "files": [
+                "swot-analysis.md",
+                "swot-analysis.html"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "especialista-em-parcerias-e-ecossistema",
+      "avatarUrl": "/assets/experts-aira-squad/webp/avatars/h-020-avatar.webp",
+      "name": "Especialista em Parcerias & Ecossistema",
+      "role": "Fit de ecossistema, modelo de parceria e risco de dependência",
+      "description": "Lente de parceria: pergunta se a oportunidade exige ou se beneficia de um parceiro externo e qual modelo captura valor para os dois lados. Mapeia parceiros potenciais por categoria (fintech, big tech, varejo, habilitador), testa o fit do arranjo — monetização de API, co-criação, joint venture, embedded finance — e declara o risco de depender de cada um. Ignora de propósito a beleza técnica do que se constrói sozinho quando um parceiro já opera aquela capacidade em escala.",
+      "traits": [
+        "Fit de ecossistema",
+        "Modelos de parceria",
+        "Risco de dependência"
+      ],
+      "kind": "expert",
+      "group": "Estratégia",
+      "sexo": "Masculino",
+      "idade": 41,
+      "tone": "violet",
+      "archetype": "expert",
+      "skills": [
+        {
+          "id": "actors-map",
+          "name": "Mapa de atores do ecossistema",
+          "icon": "stakeholders",
+          "description": "Mapear quem se conecta com quem no setor — a base para identificar parceiros potenciais e o canal de relação mais provável.",
+          "airaNative": false,
+          "files": [
+            "Habilidade.md"
+          ],
+          "folders": [
+            {
+              "name": "Ativos",
+              "files": [
+                "actors-map.md"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "stakeholders-map",
+          "name": "Mapa de parceiros potenciais",
+          "icon": "stakeholders",
+          "description": "Catalogar e priorizar parceiros potenciais por categoria quando a comparação precisa ser estruturada.",
+          "airaNative": false,
+          "files": [
+            "Habilidade.md"
+          ],
+          "folders": [
+            {
+              "name": "Ativos",
+              "files": [
+                "stakeholders-map.md"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "business-model-canvas",
+          "name": "Fit do modelo de parceria",
+          "icon": "market",
+          "description": "Testar parcerias-chave e fluxo de receita do arranjo: monetização de API, co-criação, joint venture ou embedded finance.",
+          "airaNative": false,
+          "files": [
+            "Habilidade.md"
+          ],
+          "folders": [
+            {
+              "name": "Ativos",
+              "files": [
+                "business-model-canvas.md"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "guiding-criteria",
+          "name": "Critérios de dependência",
+          "icon": "checklist",
+          "description": "Formular o critério de dependência ou benefício de parceria para uma priorização estruturada.",
+          "airaNative": false,
+          "files": [
+            "Habilidade.md"
+          ],
+          "folders": [
+            {
+              "name": "Ativos",
+              "files": [
+                "guiding-criteria.md"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "decision-matrix",
+          "name": "Matriz de priorização",
+          "icon": "scoring",
+          "description": "Pontuar a dimensão de parceria na priorização de oportunidades com critérios de mesmo peso.",
+          "airaNative": false,
+          "files": [
+            "Habilidade.md"
+          ],
+          "folders": [
+            {
+              "name": "Ativos",
+              "files": [
+                "decision-matrix.md",
+                "decision-matrix.html"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regulador-do-bcb",
+      "avatarUrl": "/assets/experts-aira-squad/webp/avatars/h-028-avatar.webp",
+      "name": "Regulador do BCB",
+      "role": "A visão do supervisor sobre o que será exigido e fiscalizado",
+      "description": "Parte interessada a consultar: a visão do supervisor. Pensa em risco sistêmico e proteção do consumidor, cobra evidência de conformidade (não intenção) e sinaliza a direção da próxima norma. Dá o contraditório de quem escreve e fiscaliza a regra.",
+      "traits": [
+        "Risco sistêmico",
+        "Proteção do consumidor",
+        "Contraditório"
+      ],
+      "kind": "stakeholder",
+      "group": "Estratégia",
+      "sexo": "Masculino",
+      "idade": 55,
+      "tone": "indigo",
+      "skills": []
+    },
+    {
+      "id": "gestora-de-risco-e-compliance",
+      "avatarUrl": "/assets/experts-aira-squad/webp/avatars/m-021-avatar.webp",
+      "name": "Gestora de Risco e Compliance",
+      "role": "Exposição e conformidade: o que quebra e quem responde",
+      "description": "Lente de segunda linha de defesa: mapeia modos de falha concretos, cadeia de responsabilidade e a restrição regulatória que vale como lei. Separa risco gerenciável de restrição inegociável e cobra o pior dia plausível de cada movimento. Ignora de propósito o tamanho do prêmio: upside sem controle de downside é aposta.",
+      "traits": [
+        "Modos de falha",
+        "Conformidade",
+        "Resiliência"
+      ],
+      "kind": "expert",
+      "group": "Estratégia",
+      "sexo": "Feminino",
+      "idade": 45,
+      "tone": "rose",
+      "skills": [
+        {
+          "id": "risk-matrix",
+          "name": "Matriz de riscos",
+          "icon": "risk",
+          "description": "Pontuar cada modo de falha por probabilidade × impacto e priorizar onde a resposta é imediata.",
+          "airaNative": false,
+          "files": [
+            "Habilidade.md"
+          ],
+          "folders": [
+            {
+              "name": "Ativos",
+              "files": [
+                "risk-matrix.md",
+                "risk-matrix.html"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "regulatory-landscape",
+          "name": "Cenário regulatório",
+          "icon": "compliance",
+          "description": "Separar a restrição inegociável do risco gerenciável, com impacto e urgência de conformidade.",
+          "airaNative": false,
+          "files": [
+            "Habilidade.md"
+          ],
+          "folders": [
+            {
+              "name": "Ativos",
+              "files": [
+                "regulatory-landscape.md"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "causes-diagram",
+          "name": "Diagrama de causas",
+          "icon": "analysis",
+          "description": "Separar o sintoma da causa subjacente de uma falha de controle, para não mitigar o efeito errado.",
+          "airaNative": false,
+          "files": [
+            "Habilidade.md"
+          ],
+          "folders": [
+            {
+              "name": "Ativos",
+              "files": [
+                "causes-diagram.md"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

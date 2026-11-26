@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "patterns": {
+    "A_flat": {
+      "shape": "variant=<semantic>",
+      "components": ["alert", "badge", "button"]
+    },
+    "B_compound": {
+      "shape": "variant='status' tone=<semantic>",
+      "components": ["toggle"]
+    }
+  },
+  "decisions": [
+    {
+      "date": "2026-05-14",
+      "component": "alert",
+      "pattern": "A_flat",
+      "reason": "baseline audit — variants destructive/error/success/warning/info expostos diretamente"
+    },
+    {
+      "date": "2026-05-14",
+      "component": "badge",
+      "pattern": "A_flat",
+      "reason": "baseline audit — variants success/warning/info/error expostos diretamente"
+    },
+    {
+      "date": "2026-05-14",
+      "component": "button",
+      "pattern": "A_flat",
+      "reason": "baseline audit — variant destructive expõe semântica diretamente"
+    },
+    {
+      "date": "2026-05-14",
+      "component": "toggle",
+      "pattern": "B_compound",
+      "reason": "baseline audit — variant=status + prop tone=<semantic> (decisão consciente por ter 4 variants ortogonais: default/outline/status/icon)"
+    }
+  ]
+}

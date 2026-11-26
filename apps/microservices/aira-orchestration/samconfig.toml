@@ -1,0 +1,49 @@
+# samconfig do aira-orchestration (ROLL-01/03).
+#
+# ORDEM DE DEPLOY: ÚLTIMO. É a ponta de entrada (fila SQS) e o consumidor do
+# secret que aponta para a `aira-persona-orchestration`; subir esta stack antes
+# das outras publica uma fila que dispara invocações para funções inexistentes.
+#
+# Não tem VPC nem Redis: esta função só lê o SQS, resolve um nome no Secrets
+# Manager e invoca a próxima lambda.
+#
+# ⚠️ `<<PEDIR-INFRA>>` = placeholder que FALHA o deploy de propósito (ROLL-03).
+# `OrchestrationConfigSecretArn` aponta para o secret que guarda
+# PERSONA_ORCHESTRATION_FUNCTION_NAME — a ARN é referência, não segredo.
+version = 0.1
+
+[dev.deploy.parameters]
+stack_name = "aira-orchestration-dev"
+resolve_s3 = true
+confirm_changeset = false
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = """
+Environment="dev" \
+BatchSize="10" \
+MaxReceiveCount="5" \
+OrchestrationConfigSecretArn="arn:aws:secretsmanager:us-east-1:546494700342:secret:aira/dev/orchestration-config-Ez8DHD"
+"""
+
+[staging.deploy.parameters]
+stack_name = "aira-orchestration-staging"
+resolve_s3 = true
+confirm_changeset = false
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = """
+Environment="staging" \
+BatchSize="10" \
+MaxReceiveCount="5" \
+OrchestrationConfigSecretArn="<<PEDIR-INFRA>>"
+"""
+
+[prod.deploy.parameters]
+stack_name = "aira-orchestration-prod"
+resolve_s3 = true
+confirm_changeset = false
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = """
+Environment="prod" \
+BatchSize="10" \
+MaxReceiveCount="5" \
+OrchestrationConfigSecretArn="<<PEDIR-INFRA>>"
+"""

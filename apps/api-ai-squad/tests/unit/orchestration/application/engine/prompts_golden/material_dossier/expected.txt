@@ -1,0 +1,22 @@
+Seu dossiê (base factual desta lente). Estas são as ÚNICAS fontes que você pode citar em [fonte: …]:
+- setor-financeiro/credito-pme.md, setor-financeiro/inadimplencia.md — Números de carteira e risco de PMEs
+- setor-financeiro/open-finance.md — Regras e adesão ao Open Finance
+Fora desta lista, declare premissa explícita — não cite fonte que você não recebeu.
+
+### credito-pme.md
+---
+titulo: Crédito PME
+---
+# Crédito para PMEs
+
+Carteira PME no SFN: R$ 1,1 tri em 2026.
+
+### inadimplencia.md
+# Inadimplência
+
+Inadimplência PME acima de 90 dias: 4,8%.
+
+### open-finance.md
+# Open Finance
+
+45 milhões de consentimentos ativos.

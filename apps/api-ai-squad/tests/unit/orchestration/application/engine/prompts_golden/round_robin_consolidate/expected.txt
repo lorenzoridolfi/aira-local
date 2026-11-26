@@ -1,0 +1,15 @@
+Fase: Debate. Abaixo está o debate por rodadas. Consolide num registro fiel em markdown, preservando os argumentos específicos e como cada posição evoluiu ao longo das rodadas. Não invente além do que foi dito.
+
+
+
+### [abertura] Especialista Setorial (especialista-setorial)
+Fala A1
+
+### [abertura] Voz do Cliente (voz-do-cliente)
+Fala B1
+
+### [réplica] Especialista Setorial (especialista-setorial)
+Fala A2
+
+### [réplica] Voz do Cliente (voz-do-cliente)
+Fala B2

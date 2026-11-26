@@ -1,0 +1,200 @@
+<!-- ARTEFATO: tech-radar
+     Método dono: library/knowledge/methods/tech-radar.md
+     Seções: cabeçalho · legenda de anéis · diagrama radar (SVG concêntrico + 4 quadrantes) · registro de blips
+     Componentes usados: page-header · section-header · ring-legend · SVG radar concêntrico inline · blip-table
+     (O diagrama é SVG autocontido — não há componente atômico equivalente no design system)
+
+     Placeholders:
+       {{NOME_DO_TIME}}        — nome do time/crew
+       {{DATA_LEGIVEL}}        — ex.: 25 jun 2026
+       {{TIMESTAMP}}           — ex.: 2026-06-25T14:00
+       {{NN-nome}}              — ex.: 09-tech-radar
+       {{Q1_NOME}}..{{Q4_NOME}} — nomes dos 4 quadrantes temáticos (ex.: Técnicas, Ferramentas, Plataformas, Linguagens & Frameworks)
+
+       — blips no diagrama (repita <g class="blip"> por tecnologia; posições de exemplo já calculadas
+         para o ponto médio de cada quadrante × anel — ver comentário dentro do SVG) —
+       {{BLIP_NOME}}            — nome curto da tecnologia (rótulo no diagrama)
+
+       — registro de blips (repita <tr> por tecnologia — fonte de verdade da leitura) —
+       {{BLIP_QUADRANTE}}, {{BLIP_ANEL}} (Adotar|Testar|Avaliar|Evitar), {{BLIP_TECNOLOGIA}}, {{BLIP_JUSTIFICATIVA}}
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tech Radar — {{NOME_DO_TIME}}</title>
+<style>
+/* ── TOKENS ── */
+:root{
+  --bg:#f8f7fb; --surface:#ffffff; --ink:#27272a; --ink-soft:#71717a; --line:#e4e4e7; --accent:#7c3aed;
+  --p2:#f97316; --p5:#3b82f6;
+  --score1:#dc2626; --score4:#16a34a;
+  --ring-adopt-fill:#f0fdf4;  --ring-adopt-stroke:#16a34a;
+  --ring-trial-fill:#eff6ff;  --ring-trial-stroke:#3b82f6;
+  --ring-assess-fill:#fff7ed; --ring-assess-stroke:#f97316;
+  --ring-hold-fill:#fef2f2;   --ring-hold-stroke:#dc2626;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);
+  font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 28px 80px}
+@media print{body{background:#fff}}
+
+/* ── PAGE HEADER ── */
+header{padding:48px 0 0}
+.kicker{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.kicker .brand{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px}
+.kicker .meta{font-size:12px;letter-spacing:.05em;color:var(--ink-soft);text-transform:uppercase}
+.doc-title{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:26px 0 8px}
+footer{margin-top:50px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer code{font-size:12px;background:var(--surface);border:1px solid var(--line);padding:1px 6px;border-radius:4px}
+
+/* ── SECTION HEADER ── */
+.secnum{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin:44px 0 14px}
+
+/* ── RING LEGEND ── */
+.ring-legend{display:flex;gap:20px;flex-wrap:wrap;margin-top:16px}
+.ring-legend-item{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.04em}
+.ring-swatch{width:14px;height:14px;border-radius:50%;flex-shrink:0}
+.rs-adopt{background:var(--ring-adopt-fill);border:2px solid var(--ring-adopt-stroke)}
+.rs-trial{background:var(--ring-trial-fill);border:2px solid var(--ring-trial-stroke)}
+.rs-assess{background:var(--ring-assess-fill);border:2px solid var(--ring-assess-stroke)}
+.rs-hold{background:var(--ring-hold-fill);border:2px solid var(--ring-hold-stroke)}
+
+/* ── DIAGRAM ── */
+.diagram-wrap{width:100%;margin-top:20px;overflow:visible}
+.diagram-wrap svg{width:100%;height:auto;display:block}
+
+/* ── BLIP TABLE ── */
+.blip-table-wrap{overflow-x:auto;margin-top:16px}
+table.blip{width:100%;border-collapse:collapse;font-size:13.5px}
+table.blip th{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);text-align:left;padding:8px 12px;border-bottom:2px solid var(--line);white-space:nowrap}
+table.blip td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.blip tr:last-child td{border-bottom:none}
+table.blip td.tname{font-weight:600}
+.ring-tag{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.ring-tag.adopt{color:var(--ring-adopt-stroke)}
+.ring-tag.trial{color:var(--ring-trial-stroke)}
+.ring-tag.assess{color:var(--ring-assess-stroke)}
+.ring-tag.hold{color:var(--ring-hold-stroke)}
+@media print{table.blip{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- PAGE HEADER -->
+  <header>
+    <div class="kicker">
+      <span class="brand">{{NOME_DO_TIME}} · Maturidade de Adoção de Tecnologias</span>
+      <span class="meta">{{DATA_LEGIVEL}} · Sessão {{TIMESTAMP}}</span>
+    </div>
+    <p class="doc-title">Tech Radar</p>
+  </header>
+
+  <!-- LEGENDA DE ANÉIS -->
+  <span class="secnum">Anéis de maturidade</span>
+  <div class="ring-legend">
+    <div class="ring-legend-item"><span class="ring-swatch rs-adopt"></span>Adotar</div>
+    <div class="ring-legend-item"><span class="ring-swatch rs-trial"></span>Testar</div>
+    <div class="ring-legend-item"><span class="ring-swatch rs-assess"></span>Avaliar</div>
+    <div class="ring-legend-item"><span class="ring-swatch rs-hold"></span>Evitar</div>
+  </div>
+
+  <!-- DIAGRAMA -->
+  <span class="secnum">Radar</span>
+  <div class="diagram-wrap">
+    <!--
+      SVG radar concêntrico. viewBox 900×900 — centro em (450,450).
+      Anéis (do centro para fora): Adotar r=110 · Testar r=220 · Avaliar r=320 · Evitar r=420.
+      2 linhas diametrais (vertical + horizontal) dividem o disco em 4 quadrantes: Q1 (sup. direito),
+      Q2 (inf. direito), Q3 (inf. esquerdo), Q4 (sup. esquerdo).
+      Posições de exemplo (1 blip por quadrante × anel, no ângulo médio do quadrante):
+        raios médios: adopt=55, trial=165, assess=270, hold=370
+        Q1 (ângulo médio 45°):  adopt(489,489) trial(567,567) assess(641,641) hold(712,712)
+        Q2 (ângulo médio 135°): adopt(411,489) trial(333,567) assess(259,641) hold(188,712)
+        Q3 (ângulo médio 225°): adopt(411,411) trial(333,333) assess(259,259) hold(188,188)
+        Q4 (ângulo médio 315°): adopt(489,411) trial(567,333) assess(641,259) hold(712,188)
+      Para mais de 1 blip por quadrante×anel, distribua ao longo do arco de 90° do quadrante
+      (mesma lógica angular de library/visual-artifacts/stakeholders-map.html) e adicione um <g class="blip">.
+    -->
+    <svg viewBox="0 0 900 900" xmlns="http://www.w3.org/2000/svg" aria-label="Tech radar concêntrico">
+      <defs>
+        <style>
+          /* cores literais duplicadas dos tokens --ring-*  (SVG não resolve var() de forma confiável em atributos de apresentação) */
+          .ring-hold-area{fill:#fef2f2;stroke:#dc2626}
+          .ring-assess-area{fill:#fff7ed;stroke:#f97316}
+          .ring-trial-area{fill:#eff6ff;stroke:#3b82f6}
+          .ring-adopt-area{fill:#f0fdf4;stroke:#16a34a}
+          .divider{stroke:#e4e4e7}
+          .ring-lbl{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-anchor:middle}
+          .ring-lbl.hold{fill:#dc2626} .ring-lbl.assess{fill:#f97316} .ring-lbl.trial{fill:#3b82f6} .ring-lbl.adopt{fill:#16a34a}
+          .q-label{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-anchor:middle;fill:#71717a}
+          .blip-label{font-size:11px;font-weight:700;text-anchor:middle}
+          .blip-dot.hold{fill:#dc2626} .blip-dot.assess{fill:#f97316} .blip-dot.trial{fill:#3b82f6} .blip-dot.adopt{fill:#16a34a}
+          .blip-label.hold{fill:#dc2626} .blip-label.assess{fill:#f97316} .blip-label.trial{fill:#3b82f6} .blip-label.adopt{fill:#16a34a}
+        </style>
+      </defs>
+
+      <!-- ── RING AREAS (evitar → adotar) ── -->
+      <circle cx="450" cy="450" r="420" class="ring-hold-area" stroke-width="1.5" stroke-dasharray="6 4" opacity=".6"/>
+      <circle cx="450" cy="450" r="320" class="ring-assess-area" stroke-width="1.5" stroke-dasharray="4 3" opacity=".65"/>
+      <circle cx="450" cy="450" r="220" class="ring-trial-area" stroke-width="1.5" opacity=".7"/>
+      <circle cx="450" cy="450" r="110" class="ring-adopt-area" stroke-width="2" opacity=".8"/>
+
+      <!-- ── QUADRANT DIVIDERS ── -->
+      <line x1="450" y1="30" x2="450" y2="870" class="divider" stroke-width="1.5"/>
+      <line x1="30" y1="450" x2="870" y2="450" class="divider" stroke-width="1.5"/>
+
+      <!-- ── RING LABELS ── -->
+      <text x="450" y="63"  class="ring-lbl hold">Evitar</text>
+      <text x="450" y="143" class="ring-lbl assess">Avaliar</text>
+      <text x="450" y="243" class="ring-lbl trial">Testar</text>
+      <text x="450" y="353" class="ring-lbl adopt">Adotar</text>
+
+      <!-- ── QUADRANT LABELS ── -->
+      <text x="660" y="470" class="q-label">{{Q1_NOME}}</text>
+      <text x="660" y="700" class="q-label">{{Q2_NOME}}</text>
+      <text x="240" y="700" class="q-label">{{Q3_NOME}}</text>
+      <text x="240" y="470" class="q-label">{{Q4_NOME}}</text>
+
+      <!-- ── BLIPS (1 exemplo por quadrante×anel — repita <g class="blip"> conforme necessário) ── -->
+      <g class="blip"><circle cx="489" cy="489" r="9" class="blip-dot adopt"/><text x="489" y="513" class="blip-label adopt">{{BLIP_NOME}}</text></g>
+      <g class="blip"><circle cx="567" cy="567" r="9" class="blip-dot trial"/><text x="567" y="591" class="blip-label trial">{{BLIP_NOME}}</text></g>
+      <g class="blip"><circle cx="641" cy="641" r="9" class="blip-dot assess"/><text x="641" y="665" class="blip-label assess">{{BLIP_NOME}}</text></g>
+      <g class="blip"><circle cx="411" cy="489" r="9" class="blip-dot adopt"/><text x="411" y="513" class="blip-label adopt">{{BLIP_NOME}}</text></g>
+      <g class="blip"><circle cx="333" cy="567" r="9" class="blip-dot trial"/><text x="333" y="591" class="blip-label trial">{{BLIP_NOME}}</text></g>
+      <g class="blip"><circle cx="411" cy="411" r="9" class="blip-dot adopt"/><text x="411" y="435" class="blip-label adopt">{{BLIP_NOME}}</text></g>
+      <g class="blip"><circle cx="489" cy="411" r="9" class="blip-dot adopt"/><text x="489" y="435" class="blip-label adopt">{{BLIP_NOME}}</text></g>
+      <g class="blip"><circle cx="712" cy="188" r="9" class="blip-dot hold"/><text x="712" y="212" class="blip-label hold">{{BLIP_NOME}}</text></g>
+
+    </svg>
+  </div>
+
+  <!-- REGISTRO DE BLIPS -->
+  <span class="secnum">Registro de blips — fonte de verdade da leitura</span>
+  <div class="blip-table-wrap">
+    <table class="blip">
+      <thead><tr><th>Quadrante</th><th>Anel</th><th>Tecnologia</th><th>Justificativa</th></tr></thead>
+      <tbody>
+        <tr><td>{{BLIP_QUADRANTE}}</td><td class="ring-tag adopt">{{BLIP_ANEL}}</td><td class="tname">{{BLIP_TECNOLOGIA}}</td><td>{{BLIP_JUSTIFICATIVA}}</td></tr>
+        <tr><td>{{BLIP_QUADRANTE}}</td><td class="ring-tag trial">{{BLIP_ANEL}}</td><td class="tname">{{BLIP_TECNOLOGIA}}</td><td>{{BLIP_JUSTIFICATIVA}}</td></tr>
+        <tr><td>{{BLIP_QUADRANTE}}</td><td class="ring-tag assess">{{BLIP_ANEL}}</td><td class="tname">{{BLIP_TECNOLOGIA}}</td><td>{{BLIP_JUSTIFICATIVA}}</td></tr>
+        <tr><td>{{BLIP_QUADRANTE}}</td><td class="ring-tag hold">{{BLIP_ANEL}}</td><td class="tname">{{BLIP_TECNOLOGIA}}</td><td>{{BLIP_JUSTIFICATIVA}}</td></tr>
+        <!-- adicione ou remova linhas conforme o número de blips -->
+      </tbody>
+    </table>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>Gerado por <strong>{{NOME_DO_TIME}}</strong> · {{TIMESTAMP}}</span>
+    <span>Fonte: <code>artifacts/{{NN-nome}}.md</code></span>
+  </footer>
+
+</div>
+</body>
+</html>

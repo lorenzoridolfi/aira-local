@@ -1,0 +1,12 @@
+{
+  "processo": {
+    "resumo_reenquadramento": "Como o desafio bruto virou a pergunta de abertura (a lente humana aplicada).",
+    "divergencia_por_lente": [
+      {
+        "nome": "Nome do participante",
+        "contribuicao": "O que esta lente trouxe de mais específico na divergência."
+      }
+    ],
+    "criterio_de_clustering": "O critério de agrupamento declarado na consolidação dos clusters."
+  }
+}

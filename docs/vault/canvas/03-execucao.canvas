@@ -1,0 +1,367 @@
+{
+ "nodes": [
+  {
+   "id": "c0001",
+   "type": "text",
+   "text": "**Desafio + squad + pessoa**\nanexos opcionais",
+   "x": 0,
+   "y": 0,
+   "width": 280,
+   "height": 90,
+   "color": "1"
+  },
+  {
+   "id": "c0002",
+   "type": "file",
+   "file": "10-entidades/sessao.md",
+   "x": 340,
+   "y": 0,
+   "width": 280,
+   "height": 90,
+   "color": "1"
+  },
+  {
+   "id": "c0003",
+   "type": "text",
+   "text": "**Fila do cliente**\numa sessão em andamento por vez; as outras esperam",
+   "x": 680,
+   "y": 0,
+   "width": 300,
+   "height": 90,
+   "color": "1"
+  },
+  {
+   "id": "c0004",
+   "type": "file",
+   "file": "10-entidades/executor.md",
+   "x": 1020,
+   "y": 0,
+   "width": 280,
+   "height": 90,
+   "color": "1"
+  },
+  {
+   "id": "c0005",
+   "type": "file",
+   "file": "10-entidades/motor.md",
+   "x": 1360,
+   "y": 0,
+   "width": 280,
+   "height": 90,
+   "color": "1"
+  },
+  {
+   "id": "c0010",
+   "type": "group",
+   "label": "Para cada fase",
+   "x": -30,
+   "y": 180,
+   "width": 2060,
+   "height": 370,
+   "color": "5"
+  },
+  {
+   "id": "c0011",
+   "type": "text",
+   "text": "**Enquadramento**\no orquestrador escreve o briefing",
+   "x": 0,
+   "y": 240,
+   "width": 280,
+   "height": 90,
+   "color": "1"
+  },
+  {
+   "id": "c0012",
+   "type": "text",
+   "text": "**Convocação**\nquem do elenco trabalha nesta fase",
+   "x": 340,
+   "y": 240,
+   "width": 280,
+   "height": 90,
+   "color": "1"
+  },
+  {
+   "id": "c0013",
+   "type": "text",
+   "text": "**Lentes**\ncada especialista trabalha, em paralelo ou em turnos",
+   "x": 680,
+   "y": 240,
+   "width": 300,
+   "height": 90,
+   "color": "4"
+  },
+  {
+   "id": "c0014",
+   "type": "text",
+   "text": "**Consolidação**\no registro da fase",
+   "x": 1020,
+   "y": 240,
+   "width": 280,
+   "height": 90,
+   "color": "1"
+  },
+  {
+   "id": "c0015",
+   "type": "file",
+   "file": "10-entidades/artefato-de-fase.md",
+   "x": 1360,
+   "y": 240,
+   "width": 280,
+   "height": 90,
+   "color": "1"
+  },
+  {
+   "id": "c0016",
+   "type": "file",
+   "file": "10-entidades/passo.md",
+   "x": 1360,
+   "y": 405,
+   "width": 280,
+   "height": 90,
+   "color": "1"
+  },
+  {
+   "id": "c0017",
+   "type": "file",
+   "file": "10-entidades/validacao-humana.md",
+   "x": 680,
+   "y": 405,
+   "width": 280,
+   "height": 90,
+   "color": "5"
+  },
+  {
+   "id": "c0018",
+   "type": "file",
+   "file": "10-entidades/orquestrador.md",
+   "x": 0,
+   "y": 405,
+   "width": 280,
+   "height": 90,
+   "color": "1"
+  },
+  {
+   "id": "c0028",
+   "type": "text",
+   "text": "**Síntese**\na conclusão",
+   "x": 0,
+   "y": 660,
+   "width": 280,
+   "height": 90,
+   "color": "1"
+  },
+  {
+   "id": "c0029",
+   "type": "file",
+   "file": "10-entidades/entregavel.md",
+   "x": 340,
+   "y": 660,
+   "width": 280,
+   "height": 90,
+   "color": "3"
+  },
+  {
+   "id": "c0030",
+   "type": "file",
+   "file": "10-entidades/verificacao.md",
+   "x": 680,
+   "y": 660,
+   "width": 280,
+   "height": 90,
+   "color": "3"
+  },
+  {
+   "id": "c0031",
+   "type": "file",
+   "file": "10-entidades/veredito.md",
+   "x": 1020,
+   "y": 660,
+   "width": 280,
+   "height": 90,
+   "color": "3"
+  },
+  {
+   "id": "c0032",
+   "type": "text",
+   "text": "**Concluída**\nentregável na sala; o chat e o refazer seguem a partir daqui",
+   "x": 1360,
+   "y": 660,
+   "width": 320,
+   "height": 90,
+   "color": "1"
+  },
+  {
+   "id": "c0038",
+   "type": "file",
+   "file": "20-chaves/chaves-da-sessao.md",
+   "x": 0,
+   "y": 870,
+   "width": 280,
+   "height": 90
+  },
+  {
+   "id": "c0039",
+   "type": "file",
+   "file": "20-chaves/chaves-da-verificacao.md",
+   "x": 340,
+   "y": 870,
+   "width": 280,
+   "height": 90
+  },
+  {
+   "id": "c0040",
+   "type": "file",
+   "file": "30-chains/03-execucao.md",
+   "x": 1020,
+   "y": 870,
+   "width": 280,
+   "height": 90,
+   "color": "1"
+  },
+  {
+   "id": "c0041",
+   "type": "file",
+   "file": "60-jornadas/rodar-uma-sessao.md",
+   "x": 1360,
+   "y": 870,
+   "width": 280,
+   "height": 90,
+   "color": "1"
+  }
+ ],
+ "edges": [
+  {
+   "id": "c0006",
+   "fromNode": "c0001",
+   "fromSide": "right",
+   "toNode": "c0002",
+   "toSide": "left"
+  },
+  {
+   "id": "c0007",
+   "fromNode": "c0002",
+   "fromSide": "right",
+   "toNode": "c0003",
+   "toSide": "left"
+  },
+  {
+   "id": "c0008",
+   "fromNode": "c0003",
+   "fromSide": "right",
+   "toNode": "c0004",
+   "toSide": "left",
+   "label": "um worker toma a posse"
+  },
+  {
+   "id": "c0009",
+   "fromNode": "c0004",
+   "fromSide": "right",
+   "toNode": "c0005",
+   "toSide": "left"
+  },
+  {
+   "id": "c0019",
+   "fromNode": "c0005",
+   "fromSide": "bottom",
+   "toNode": "c0011",
+   "toSide": "top"
+  },
+  {
+   "id": "c0020",
+   "fromNode": "c0011",
+   "fromSide": "right",
+   "toNode": "c0012",
+   "toSide": "left"
+  },
+  {
+   "id": "c0021",
+   "fromNode": "c0012",
+   "fromSide": "right",
+   "toNode": "c0013",
+   "toSide": "left"
+  },
+  {
+   "id": "c0022",
+   "fromNode": "c0013",
+   "fromSide": "right",
+   "toNode": "c0014",
+   "toSide": "left"
+  },
+  {
+   "id": "c0023",
+   "fromNode": "c0014",
+   "fromSide": "right",
+   "toNode": "c0015",
+   "toSide": "left"
+  },
+  {
+   "id": "c0024",
+   "fromNode": "c0015",
+   "fromSide": "bottom",
+   "toNode": "c0016",
+   "toSide": "top",
+   "label": "cada passo é gravado"
+  },
+  {
+   "id": "c0025",
+   "fromNode": "c0015",
+   "fromSide": "bottom",
+   "toNode": "c0017",
+   "toSide": "right",
+   "label": "a fase pede validação?"
+  },
+  {
+   "id": "c0026",
+   "fromNode": "c0017",
+   "fromSide": "top",
+   "toNode": "c0012",
+   "toSide": "bottom",
+   "label": "aprovada: próxima fase"
+  },
+  {
+   "id": "c0027",
+   "fromNode": "c0018",
+   "fromSide": "top",
+   "toNode": "c0012",
+   "toSide": "bottom",
+   "label": "conduz"
+  },
+  {
+   "id": "c0033",
+   "fromNode": "c0016",
+   "fromSide": "bottom",
+   "toNode": "c0028",
+   "toSide": "top",
+   "label": "depois da última fase"
+  },
+  {
+   "id": "c0034",
+   "fromNode": "c0028",
+   "fromSide": "right",
+   "toNode": "c0029",
+   "toSide": "left"
+  },
+  {
+   "id": "c0035",
+   "fromNode": "c0029",
+   "fromSide": "right",
+   "toNode": "c0030",
+   "toSide": "left",
+   "label": "se o squad liga"
+  },
+  {
+   "id": "c0036",
+   "fromNode": "c0030",
+   "fromSide": "right",
+   "toNode": "c0031",
+   "toSide": "left"
+  },
+  {
+   "id": "c0037",
+   "fromNode": "c0031",
+   "fromSide": "right",
+   "toNode": "c0032",
+   "toSide": "left"
+  }
+ ]
+}

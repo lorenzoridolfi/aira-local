@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<!--
+  ARTEFATO VISUAL: decision-matrix
+  Método dono: methods/decision-matrix.md (kind: technique)
+  Componentes: page-header · section-header · score-bar · matrix-table · highlight-block
+  Slots: {{NOME_DO_TIME}}, {{DATA_LEGIVEL}}, {{TIMESTAMP}}, {{PERGUNTA_DA_DECISAO}},
+         {{OPCAO_VENCEDORA}}, {{OPCAO}}, {{SCORE}}, {{CRITERIO}},
+         {{CRITERIO_CURTO}}, {{NOTA_DISCREPANCIAS}}, {{RACIONAL_PRINCIPAL}},
+         {{RACIONAL_SECUNDARIO_E_DESCARTES}}, {{NN-nome}}
+  Scores: .s1 (vermelho) .. .s5 (verde). Linha vencedora: .win na <tr>.
+  Barra vencedora: .win no .barrow. width da .bar = percentual do score máximo.
+-->
+<html lang="{{pt-BR}}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{PERGUNTA_DA_DECISAO}} — {{NOME_DO_TIME}}</title>
+<style>
+  /* === TOKENS GLOBAIS (engine/design-system/tokens.md) === */
+  :root{--bg:#f8f7fb;--surface:#ffffff;--ink:#27272a;--ink-soft:#71717a;--line:#e4e4e7;--accent:#7c3aed;--p1:#4f46e5;--p2:#f97316;--p3:#8b5cf6;--p4:#14b8a6;--p5:#3b82f6;--p6:#d946ef;--h1:#f1f5f9;--h2:#ede9fe;--h3:#ddd6fe;--h4:#c4b5fd;--h5:#a78bfa;--tint-win:#f0fdf4;}
+  *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;font-size:16px}
+  .wrap{max-width:980px;margin:0 auto;padding:0 28px 80px}
+  @media print{body{background:#fff}}
+
+  /* === page-header (layout/page-header.html) === */
+  header{padding:48px 0 0}
+  .kicker{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+  .kicker .brand{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px}
+  .kicker .meta{font-size:12px;letter-spacing:.05em;color:var(--ink-soft);text-transform:uppercase}
+  .doc-title{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:26px 0 4px}
+  .decision{font-size:clamp(22px,3.2vw,30px);font-weight:600;line-height:1.25;max-width:34ch;text-wrap:balance}
+  footer{margin-top:50px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer code{font-size:12px;background:var(--surface);border:1px solid var(--line);padding:1px 6px;border-radius:4px}
+
+  /* === section-header (layout/section-header.html) === */
+  .secnum{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin:44px 0 12px}
+
+  /* === score-bar (data/score-bar.html) === */
+  .bars{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+  .barrow{display:grid;grid-template-columns:200px 1fr 56px;align-items:center;gap:14px}
+  .barrow .name{font-weight:600;font-size:15px}
+  .barrow.win .name::after{content:" ★";color:var(--accent)}
+  .track{background:var(--surface);border:1px solid var(--line);border-radius:6px;height:30px;overflow:hidden}
+  .bar{height:100%;background:var(--h4);border-right:1px solid rgba(0,0,0,.06)}
+  .barrow.win .bar{background:linear-gradient(90deg,var(--h4),var(--h5))}
+  .barrow .score{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;text-align:right}
+  .barrow.win .name{color:var(--accent)}
+
+  /* === matrix-table (data/matrix-table.html) === */
+  .weights{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+  .weights .chip{font-size:12px;font-weight:600;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px;display:flex;align-items:center;gap:8px}
+  .weights .chip b{color:var(--p3);font-weight:700}
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:separate;border-spacing:3px;background:transparent;font-size:14px}
+  caption{caption-side:bottom;font-size:13px;color:var(--ink-soft);text-align:left;padding-top:10px;font-style:italic}
+  th{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);text-align:center;padding:6px 8px;vertical-align:bottom}
+  th.rowh{text-align:left;width:190px}
+  td{text-align:center;padding:10px 8px;border-radius:5px;font-variant-numeric:tabular-nums;font-weight:600}
+  td.rowh{text-align:left;font-weight:600;background:var(--surface);border:1px solid var(--line)}
+  td.s1{background:var(--h1)}td.s2{background:var(--h2)}td.s3{background:var(--h3)}td.s4{background:var(--h4)}td.s5{background:var(--h5)}
+  td.total{background:var(--accent);color:#fff;font-weight:700;font-size:16px}
+  tr.win td.rowh{border-color:var(--accent);border-left:4px solid var(--accent)}
+  .scale-legend{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink-soft);margin-top:4px}
+  .sw{width:22px;height:14px;border-radius:3px;display:inline-block}
+
+  /* === highlight-block (text/highlight-block.html) === */
+  .highlight{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:22px 26px;margin-top:8px}
+  .highlight p{margin-bottom:10px;max-width:70ch}.highlight p:last-child{margin-bottom:0}
+
+  @media(max-width:680px){.barrow{grid-template-columns:120px 1fr 44px}}
+  @media print{body{background:#fff}table,.highlight{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">
+      <span class="brand">{{NOME_DO_TIME}} · Matriz de Decisão</span>
+      <span class="meta">{{DATA_LEGIVEL}} · Sessão {{TIMESTAMP}}</span>
+    </div>
+    <p class="doc-title">Decision Matrix</p>
+    <h1 class="decision">{{PERGUNTA_DA_DECISAO}}</h1>
+  </header>
+
+  <span class="secnum">Ranking</span>
+  <div class="bars">
+    <!-- Repita .barrow por opção (maior para menor score). .win na vencedora. -->
+    <div class="barrow win">
+      <span class="name">{{OPCAO_VENCEDORA}}</span>
+      <div class="track"><div class="bar" style="width:100%"></div></div>
+      <span class="score">{{SCORE}}</span>
+    </div>
+    <div class="barrow">
+      <span class="name">{{OPCAO}}</span>
+      <div class="track"><div class="bar" style="width:75%"></div></div>
+      <span class="score">{{SCORE}}</span>
+    </div>
+  </div>
+
+  <span class="secnum">Matriz · pontuação por critério</span>
+  <div class="weights">
+    <!-- Repita .chip por critério -->
+    <span class="chip">{{CRITERIO}}</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <caption>Calor = pontuação por critério (1 frio → 5 quente). Total = média das pontuações, normalizada /100. {{NOTA_DISCREPANCIAS}}</caption>
+      <thead><tr><th class="rowh">Opção</th><th>{{CRITERIO_CURTO}}</th><th>Total</th></tr></thead>
+      <tbody>
+        <!-- Repita <tr> por opção; .win na vencedora; classe .sN por pontuação (1-5) -->
+        <tr class="win"><td class="rowh">{{OPCAO_VENCEDORA}}</td><td class="s5">5</td><td class="total">{{SCORE}}</td></tr>
+        <tr><td class="rowh">{{OPCAO}}</td><td class="s2">2</td><td class="total">{{SCORE}}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="scale-legend">Escala:
+    <span class="sw" style="background:var(--h1)"></span>1
+    <span class="sw" style="background:var(--h2)"></span>2
+    <span class="sw" style="background:var(--h3)"></span>3
+    <span class="sw" style="background:var(--h4)"></span>4
+    <span class="sw" style="background:var(--h5)"></span>5
+  </div>
+
+  <span class="secnum">Racional da decisão</span>
+  <div class="highlight">
+    <p><strong>{{OPCAO_VENCEDORA}} venceu.</strong> {{RACIONAL_PRINCIPAL}}</p>
+    <p>{{RACIONAL_SECUNDARIO_E_DESCARTES}}</p>
+  </div>
+
+  <footer>
+    <span>Gerado por <strong>{{NOME_DO_TIME}}</strong> · {{TIMESTAMP}}</span>
+    <span>Fonte: <code>artifacts/{{NN-nome}}.md</code></span>
+  </footer>
+
+</div>
+</body>
+</html>

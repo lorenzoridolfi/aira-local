@@ -1,0 +1,15 @@
+{
+  "lens_tasks": {
+    "parallel-inquiry": "Analise o desafio pela sua lente. Entregue conclusões concretas e específicas a ESTE caso — nada que sirva para qualquer desafio.",
+    "parallel-diverge": "Gere ideias ousadas e específicas pela sua lente. Para cada uma, o mecanismo concreto de como funciona — não só o rótulo. Crítica suspensa.",
+    "anonymous-peer-review": "Critique as ideias dos registros pela sua lente: para cada uma, COMO exatamente ela falha (modo de falha concreto) e uma mitigação específica.",
+    "round-robin": "Apresente sua posição pela sua lente, com o argumento concreto que a sustenta.",
+    "converge-decision-matrix": "Monte a matriz de decisão grade-completa: TODAS as ideias finalistas (>=3 quando houver opções distintas reais) nas linhas x TODOS os critérios-guia nas colunas. Pontue cada célula de 1 a 5 com justificativa de 1 linha; total de cada ideia = score normalizado de 0 a 100, isto é round(100 × Σ células / (5 × nº de critérios)), todos os critérios com o mesmo peso (com `peso` numérico declarado no formato, total = Σ (nota × peso)). Para CADA ideia dê também impacto (0-100) e viabilidade (0-100) derivados das notas. Ordene por total e recomende a vencedora com o porquê específico. Se só há um conceito real, diga isso em vez de encenar comparação.",
+    "converge-cluster": "Organize as ideias dos registros anteriores em clusters temáticos nomeados (rótulo curto + as ideias que agrupa), sem julgar o mérito ainda. Preserve as ideias mais distintas e contrastantes; não funda tudo num bloco genérico."
+  },
+  "lens_default": "Contribua para esta fase pela sua lente, de forma concisa e específica.",
+  "orchestrator_phase_tasks": {
+    "converge-cluster": "Organize as ideias dos registros anteriores em clusters temáticos nomeados, sem julgar o mérito ainda."
+  },
+  "orchestrator_phase_default": "Consolide os registros anteriores para esta fase."
+}

@@ -1,0 +1,14 @@
+[project]
+name = "aira-persona-generate"
+version = "0.1.0"
+description = "Lambda de geração assíncrona de personas da Aira, disparada por SQS."
+requires-python = ">=3.13"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# "." resolve `src.handler`; o segundo caminho resolve os módulos do domain
+# layer (`persona_worker`, `redis_job_store`, `camada_psicografica`,
+# `llm_provider`) importados por `src/handler.py`, mesmo padrão usado pelo
+# próprio `aira-persona-domain-layer/pyproject.toml`.
+pythonpath = [".", "../../layers/aira-persona-domain-layer/python"]
+addopts = "-ra"

@@ -1,0 +1,1 @@
+Um verificador independente apontou correções OBRIGATÓRIAS neste entregável; aplique-as ao estruturar: ${fixes}.

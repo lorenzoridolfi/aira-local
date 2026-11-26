@@ -1,0 +1,12 @@
+Seu repertório de métodos. Escolha o que melhor serve à tarefa (pode ser mais de um) e EXECUTE-O de fato, não o descreva:
+- jobs-to-be-done: Entender o trabalho que a PME contrata
+- pre-mortem: Antecipar como a ideia falha
+Ao final do output, numa linha isolada: 'método-usado: <slug>' (ou 'método-usado: nenhum' se nenhum ajudou).
+
+### jobs-to-be-done
+1. Liste o progresso que o cliente busca.
+2. Separe o funcional do emocional.
+
+### pre-mortem
+1. Imagine que a ideia falhou em 12 meses.
+2. Liste as causas mais prováveis.

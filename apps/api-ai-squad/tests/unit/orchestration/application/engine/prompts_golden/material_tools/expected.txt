@@ -1,0 +1,10 @@
+Material disponível para esta tarefa. Nada dele está neste prompt: você abre o que precisar, uma chamada por item, antes de responder. O que você NÃO abrir não pode ser citado como fonte — nesse caso declare premissa explícita.
+
+Seu dossiê (até 3 aberturas nesta fase). Abra pela ferramenta `abrir_dossie` o que a tarefa exigir, e só isso:
+- `setor-financeiro/credito-pme.md`, `setor-financeiro/inadimplencia.md` — Números de carteira e risco de PMEs
+- `setor-financeiro/open-finance.md` — Regras e adesão ao Open Finance
+
+Seu repertório de métodos (até 2 aberturas). Abra pela ferramenta `abrir_metodo` o que melhor servir à tarefa e EXECUTE-O de fato, não o descreva:
+- `jobs-to-be-done` — Entender o trabalho que a PME contrata
+- `pre-mortem` — Antecipar como a ideia falha
+Ao final do output, numa linha isolada: 'método-usado: <slug>' (ou 'método-usado: nenhum' se nenhum ajudou).

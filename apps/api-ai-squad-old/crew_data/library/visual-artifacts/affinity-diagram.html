@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<!--
+  ARTEFATO VISUAL: affinity-diagram
+  Método dono: library/knowledge/methods/affinity-diagram.md (kind: technique)
+  Componentes: page-header · section-header · author-legend · cluster-header · card-idea · badge · highlight-block
+
+  Placeholders:
+    {{NOME_DO_TIME}}              — nome do time/crew
+    {{DATA_LEGIVEL}}              — ex.: 25 jun 2026
+    {{TIMESTAMP}}                 — ex.: 2026-06-25T14:00
+    {{NN-nome}}                   — ex.: 02-affinity-diagram
+    {{CONTEXTO}}                  — foco da pesquisa que originou os itens (1–2 frases)
+    {{N_ITENS}}                   — total de itens agrupados
+    {{N_CLUSTERS}}                — número de clusters formados
+    {{CRITERIO_DE_AGRUPAMENTO}}   — o que guiou as escolhas de organização
+
+    — legenda de fontes (repetir .dot.pN conforme número de fontes) —
+    {{FONTE_1}} … {{FONTE_N}}     — nomes dos pesquisadores ou fontes de dados
+
+    — por cluster (repetir .cluster-section por macro-área) —
+    {{LETRA_CLUSTER}}             — A, B, C …
+    {{NOME_CLUSTER}}              — título temático do cluster
+    {{DESCRICAO_CLUSTER}}         — o que une os cards deste grupo (1 frase)
+
+    — por item (repetir .item-card.pN dentro do cluster) —
+    {{NUM_ITEM}}               — ex.: I-01
+    {{TITULO_ITEM}}            — título curto do achado
+    {{CONTEUDO_ITEM}}          — texto completo do item
+    {{FONTE_DO_ITEM}}          — quem/o que gerou este item
+    {{DESTAQUE}}                  — racional de 1 linha (usar badge .star e bloco de destaque só se for destaque)
+
+    — mapa de macro-áreas (repetir .macro-cell por cluster) —
+    {{N_ITENS_CLUSTER}}        — quantidade de itens neste cluster
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Affinity Diagram — {{NOME_DO_TIME}}</title>
+<style>
+/* ── TOKENS (engine/design-system/tokens.md) ── */
+:root{
+  --bg:#f8f7fb; --surface:#ffffff; --ink:#27272a; --ink-soft:#71717a; --line:#e4e4e7; --accent:#7c3aed;
+  --p1:#4f46e5; --p2:#f97316; --p3:#8b5cf6; --p4:#14b8a6; --p5:#3b82f6; --p6:#d946ef;
+  --h1:#f1f5f9; --h2:#ede9fe; --h3:#ddd6fe; --h4:#c4b5fd; --h5:#a78bfa;
+  --tint-accent:#f5f3ff; --tint-accent-2:#ede9fe; --tint-accent-line:#c4b5fd;
+  --tint-warm:#fff7ed; --tint-warm-line:#fdba74; --tint-alert:#fef2f2; --tint-alert-line:#fca5a5;
+  --tint-neutral:#f4f4f5; --tint-win:#f0fdf4;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);
+  font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 28px 80px}
+@media print{body{background:#fff}}
+
+/* ── PAGE HEADER (layout/page-header.html) ── */
+header{padding:48px 0 0}
+.kicker{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.kicker .brand{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px}
+.kicker .meta{font-size:12px;letter-spacing:.05em;color:var(--ink-soft);text-transform:uppercase}
+.doc-title{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:26px 0 4px}
+footer{margin-top:54px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer code{font-size:12px;background:var(--surface);border:1px solid var(--line);padding:1px 6px;border-radius:4px}
+
+/* ── SECTION HEADER (layout/section-header.html) ── */
+.secnum{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin:44px 0 14px}
+
+/* ── CONTEXT BLOCK ── */
+.ctx-block{background:var(--tint-accent);border:1px solid var(--tint-accent-line);border-left:4px solid var(--accent);border-radius:10px;padding:16px 20px;margin:16px 0 8px}
+.ctx-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:6px}
+.ctx-block p{font-size:14.5px;line-height:1.55;color:var(--ink)}
+
+/* ── STATS ROW ── */
+.stats{display:flex;gap:32px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--line);margin:12px 0 4px}
+.stat{display:flex;flex-direction:column;gap:2px}
+.stat-value{font-size:24px;font-weight:800;color:var(--accent);line-height:1}
+.stat-label{font-size:11px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.06em;margin-top:3px}
+
+/* ── AUTHOR LEGEND (navigation/author-legend.html) ── */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:8px;margin-top:8px}
+.dot{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink-soft)}
+.dot::before{content:"";display:block;width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.dot.p1::before{background:var(--p1)}.dot.p2::before{background:var(--p2)}.dot.p3::before{background:var(--p3)}
+.dot.p4::before{background:var(--p4)}.dot.p5::before{background:var(--p5)}.dot.p6::before{background:var(--p6)}
+
+/* ── CRITERIO DE AGRUPAMENTO ── */
+.criterio{background:var(--h1);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:16px 0 0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.criterio-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);white-space:nowrap;flex-shrink:0}
+.criterio p{font-size:13.5px;color:var(--ink);line-height:1.45}
+
+/* ── CLUSTER SECTION ── */
+.cluster-section{margin-top:52px}
+.cluster-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px}
+.cluster-letter{min-width:46px;height:46px;background:var(--accent);color:#fff;font-size:22px;font-weight:900;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cluster-meta{display:flex;flex-direction:column;gap:4px;padding-top:2px}
+.cluster-name{font-size:18px;font-weight:700;line-height:1.2;color:var(--ink)}
+.cluster-desc{font-size:13px;color:var(--ink-soft);line-height:1.4}
+
+/* ── ITENS (cards/card-idea.html — adaptado para itens) ── */
+.itens{display:grid;grid-template-columns:repeat(auto-fill,minmax(242px,1fr));gap:12px;list-style:none}
+.item-card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.item-card.p1{border-top-color:var(--p1)}.item-card.p2{border-top-color:var(--p2)}.item-card.p3{border-top-color:var(--p3)}
+.item-card.p4{border-top-color:var(--p4)}.item-card.p5{border-top-color:var(--p5)}.item-card.p6{border-top-color:var(--p6)}
+.item-num{font-size:10px;font-weight:700;letter-spacing:.05em;color:var(--ink-soft);display:block}
+.item-title{font-size:14.5px;font-weight:600;line-height:1.28;color:var(--ink)}
+.item-body{font-size:13px;color:var(--ink-soft);line-height:1.45;flex:1}
+.item-footer{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-top:8px;border-top:1px solid var(--line);margin-top:4px}
+.item-source{font-size:11px;color:var(--ink-soft);font-style:italic}
+
+/* ── BADGE (navigation/badge.html) ── */
+.badge{font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 9px;border-radius:999px;display:inline-block}
+.badge.star{background:var(--tint-accent-2);color:var(--accent);border:1px solid var(--tint-accent-line)}
+.badge.bold{background:var(--tint-warm);color:var(--p2);border:1px solid var(--tint-warm-line)}
+
+/* ── DESTAQUE DO CLUSTER (text/highlight-block.html) ── */
+.destaque-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);display:block;margin:16px 0 8px}
+.destaque-block{background:var(--tint-accent);border:1px solid var(--tint-accent-line);border-radius:8px;padding:12px 16px;font-size:13.5px;line-height:1.55;color:var(--ink)}
+.destaque-block strong{color:var(--accent)}
+
+/* ── MACRO-AREAS SUMMARY ── */
+.macro-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px;margin-top:14px}
+.macro-cell{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.macro-letter{font-size:26px;font-weight:900;color:var(--accent);line-height:1;margin-bottom:5px}
+.macro-name{font-size:14px;font-weight:600;color:var(--ink);line-height:1.3}
+.macro-count{font-size:11px;color:var(--ink-soft);margin-top:4px}
+
+@media(max-width:640px){.stats{flex-direction:column;gap:12px}.cluster-letter{min-width:38px;height:38px;font-size:18px}}
+@media print{.cluster-section,.item-card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- PAGE HEADER -->
+  <header>
+    <div class="kicker">
+      <span class="brand">{{NOME_DO_TIME}} · Síntese</span>
+      <span class="meta">{{DATA_LEGIVEL}} · Sessão {{TIMESTAMP}}</span>
+    </div>
+    <p class="doc-title">Affinity Diagram</p>
+  </header>
+
+  <!-- CONTEXTO -->
+  <span class="secnum">Contexto</span>
+  <div class="ctx-block">
+    <span class="ctx-label">Foco investigado</span>
+    <p>{{CONTEXTO}}</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-value">{{N_ITENS}}</span>
+      <span class="stat-label">Itens agrupados</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value">{{N_CLUSTERS}}</span>
+      <span class="stat-label">Macro-áreas</span>
+    </div>
+  </div>
+
+  <!-- LEGENDA DE FONTES -->
+  <!-- Repita .dot.pN por pesquisador ou fonte de dados; cor = quem coletou -->
+  <div class="legend">
+    <span class="dot p1">{{FONTE_1}}</span>
+    <span class="dot p2">{{FONTE_2}}</span>
+    <span class="dot p3">{{FONTE_3}}</span>
+  </div>
+
+  <div class="criterio">
+    <span class="criterio-label">Critério de agrupamento</span>
+    <p>{{CRITERIO_DE_AGRUPAMENTO}}</p>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       CLUSTERS — repita .cluster-section por macro-área
+       Badges disponíveis nos cards:
+         .star → destaque por relevância ou potencial (violeta)
+         .bold → destaque por ousadia ou oportunidade disruptiva (laranja)
+       Omitir badge e bloco .destaque-block se o cluster não tem destaque marcado.
+       ══════════════════════════════════════════════ -->
+
+  <section class="cluster-section">
+    <div class="cluster-header">
+      <div class="cluster-letter">{{LETRA_CLUSTER}}</div>
+      <div class="cluster-meta">
+        <span class="cluster-name">{{NOME_CLUSTER}}</span>
+        <span class="cluster-desc">{{DESCRICAO_CLUSTER}}</span>
+      </div>
+    </div>
+
+    <!-- Repita .item-card.pN por item; pN = cor da fonte que gerou o item -->
+    <div class="itens">
+
+      <article class="item-card p1">
+        <span class="item-num">{{NUM_ITEM}}</span>
+        <h4 class="item-title">{{TITULO_ITEM}}</h4>
+        <p class="item-body">{{CONTEUDO_ITEM}}</p>
+        <div class="item-footer">
+          <span class="item-source">↳ {{FONTE_DO_ITEM}}</span>
+          <span class="badge star">★ Destaque</span>
+        </div>
+      </article>
+
+      <article class="item-card p2">
+        <span class="item-num">{{NUM_ITEM}}</span>
+        <h4 class="item-title">{{TITULO_ITEM}}</h4>
+        <p class="item-body">{{CONTEUDO_ITEM}}</p>
+        <div class="item-footer">
+          <span class="item-source">↳ {{FONTE_DO_ITEM}}</span>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Racional do destaque do cluster; omitir esta seção inteira se não há destaque -->
+    <span class="destaque-label">Por que é destaque</span>
+    <div class="destaque-block">
+      <strong>{{NUM_ITEM}}</strong> — {{DESTAQUE}}
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       MAPA DE MACRO-ÁREAS — visão compacta de todos os clusters
+       ══════════════════════════════════════════════ -->
+  <span class="secnum">Mapa de macro-áreas</span>
+  <!-- Repita .macro-cell por cluster, na mesma ordem das seções acima -->
+  <div class="macro-grid">
+
+    <div class="macro-cell">
+      <div class="macro-letter">{{LETRA_CLUSTER}}</div>
+      <div class="macro-name">{{NOME_CLUSTER}}</div>
+      <div class="macro-count">{{N_ITENS_CLUSTER}} itens</div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>Gerado por <strong>{{NOME_DO_TIME}}</strong> · {{TIMESTAMP}}</span>
+    <span>Fonte: <code>artifacts/{{NN-nome}}.md</code></span>
+  </footer>
+
+</div>
+</body>
+</html>

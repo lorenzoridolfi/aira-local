@@ -1,0 +1,1531 @@
+{
+  "_generated": {
+    "command": "python scripts/gera_fixture_modulos.py (em apps/api-ai-squad)",
+    "corpusHash": "ca87bae72d04d6b7cbc8960d454e4a4d7dec89299dfedd5f6fbc7ca47bfcf8a7",
+    "counts": {
+      "modulos": 40,
+      "metodosComGera": 9
+    }
+  },
+  "modulos": {
+    "cabecalho-da-crise": {
+      "slug": "cabecalho-da-crise",
+      "nome": "Cabeçalho da simulação",
+      "descricao": "Manchete de impacto e a frase de contexto que a expande.",
+      "origem": "orquestrador",
+      "modes": [
+        "synthesis"
+      ],
+      "requer": [],
+      "contrato": {
+        "titulo": "Manchete de impacto: uma frase forte que resume o cenário e a deliberação do comitê (não repita a pergunta literal).",
+        "contexto_uma_linha": "Uma frase explicativa curta que expande a manchete."
+      },
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Cabeçalho da simulação\ndescricao: >-\n  Manchete de impacto e a frase de contexto que a expande.\ncomponente: cabecalho-da-crise\ntipo: cabecalho\norigem: orquestrador\nmodes: [synthesis]\nrequer: []\n",
+        "contrato.json": "{\n  \"titulo\": \"Manchete de impacto: uma frase forte que resume o cenário e a deliberação do comitê (não repita a pergunta literal).\",\n  \"contexto_uma_linha\": \"Uma frase explicativa curta que expande a manchete.\"\n}\n"
+      }
+    },
+    "cabecalho-da-ideacao": {
+      "slug": "cabecalho-da-ideacao",
+      "nome": "Cabeçalho da ideação",
+      "descricao": "Título do tema e o problema reenquadrado em uma frase (o HMW), que abre o documento como lead.",
+      "origem": "orquestrador",
+      "modes": [
+        "synthesis"
+      ],
+      "requer": [],
+      "contrato": {
+        "titulo": "Título curto e neutro do tema da sessão (4 a 8 palavras). Nomeie o assunto; não repita a pergunta literal.",
+        "problem_statement_hmw": "Como podemos…? (o problema reenquadrado em uma frase)"
+      },
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Cabeçalho da ideação\ndescricao: >-\n  Título do tema e o problema reenquadrado em uma frase (o HMW), que abre o documento como lead.\ncomponente: cabecalho-da-ideacao\ntipo: cabecalho\norigem: orquestrador\nmodes: [synthesis]\nrequer: []\n",
+        "contrato.json": "{\n  \"titulo\": \"Título curto e neutro do tema da sessão (4 a 8 palavras). Nomeie o assunto; não repita a pergunta literal.\",\n  \"problem_statement_hmw\": \"Como podemos…? (o problema reenquadrado em uma frase)\"\n}\n"
+      }
+    },
+    "cabecalho-do-comite": {
+      "slug": "cabecalho-do-comite",
+      "nome": "Cabeçalho do comitê",
+      "descricao": "Título curto e neutro do tema da sessão; o comitê não repete o desafio no lead.",
+      "origem": "orquestrador",
+      "modes": [
+        "synthesis"
+      ],
+      "requer": [],
+      "contrato": {
+        "titulo": "Título curto e neutro do tema da sessão (4 a 8 palavras). Nomeie o assunto ou a tendência de origem; não repita a pergunta literal."
+      },
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Cabeçalho do comitê\ndescricao: >-\n  Título curto e neutro do tema da sessão; o comitê não repete o desafio no lead.\ncomponente: cabecalho-do-comite\ntipo: cabecalho\norigem: orquestrador\nmodes: [synthesis]\nrequer: []\n",
+        "contrato.json": "{\n  \"titulo\": \"Título curto e neutro do tema da sessão (4 a 8 palavras). Nomeie o assunto ou a tendência de origem; não repita a pergunta literal.\"\n}\n"
+      }
+    },
+    "cabecalho-do-sprint": {
+      "slug": "cabecalho-do-sprint",
+      "nome": "Cabeçalho do sprint",
+      "descricao": "Título do sprint e a pergunta de abertura validada no reenquadramento.",
+      "origem": "orquestrador",
+      "modes": [
+        "synthesis"
+      ],
+      "requer": [],
+      "contrato": {
+        "titulo": "Título curto do sprint (4 a 8 palavras). Nomeie o tema; não repita a pergunta literal.",
+        "pergunta_de_abertura": "A pergunta de abertura validada no reenquadramento (formato 'Como podemos...?'), exatamente como guiou a divergência."
+      },
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Cabeçalho do sprint\ndescricao: >-\n  Título do sprint e a pergunta de abertura validada no reenquadramento.\ncomponente: cabecalho-do-sprint\ntipo: cabecalho\norigem: orquestrador\nmodes: [synthesis]\nrequer: []\n",
+        "contrato.json": "{\n  \"titulo\": \"Título curto do sprint (4 a 8 palavras). Nomeie o tema; não repita a pergunta literal.\",\n  \"pergunta_de_abertura\": \"A pergunta de abertura validada no reenquadramento (formato 'Como podemos...?'), exatamente como guiou a divergência.\"\n}\n"
+      }
+    },
+    "cartoes-de-conceito": {
+      "slug": "cartoes-de-conceito",
+      "nome": "Cards de conceito",
+      "descricao": "Um concept card por cluster detalhado: proposta de valor, tecnologia habilitadora, lógica financeira e primeiro passo.",
+      "origem": "metodo",
+      "modes": [
+        "synthesis",
+        "convergence"
+      ],
+      "requer": [
+        "territorios"
+      ],
+      "contrato": {
+        "conceitos": [
+          {
+            "nome": "Nome do concept card (um por cluster detalhado).",
+            "territorio": "O território de origem do conceito.",
+            "proposta_de_valor": "Para quem e qual atrito real o conceito elimina ou qual novo comportamento habilita.",
+            "tecnologia_habilitadora": "A tecnologia ou dado que viabiliza o conceito (o mecanismo, não só o rótulo).",
+            "logica_financeira": "Como o conceito reduz OPEX/CAPEX ou abre nova receita, com o modelo em uma frase.",
+            "primeiro_passo": "O primeiro passo concreto para testar o conceito."
+          }
+        ]
+      },
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Cards de conceito\ndescricao: >-\n  Um concept card por cluster detalhado: proposta de valor, tecnologia habilitadora, lógica financeira e primeiro passo.\ncomponente: cartoes-de-conceito\ntipo: cartoes\norigem: metodo\nmodes: [synthesis, convergence]\nrequer: [territorios]\nreconcilia: [_reconcile_conceitos, _ensure_parity]\n",
+        "contrato.json": "{\n  \"conceitos\": [\n    {\n      \"nome\": \"Nome do concept card (um por cluster detalhado).\",\n      \"territorio\": \"O território de origem do conceito.\",\n      \"proposta_de_valor\": \"Para quem e qual atrito real o conceito elimina ou qual novo comportamento habilita.\",\n      \"tecnologia_habilitadora\": \"A tecnologia ou dado que viabiliza o conceito (o mecanismo, não só o rótulo).\",\n      \"logica_financeira\": \"Como o conceito reduz OPEX/CAPEX ou abre nova receita, com o modelo em uma frase.\",\n      \"primeiro_passo\": \"O primeiro passo concreto para testar o conceito.\"\n    }\n  ]\n}\n"
+      }
+    },
+    "cartoes-de-oportunidade": {
+      "slug": "cartoes-de-oportunidade",
+      "nome": "Cards de oportunidade",
+      "descricao": "Um card por conceito priorizado: síntese, justificativa, maturidade, sizing, próximo passo, notas por lente e parceiro sugerido.",
+      "origem": "metodo",
+      "modes": [
+        "synthesis",
+        "convergence"
+      ],
+      "requer": [
+        "criterios-de-priorizacao"
+      ],
+      "contrato": {
+        "_regras": [
+          {
+            "regra": "premissa-fecha",
+            "caminho": "conceitos[].sizing",
+            "nome": "nome"
+          },
+          {
+            "regra": "cifra-sem-tag",
+            "caminho": "conceitos[].sizing",
+            "nome": "nome"
+          }
+        ],
+        "conceitos": [
+          {
+            "nome": "Nome curto do conceito.",
+            "conceito": "A síntese unificada da oportunidade (herdada e aprofundada desde o clustering, fase 3) em 2 a 4 frases — o que a organização efetivamente construiria, não uma lista de mecanismos do cluster.",
+            "justificativa": "Por que este conceito tem mérito — ou por que lidera/perde posição.",
+            "maturidade": "Estágio: exploratório, validável ou pronto para piloto.",
+            "sizing": "Tamanho de oportunidade estimado (TAM-SAM-SOM ou bottom-up) com a premissa central.",
+            "proximo_passo": "A próxima ação concreta para avançar este conceito.",
+            "score": 42,
+            "rank": 1,
+            "impacto": 80,
+            "esforco": 35,
+            "lentes": {
+              "setorial": 4,
+              "cliente": 4,
+              "crescimento": 5,
+              "viabilidade": 3,
+              "parceria": 4,
+              "regulatoria": 2
+            },
+            "parceiro_sugerido": "Nome do parceiro e modelo de parceria, ou 'nenhum parceiro necessário' quando a lente de Parceria concluir que o conceito não depende de parceria."
+          }
+        ]
+      },
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Cards de oportunidade\ndescricao: >-\n  Um card por conceito priorizado: síntese, justificativa, maturidade, sizing, próximo passo, notas por lente e parceiro sugerido.\ncomponente: cartoes-de-oportunidade\ntipo: cartoes\norigem: metodo\nmodes: [synthesis, convergence]\nrequer: [criterios-de-priorizacao]\nreconcilia: [_reconcile_conceitos, _ensure_parity]\n",
+        "contrato.json": "{\n  \"_regras\": [\n    {\n      \"regra\": \"premissa-fecha\",\n      \"caminho\": \"conceitos[].sizing\",\n      \"nome\": \"nome\"\n    },\n    {\n      \"regra\": \"cifra-sem-tag\",\n      \"caminho\": \"conceitos[].sizing\",\n      \"nome\": \"nome\"\n    }\n  ],\n  \"conceitos\": [\n    {\n      \"nome\": \"Nome curto do conceito.\",\n      \"conceito\": \"A síntese unificada da oportunidade (herdada e aprofundada desde o clustering, fase 3) em 2 a 4 frases — o que a organização efetivamente construiria, não uma lista de mecanismos do cluster.\",\n      \"justificativa\": \"Por que este conceito tem mérito — ou por que lidera/perde posição.\",\n      \"maturidade\": \"Estágio: exploratório, validável ou pronto para piloto.\",\n      \"sizing\": \"Tamanho de oportunidade estimado (TAM-SAM-SOM ou bottom-up) com a premissa central.\",\n      \"proximo_passo\": \"A próxima ação concreta para avançar este conceito.\",\n      \"score\": 42,\n      \"rank\": 1,\n      \"impacto\": 80,\n      \"esforco\": 35,\n      \"lentes\": {\n        \"setorial\": 4,\n        \"cliente\": 4,\n        \"crescimento\": 5,\n        \"viabilidade\": 3,\n        \"parceria\": 4,\n        \"regulatoria\": 2\n      },\n      \"parceiro_sugerido\": \"Nome do parceiro e modelo de parceria, ou 'nenhum parceiro necessário' quando a lente de Parceria concluir que o conceito não depende de parceria.\"\n    }\n  ]\n}\n"
+      }
+    },
+    "criterios-360": {
+      "slug": "criterios-360",
+      "nome": "Critérios da avaliação 360º",
+      "descricao": "Um critério por lente avaliadora da matriz 360º.",
+      "origem": "metodo",
+      "modes": [
+        "inquiry",
+        "opening"
+      ],
+      "requer": [],
+      "contrato": {
+        "_regras": [
+          {
+            "regra": "todos-ou-nenhum",
+            "dente": "matriz",
+            "caminho": "decisao.criterios[].peso",
+            "tipo": "numero",
+            "mensagem": "pesos dos critérios parcialmente numéricos"
+          }
+        ],
+        "decisao": {
+          "criterios": [
+            {
+              "nome": "Nome do critério da matriz 360º (um por lente avaliadora)"
+            }
+          ]
+        }
+      },
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Critérios da avaliação 360º\ndescricao: >-\n  Um critério por lente avaliadora da matriz 360º.\ncomponente: criterios-360\ntipo: lista\norigem: metodo\nmodes: [inquiry, opening]\nrequer: []\n",
+        "contrato.json": "{\n  \"_regras\": [\n    {\n      \"regra\": \"todos-ou-nenhum\",\n      \"dente\": \"matriz\",\n      \"caminho\": \"decisao.criterios[].peso\",\n      \"tipo\": \"numero\",\n      \"mensagem\": \"pesos dos critérios parcialmente numéricos\"\n    }\n  ],\n  \"decisao\": {\n    \"criterios\": [\n      {\n        \"nome\": \"Nome do critério da matriz 360º (um por lente avaliadora)\"\n      }\n    ]\n  }\n}\n"
+      }
+    },
+    "criterios-de-avaliacao": {
+      "slug": "criterios-de-avaliacao",
+      "nome": "Critérios de avaliação",
+      "descricao": "Os critérios-guia da matriz de decisão.",
+      "origem": "metodo",
+      "modes": [
+        "inquiry",
+        "opening"
+      ],
+      "requer": [],
+      "contrato": {
+        "_regras": [
+          {
+            "regra": "todos-ou-nenhum",
+            "dente": "matriz",
+            "caminho": "decisao.criterios[].peso",
+            "tipo": "numero",
+            "mensagem": "pesos dos critérios parcialmente numéricos"
+          }
+        ],
+        "decisao": {
+          "criterios": [
+            {
+              "nome": "Critério"
+            }
+          ]
+        }
+      },
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Critérios de avaliação\ndescricao: >-\n  Os critérios-guia da matriz de decisão.\ncomponente: criterios-de-avaliacao\ntipo: lista\norigem: metodo\nmodes: [inquiry, opening]\nrequer: []\n",
+        "contrato.json": "{\n  \"_regras\": [\n    {\n      \"regra\": \"todos-ou-nenhum\",\n      \"dente\": \"matriz\",\n      \"caminho\": \"decisao.criterios[].peso\",\n      \"tipo\": \"numero\",\n      \"mensagem\": \"pesos dos critérios parcialmente numéricos\"\n    }\n  ],\n  \"decisao\": {\n    \"criterios\": [\n      {\n        \"nome\": \"Critério\"\n      }\n    ]\n  }\n}\n"
+      }
+    },
+    "criterios-de-priorizacao": {
+      "slug": "criterios-de-priorizacao",
+      "nome": "Critérios de priorização",
+      "descricao": "As seis lentes canônicas do comitê, na ordem que a receita pede ao modelo.",
+      "origem": "metodo",
+      "modes": [
+        "inquiry",
+        "opening"
+      ],
+      "requer": [],
+      "contrato": {
+        "_regras": [
+          {
+            "regra": "todos-ou-nenhum",
+            "dente": "matriz",
+            "caminho": "decisao.criterios[].peso",
+            "tipo": "numero",
+            "mensagem": "pesos dos critérios parcialmente numéricos"
+          }
+        ],
+        "decisao": {
+          "criterios": [
+            {
+              "nome": "Setorial"
+            },
+            {
+              "nome": "Cliente"
+            },
+            {
+              "nome": "Crescimento"
+            },
+            {
+              "nome": "Viabilidade"
+            },
+            {
+              "nome": "Parceria"
+            },
+            {
+              "nome": "Regulatória"
+            }
+          ]
+        }
+      },
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Critérios de priorização\ndescricao: >-\n  As seis lentes canônicas do comitê, na ordem que a receita pede ao modelo.\ncomponente: criterios-de-priorizacao\ntipo: lista\norigem: metodo\nmodes: [inquiry, opening]\nrequer: []\n",
+        "contrato.json": "{\n  \"_regras\": [\n    {\n      \"regra\": \"todos-ou-nenhum\",\n      \"dente\": \"matriz\",\n      \"caminho\": \"decisao.criterios[].peso\",\n      \"tipo\": \"numero\",\n      \"mensagem\": \"pesos dos critérios parcialmente numéricos\"\n    }\n  ],\n  \"decisao\": {\n    \"criterios\": [\n      {\n        \"nome\": \"Setorial\"\n      },\n      {\n        \"nome\": \"Cliente\"\n      },\n      {\n        \"nome\": \"Crescimento\"\n      },\n      {\n        \"nome\": \"Viabilidade\"\n      },\n      {\n        \"nome\": \"Parceria\"\n      },\n      {\n        \"nome\": \"Regulatória\"\n      }\n    ]\n  }\n}\n"
+      }
+    },
+    "critica-por-pares": {
+      "slug": "critica-por-pares",
+      "nome": "Crítica por pares",
+      "descricao": "O resumo da crítica cega e a crítica mais afiada de cada lente, atribuída.",
+      "origem": "sistema",
+      "modes": [
+        "critique"
+      ],
+      "requer": [],
+      "contrato": {
+        "bastidores": {
+          "critica_resumida": "Resumo da crítica cega por pares.",
+          "critica_por_participante": [
+            {
+              "nome": "Nome do participante",
+              "critica": "A crítica mais afiada dessa lente (ponto cego/risco que ela levantou)."
+            }
+          ]
+        }
+      },
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Crítica por pares\ndescricao: >-\n  O resumo da crítica cega e a crítica mais afiada de cada lente, atribuída.\ncomponente: critica-por-pares\ntipo: cartoes\norigem: sistema\nmodes: [critique]\nrequer: []\n",
+        "contrato.json": "{\n  \"bastidores\": {\n    \"critica_resumida\": \"Resumo da crítica cega por pares.\",\n    \"critica_por_participante\": [\n      {\n        \"nome\": \"Nome do participante\",\n        \"critica\": \"A crítica mais afiada dessa lente (ponto cego/risco que ela levantou).\"\n      }\n    ]\n  }\n}\n"
+      }
+    },
+    "decisao-da-ideacao": {
+      "slug": "decisao-da-ideacao",
+      "nome": "Como o time decidiu",
+      "descricao": "O resumo do racional da decisão final.",
+      "origem": "orquestrador",
+      "modes": [
+        "convergence"
+      ],
+      "requer": [],
+      "contrato": {
+        "bastidores": {
+          "resumo_decisao": "Resumo do racional da decisão final."
+        }
+      },
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Como o time decidiu\ndescricao: >-\n  O resumo do racional da decisão final.\ncomponente: decisao-da-ideacao\ntipo: texto\norigem: orquestrador\nmodes: [convergence]\nrequer: []\n",
+        "contrato.json": "{\n  \"bastidores\": {\n    \"resumo_decisao\": \"Resumo do racional da decisão final.\"\n  }\n}\n"
+      }
+    },
+    "deliberacao-por-especialista": {
+      "slug": "deliberacao-por-especialista",
+      "nome": "Deliberação por especialista",
+      "descricao": "Uma linha por especialista do painel: impactos, efeitos e recomendações na cadeia causal do futures wheel.",
+      "origem": "sistema",
+      "modes": [
+        "inquiry",
+        "divergence"
+      ],
+      "requer": [],
+      "contrato": {
+        "matriz_impacto": [
+          {
+            "especialista": "Nome do especialista do painel.",
+            "lente": "A lente do especialista, em poucas palavras.",
+            "impactos": [
+              "Um item de impacto na área do especialista (máximo 4 itens curtos)."
+            ],
+            "efeitos": [
+              "Um item de efeito ou desdobramento (máximo 4 itens curtos)."
+            ],
+            "recomendacoes": [
+              "Um item de recomendação acionável (máximo 4 itens curtos)."
+            ]
+          }
+        ]
+      },
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Deliberação por especialista\ndescricao: >-\n  Uma linha por especialista do painel: impactos, efeitos e recomendações na cadeia causal do futures wheel.\ncomponente: deliberacao-por-especialista\ntipo: cartoes\norigem: sistema\nmodes: [inquiry, divergence]\nrequer: []\nreconcilia: [_matriz_parity_defect, _ensure_matriz_parity]\n",
+        "contrato.json": "{\n  \"matriz_impacto\": [\n    {\n      \"especialista\": \"Nome do especialista do painel.\",\n      \"lente\": \"A lente do especialista, em poucas palavras.\",\n      \"impactos\": [\n        \"Um item de impacto na área do especialista (máximo 4 itens curtos).\"\n      ],\n      \"efeitos\": [\n        \"Um item de efeito ou desdobramento (máximo 4 itens curtos).\"\n      ],\n      \"recomendacoes\": [\n        \"Um item de recomendação acionável (máximo 4 itens curtos).\"\n      ]\n    }\n  ]\n}\n"
+      }
+    },
+    "dispersao-de-conceitos": {
+      "slug": "dispersao-de-conceitos",
+      "nome": "Mapa de impacto e viabilidade",
+      "descricao": "A segunda leitura do ranking, por quadrante; não possui contrato próprio.",
+      "origem": "sistema",
+      "modes": [],
+      "requer": [
+        "ranking-de-conceitos"
+      ],
+      "contrato": {},
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Mapa de impacto e viabilidade\ndescricao: >-\n  A segunda leitura do ranking, por quadrante; não possui contrato próprio.\ncomponente: dispersao-de-conceitos\ntipo: dispersao\norigem: sistema\nmodes: []\nrequer: [ranking-de-conceitos]\n",
+        "contrato.json": "{}\n"
+      }
+    },
+    "dispersao-impacto-esforco": {
+      "slug": "dispersao-impacto-esforco",
+      "nome": "Mapa impacto × esforço",
+      "descricao": "O ranking dos conceitos com impacto e esforço 0-100, lido por quadrante.",
+      "origem": "metodo",
+      "modes": [
+        "convergence"
+      ],
+      "requer": [
+        "matriz-de-priorizacao"
+      ],
+      "contrato": {
+        "_regras": [
+          {
+            "regra": "numerico",
+            "dente": "matriz",
+            "caminho": "decisao.ranking[].score",
+            "nome": "ideia",
+            "mensagem": "ranking de «{nome}» sem score numérico"
+          }
+        ],
+        "decisao": {
+          "ranking": [
+            {
+              "ideia": "Nome do conceito",
+              "score": 42,
+              "vencedora": true,
+              "impacto": 80,
+              "esforco": 35
+            }
+          ]
+        }
+      },
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Mapa impacto × esforço\ndescricao: >-\n  O ranking dos conceitos com impacto e esforço 0-100, lido por quadrante.\ncomponente: dispersao-impacto-esforco\ntipo: dispersao\norigem: metodo\nmodes: [convergence]\nrequer: [matriz-de-priorizacao]\nreconcilia: [_ranking_derivado]\n",
+        "contrato.json": "{\n  \"_regras\": [\n    {\n      \"regra\": \"numerico\",\n      \"dente\": \"matriz\",\n      \"caminho\": \"decisao.ranking[].score\",\n      \"nome\": \"ideia\",\n      \"mensagem\": \"ranking de «{nome}» sem score numérico\"\n    }\n  ],\n  \"decisao\": {\n    \"ranking\": [\n      {\n        \"ideia\": \"Nome do conceito\",\n        \"score\": 42,\n        \"vencedora\": true,\n        \"impacto\": 80,\n        \"esforco\": 35\n      }\n    ]\n  }\n}\n"
+      }
+    },
+    "eliminados": {
+      "slug": "eliminados",
+      "nome": "Descartados fora do mapa",
+      "descricao": "Conceitos eliminados antes da matriz por violação regulatória crítica, com o motivo.",
+      "origem": "metodo",
+      "modes": [
+        "convergence"
+      ],
+      "requer": [],
+      "contrato": {
+        "decisao": {
+          "eliminados": [
+            {
+              "conceito": "Nome do conceito eliminado antes da matriz.",
+              "motivo": "Violação regulatória crítica sem mitigação, apontada pela lente Regulatória."
+            }
+          ]
+        }
+      },
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Descartados fora do mapa\ndescricao: >-\n  Conceitos eliminados antes da matriz por violação regulatória crítica, com o motivo.\ncomponente: eliminados\ntipo: lista\norigem: metodo\nmodes: [convergence]\nrequer: []\n",
+        "contrato.json": "{\n  \"decisao\": {\n    \"eliminados\": [\n      {\n        \"conceito\": \"Nome do conceito eliminado antes da matriz.\",\n        \"motivo\": \"Violação regulatória crítica sem mitigação, apontada pela lente Regulatória.\"\n      }\n    ]\n  }\n}\n"
+      }
+    },
+    "enquadramento": {
+      "slug": "enquadramento",
+      "nome": "Reenquadramento do desafio",
+      "descricao": "O desafio qualificado, o 'Como podemos' que a leitura setorial produziu e o contexto de mercado.",
+      "origem": "metodo",
+      "modes": [
+        "opening",
+        "inquiry"
+      ],
+      "requer": [],
+      "contrato": {
+        "brief": {
+          "desafio_qualificado": "O desafio estratégico reescrito com precisão após a leitura setorial — o que se decide e por quê.",
+          "como_podemos": "Uma frase 'Como podemos…' que reenquadra o desafio a partir do que as lentes revelaram: curta, fechada o suficiente para ser acionável e aberta o suficiente para permitir ideação.",
+          "contexto_de_mercado": "Síntese do ambiente: players, movimentos competitivos recentes e o contexto regulatório de referência (BCB, PIX, Open Finance)."
+        }
+      },
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Reenquadramento do desafio\ndescricao: >-\n  O desafio qualificado, o 'Como podemos' que a leitura setorial produziu e o contexto de mercado.\ncomponente: enquadramento\ntipo: texto\norigem: metodo\nmodes: [opening, inquiry]\nrequer: []\n",
+        "contrato.json": "{\n  \"brief\": {\n    \"desafio_qualificado\": \"O desafio estratégico reescrito com precisão após a leitura setorial — o que se decide e por quê.\",\n    \"como_podemos\": \"Uma frase 'Como podemos…' que reenquadra o desafio a partir do que as lentes revelaram: curta, fechada o suficiente para ser acionável e aberta o suficiente para permitir ideação.\",\n    \"contexto_de_mercado\": \"Síntese do ambiente: players, movimentos competitivos recentes e o contexto regulatório de referência (BCB, PIX, Open Finance).\"\n  }\n}\n"
+      }
+    },
+    "enquadramento-da-crise": {
+      "slug": "enquadramento-da-crise",
+      "nome": "Enquadramento do cenário",
+      "descricao": "O cenário como o usuário o trouxe, a preocupação central e o recorte autorado na orquestração.",
+      "origem": "orquestrador",
+      "modes": [
+        "opening"
+      ],
+      "requer": [],
+      "contrato": {
+        "cenario": {
+          "cenario_original": "O cenário fictício de futuro exatamente como o usuário o trouxe.",
+          "preocupacao_central": "O que mais preocupa o usuário neste cenário (resposta do segundo turno do enquadramento).",
+          "reenquadramento": "O recorte específico do cenário autorado na orquestração (um parágrafo, até 100 palavras)."
+        }
+      },
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Enquadramento do cenário\ndescricao: >-\n  O cenário como o usuário o trouxe, a preocupação central e o recorte autorado na orquestração.\ncomponente: enquadramento-da-crise\ntipo: texto\norigem: orquestrador\nmodes: [opening]\nrequer: []\n",
+        "contrato.json": "{\n  \"cenario\": {\n    \"cenario_original\": \"O cenário fictício de futuro exatamente como o usuário o trouxe.\",\n    \"preocupacao_central\": \"O que mais preocupa o usuário neste cenário (resposta do segundo turno do enquadramento).\",\n    \"reenquadramento\": \"O recorte específico do cenário autorado na orquestração (um parágrafo, até 100 palavras).\"\n  }\n}\n"
+      }
+    },
+    "enquadramento-da-ideacao": {
+      "slug": "enquadramento-da-ideacao",
+      "nome": "Como o problema foi enquadrado",
+      "descricao": "O resumo do enquadramento e da definição do problema.",
+      "origem": "metodo",
+      "modes": [
+        "inquiry"
+      ],
+      "requer": [],
+      "contrato": {
+        "bastidores": {
+          "resumo_problem_definition": "Resumo do enquadramento e definição do problema."
+        }
+      },
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Como o problema foi enquadrado\ndescricao: >-\n  O resumo do enquadramento e da definição do problema.\ncomponente: enquadramento-da-ideacao\ntipo: texto\norigem: metodo\nmodes: [inquiry]\nrequer: []\n",
+        "contrato.json": "{\n  \"bastidores\": {\n    \"resumo_problem_definition\": \"Resumo do enquadramento e definição do problema.\"\n  }\n}\n"
+      }
+    },
+    "experts-da-sessao": {
+      "slug": "experts-da-sessao",
+      "nome": "Experts na sessão",
+      "descricao": "Quem estava na mesa, a partir de meta.members; não é dado da síntese.",
+      "origem": "sistema",
+      "modes": [],
+      "requer": [],
+      "contrato": {},
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Experts na sessão\ndescricao: >-\n  Quem estava na mesa, a partir de meta.members; não é dado da síntese.\ncomponente: experts-da-sessao\ntipo: sistema\norigem: sistema\nmodes: []\nrequer: []\n",
+        "contrato.json": "{}\n"
+      }
+    },
+    "ideias-descartadas": {
+      "slug": "ideias-descartadas",
+      "nome": "Ideias descartadas",
+      "descricao": "O que não avança, com o motivo sucinto.",
+      "origem": "orquestrador",
+      "modes": [
+        "synthesis"
+      ],
+      "requer": [],
+      "contrato": {
+        "recomendacao": {
+          "descartados": [
+            {
+              "conceito": "Conceito descartado.",
+              "motivo": "Motivo sucinto do descarte."
+            }
+          ]
+        }
+      },
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Ideias descartadas\ndescricao: >-\n  O que não avança, com o motivo sucinto.\ncomponente: ideias-descartadas\ntipo: lista\norigem: orquestrador\nmodes: [synthesis]\nrequer: []\n",
+        "contrato.json": "{\n  \"recomendacao\": {\n    \"descartados\": [\n      {\n        \"conceito\": \"Conceito descartado.\",\n        \"motivo\": \"Motivo sucinto do descarte.\"\n      }\n    ]\n  }\n}\n"
+      }
+    },
+    "ideias-por-lente": {
+      "slug": "ideias-por-lente",
+      "nome": "Ideias por lente",
+      "descricao": "As ideias concretas que cada participante gerou na divergência.",
+      "origem": "metodo",
+      "modes": [
+        "divergence"
+      ],
+      "requer": [],
+      "contrato": {
+        "bastidores": {
+          "ideias_por_participante": [
+            {
+              "nome": "Nome do participante",
+              "ideias": [
+                "Ideia 1",
+                "Ideia 2"
+              ]
+            }
+          ]
+        }
+      },
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Ideias por lente\ndescricao: >-\n  As ideias concretas que cada participante gerou na divergência.\ncomponente: ideias-por-lente\ntipo: cartoes\norigem: metodo\nmodes: [divergence]\nrequer: []\n",
+        "contrato.json": "{\n  \"bastidores\": {\n    \"ideias_por_participante\": [\n      {\n        \"nome\": \"Nome do participante\",\n        \"ideias\": [\n          \"Ideia 1\",\n          \"Ideia 2\"\n        ]\n      }\n    ]\n  }\n}\n"
+      }
+    },
+    "leitura-transversal": {
+      "slug": "leitura-transversal",
+      "nome": "Leitura transversal",
+      "descricao": "O que a deliberação revelou entre lentes: convergência, divergência dura, ponto cego ou tensão.",
+      "origem": "orquestrador",
+      "modes": [
+        "synthesis"
+      ],
+      "requer": [
+        "deliberacao-por-especialista"
+      ],
+      "contrato": {
+        "_opcionais": [
+          "leitura_transversal"
+        ],
+        "leitura_transversal": [
+          "Um ponto que a deliberação de fato revelou: convergência entre lentes, divergência dura, ponto cego ou tensão. Sem cota fixa; liste só o que tem sinal real."
+        ]
+      },
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Leitura transversal\ndescricao: >-\n  O que a deliberação revelou entre lentes: convergência, divergência dura, ponto cego ou tensão.\ncomponente: leitura-transversal\ntipo: lista\norigem: orquestrador\nmodes: [synthesis]\nrequer: [deliberacao-por-especialista]\n",
+        "contrato.json": "{\n  \"_opcionais\": [\n    \"leitura_transversal\"\n  ],\n  \"leitura_transversal\": [\n    \"Um ponto que a deliberação de fato revelou: convergência entre lentes, divergência dura, ponto cego ou tensão. Sem cota fixa; liste só o que tem sinal real.\"\n  ]\n}\n"
+      }
+    },
+    "mapa-de-impactos": {
+      "slug": "mapa-de-impactos",
+      "nome": "Mapa de impactos",
+      "descricao": "De 5 a 8 impactos priorizados, classificados em horizonte × severidade com probabilidade.",
+      "origem": "orquestrador",
+      "modes": [
+        "synthesis"
+      ],
+      "requer": [
+        "deliberacao-por-especialista"
+      ],
+      "contrato": {
+        "_regras": [
+          {
+            "regra": "cardinalidade",
+            "dente": "mapa",
+            "caminho": "mapa_impactos[]",
+            "min": 5,
+            "max": 8,
+            "mensagem": "mapa de impactos com {n} item(ns) — o contrato exige de 5 a 8"
+          },
+          {
+            "regra": "enum",
+            "dente": "mapa",
+            "caminho": "mapa_impactos[]",
+            "nome": "area",
+            "exige": true,
+            "campos": {
+              "horizonte": [
+                "imediato",
+                "curto prazo",
+                "medio-longo prazo"
+              ],
+              "severidade": [
+                "alta",
+                "media",
+                "baixa"
+              ],
+              "probabilidade": [
+                "alta",
+                "media",
+                "baixa"
+              ]
+            },
+            "mensagem_agregada": "impacto(s) sem horizonte/severidade/probabilidade classificáveis nos enums da grade: {itens}",
+            "maximo_itens": 4
+          }
+        ],
+        "mapa_impactos": [
+          {
+            "area": "De 5 a 8 impactos priorizados no total, destilados da deliberação. Área ou dimensão afetada dentro do domínio da lente (produto, processo, segmento, linha de P&L).",
+            "descricao": "1-2 frases específicas ao cenário simulado, nomeando o produto, processo ou segmento real afetado.",
+            "horizonte": "Quando o impacto se materializa. É um JULGAMENTO da síntese, não um dado a extrair dos registros: todo impacto tem horizonte, nunca deixe em branco nem 'não disponível'. Escreva só o rótulo: imediato | curto prazo | medio-longo prazo",
+            "severidade": "Gravidade do impacto. É um JULGAMENTO da síntese, não um dado a extrair dos registros: todo impacto tem severidade, nunca deixe em branco nem 'não disponível'. Escreva só o rótulo, sem grau intermediário nem qualificação: alta | media | baixa",
+            "probabilidade": "Confiança da simulação neste impacto. É um JULGAMENTO da síntese, não um dado a extrair dos registros: nunca deixe em branco nem 'não disponível'. Escreva só o rótulo, sem grau intermediário nem qualificação: alta | media | baixa",
+            "acao_dependencia": "O que precisa acontecer a seguir e de qual área depende."
+          }
+        ]
+      },
+      "capacidade": {
+        "min": 5,
+        "max": 8
+      },
+      "arquivos": {
+        "modulo.yaml": "nome: Mapa de impactos\ndescricao: >-\n  De 5 a 8 impactos priorizados, classificados em horizonte × severidade com probabilidade.\ncomponente: mapa-de-impactos\ntipo: cartoes\norigem: orquestrador\nmodes: [synthesis]\nrequer: [deliberacao-por-especialista]\n",
+        "contrato.json": "{\n  \"_regras\": [\n    {\n      \"regra\": \"cardinalidade\",\n      \"dente\": \"mapa\",\n      \"caminho\": \"mapa_impactos[]\",\n      \"min\": 5,\n      \"max\": 8,\n      \"mensagem\": \"mapa de impactos com {n} item(ns) — o contrato exige de 5 a 8\"\n    },\n    {\n      \"regra\": \"enum\",\n      \"dente\": \"mapa\",\n      \"caminho\": \"mapa_impactos[]\",\n      \"nome\": \"area\",\n      \"exige\": true,\n      \"campos\": {\n        \"horizonte\": [\n          \"imediato\",\n          \"curto prazo\",\n          \"medio-longo prazo\"\n        ],\n        \"severidade\": [\n          \"alta\",\n          \"media\",\n          \"baixa\"\n        ],\n        \"probabilidade\": [\n          \"alta\",\n          \"media\",\n          \"baixa\"\n        ]\n      },\n      \"mensagem_agregada\": \"impacto(s) sem horizonte/severidade/probabilidade classificáveis nos enums da grade: {itens}\",\n      \"maximo_itens\": 4\n    }\n  ],\n  \"mapa_impactos\": [\n    {\n      \"area\": \"De 5 a 8 impactos priorizados no total, destilados da deliberação. Área ou dimensão afetada dentro do domínio da lente (produto, processo, segmento, linha de P&L).\",\n      \"descricao\": \"1-2 frases específicas ao cenário simulado, nomeando o produto, processo ou segmento real afetado.\",\n      \"horizonte\": \"Quando o impacto se materializa. É um JULGAMENTO da síntese, não um dado a extrair dos registros: todo impacto tem horizonte, nunca deixe em branco nem 'não disponível'. Escreva só o rótulo: imediato | curto prazo | medio-longo prazo\",\n      \"severidade\": \"Gravidade do impacto. É um JULGAMENTO da síntese, não um dado a extrair dos registros: todo impacto tem severidade, nunca deixe em branco nem 'não disponível'. Escreva só o rótulo, sem grau intermediário nem qualificação: alta | media | baixa\",\n      \"probabilidade\": \"Confiança da simulação neste impacto. É um JULGAMENTO da síntese, não um dado a extrair dos registros: nunca deixe em branco nem 'não disponível'. Escreva só o rótulo, sem grau intermediário nem qualificação: alta | media | baixa\",\n      \"acao_dependencia\": \"O que precisa acontecer a seguir e de qual área depende.\"\n    }\n  ]\n}\n"
+      }
+    },
+    "matriz-360": {
+      "slug": "matriz-360",
+      "nome": "Matriz de priorização 360º",
+      "descricao": "Uma linha por conceito com as células por lente e o total.",
+      "origem": "metodo",
+      "modes": [
+        "convergence"
+      ],
+      "requer": [
+        "criterios-360"
+      ],
+      "contrato": {
+        "_regras": [
+          {
+            "regra": "linha-da-matriz",
+            "dente": "matriz",
+            "caminho": "decisao.matriz[]",
+            "criterios": "decisao.criterios[]",
+            "celulas": "celulas",
+            "total": "total",
+            "escala": [
+              1,
+              5
+            ],
+            "nome": "ideia"
+          }
+        ],
+        "decisao": {
+          "matriz": [
+            {
+              "ideia": "Nome do conceito",
+              "vencedora": false,
+              "celulas": [
+                3,
+                4,
+                2,
+                5
+              ],
+              "total": 0
+            }
+          ]
+        }
+      },
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Matriz de priorização 360º\ndescricao: >-\n  Uma linha por conceito com as células por lente e o total.\ncomponente: matriz-360\ntipo: matriz\norigem: metodo\nmodes: [convergence]\nrequer: [criterios-360]\nreconcilia: [_reconcile_decisao, _ensure_decisao]\n",
+        "contrato.json": "{\n  \"_regras\": [\n    {\n      \"regra\": \"linha-da-matriz\",\n      \"dente\": \"matriz\",\n      \"caminho\": \"decisao.matriz[]\",\n      \"criterios\": \"decisao.criterios[]\",\n      \"celulas\": \"celulas\",\n      \"total\": \"total\",\n      \"escala\": [\n        1,\n        5\n      ],\n      \"nome\": \"ideia\"\n    }\n  ],\n  \"decisao\": {\n    \"matriz\": [\n      {\n        \"ideia\": \"Nome do conceito\",\n        \"vencedora\": false,\n        \"celulas\": [\n          3,\n          4,\n          2,\n          5\n        ],\n        \"total\": 0\n      }\n    ]\n  }\n}\n"
+      }
+    },
+    "matriz-de-decisao": {
+      "slug": "matriz-de-decisao",
+      "nome": "Matriz de decisão",
+      "descricao": "Uma linha por ideia com as células e o total.",
+      "origem": "metodo",
+      "modes": [
+        "convergence"
+      ],
+      "requer": [
+        "criterios-de-avaliacao"
+      ],
+      "contrato": {
+        "_regras": [
+          {
+            "regra": "linha-da-matriz",
+            "dente": "matriz",
+            "caminho": "decisao.matriz[]",
+            "criterios": "decisao.criterios[]",
+            "celulas": "celulas",
+            "total": "total",
+            "escala": [
+              1,
+              5
+            ],
+            "nome": "ideia"
+          }
+        ],
+        "decisao": {
+          "matriz": [
+            {
+              "ideia": "Nome da ideia",
+              "vencedora": true,
+              "celulas": [
+                5,
+                4
+              ],
+              "total": 42
+            }
+          ]
+        }
+      },
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Matriz de decisão\ndescricao: >-\n  Uma linha por ideia com as células e o total.\ncomponente: matriz-de-decisao\ntipo: matriz\norigem: metodo\nmodes: [convergence]\nrequer: [criterios-de-avaliacao]\nreconcilia: [_reconcile_decisao, _ensure_decisao]\n",
+        "contrato.json": "{\n  \"_regras\": [\n    {\n      \"regra\": \"linha-da-matriz\",\n      \"dente\": \"matriz\",\n      \"caminho\": \"decisao.matriz[]\",\n      \"criterios\": \"decisao.criterios[]\",\n      \"celulas\": \"celulas\",\n      \"total\": \"total\",\n      \"escala\": [\n        1,\n        5\n      ],\n      \"nome\": \"ideia\"\n    }\n  ],\n  \"decisao\": {\n    \"matriz\": [\n      {\n        \"ideia\": \"Nome da ideia\",\n        \"vencedora\": true,\n        \"celulas\": [\n          5,\n          4\n        ],\n        \"total\": 42\n      }\n    ]\n  }\n}\n"
+      }
+    },
+    "matriz-de-priorizacao": {
+      "slug": "matriz-de-priorizacao",
+      "nome": "Matriz de priorização",
+      "descricao": "Uma linha por conceito com as células 1-5 por lente, a justificativa por célula e o total normalizado.",
+      "origem": "metodo",
+      "modes": [
+        "convergence"
+      ],
+      "requer": [
+        "criterios-de-priorizacao"
+      ],
+      "contrato": {
+        "_regras": [
+          {
+            "regra": "linha-da-matriz",
+            "dente": "matriz",
+            "caminho": "decisao.matriz[]",
+            "criterios": "decisao.criterios[]",
+            "celulas": "celulas",
+            "total": "total",
+            "escala": [
+              1,
+              5
+            ],
+            "nome": "ideia"
+          }
+        ],
+        "decisao": {
+          "matriz": [
+            {
+              "ideia": "Nome do conceito",
+              "vencedora": true,
+              "celulas": [
+                4,
+                4,
+                5,
+                3,
+                2,
+                4
+              ],
+              "justificativas": [
+                "Racional de 1 linha da lente Setorial para este conceito.",
+                "Racional de 1 linha da lente Cliente para este conceito.",
+                "Racional de 1 linha da lente Crescimento para este conceito.",
+                "Racional de 1 linha da lente Viabilidade para este conceito.",
+                "Racional de 1 linha da lente Parceria para este conceito.",
+                "Racional de 1 linha da lente Regulatória para este conceito."
+              ],
+              "total": 76
+            }
+          ]
+        }
+      },
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Matriz de priorização\ndescricao: >-\n  Uma linha por conceito com as células 1-5 por lente, a justificativa por célula e o total normalizado.\ncomponente: matriz-de-priorizacao\ntipo: matriz\norigem: metodo\nmodes: [convergence]\nrequer: [criterios-de-priorizacao]\nreconcilia: [_reconcile_decisao, _ensure_decisao]\n",
+        "contrato.json": "{\n  \"_regras\": [\n    {\n      \"regra\": \"linha-da-matriz\",\n      \"dente\": \"matriz\",\n      \"caminho\": \"decisao.matriz[]\",\n      \"criterios\": \"decisao.criterios[]\",\n      \"celulas\": \"celulas\",\n      \"total\": \"total\",\n      \"escala\": [\n        1,\n        5\n      ],\n      \"nome\": \"ideia\"\n    }\n  ],\n  \"decisao\": {\n    \"matriz\": [\n      {\n        \"ideia\": \"Nome do conceito\",\n        \"vencedora\": true,\n        \"celulas\": [\n          4,\n          4,\n          5,\n          3,\n          2,\n          4\n        ],\n        \"justificativas\": [\n          \"Racional de 1 linha da lente Setorial para este conceito.\",\n          \"Racional de 1 linha da lente Cliente para este conceito.\",\n          \"Racional de 1 linha da lente Crescimento para este conceito.\",\n          \"Racional de 1 linha da lente Viabilidade para este conceito.\",\n          \"Racional de 1 linha da lente Parceria para este conceito.\",\n          \"Racional de 1 linha da lente Regulatória para este conceito.\"\n        ],\n        \"total\": 76\n      }\n    ]\n  }\n}\n"
+      }
+    },
+    "percurso-da-crise": {
+      "slug": "percurso-da-crise",
+      "nome": "Percurso da simulação",
+      "descricao": "Como o cenário foi estreitado e como as lentes se comportaram.",
+      "origem": "sistema",
+      "modes": [
+        "synthesis"
+      ],
+      "requer": [],
+      "contrato": {
+        "processo": {
+          "resumo_enquadramento": "Como o cenário bruto foi estreitado nos dois turnos até o reenquadramento.",
+          "dinamica_do_painel": "Como as lentes se comportaram: onde concordaram sem combinar e onde leram o mesmo cenário de formas incompatíveis."
+        }
+      },
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Percurso da simulação\ndescricao: >-\n  Como o cenário foi estreitado e como as lentes se comportaram.\ncomponente: percurso-da-crise\ntipo: percurso\norigem: sistema\nmodes: [synthesis]\nrequer: []\n",
+        "contrato.json": "{\n  \"processo\": {\n    \"resumo_enquadramento\": \"Como o cenário bruto foi estreitado nos dois turnos até o reenquadramento.\",\n    \"dinamica_do_painel\": \"Como as lentes se comportaram: onde concordaram sem combinar e onde leram o mesmo cenário de formas incompatíveis.\"\n  }\n}\n"
+      }
+    },
+    "percurso-do-comite": {
+      "slug": "percurso-do-comite",
+      "nome": "Percurso do comitê",
+      "descricao": "O que cada fase descobriu, narrado para quem não esteve na sessão.",
+      "origem": "sistema",
+      "modes": [
+        "synthesis"
+      ],
+      "requer": [],
+      "contrato": {
+        "bastidores": {
+          "leitura_setorial": "Resumo da leitura setorial e do contexto competitivo.",
+          "voz_cliente": "Resumo dos grupos-alvo e dores identificados.",
+          "inventario_conceitos": "Resumo do inventário de conceitos gerados, por participante.",
+          "pressao": "Resumo do desenvolvimento e pressão por lente sobre os conceitos, com nível de risco e mitigação por conceito.",
+          "viabilidade": "Resumo da análise de viabilidade (sizing e modelos).",
+          "parcerias": "Resumo do mapeamento de parceiros potenciais e modelos de parceria avaliados."
+        }
+      },
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Percurso do comitê\ndescricao: >-\n  O que cada fase descobriu, narrado para quem não esteve na sessão.\ncomponente: percurso-do-comite\ntipo: percurso\norigem: sistema\nmodes: [synthesis]\nrequer: []\n",
+        "contrato.json": "{\n  \"bastidores\": {\n    \"leitura_setorial\": \"Resumo da leitura setorial e do contexto competitivo.\",\n    \"voz_cliente\": \"Resumo dos grupos-alvo e dores identificados.\",\n    \"inventario_conceitos\": \"Resumo do inventário de conceitos gerados, por participante.\",\n    \"pressao\": \"Resumo do desenvolvimento e pressão por lente sobre os conceitos, com nível de risco e mitigação por conceito.\",\n    \"viabilidade\": \"Resumo da análise de viabilidade (sizing e modelos).\",\n    \"parcerias\": \"Resumo do mapeamento de parceiros potenciais e modelos de parceria avaliados.\"\n  }\n}\n"
+      }
+    },
+    "percurso-do-sprint": {
+      "slug": "percurso-do-sprint",
+      "nome": "Percurso do sprint",
+      "descricao": "Como o desafio bruto virou a pergunta de abertura, o que cada lente trouxe na divergência e o critério de agrupamento.",
+      "origem": "sistema",
+      "modes": [
+        "synthesis"
+      ],
+      "requer": [],
+      "contrato": {
+        "processo": {
+          "resumo_reenquadramento": "Como o desafio bruto virou a pergunta de abertura (a lente humana aplicada).",
+          "divergencia_por_lente": [
+            {
+              "nome": "Nome do participante",
+              "contribuicao": "O que esta lente trouxe de mais específico na divergência."
+            }
+          ],
+          "criterio_de_clustering": "O critério de agrupamento declarado na consolidação dos clusters."
+        }
+      },
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Percurso do sprint\ndescricao: >-\n  Como o desafio bruto virou a pergunta de abertura, o que cada lente trouxe na divergência e o critério de agrupamento.\ncomponente: percurso-do-sprint\ntipo: percurso\norigem: sistema\nmodes: [synthesis]\nrequer: []\n",
+        "contrato.json": "{\n  \"processo\": {\n    \"resumo_reenquadramento\": \"Como o desafio bruto virou a pergunta de abertura (a lente humana aplicada).\",\n    \"divergencia_por_lente\": [\n      {\n        \"nome\": \"Nome do participante\",\n        \"contribuicao\": \"O que esta lente trouxe de mais específico na divergência.\"\n      }\n    ],\n    \"criterio_de_clustering\": \"O critério de agrupamento declarado na consolidação dos clusters.\"\n  }\n}\n"
+      }
+    },
+    "plano-de-acao": {
+      "slug": "plano-de-acao",
+      "nome": "Plano de ação",
+      "descricao": "Uma linha por conceito recomendado: ação, responsável e parceiro.",
+      "origem": "orquestrador",
+      "modes": [
+        "synthesis"
+      ],
+      "requer": [],
+      "contrato": {
+        "_opcionais": [
+          "recomendacao.plano_de_acao.parceiro"
+        ],
+        "recomendacao": {
+          "plano_de_acao": [
+            {
+              "oportunidade": "Nome do conceito.",
+              "acao": "Ação concreta de próximo passo.",
+              "responsavel": "Responsável sugerido: papel ou área (ex.: 'Diretoria de Produtos Digitais'), nunca pessoa inventada.",
+              "parceiro": "Parceiro envolvido, se houver, ou 'não aplicável'."
+            }
+          ]
+        }
+      },
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Plano de ação\ndescricao: >-\n  Uma linha por conceito recomendado: ação, responsável e parceiro.\ncomponente: plano-de-acao\ntipo: tabela\norigem: orquestrador\nmodes: [synthesis]\nrequer: []\n",
+        "contrato.json": "{\n  \"_opcionais\": [\n    \"recomendacao.plano_de_acao.parceiro\"\n  ],\n  \"recomendacao\": {\n    \"plano_de_acao\": [\n      {\n        \"oportunidade\": \"Nome do conceito.\",\n        \"acao\": \"Ação concreta de próximo passo.\",\n        \"responsavel\": \"Responsável sugerido: papel ou área (ex.: 'Diretoria de Produtos Digitais'), nunca pessoa inventada.\",\n        \"parceiro\": \"Parceiro envolvido, se houver, ou 'não aplicável'.\"\n      }\n    ]\n  }\n}\n"
+      }
+    },
+    "plano-de-teste": {
+      "slug": "plano-de-teste",
+      "nome": "Plano de teste",
+      "descricao": "A hipótese falsificável, o formato do teste, com quem, o que medir, responsáveis, recursos e riscos de adoção.",
+      "origem": "metodo",
+      "modes": [
+        "inquiry"
+      ],
+      "requer": [],
+      "contrato": {
+        "plano": {
+          "hipotese_central": "Acreditamos que [ação] para [grupo-alvo] vai gerar [resultado mensurável]; saberemos que erramos se [sinal/limiar concreto].",
+          "formato_teste": "O formato mais barato e rápido de testar (protótipo de papel, carta-teste, piloto).",
+          "com_quem": "Com quem testar: perfil e quantidade.",
+          "o_que_medir": "O sinal concreto que diz se a hipótese se sustenta.",
+          "responsaveis": [
+            {
+              "quem": "Papel ou pessoa",
+              "o_que": "A parte do plano que essa pessoa toca."
+            }
+          ],
+          "recursos": [
+            "Recurso necessário para rodar o teste."
+          ],
+          "riscos_adocao": [
+            "Risco que pode travar a adoção da solução."
+          ]
+        }
+      },
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Plano de teste\ndescricao: >-\n  A hipótese falsificável, o formato do teste, com quem, o que medir, responsáveis, recursos e riscos de adoção.\ncomponente: plano-de-teste\ntipo: tabela\norigem: metodo\nmodes: [inquiry]\nrequer: []\n",
+        "contrato.json": "{\n  \"plano\": {\n    \"hipotese_central\": \"Acreditamos que [ação] para [grupo-alvo] vai gerar [resultado mensurável]; saberemos que erramos se [sinal/limiar concreto].\",\n    \"formato_teste\": \"O formato mais barato e rápido de testar (protótipo de papel, carta-teste, piloto).\",\n    \"com_quem\": \"Com quem testar: perfil e quantidade.\",\n    \"o_que_medir\": \"O sinal concreto que diz se a hipótese se sustenta.\",\n    \"responsaveis\": [\n      {\n        \"quem\": \"Papel ou pessoa\",\n        \"o_que\": \"A parte do plano que essa pessoa toca.\"\n      }\n    ],\n    \"recursos\": [\n      \"Recurso necessário para rodar o teste.\"\n    ],\n    \"riscos_adocao\": [\n      \"Risco que pode travar a adoção da solução.\"\n    ]\n  }\n}\n"
+      }
+    },
+    "ranking-de-conceitos": {
+      "slug": "ranking-de-conceitos",
+      "nome": "Ranking dos conceitos",
+      "descricao": "O ranking por score com impacto e viabilidade por conceito.",
+      "origem": "metodo",
+      "modes": [
+        "convergence"
+      ],
+      "requer": [
+        "matriz-360"
+      ],
+      "contrato": {
+        "_regras": [
+          {
+            "regra": "numerico",
+            "dente": "matriz",
+            "caminho": "decisao.ranking[].score",
+            "nome": "ideia",
+            "mensagem": "ranking de «{nome}» sem score numérico"
+          }
+        ],
+        "decisao": {
+          "ranking": [
+            {
+              "ideia": "Nome do conceito",
+              "score": 0,
+              "vencedora": false,
+              "impacto": 50,
+              "viabilidade": 50
+            }
+          ]
+        }
+      },
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Ranking dos conceitos\ndescricao: >-\n  O ranking por score com impacto e viabilidade por conceito.\ncomponente: ranking-de-conceitos\ntipo: ranking\norigem: metodo\nmodes: [convergence]\nrequer: [matriz-360]\nreconcilia: [_ranking_derivado]\n",
+        "contrato.json": "{\n  \"_regras\": [\n    {\n      \"regra\": \"numerico\",\n      \"dente\": \"matriz\",\n      \"caminho\": \"decisao.ranking[].score\",\n      \"nome\": \"ideia\",\n      \"mensagem\": \"ranking de «{nome}» sem score numérico\"\n    }\n  ],\n  \"decisao\": {\n    \"ranking\": [\n      {\n        \"ideia\": \"Nome do conceito\",\n        \"score\": 0,\n        \"vencedora\": false,\n        \"impacto\": 50,\n        \"viabilidade\": 50\n      }\n    ]\n  }\n}\n"
+      }
+    },
+    "ranking-de-ideias": {
+      "slug": "ranking-de-ideias",
+      "nome": "Ranking das ideias",
+      "descricao": "O ranking por score, com impacto e viabilidade 0-100 por ideia.",
+      "origem": "metodo",
+      "modes": [
+        "convergence"
+      ],
+      "requer": [
+        "matriz-de-decisao"
+      ],
+      "contrato": {
+        "_regras": [
+          {
+            "regra": "numerico",
+            "dente": "matriz",
+            "caminho": "decisao.ranking[].score",
+            "nome": "ideia",
+            "mensagem": "ranking de «{nome}» sem score numérico"
+          }
+        ],
+        "decisao": {
+          "ranking": [
+            {
+              "ideia": "Nome da ideia",
+              "score": 42,
+              "vencedora": true,
+              "impacto": 80,
+              "viabilidade": 65
+            }
+          ]
+        }
+      },
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Ranking das ideias\ndescricao: >-\n  O ranking por score, com impacto e viabilidade 0-100 por ideia.\ncomponente: ranking-de-ideias\ntipo: ranking\norigem: metodo\nmodes: [convergence]\nrequer: [matriz-de-decisao]\nreconcilia: [_ranking_derivado]\n",
+        "contrato.json": "{\n  \"_regras\": [\n    {\n      \"regra\": \"numerico\",\n      \"dente\": \"matriz\",\n      \"caminho\": \"decisao.ranking[].score\",\n      \"nome\": \"ideia\",\n      \"mensagem\": \"ranking de «{nome}» sem score numérico\"\n    }\n  ],\n  \"decisao\": {\n    \"ranking\": [\n      {\n        \"ideia\": \"Nome da ideia\",\n        \"score\": 42,\n        \"vencedora\": true,\n        \"impacto\": 80,\n        \"viabilidade\": 65\n      }\n    ]\n  }\n}\n"
+      }
+    },
+    "recomendacao-da-ideacao": {
+      "slug": "recomendacao-da-ideacao",
+      "nome": "Recomendação da ideação",
+      "descricao": "O conceito vencedor com racional e primeira ação, e a síntese: convergências, divergências, pontos cegos e critérios de sucesso.",
+      "origem": "orquestrador",
+      "modes": [
+        "synthesis"
+      ],
+      "requer": [
+        "ranking-de-ideias"
+      ],
+      "contrato": {
+        "sintese": {
+          "concordancias": "Onde a equipe concorda.",
+          "divergencias": "Onde diverge.",
+          "pontos_cegos": "Pontos cegos capturados.",
+          "nome_da_recomendacao": "Título curto da ideia/conceito vencedor.",
+          "descricao_recomendacao": "Descrição concreta do conceito.",
+          "racional": "Por que esse venceu.",
+          "primeira_acao": "A próxima ação concreta (o teste mais barato)."
+        }
+      },
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Recomendação da ideação\ndescricao: >-\n  O conceito vencedor com racional e primeira ação, e a síntese: convergências, divergências, pontos cegos e critérios de sucesso.\ncomponente: recomendacao-da-ideacao\ntipo: texto\norigem: orquestrador\nmodes: [synthesis]\nrequer: [ranking-de-ideias]\n",
+        "contrato.json": "{\n  \"sintese\": {\n    \"concordancias\": \"Onde a equipe concorda.\",\n    \"divergencias\": \"Onde diverge.\",\n    \"pontos_cegos\": \"Pontos cegos capturados.\",\n    \"nome_da_recomendacao\": \"Título curto da ideia/conceito vencedor.\",\n    \"descricao_recomendacao\": \"Descrição concreta do conceito.\",\n    \"racional\": \"Por que esse venceu.\",\n    \"primeira_acao\": \"A próxima ação concreta (o teste mais barato).\"\n  }\n}\n"
+      }
+    },
+    "recomendacao-estrategica": {
+      "slug": "recomendacao-estrategica",
+      "nome": "Recomendação estratégica",
+      "descricao": "A postura, a síntese executiva, as 3 a 5 ações prioritárias, o custo de inação e a confiança.",
+      "origem": "orquestrador",
+      "modes": [
+        "synthesis"
+      ],
+      "requer": [
+        "mapa-de-impactos"
+      ],
+      "contrato": {
+        "_regras": [
+          {
+            "regra": "enum",
+            "dente": "mapa",
+            "caminho": "recomendacao_estrategica",
+            "comparacao": "exata",
+            "campos": {
+              "postura": [
+                "Proativa",
+                "Defensiva-Preventiva",
+                "Monitoramento"
+              ]
+            },
+            "mensagem": "postura «{valor}» fora do enum ({opcoes})"
+          },
+          {
+            "regra": "cardinalidade",
+            "dente": "mapa",
+            "caminho": "recomendacao_estrategica.acoes_prioritarias[]",
+            "min": 3,
+            "max": 5,
+            "mensagem": "{n} ação(ões) prioritárias — o contrato exige de 3 a 5"
+          },
+          {
+            "regra": "obrigatorios",
+            "dente": "mapa",
+            "caminho": "recomendacao_estrategica.acoes_prioritarias[]",
+            "campos": [
+              "acao",
+              "responsavel",
+              "prazo",
+              "esforco"
+            ],
+            "mensagem": "{n} ação(ões) sem ação/responsável/prazo/esforço preenchidos"
+          }
+        ],
+        "recomendacao_estrategica": {
+          "postura": "A postura recomendada diante do cenário, ancorada nos impactos de maior severidade do mapa. Escreva só o rótulo, sem complemento nem parêntese: Proativa | Defensiva-Preventiva | Monitoramento",
+          "sintese_executiva": "2-3 frases que justificam a postura citando os impactos de MAIOR severidade do mapa de impactos.",
+          "acoes_prioritarias": [
+            {
+              "acao": "De 3 a 5 ações no total. Ação concreta e priorizada, ligada a um impacto do mapa ou a uma recomendação da matriz.",
+              "responsavel": "Área ou papel responsável sugerido (ex.: 'Diretoria de Produtos Digitais'), nunca pessoa inventada.",
+              "prazo": "Prazo sugerido para a ação.",
+              "esforco": "Escreva só o rótulo, sem grau intermediário: Baixo | Médio | Alto"
+            }
+          ],
+          "custo_de_inacao": "O que acontece se nada for feito. Quantifique sempre que a deliberação der base numérica (valor, faixa de perda, percentual, prazo regulatório), citando a tag [fonte:] ou [premissa:] de origem; sem base numérica nos registros, descreva o mecanismo concreto da perda — nunca uma frase genérica de urgência.",
+          "confianca": "Nível de certeza da recomendação. Escreva só o rótulo: Alta | Média | Baixa"
+        }
+      },
+      "capacidade": {
+        "min": 3,
+        "max": 5
+      },
+      "arquivos": {
+        "modulo.yaml": "nome: Recomendação estratégica\ndescricao: >-\n  A postura, a síntese executiva, as 3 a 5 ações prioritárias, o custo de inação e a confiança.\ncomponente: recomendacao-estrategica\ntipo: veredito\norigem: orquestrador\nmodes: [synthesis]\nrequer: [mapa-de-impactos]\n",
+        "contrato.json": "{\n  \"_regras\": [\n    {\n      \"regra\": \"enum\",\n      \"dente\": \"mapa\",\n      \"caminho\": \"recomendacao_estrategica\",\n      \"comparacao\": \"exata\",\n      \"campos\": {\n        \"postura\": [\n          \"Proativa\",\n          \"Defensiva-Preventiva\",\n          \"Monitoramento\"\n        ]\n      },\n      \"mensagem\": \"postura «{valor}» fora do enum ({opcoes})\"\n    },\n    {\n      \"regra\": \"cardinalidade\",\n      \"dente\": \"mapa\",\n      \"caminho\": \"recomendacao_estrategica.acoes_prioritarias[]\",\n      \"min\": 3,\n      \"max\": 5,\n      \"mensagem\": \"{n} ação(ões) prioritárias — o contrato exige de 3 a 5\"\n    },\n    {\n      \"regra\": \"obrigatorios\",\n      \"dente\": \"mapa\",\n      \"caminho\": \"recomendacao_estrategica.acoes_prioritarias[]\",\n      \"campos\": [\n        \"acao\",\n        \"responsavel\",\n        \"prazo\",\n        \"esforco\"\n      ],\n      \"mensagem\": \"{n} ação(ões) sem ação/responsável/prazo/esforço preenchidos\"\n    }\n  ],\n  \"recomendacao_estrategica\": {\n    \"postura\": \"A postura recomendada diante do cenário, ancorada nos impactos de maior severidade do mapa. Escreva só o rótulo, sem complemento nem parêntese: Proativa | Defensiva-Preventiva | Monitoramento\",\n    \"sintese_executiva\": \"2-3 frases que justificam a postura citando os impactos de MAIOR severidade do mapa de impactos.\",\n    \"acoes_prioritarias\": [\n      {\n        \"acao\": \"De 3 a 5 ações no total. Ação concreta e priorizada, ligada a um impacto do mapa ou a uma recomendação da matriz.\",\n        \"responsavel\": \"Área ou papel responsável sugerido (ex.: 'Diretoria de Produtos Digitais'), nunca pessoa inventada.\",\n        \"prazo\": \"Prazo sugerido para a ação.\",\n        \"esforco\": \"Escreva só o rótulo, sem grau intermediário: Baixo | Médio | Alto\"\n      }\n    ],\n    \"custo_de_inacao\": \"O que acontece se nada for feito. Quantifique sempre que a deliberação der base numérica (valor, faixa de perda, percentual, prazo regulatório), citando a tag [fonte:] ou [premissa:] de origem; sem base numérica nos registros, descreva o mecanismo concreto da perda — nunca uma frase genérica de urgência.\",\n    \"confianca\": \"Nível de certeza da recomendação. Escreva só o rótulo: Alta | Média | Baixa\"\n  }\n}\n"
+      }
+    },
+    "riscos-por-oportunidade": {
+      "slug": "riscos-por-oportunidade",
+      "nome": "Riscos por oportunidade",
+      "descricao": "Risco regulatório, de mercado e técnico por conceito, com nível e mitigação, mais as premissas críticas declaradas.",
+      "origem": "metodo",
+      "modes": [
+        "inquiry",
+        "critique",
+        "convergence"
+      ],
+      "requer": [
+        "cartoes-de-oportunidade"
+      ],
+      "contrato": {
+        "riscos": {
+          "por_conceito": [
+            {
+              "conceito": "Nome do conceito avaliado.",
+              "regulatorio": "Risco regulatório concreto (restrição que bloqueia, obrigação que exige redesenho) — herdado da lente Regulatória do analista de risco.",
+              "mercado": "Risco de mercado/competitivo (incumbente que copia, adoção fraca).",
+              "tecnico": "Risco técnico/operacional que pesa no custo de entrega — herdado da lente de Viabilidade (o Analista de Mercado, que registra risco de execução e monetização no refinamento).",
+              "nivel": "alto",
+              "mitigacao": "Mitigação sugerida — 'isso seria mitigado se…'."
+            }
+          ],
+          "premissas_criticas": [
+            "Premissa declarada por um agente em substituição a dado de dossier ausente."
+          ]
+        }
+      },
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Riscos por oportunidade\ndescricao: >-\n  Risco regulatório, de mercado e técnico por conceito, com nível e mitigação, mais as premissas críticas declaradas.\ncomponente: riscos-por-oportunidade\ntipo: cartoes\norigem: metodo\nmodes: [inquiry, critique, convergence]\nrequer: [cartoes-de-oportunidade]\n",
+        "contrato.json": "{\n  \"riscos\": {\n    \"por_conceito\": [\n      {\n        \"conceito\": \"Nome do conceito avaliado.\",\n        \"regulatorio\": \"Risco regulatório concreto (restrição que bloqueia, obrigação que exige redesenho) — herdado da lente Regulatória do analista de risco.\",\n        \"mercado\": \"Risco de mercado/competitivo (incumbente que copia, adoção fraca).\",\n        \"tecnico\": \"Risco técnico/operacional que pesa no custo de entrega — herdado da lente de Viabilidade (o Analista de Mercado, que registra risco de execução e monetização no refinamento).\",\n        \"nivel\": \"alto\",\n        \"mitigacao\": \"Mitigação sugerida — 'isso seria mitigado se…'.\"\n      }\n    ],\n    \"premissas_criticas\": [\n      \"Premissa declarada por um agente em substituição a dado de dossier ausente.\"\n    ]\n  }\n}\n"
+      }
+    },
+    "territorios": {
+      "slug": "territorios",
+      "nome": "Territórios de solução",
+      "descricao": "Os clusters temáticos, o que agrupa cada um e as ideias que pertencem a ele.",
+      "origem": "metodo",
+      "modes": [
+        "synthesis",
+        "convergence"
+      ],
+      "requer": [],
+      "contrato": {
+        "territorios": [
+          {
+            "nome": "Nome do território de solução (cluster temático).",
+            "descricao": "O que agrupa as ideias deste território, em uma frase.",
+            "ideias": [
+              "Uma ideia concreta que pertence a este território."
+            ]
+          }
+        ]
+      },
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Territórios de solução\ndescricao: >-\n  Os clusters temáticos, o que agrupa cada um e as ideias que pertencem a ele.\ncomponente: territorios\ntipo: treemap\norigem: metodo\nmodes: [synthesis, convergence]\nrequer: []\n",
+        "contrato.json": "{\n  \"territorios\": [\n    {\n      \"nome\": \"Nome do território de solução (cluster temático).\",\n      \"descricao\": \"O que agrupa as ideias deste território, em uma frase.\",\n      \"ideias\": [\n        \"Uma ideia concreta que pertence a este território.\"\n      ]\n    }\n  ]\n}\n"
+      }
+    },
+    "veredito-do-comite": {
+      "slug": "veredito-do-comite",
+      "nome": "Veredito do comitê",
+      "descricao": "A recomendação executiva, o racional, a primeira ação com o critério de sucesso, e quem avança.",
+      "origem": "orquestrador",
+      "modes": [
+        "synthesis"
+      ],
+      "requer": [
+        "matriz-de-priorizacao"
+      ],
+      "contrato": {
+        "_opcionais": [
+          "recomendacao.recomendados.condicao"
+        ],
+        "recomendacao": {
+          "principal": "A oportunidade escolhida, o que ela é na prática e por que começar por ela agora.",
+          "racional": "O argumento que sustenta a escolha: mecanismo, vantagem que decidiu e riscos que carrega.",
+          "primeira_acao": {
+            "acao": "A única ação concreta que destrava o conceito vencedor agora.",
+            "responsavel": "Papel ou área responsável (ex.: 'Diretoria de Produtos Digitais'), nunca pessoa inventada.",
+            "recursos": "Recursos que a organização JÁ tem e que essa ação usa; nunca orçamento novo, prazo ou investimento."
+          },
+          "criterio_de_sucesso": {
+            "hipotese": "A hipótese central que a primeira ação coloca à prova.",
+            "o_que_medir": "A métrica observável que decide a hipótese (ex.: conversão sobre elegíveis acionados).",
+            "comparado_a": "A referência contra a qual medir (ex.: o CRM atual da organização no mesmo público).",
+            "direcao": "Para que lado o resultado prova a tese, sem número, meta ou prazo."
+          },
+          "recomendados": [
+            {
+              "conceito": "Conceito a avançar.",
+              "condicao": "Condição/contingência de investimento, se houver."
+            }
+          ]
+        }
+      },
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Veredito do comitê\ndescricao: >-\n  A recomendação executiva, o racional, a primeira ação com o critério de sucesso, e quem avança.\ncomponente: veredito-do-comite\ntipo: veredito\norigem: orquestrador\nmodes: [synthesis]\nrequer: [matriz-de-priorizacao]\nreconcilia: [_reconcile_recomendacao]\n",
+        "contrato.json": "{\n  \"_opcionais\": [\n    \"recomendacao.recomendados.condicao\"\n  ],\n  \"recomendacao\": {\n    \"principal\": \"A oportunidade escolhida, o que ela é na prática e por que começar por ela agora.\",\n    \"racional\": \"O argumento que sustenta a escolha: mecanismo, vantagem que decidiu e riscos que carrega.\",\n    \"primeira_acao\": {\n      \"acao\": \"A única ação concreta que destrava o conceito vencedor agora.\",\n      \"responsavel\": \"Papel ou área responsável (ex.: 'Diretoria de Produtos Digitais'), nunca pessoa inventada.\",\n      \"recursos\": \"Recursos que a organização JÁ tem e que essa ação usa; nunca orçamento novo, prazo ou investimento.\"\n    },\n    \"criterio_de_sucesso\": {\n      \"hipotese\": \"A hipótese central que a primeira ação coloca à prova.\",\n      \"o_que_medir\": \"A métrica observável que decide a hipótese (ex.: conversão sobre elegíveis acionados).\",\n      \"comparado_a\": \"A referência contra a qual medir (ex.: o CRM atual da organização no mesmo público).\",\n      \"direcao\": \"Para que lado o resultado prova a tese, sem número, meta ou prazo.\"\n    },\n    \"recomendados\": [\n      {\n        \"conceito\": \"Conceito a avançar.\",\n        \"condicao\": \"Condição/contingência de investimento, se houver.\"\n      }\n    ]\n  }\n}\n"
+      }
+    },
+    "veredito-do-sprint": {
+      "slug": "veredito-do-sprint",
+      "nome": "Veredito do sprint",
+      "descricao": "O conceito vencedor com a condição de avanço, o racional e os próximos passos.",
+      "origem": "orquestrador",
+      "modes": [
+        "synthesis"
+      ],
+      "requer": [
+        "ranking-de-conceitos"
+      ],
+      "contrato": {
+        "recomendacao": {
+          "principal": "O conceito vencedor e a condição de avanço, em uma frase.",
+          "racional": "Por que este conceito venceu, ancorado nas notas e argumentos reais.",
+          "proximos_passos": [
+            "Um próximo passo acionável (quem faz o quê)."
+          ]
+        }
+      },
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Veredito do sprint\ndescricao: >-\n  O conceito vencedor com a condição de avanço, o racional e os próximos passos.\ncomponente: veredito-do-sprint\ntipo: veredito\norigem: orquestrador\nmodes: [synthesis]\nrequer: [ranking-de-conceitos]\n",
+        "contrato.json": "{\n  \"recomendacao\": {\n    \"principal\": \"O conceito vencedor e a condição de avanço, em uma frase.\",\n    \"racional\": \"Por que este conceito venceu, ancorado nas notas e argumentos reais.\",\n    \"proximos_passos\": [\n      \"Um próximo passo acionável (quem faz o quê).\"\n    ]\n  }\n}\n"
+      }
+    },
+    "verificacao": {
+      "slug": "verificacao",
+      "nome": "Verificação independente",
+      "descricao": "O veredito do juiz sobre o entregável; o motor injeta fora do contrato quando a verificação está ativa.",
+      "origem": "sistema",
+      "modes": [
+        "verification"
+      ],
+      "requer": [],
+      "contrato": {},
+      "capacidade": null,
+      "arquivos": {
+        "modulo.yaml": "nome: Verificação independente\ndescricao: >-\n  O veredito do juiz sobre o entregável; o motor injeta fora do contrato quando a verificação está ativa.\ncomponente: verificacao\ntipo: sistema\norigem: sistema\nmodes: [verification]\nrequer: []\n",
+        "contrato.json": "{}\n"
+      }
+    }
+  },
+  "gera": {
+    "affinity-diagram": [
+      "territorios"
+    ],
+    "brainstorming": [
+      "ideias-por-lente"
+    ],
+    "concept-card": [
+      "cartoes-de-oportunidade",
+      "cartoes-de-conceito"
+    ],
+    "decision-matrix": [
+      "matriz-de-priorizacao",
+      "matriz-de-decisao",
+      "matriz-360",
+      "ranking-de-ideias",
+      "ranking-de-conceitos",
+      "dispersao-impacto-esforco",
+      "eliminados"
+    ],
+    "guiding-criteria": [
+      "criterios-de-priorizacao",
+      "criterios-de-avaliacao",
+      "criterios-360"
+    ],
+    "how-might-we": [
+      "enquadramento"
+    ],
+    "problem-definition": [
+      "enquadramento",
+      "enquadramento-da-ideacao"
+    ],
+    "prototype-testing-plan": [
+      "plano-de-teste"
+    ],
+    "risk-matrix": [
+      "riscos-por-oportunidade"
+    ]
+  },
+  "layouts": {
+    "library/visual-artifacts/readout-concept-ideation-sprint.html": {
+      "cabecalho": "cabecalho-do-sprint",
+      "modulos": [
+        "cabecalho-do-sprint",
+        "territorios",
+        "cartoes-de-conceito",
+        "criterios-360",
+        "ranking-de-conceitos",
+        "matriz-360",
+        "veredito-do-sprint",
+        "percurso-do-sprint",
+        "dispersao-de-conceitos",
+        "experts-da-sessao"
+      ],
+      "abas": [
+        {
+          "valor": "recomendacao",
+          "rotulo": "Recomendação",
+          "modulos": [
+            "veredito-do-sprint",
+            "ranking-de-conceitos"
+          ]
+        },
+        {
+          "valor": "conceitos",
+          "rotulo": "Conceitos priorizados",
+          "modulos": [
+            [
+              "dispersao-de-conceitos",
+              "matriz-360",
+              "criterios-360"
+            ],
+            "cartoes-de-conceito"
+          ]
+        },
+        {
+          "valor": "territorios",
+          "rotulo": "Territórios",
+          "modulos": [
+            "territorios"
+          ]
+        },
+        {
+          "valor": "bastidores",
+          "rotulo": "Bastidores",
+          "modulos": [
+            "percurso-do-sprint",
+            "experts-da-sessao"
+          ]
+        }
+      ]
+    },
+    "library/visual-artifacts/readout-crisis-committee.html": {
+      "cabecalho": "cabecalho-da-crise",
+      "modulos": [
+        "cabecalho-da-crise",
+        "enquadramento-da-crise",
+        "deliberacao-por-especialista",
+        "leitura-transversal",
+        "mapa-de-impactos",
+        "recomendacao-estrategica",
+        "percurso-da-crise"
+      ],
+      "abas": [
+        {
+          "valor": "recomendacao",
+          "rotulo": "Recomendação",
+          "modulos": [
+            "recomendacao-estrategica"
+          ]
+        },
+        {
+          "valor": "mapa",
+          "rotulo": "Mapa de impactos",
+          "modulos": [
+            "mapa-de-impactos",
+            "leitura-transversal",
+            "deliberacao-por-especialista"
+          ]
+        },
+        {
+          "valor": "contexto",
+          "rotulo": "Processo",
+          "modulos": [
+            "enquadramento-da-crise",
+            "percurso-da-crise"
+          ]
+        }
+      ]
+    },
+    "library/visual-artifacts/readout-ideation-workshop.html": {
+      "cabecalho": "cabecalho-da-ideacao",
+      "modulos": [
+        "cabecalho-da-ideacao",
+        "recomendacao-da-ideacao",
+        "criterios-de-avaliacao",
+        "ranking-de-ideias",
+        "matriz-de-decisao",
+        "enquadramento-da-ideacao",
+        "ideias-por-lente",
+        "critica-por-pares",
+        "decisao-da-ideacao",
+        "plano-de-teste",
+        "verificacao",
+        "experts-da-sessao"
+      ],
+      "abas": [
+        {
+          "valor": "recomendacao",
+          "rotulo": "Recomendação",
+          "modulos": [
+            "recomendacao-da-ideacao"
+          ]
+        },
+        {
+          "valor": "ideias",
+          "rotulo": "Ideias",
+          "modulos": [
+            "ideias-por-lente"
+          ]
+        },
+        {
+          "valor": "priorizacao",
+          "rotulo": "Priorização",
+          "modulos": [
+            "ranking-de-ideias",
+            "matriz-de-decisao",
+            "criterios-de-avaliacao"
+          ]
+        },
+        {
+          "valor": "plano",
+          "rotulo": "Plano de ação",
+          "modulos": [
+            "plano-de-teste"
+          ]
+        },
+        {
+          "valor": "bastidores",
+          "rotulo": "Bastidores",
+          "modulos": [
+            "enquadramento-da-ideacao",
+            "critica-por-pares",
+            "decisao-da-ideacao",
+            "verificacao",
+            "experts-da-sessao"
+          ]
+        }
+      ]
+    },
+    "library/visual-artifacts/readout-opportunity-committee.html": {
+      "cabecalho": "cabecalho-do-comite",
+      "modulos": [
+        "cabecalho-do-comite",
+        "enquadramento",
+        "cartoes-de-oportunidade",
+        "criterios-de-priorizacao",
+        "dispersao-impacto-esforco",
+        "matriz-de-priorizacao",
+        "eliminados",
+        "riscos-por-oportunidade",
+        "veredito-do-comite",
+        "ideias-descartadas",
+        "plano-de-acao",
+        "percurso-do-comite"
+      ],
+      "abas": [
+        {
+          "valor": "recomendacao",
+          "rotulo": "Recomendação",
+          "modulos": [
+            "veredito-do-comite",
+            "plano-de-acao",
+            "riscos-por-oportunidade",
+            "ideias-descartadas"
+          ]
+        },
+        {
+          "valor": "mapa",
+          "rotulo": "Mapa de oportunidades",
+          "modulos": [
+            "criterios-de-priorizacao",
+            "matriz-de-priorizacao",
+            "cartoes-de-oportunidade",
+            "eliminados",
+            "dispersao-impacto-esforco"
+          ]
+        },
+        {
+          "valor": "contexto",
+          "rotulo": "Processo",
+          "modulos": [
+            "enquadramento",
+            "percurso-do-comite"
+          ]
+        }
+      ]
+    }
+  }
+}

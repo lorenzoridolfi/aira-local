@@ -1,0 +1,2 @@
+# Contém segredos reais (senha RDS, admin Keycloak, tokens sk_live) — nunca commitar
+payload.json

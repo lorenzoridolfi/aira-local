@@ -1,0 +1,428 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Plataforma Aira — visão geral do monorepo",
+    "output": ".archify/architecture-aira-plataform-20261002-144814/aira-plataform.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://gitlab.mjv.com.br/mjv-aira/aira-plataform.git",
+      "link_mode": "local-only",
+      "revision": "1c7a4918049e7f23e387642ccc735a6b94d0c04a"
+    }
+  },
+  "components": [
+    {
+      "id": "usuario",
+      "type": "external",
+      "label": "Usuário",
+      "sublabel": "navegador",
+      "pos": [
+        40,
+        270
+      ],
+      "size": [
+        130,
+        64
+      ]
+    },
+    {
+      "id": "web",
+      "type": "frontend",
+      "label": "web",
+      "sublabel": "React 19 · Vite :5173",
+      "tag": "@aira/ui",
+      "pos": [
+        250,
+        270
+      ],
+      "size": [
+        160,
+        64
+      ],
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 10,
+          "label": "apps/web"
+        },
+        {
+          "path": "README.md",
+          "line": 19,
+          "end_line": 20,
+          "label": "@aira/ui + design tokens"
+        }
+      ]
+    },
+    {
+      "id": "gateway",
+      "type": "backend",
+      "label": "api-gateway",
+      "sublabel": "Fastify BFF :3000",
+      "tag": "JWT · rate-limit",
+      "pos": [
+        510,
+        262
+      ],
+      "size": [
+        170,
+        80
+      ],
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 26,
+          "label": "por que Fastify"
+        },
+        {
+          "path": "apps/api-gateway/src/app.ts",
+          "line": 73,
+          "end_line": 78,
+          "label": "authPlugin + tenant"
+        }
+      ]
+    },
+    {
+      "id": "auth",
+      "type": "security",
+      "label": "api-auth",
+      "sublabel": "NestJS · JWT RS256 :3002",
+      "pos": [
+        830,
+        60
+      ],
+      "size": [
+        200,
+        64
+      ],
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 13,
+          "label": "api-auth"
+        },
+        {
+          "path": "apps/api-auth/src/infrastructure/token/jwt-token.service.ts",
+          "line": 6,
+          "end_line": 11,
+          "label": "emite o access token"
+        }
+      ]
+    },
+    {
+      "id": "google",
+      "type": "external",
+      "label": "Google SSO",
+      "sublabel": "ID token do front",
+      "pos": [
+        1180,
+        60
+      ],
+      "size": [
+        170,
+        64
+      ],
+      "sources": [
+        {
+          "path": "apps/api-auth/src/application/auth/login-google.usecase.ts",
+          "line": 13,
+          "end_line": 14,
+          "label": "login Google"
+        }
+      ]
+    },
+    {
+      "id": "app",
+      "type": "backend",
+      "label": "api-app",
+      "sublabel": "NestJS + Prisma :3001",
+      "tag": "DDD",
+      "pos": [
+        830,
+        270
+      ],
+      "size": [
+        200,
+        64
+      ],
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 12,
+          "label": "api-app"
+        },
+        {
+          "path": "README.md",
+          "line": 27,
+          "label": "NestJS DDD"
+        }
+      ]
+    },
+    {
+      "id": "personas",
+      "type": "backend",
+      "label": "api-personas",
+      "sublabel": "FastAPI legado :8000",
+      "pos": [
+        830,
+        460
+      ],
+      "size": [
+        200,
+        64
+      ],
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 14,
+          "label": "api-personas (legado)"
+        },
+        {
+          "path": "apps/api-gateway/src/app.ts",
+          "line": 207,
+          "end_line": 216,
+          "label": "proxy /personas"
+        }
+      ]
+    },
+    {
+      "id": "squad",
+      "type": "backend",
+      "label": "api-ai-squad",
+      "sublabel": "Python · schema crew :5803",
+      "pos": [
+        790,
+        640
+      ],
+      "size": [
+        200,
+        64
+      ],
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 139,
+          "end_line": 155,
+          "label": "migrations Alembic"
+        },
+        {
+          "path": "apps/api-gateway/src/app.ts",
+          "line": 218,
+          "end_line": 231,
+          "label": "proxy /squad"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "type": "cloud",
+      "label": "S3 documentos",
+      "sublabel": "aira-documents-*",
+      "tag": "+ assets / exports",
+      "pos": [
+        1180,
+        270
+      ],
+      "size": [
+        170,
+        64
+      ],
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 402,
+          "end_line": 403,
+          "label": "buckets S3"
+        },
+        {
+          "path": "README.md",
+          "line": 225,
+          "end_line": 226,
+          "label": "smoke test do upload"
+        }
+      ]
+    },
+    {
+      "id": "postgres",
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "Prisma · pgvector :5432",
+      "tag": "RDS em staging/prod",
+      "pos": [
+        1400,
+        620
+      ],
+      "size": [
+        170,
+        104
+      ],
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 141,
+          "end_line": 151,
+          "label": "Prisma + Alembic + pgvector"
+        },
+        {
+          "path": "README.md",
+          "line": 408,
+          "label": "docker local / RDS"
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Apps no host — pnpm dev (Turbo)",
+      "wraps": [
+        "web",
+        "gateway",
+        "auth",
+        "app",
+        "personas",
+        "squad"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "AWS — ministack :4566 local · CDK staging/prod",
+      "wraps": [
+        "s3"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "usuario-web",
+      "from": "usuario",
+      "to": "web",
+      "label": "HTTPS",
+      "variant": "emphasis"
+    },
+    {
+      "id": "web-gateway",
+      "from": "web",
+      "to": "gateway",
+      "label": "REST /api",
+      "variant": "emphasis"
+    },
+    {
+      "id": "gateway-auth",
+      "from": "gateway",
+      "to": "auth",
+      "label": "/auth (público)",
+      "variant": "security",
+      "fromSide": "top",
+      "toSide": "left"
+    },
+    {
+      "id": "gateway-app",
+      "from": "gateway",
+      "to": "app",
+      "label": "/app · WS · upload",
+      "variant": "emphasis"
+    },
+    {
+      "id": "gateway-personas",
+      "from": "gateway",
+      "to": "personas",
+      "label": "/personas",
+      "fromSide": "bottom",
+      "toSide": "left"
+    },
+    {
+      "id": "gateway-squad",
+      "from": "gateway",
+      "to": "squad",
+      "label": "/squad (SSE)",
+      "fromSide": "bottom",
+      "toSide": "left"
+    },
+    {
+      "id": "auth-google",
+      "from": "auth",
+      "to": "google",
+      "label": "valida ID token",
+      "variant": "security"
+    },
+    {
+      "id": "auth-app",
+      "from": "auth",
+      "to": "app",
+      "label": "provisiona usuário",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "app-s3",
+      "from": "app",
+      "to": "s3",
+      "label": "grava upload"
+    },
+    {
+      "id": "app-postgres",
+      "from": "app",
+      "to": "postgres",
+      "label": "Prisma",
+      "fromSide": "right",
+      "toSide": "top"
+    },
+    {
+      "id": "squad-postgres",
+      "from": "squad",
+      "to": "postgres",
+      "label": "schema crew"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Monorepo",
+      "items": [
+        "Turborepo + pnpm workspaces; Node 24.15 e Python 3.11+",
+        "Pacotes: tsconfig, eslint-config, shared-types, @aira/ui, @aira/design-tokens",
+        "Vitest em todos os apps Node; pytest no Python"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Por que dois frameworks HTTP",
+      "items": [
+        "Fastify no gateway: proxy reverso e upload multipart em streaming",
+        "NestJS (Express) em api-app e api-auth: DDD com DI e decorators",
+        "Não unificar via FastifyAdapter: custo sem benefício concreto"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Setup local em 8 passos",
+      "items": [
+        "1 pnpm install · 2 .vault-key → .env do vault criptografado",
+        "3 pnpm infra:up (postgres, ministack, redis, mailhog) · 4 pnpm infra:bootstrap",
+        "5 Prisma migrate + api-ai-squad migrate + pgvector + seed",
+        "6 CDK (opcional) · 7 pnpm dev · 8 health checks e smoke test do upload"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Ambientes AWS",
+      "items": [
+        "AWS_ENDPOINT_URL definido → ministack; vazio → AWS real",
+        "Além do S3: SQS + DLQs, DynamoDB websocket_connections, Lambdas RAG e Step Functions vectorize-asset",
+        "CDK: AiraPlatformStaging (t4g.medium) e AiraPlatformProd (t4g.large), Multi-AZ"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Segurança e armadilhas",
+      "items": [
+        "/auth é público; demais rotas passam pelo authPlugin do gateway",
+        "/app recebe x-gateway-token; /app/internal/* bloqueado na borda",
+        "api-ai-squad NÃO cria o schema no boot: rode o migrate antes",
+        "README ainda cita Keycloak; o código do api-auth emite o próprio JWT (formato Keycloak)"
+      ]
+    }
+  ]
+}

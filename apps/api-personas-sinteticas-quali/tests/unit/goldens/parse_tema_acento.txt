@@ -1,0 +1,1 @@
+[{'bloco': 'Percepção de marca', 'pergunta': 'O que vem à cabeça?'}, {'bloco': 'Preço', 'pergunta': 'Acha caro?'}]

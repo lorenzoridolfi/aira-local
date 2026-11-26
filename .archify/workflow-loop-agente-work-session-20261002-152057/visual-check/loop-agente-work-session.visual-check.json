@@ -1,0 +1,2178 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "visual-check",
+  "evidenceKind": "automated-browser",
+  "status": "pass",
+  "visualReview": "pending",
+  "provenance": "current",
+  "deliveryReceiptId": "40050573-1c3f-4281-a178-97038d2ba7ff",
+  "artifact": {
+    "path": "/Users/user/Projetos/Aira/Plataform/.archify/workflow-loop-agente-work-session-20261002-152057/loop-agente-work-session.html",
+    "sha256": "2079a71541c91561bfbaa12c436b4bc80f686b61a06b874edc4abced7a87a3aa",
+    "bytes": 783027
+  },
+  "state": {
+    "detail": "read",
+    "motion": "still"
+  },
+  "chrome": {
+    "status": "available",
+    "executable": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+  },
+  "diagnostics": [],
+  "containment": {
+    "status": "pass",
+    "policy": "fit-or-reader-declared-readable-vertical-scroll",
+    "viewports": [
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light",
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scrollWidth": 1440,
+        "scrollHeight": 902,
+        "overflowX": false,
+        "overflowY": true,
+        "verticalScrollAccepted": true,
+        "overflowDisposition": "readable-vertical-scroll",
+        "readerLayout": "adaptive",
+        "readerOverflow": "authored",
+        "readerFit": "intrinsic-height",
+        "ok": true,
+        "readerWidth": 960,
+        "diagramWidth": 770,
+        "pageComposition": {
+          "bodyPaddingPx": 12,
+          "headerPx": 68,
+          "diagramChromePx": 78,
+          "svgPx": 743,
+          "cardsPx": 0,
+          "viewBoxHeight": 990
+        },
+        "viewBoxWidth": 1026,
+        "workflowLanes": [
+          {
+            "frameId": "lane-5",
+            "heightPx": 134,
+            "nodeCount": 3,
+            "nodeIds": [
+              "artefatos",
+              "checkpoint",
+              "tracer"
+            ],
+            "nodeSpanPx": 99,
+            "spaceAboveNodesPx": 31,
+            "spaceBelowNodesPx": 4
+          },
+          {
+            "frameId": "lane-2",
+            "heightPx": 86,
+            "nodeCount": 3,
+            "nodeIds": [
+              "lease",
+              "contrato",
+              "movimento"
+            ],
+            "nodeSpanPx": 51,
+            "spaceAboveNodesPx": 31,
+            "spaceBelowNodesPx": 4
+          },
+          {
+            "frameId": "lane-1",
+            "heightPx": 80,
+            "nodeCount": 3,
+            "nodeIds": [
+              "montar",
+              "fase",
+              "selecao"
+            ],
+            "nodeSpanPx": 51,
+            "spaceAboveNodesPx": 26,
+            "spaceBelowNodesPx": 3
+          },
+          {
+            "frameId": "lane-3",
+            "heightPx": 80,
+            "nodeCount": 2,
+            "nodeIds": [
+              "agente",
+              "llm"
+            ],
+            "nodeSpanPx": 51,
+            "spaceAboveNodesPx": 26,
+            "spaceBelowNodesPx": 3
+          },
+          {
+            "frameId": "lane-4",
+            "heightPx": 80,
+            "nodeCount": 3,
+            "nodeIds": [
+              "bloqueado",
+              "retry",
+              "falha"
+            ],
+            "nodeSpanPx": 51,
+            "spaceAboveNodesPx": 26,
+            "spaceBelowNodesPx": 3
+          },
+          {
+            "frameId": "lane-0",
+            "heightPx": 78,
+            "nodeCount": 2,
+            "nodeIds": [
+              "entrada",
+              "saida"
+            ],
+            "nodeSpanPx": 39,
+            "spaceAboveNodesPx": 31,
+            "spaceBelowNodesPx": 8
+          }
+        ],
+        "minimumProjectedNodeTextPx": 6.003898635477583,
+        "minimumProjectedNonEdgeTextPx": 6.003898635477583,
+        "minimumProjectedEdgeTextPx": 6.003898635477583,
+        "minimumProjectedNodeText": "handler(event)",
+        "minimumProjectedNodeTextDetail": "context",
+        "minimumProjectedNodeTextOwner": {
+          "kind": "node",
+          "id": "entrada"
+        },
+        "minimumRequiredNodeTextPx": 6,
+        "readabilityOk": true,
+        "hasLegend": true,
+        "hasNavigationDock": true,
+        "legendDockIntersectionArea": 0,
+        "dockStageIntersectionArea": 0,
+        "dockStageGap": 10,
+        "requiredDockStageGap": 10,
+        "viewerChromeStageOk": true,
+        "viewerChromeReserve": 54,
+        "viewerChromeActive": true,
+        "viewerChromeOk": true,
+        "resolvedTheme": "light"
+      },
+      {
+        "width": 1600,
+        "height": 1000,
+        "theme": "light",
+        "innerWidth": 1600,
+        "innerHeight": 1000,
+        "scrollWidth": 1600,
+        "scrollHeight": 1000,
+        "overflowX": false,
+        "overflowY": false,
+        "verticalScrollAccepted": false,
+        "overflowDisposition": "contained",
+        "readerLayout": "adaptive",
+        "readerOverflow": null,
+        "readerFit": "intrinsic-height",
+        "ok": true,
+        "readerWidth": 960,
+        "diagramWidth": 792,
+        "pageComposition": {
+          "bodyPaddingPx": 64,
+          "headerPx": 76,
+          "diagramChromePx": 84,
+          "svgPx": 764,
+          "cardsPx": 0,
+          "viewBoxHeight": 990
+        },
+        "viewBoxWidth": 1026,
+        "workflowLanes": [
+          {
+            "frameId": "lane-5",
+            "heightPx": 137,
+            "nodeCount": 3,
+            "nodeIds": [
+              "artefatos",
+              "checkpoint",
+              "tracer"
+            ],
+            "nodeSpanPx": 102,
+            "spaceAboveNodesPx": 32,
+            "spaceBelowNodesPx": 4
+          },
+          {
+            "frameId": "lane-2",
+            "heightPx": 88,
+            "nodeCount": 3,
+            "nodeIds": [
+              "lease",
+              "contrato",
+              "movimento"
+            ],
+            "nodeSpanPx": 52,
+            "spaceAboveNodesPx": 32,
+            "spaceBelowNodesPx": 4
+          },
+          {
+            "frameId": "lane-1",
+            "heightPx": 82,
+            "nodeCount": 3,
+            "nodeIds": [
+              "montar",
+              "fase",
+              "selecao"
+            ],
+            "nodeSpanPx": 52,
+            "spaceAboveNodesPx": 26,
+            "spaceBelowNodesPx": 3
+          },
+          {
+            "frameId": "lane-3",
+            "heightPx": 82,
+            "nodeCount": 2,
+            "nodeIds": [
+              "agente",
+              "llm"
+            ],
+            "nodeSpanPx": 52,
+            "spaceAboveNodesPx": 26,
+            "spaceBelowNodesPx": 3
+          },
+          {
+            "frameId": "lane-4",
+            "heightPx": 82,
+            "nodeCount": 3,
+            "nodeIds": [
+              "bloqueado",
+              "retry",
+              "falha"
+            ],
+            "nodeSpanPx": 52,
+            "spaceAboveNodesPx": 26,
+            "spaceBelowNodesPx": 3
+          },
+          {
+            "frameId": "lane-0",
+            "heightPx": 80,
+            "nodeCount": 2,
+            "nodeIds": [
+              "entrada",
+              "saida"
+            ],
+            "nodeSpanPx": 40,
+            "spaceAboveNodesPx": 32,
+            "spaceBelowNodesPx": 8
+          }
+        ],
+        "minimumProjectedNodeTextPx": 6.175438596491228,
+        "minimumProjectedNonEdgeTextPx": 6.175438596491228,
+        "minimumProjectedEdgeTextPx": 6.175438596491228,
+        "minimumProjectedNodeText": "handler(event)",
+        "minimumProjectedNodeTextDetail": "context",
+        "minimumProjectedNodeTextOwner": {
+          "kind": "node",
+          "id": "entrada"
+        },
+        "minimumRequiredNodeTextPx": 6,
+        "readabilityOk": true,
+        "hasLegend": true,
+        "hasNavigationDock": true,
+        "legendDockIntersectionArea": 0,
+        "dockStageIntersectionArea": 0,
+        "dockStageGap": 10,
+        "requiredDockStageGap": 10,
+        "viewerChromeStageOk": true,
+        "viewerChromeReserve": 54,
+        "viewerChromeActive": true,
+        "viewerChromeOk": true,
+        "resolvedTheme": "light"
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "theme": "light",
+        "innerWidth": 1920,
+        "innerHeight": 1080,
+        "scrollWidth": 1920,
+        "scrollHeight": 1080,
+        "overflowX": false,
+        "overflowY": false,
+        "verticalScrollAccepted": false,
+        "overflowDisposition": "contained",
+        "readerLayout": "adaptive",
+        "readerOverflow": null,
+        "readerFit": "intrinsic-height",
+        "ok": true,
+        "readerWidth": 960,
+        "diagramWidth": 875,
+        "pageComposition": {
+          "bodyPaddingPx": 64,
+          "headerPx": 76,
+          "diagramChromePx": 84,
+          "svgPx": 844,
+          "cardsPx": 0,
+          "viewBoxHeight": 990
+        },
+        "viewBoxWidth": 1026,
+        "workflowLanes": [
+          {
+            "frameId": "lane-5",
+            "heightPx": 152,
+            "nodeCount": 3,
+            "nodeIds": [
+              "artefatos",
+              "checkpoint",
+              "tracer"
+            ],
+            "nodeSpanPx": 113,
+            "spaceAboveNodesPx": 35,
+            "spaceBelowNodesPx": 4
+          },
+          {
+            "frameId": "lane-2",
+            "heightPx": 97,
+            "nodeCount": 3,
+            "nodeIds": [
+              "lease",
+              "contrato",
+              "movimento"
+            ],
+            "nodeSpanPx": 58,
+            "spaceAboveNodesPx": 35,
+            "spaceBelowNodesPx": 4
+          },
+          {
+            "frameId": "lane-1",
+            "heightPx": 90,
+            "nodeCount": 3,
+            "nodeIds": [
+              "montar",
+              "fase",
+              "selecao"
+            ],
+            "nodeSpanPx": 58,
+            "spaceAboveNodesPx": 29,
+            "spaceBelowNodesPx": 3
+          },
+          {
+            "frameId": "lane-3",
+            "heightPx": 90,
+            "nodeCount": 2,
+            "nodeIds": [
+              "agente",
+              "llm"
+            ],
+            "nodeSpanPx": 58,
+            "spaceAboveNodesPx": 29,
+            "spaceBelowNodesPx": 3
+          },
+          {
+            "frameId": "lane-4",
+            "heightPx": 90,
+            "nodeCount": 3,
+            "nodeIds": [
+              "bloqueado",
+              "retry",
+              "falha"
+            ],
+            "nodeSpanPx": 58,
+            "spaceAboveNodesPx": 29,
+            "spaceBelowNodesPx": 3
+          },
+          {
+            "frameId": "lane-0",
+            "heightPx": 89,
+            "nodeCount": 2,
+            "nodeIds": [
+              "entrada",
+              "saida"
+            ],
+            "nodeSpanPx": 44,
+            "spaceAboveNodesPx": 35,
+            "spaceBelowNodesPx": 9
+          }
+        ],
+        "minimumProjectedNodeTextPx": 6.822612085769981,
+        "minimumProjectedNonEdgeTextPx": 6.822612085769981,
+        "minimumProjectedEdgeTextPx": 6.822612085769981,
+        "minimumProjectedNodeText": "handler(event)",
+        "minimumProjectedNodeTextDetail": "context",
+        "minimumProjectedNodeTextOwner": {
+          "kind": "node",
+          "id": "entrada"
+        },
+        "minimumRequiredNodeTextPx": 6,
+        "readabilityOk": true,
+        "hasLegend": true,
+        "hasNavigationDock": true,
+        "legendDockIntersectionArea": 0,
+        "dockStageIntersectionArea": 0,
+        "dockStageGap": 10,
+        "requiredDockStageGap": 10,
+        "viewerChromeStageOk": true,
+        "viewerChromeReserve": 54,
+        "viewerChromeActive": true,
+        "viewerChromeOk": true,
+        "resolvedTheme": "light"
+      },
+      {
+        "width": 2048,
+        "height": 1320,
+        "theme": "light",
+        "innerWidth": 2048,
+        "innerHeight": 1320,
+        "scrollWidth": 2048,
+        "scrollHeight": 1320,
+        "overflowX": false,
+        "overflowY": false,
+        "verticalScrollAccepted": false,
+        "overflowDisposition": "contained",
+        "readerLayout": "adaptive",
+        "readerOverflow": null,
+        "readerFit": "intrinsic-height",
+        "ok": true,
+        "readerWidth": 1171,
+        "diagramWidth": 1121,
+        "pageComposition": {
+          "bodyPaddingPx": 64,
+          "headerPx": 68,
+          "diagramChromePx": 94,
+          "svgPx": 1082,
+          "cardsPx": 0,
+          "viewBoxHeight": 990
+        },
+        "viewBoxWidth": 1026,
+        "workflowLanes": [
+          {
+            "frameId": "lane-5",
+            "heightPx": 194,
+            "nodeCount": 3,
+            "nodeIds": [
+              "artefatos",
+              "checkpoint",
+              "tracer"
+            ],
+            "nodeSpanPx": 144,
+            "spaceAboveNodesPx": 45,
+            "spaceBelowNodesPx": 5
+          },
+          {
+            "frameId": "lane-2",
+            "heightPx": 125,
+            "nodeCount": 3,
+            "nodeIds": [
+              "lease",
+              "contrato",
+              "movimento"
+            ],
+            "nodeSpanPx": 74,
+            "spaceAboveNodesPx": 45,
+            "spaceBelowNodesPx": 5
+          },
+          {
+            "frameId": "lane-1",
+            "heightPx": 116,
+            "nodeCount": 3,
+            "nodeIds": [
+              "montar",
+              "fase",
+              "selecao"
+            ],
+            "nodeSpanPx": 74,
+            "spaceAboveNodesPx": 37,
+            "spaceBelowNodesPx": 4
+          },
+          {
+            "frameId": "lane-3",
+            "heightPx": 116,
+            "nodeCount": 2,
+            "nodeIds": [
+              "agente",
+              "llm"
+            ],
+            "nodeSpanPx": 74,
+            "spaceAboveNodesPx": 37,
+            "spaceBelowNodesPx": 4
+          },
+          {
+            "frameId": "lane-4",
+            "heightPx": 116,
+            "nodeCount": 3,
+            "nodeIds": [
+              "bloqueado",
+              "retry",
+              "falha"
+            ],
+            "nodeSpanPx": 74,
+            "spaceAboveNodesPx": 37,
+            "spaceBelowNodesPx": 4
+          },
+          {
+            "frameId": "lane-0",
+            "heightPx": 114,
+            "nodeCount": 2,
+            "nodeIds": [
+              "entrada",
+              "saida"
+            ],
+            "nodeSpanPx": 57,
+            "spaceAboveNodesPx": 45,
+            "spaceBelowNodesPx": 12
+          }
+        ],
+        "minimumProjectedNodeTextPx": 8,
+        "minimumProjectedNonEdgeTextPx": 8,
+        "minimumProjectedEdgeTextPx": 8,
+        "minimumProjectedNodeText": "handler(event)",
+        "minimumProjectedNodeTextDetail": "context",
+        "minimumProjectedNodeTextOwner": {
+          "kind": "node",
+          "id": "entrada"
+        },
+        "minimumRequiredNodeTextPx": 6,
+        "readabilityOk": true,
+        "hasLegend": true,
+        "hasNavigationDock": true,
+        "legendDockIntersectionArea": 0,
+        "dockStageIntersectionArea": 0,
+        "dockStageGap": 10,
+        "requiredDockStageGap": 10,
+        "viewerChromeStageOk": true,
+        "viewerChromeReserve": 44,
+        "viewerChromeActive": true,
+        "viewerChromeOk": true,
+        "resolvedTheme": "light"
+      }
+    ]
+  },
+  "themeStates": {
+    "status": "pass",
+    "viewports": [
+      {
+        "width": 1440,
+        "height": 900,
+        "requestedTheme": "light",
+        "resolvedTheme": "light",
+        "ok": true
+      },
+      {
+        "width": 1600,
+        "height": 1000,
+        "requestedTheme": "light",
+        "resolvedTheme": "light",
+        "ok": true
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "requestedTheme": "light",
+        "resolvedTheme": "light",
+        "ok": true
+      },
+      {
+        "width": 2048,
+        "height": 1320,
+        "requestedTheme": "light",
+        "resolvedTheme": "light",
+        "ok": true
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "requestedTheme": "dark",
+        "resolvedTheme": "dark",
+        "ok": true
+      },
+      {
+        "width": 2048,
+        "height": 1320,
+        "requestedTheme": "dark",
+        "resolvedTheme": "dark",
+        "ok": true
+      }
+    ]
+  },
+  "readability": {
+    "status": "pass",
+    "minimumProjectedNodeTextPx": 6,
+    "viewports": [
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light",
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scrollWidth": 1440,
+        "scrollHeight": 902,
+        "overflowX": false,
+        "overflowY": true,
+        "verticalScrollAccepted": true,
+        "overflowDisposition": "readable-vertical-scroll",
+        "readerLayout": "adaptive",
+        "readerOverflow": "authored",
+        "readerFit": "intrinsic-height",
+        "ok": true,
+        "readerWidth": 960,
+        "diagramWidth": 770,
+        "pageComposition": {
+          "bodyPaddingPx": 12,
+          "headerPx": 68,
+          "diagramChromePx": 78,
+          "svgPx": 743,
+          "cardsPx": 0,
+          "viewBoxHeight": 990
+        },
+        "viewBoxWidth": 1026,
+        "workflowLanes": [
+          {
+            "frameId": "lane-5",
+            "heightPx": 134,
+            "nodeCount": 3,
+            "nodeIds": [
+              "artefatos",
+              "checkpoint",
+              "tracer"
+            ],
+            "nodeSpanPx": 99,
+            "spaceAboveNodesPx": 31,
+            "spaceBelowNodesPx": 4
+          },
+          {
+            "frameId": "lane-2",
+            "heightPx": 86,
+            "nodeCount": 3,
+            "nodeIds": [
+              "lease",
+              "contrato",
+              "movimento"
+            ],
+            "nodeSpanPx": 51,
+            "spaceAboveNodesPx": 31,
+            "spaceBelowNodesPx": 4
+          },
+          {
+            "frameId": "lane-1",
+            "heightPx": 80,
+            "nodeCount": 3,
+            "nodeIds": [
+              "montar",
+              "fase",
+              "selecao"
+            ],
+            "nodeSpanPx": 51,
+            "spaceAboveNodesPx": 26,
+            "spaceBelowNodesPx": 3
+          },
+          {
+            "frameId": "lane-3",
+            "heightPx": 80,
+            "nodeCount": 2,
+            "nodeIds": [
+              "agente",
+              "llm"
+            ],
+            "nodeSpanPx": 51,
+            "spaceAboveNodesPx": 26,
+            "spaceBelowNodesPx": 3
+          },
+          {
+            "frameId": "lane-4",
+            "heightPx": 80,
+            "nodeCount": 3,
+            "nodeIds": [
+              "bloqueado",
+              "retry",
+              "falha"
+            ],
+            "nodeSpanPx": 51,
+            "spaceAboveNodesPx": 26,
+            "spaceBelowNodesPx": 3
+          },
+          {
+            "frameId": "lane-0",
+            "heightPx": 78,
+            "nodeCount": 2,
+            "nodeIds": [
+              "entrada",
+              "saida"
+            ],
+            "nodeSpanPx": 39,
+            "spaceAboveNodesPx": 31,
+            "spaceBelowNodesPx": 8
+          }
+        ],
+        "minimumProjectedNodeTextPx": 6.003898635477583,
+        "minimumProjectedNonEdgeTextPx": 6.003898635477583,
+        "minimumProjectedEdgeTextPx": 6.003898635477583,
+        "minimumProjectedNodeText": "handler(event)",
+        "minimumProjectedNodeTextDetail": "context",
+        "minimumProjectedNodeTextOwner": {
+          "kind": "node",
+          "id": "entrada"
+        },
+        "minimumRequiredNodeTextPx": 6,
+        "readabilityOk": true,
+        "hasLegend": true,
+        "hasNavigationDock": true,
+        "legendDockIntersectionArea": 0,
+        "dockStageIntersectionArea": 0,
+        "dockStageGap": 10,
+        "requiredDockStageGap": 10,
+        "viewerChromeStageOk": true,
+        "viewerChromeReserve": 54,
+        "viewerChromeActive": true,
+        "viewerChromeOk": true,
+        "resolvedTheme": "light"
+      },
+      {
+        "width": 1600,
+        "height": 1000,
+        "theme": "light",
+        "innerWidth": 1600,
+        "innerHeight": 1000,
+        "scrollWidth": 1600,
+        "scrollHeight": 1000,
+        "overflowX": false,
+        "overflowY": false,
+        "verticalScrollAccepted": false,
+        "overflowDisposition": "contained",
+        "readerLayout": "adaptive",
+        "readerOverflow": null,
+        "readerFit": "intrinsic-height",
+        "ok": true,
+        "readerWidth": 960,
+        "diagramWidth": 792,
+        "pageComposition": {
+          "bodyPaddingPx": 64,
+          "headerPx": 76,
+          "diagramChromePx": 84,
+          "svgPx": 764,
+          "cardsPx": 0,
+          "viewBoxHeight": 990
+        },
+        "viewBoxWidth": 1026,
+        "workflowLanes": [
+          {
+            "frameId": "lane-5",
+            "heightPx": 137,
+            "nodeCount": 3,
+            "nodeIds": [
+              "artefatos",
+              "checkpoint",
+              "tracer"
+            ],
+            "nodeSpanPx": 102,
+            "spaceAboveNodesPx": 32,
+            "spaceBelowNodesPx": 4
+          },
+          {
+            "frameId": "lane-2",
+            "heightPx": 88,
+            "nodeCount": 3,
+            "nodeIds": [
+              "lease",
+              "contrato",
+              "movimento"
+            ],
+            "nodeSpanPx": 52,
+            "spaceAboveNodesPx": 32,
+            "spaceBelowNodesPx": 4
+          },
+          {
+            "frameId": "lane-1",
+            "heightPx": 82,
+            "nodeCount": 3,
+            "nodeIds": [
+              "montar",
+              "fase",
+              "selecao"
+            ],
+            "nodeSpanPx": 52,
+            "spaceAboveNodesPx": 26,
+            "spaceBelowNodesPx": 3
+          },
+          {
+            "frameId": "lane-3",
+            "heightPx": 82,
+            "nodeCount": 2,
+            "nodeIds": [
+              "agente",
+              "llm"
+            ],
+            "nodeSpanPx": 52,
+            "spaceAboveNodesPx": 26,
+            "spaceBelowNodesPx": 3
+          },
+          {
+            "frameId": "lane-4",
+            "heightPx": 82,
+            "nodeCount": 3,
+            "nodeIds": [
+              "bloqueado",
+              "retry",
+              "falha"
+            ],
+            "nodeSpanPx": 52,
+            "spaceAboveNodesPx": 26,
+            "spaceBelowNodesPx": 3
+          },
+          {
+            "frameId": "lane-0",
+            "heightPx": 80,
+            "nodeCount": 2,
+            "nodeIds": [
+              "entrada",
+              "saida"
+            ],
+            "nodeSpanPx": 40,
+            "spaceAboveNodesPx": 32,
+            "spaceBelowNodesPx": 8
+          }
+        ],
+        "minimumProjectedNodeTextPx": 6.175438596491228,
+        "minimumProjectedNonEdgeTextPx": 6.175438596491228,
+        "minimumProjectedEdgeTextPx": 6.175438596491228,
+        "minimumProjectedNodeText": "handler(event)",
+        "minimumProjectedNodeTextDetail": "context",
+        "minimumProjectedNodeTextOwner": {
+          "kind": "node",
+          "id": "entrada"
+        },
+        "minimumRequiredNodeTextPx": 6,
+        "readabilityOk": true,
+        "hasLegend": true,
+        "hasNavigationDock": true,
+        "legendDockIntersectionArea": 0,
+        "dockStageIntersectionArea": 0,
+        "dockStageGap": 10,
+        "requiredDockStageGap": 10,
+        "viewerChromeStageOk": true,
+        "viewerChromeReserve": 54,
+        "viewerChromeActive": true,
+        "viewerChromeOk": true,
+        "resolvedTheme": "light"
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "theme": "light",
+        "innerWidth": 1920,
+        "innerHeight": 1080,
+        "scrollWidth": 1920,
+        "scrollHeight": 1080,
+        "overflowX": false,
+        "overflowY": false,
+        "verticalScrollAccepted": false,
+        "overflowDisposition": "contained",
+        "readerLayout": "adaptive",
+        "readerOverflow": null,
+        "readerFit": "intrinsic-height",
+        "ok": true,
+        "readerWidth": 960,
+        "diagramWidth": 875,
+        "pageComposition": {
+          "bodyPaddingPx": 64,
+          "headerPx": 76,
+          "diagramChromePx": 84,
+          "svgPx": 844,
+          "cardsPx": 0,
+          "viewBoxHeight": 990
+        },
+        "viewBoxWidth": 1026,
+        "workflowLanes": [
+          {
+            "frameId": "lane-5",
+            "heightPx": 152,
+            "nodeCount": 3,
+            "nodeIds": [
+              "artefatos",
+              "checkpoint",
+              "tracer"
+            ],
+            "nodeSpanPx": 113,
+            "spaceAboveNodesPx": 35,
+            "spaceBelowNodesPx": 4
+          },
+          {
+            "frameId": "lane-2",
+            "heightPx": 97,
+            "nodeCount": 3,
+            "nodeIds": [
+              "lease",
+              "contrato",
+              "movimento"
+            ],
+            "nodeSpanPx": 58,
+            "spaceAboveNodesPx": 35,
+            "spaceBelowNodesPx": 4
+          },
+          {
+            "frameId": "lane-1",
+            "heightPx": 90,
+            "nodeCount": 3,
+            "nodeIds": [
+              "montar",
+              "fase",
+              "selecao"
+            ],
+            "nodeSpanPx": 58,
+            "spaceAboveNodesPx": 29,
+            "spaceBelowNodesPx": 3
+          },
+          {
+            "frameId": "lane-3",
+            "heightPx": 90,
+            "nodeCount": 2,
+            "nodeIds": [
+              "agente",
+              "llm"
+            ],
+            "nodeSpanPx": 58,
+            "spaceAboveNodesPx": 29,
+            "spaceBelowNodesPx": 3
+          },
+          {
+            "frameId": "lane-4",
+            "heightPx": 90,
+            "nodeCount": 3,
+            "nodeIds": [
+              "bloqueado",
+              "retry",
+              "falha"
+            ],
+            "nodeSpanPx": 58,
+            "spaceAboveNodesPx": 29,
+            "spaceBelowNodesPx": 3
+          },
+          {
+            "frameId": "lane-0",
+            "heightPx": 89,
+            "nodeCount": 2,
+            "nodeIds": [
+              "entrada",
+              "saida"
+            ],
+            "nodeSpanPx": 44,
+            "spaceAboveNodesPx": 35,
+            "spaceBelowNodesPx": 9
+          }
+        ],
+        "minimumProjectedNodeTextPx": 6.822612085769981,
+        "minimumProjectedNonEdgeTextPx": 6.822612085769981,
+        "minimumProjectedEdgeTextPx": 6.822612085769981,
+        "minimumProjectedNodeText": "handler(event)",
+        "minimumProjectedNodeTextDetail": "context",
+        "minimumProjectedNodeTextOwner": {
+          "kind": "node",
+          "id": "entrada"
+        },
+        "minimumRequiredNodeTextPx": 6,
+        "readabilityOk": true,
+        "hasLegend": true,
+        "hasNavigationDock": true,
+        "legendDockIntersectionArea": 0,
+        "dockStageIntersectionArea": 0,
+        "dockStageGap": 10,
+        "requiredDockStageGap": 10,
+        "viewerChromeStageOk": true,
+        "viewerChromeReserve": 54,
+        "viewerChromeActive": true,
+        "viewerChromeOk": true,
+        "resolvedTheme": "light"
+      },
+      {
+        "width": 2048,
+        "height": 1320,
+        "theme": "light",
+        "innerWidth": 2048,
+        "innerHeight": 1320,
+        "scrollWidth": 2048,
+        "scrollHeight": 1320,
+        "overflowX": false,
+        "overflowY": false,
+        "verticalScrollAccepted": false,
+        "overflowDisposition": "contained",
+        "readerLayout": "adaptive",
+        "readerOverflow": null,
+        "readerFit": "intrinsic-height",
+        "ok": true,
+        "readerWidth": 1171,
+        "diagramWidth": 1121,
+        "pageComposition": {
+          "bodyPaddingPx": 64,
+          "headerPx": 68,
+          "diagramChromePx": 94,
+          "svgPx": 1082,
+          "cardsPx": 0,
+          "viewBoxHeight": 990
+        },
+        "viewBoxWidth": 1026,
+        "workflowLanes": [
+          {
+            "frameId": "lane-5",
+            "heightPx": 194,
+            "nodeCount": 3,
+            "nodeIds": [
+              "artefatos",
+              "checkpoint",
+              "tracer"
+            ],
+            "nodeSpanPx": 144,
+            "spaceAboveNodesPx": 45,
+            "spaceBelowNodesPx": 5
+          },
+          {
+            "frameId": "lane-2",
+            "heightPx": 125,
+            "nodeCount": 3,
+            "nodeIds": [
+              "lease",
+              "contrato",
+              "movimento"
+            ],
+            "nodeSpanPx": 74,
+            "spaceAboveNodesPx": 45,
+            "spaceBelowNodesPx": 5
+          },
+          {
+            "frameId": "lane-1",
+            "heightPx": 116,
+            "nodeCount": 3,
+            "nodeIds": [
+              "montar",
+              "fase",
+              "selecao"
+            ],
+            "nodeSpanPx": 74,
+            "spaceAboveNodesPx": 37,
+            "spaceBelowNodesPx": 4
+          },
+          {
+            "frameId": "lane-3",
+            "heightPx": 116,
+            "nodeCount": 2,
+            "nodeIds": [
+              "agente",
+              "llm"
+            ],
+            "nodeSpanPx": 74,
+            "spaceAboveNodesPx": 37,
+            "spaceBelowNodesPx": 4
+          },
+          {
+            "frameId": "lane-4",
+            "heightPx": 116,
+            "nodeCount": 3,
+            "nodeIds": [
+              "bloqueado",
+              "retry",
+              "falha"
+            ],
+            "nodeSpanPx": 74,
+            "spaceAboveNodesPx": 37,
+            "spaceBelowNodesPx": 4
+          },
+          {
+            "frameId": "lane-0",
+            "heightPx": 114,
+            "nodeCount": 2,
+            "nodeIds": [
+              "entrada",
+              "saida"
+            ],
+            "nodeSpanPx": 57,
+            "spaceAboveNodesPx": 45,
+            "spaceBelowNodesPx": 12
+          }
+        ],
+        "minimumProjectedNodeTextPx": 8,
+        "minimumProjectedNonEdgeTextPx": 8,
+        "minimumProjectedEdgeTextPx": 8,
+        "minimumProjectedNodeText": "handler(event)",
+        "minimumProjectedNodeTextDetail": "context",
+        "minimumProjectedNodeTextOwner": {
+          "kind": "node",
+          "id": "entrada"
+        },
+        "minimumRequiredNodeTextPx": 6,
+        "readabilityOk": true,
+        "hasLegend": true,
+        "hasNavigationDock": true,
+        "legendDockIntersectionArea": 0,
+        "dockStageIntersectionArea": 0,
+        "dockStageGap": 10,
+        "requiredDockStageGap": 10,
+        "viewerChromeStageOk": true,
+        "viewerChromeReserve": 44,
+        "viewerChromeActive": true,
+        "viewerChromeOk": true,
+        "resolvedTheme": "light"
+      }
+    ]
+  },
+  "viewerChrome": {
+    "status": "pass",
+    "viewports": [
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light",
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scrollWidth": 1440,
+        "scrollHeight": 902,
+        "overflowX": false,
+        "overflowY": true,
+        "verticalScrollAccepted": true,
+        "overflowDisposition": "readable-vertical-scroll",
+        "readerLayout": "adaptive",
+        "readerOverflow": "authored",
+        "readerFit": "intrinsic-height",
+        "ok": true,
+        "readerWidth": 960,
+        "diagramWidth": 770,
+        "pageComposition": {
+          "bodyPaddingPx": 12,
+          "headerPx": 68,
+          "diagramChromePx": 78,
+          "svgPx": 743,
+          "cardsPx": 0,
+          "viewBoxHeight": 990
+        },
+        "viewBoxWidth": 1026,
+        "workflowLanes": [
+          {
+            "frameId": "lane-5",
+            "heightPx": 134,
+            "nodeCount": 3,
+            "nodeIds": [
+              "artefatos",
+              "checkpoint",
+              "tracer"
+            ],
+            "nodeSpanPx": 99,
+            "spaceAboveNodesPx": 31,
+            "spaceBelowNodesPx": 4
+          },
+          {
+            "frameId": "lane-2",
+            "heightPx": 86,
+            "nodeCount": 3,
+            "nodeIds": [
+              "lease",
+              "contrato",
+              "movimento"
+            ],
+            "nodeSpanPx": 51,
+            "spaceAboveNodesPx": 31,
+            "spaceBelowNodesPx": 4
+          },
+          {
+            "frameId": "lane-1",
+            "heightPx": 80,
+            "nodeCount": 3,
+            "nodeIds": [
+              "montar",
+              "fase",
+              "selecao"
+            ],
+            "nodeSpanPx": 51,
+            "spaceAboveNodesPx": 26,
+            "spaceBelowNodesPx": 3
+          },
+          {
+            "frameId": "lane-3",
+            "heightPx": 80,
+            "nodeCount": 2,
+            "nodeIds": [
+              "agente",
+              "llm"
+            ],
+            "nodeSpanPx": 51,
+            "spaceAboveNodesPx": 26,
+            "spaceBelowNodesPx": 3
+          },
+          {
+            "frameId": "lane-4",
+            "heightPx": 80,
+            "nodeCount": 3,
+            "nodeIds": [
+              "bloqueado",
+              "retry",
+              "falha"
+            ],
+            "nodeSpanPx": 51,
+            "spaceAboveNodesPx": 26,
+            "spaceBelowNodesPx": 3
+          },
+          {
+            "frameId": "lane-0",
+            "heightPx": 78,
+            "nodeCount": 2,
+            "nodeIds": [
+              "entrada",
+              "saida"
+            ],
+            "nodeSpanPx": 39,
+            "spaceAboveNodesPx": 31,
+            "spaceBelowNodesPx": 8
+          }
+        ],
+        "minimumProjectedNodeTextPx": 6.003898635477583,
+        "minimumProjectedNonEdgeTextPx": 6.003898635477583,
+        "minimumProjectedEdgeTextPx": 6.003898635477583,
+        "minimumProjectedNodeText": "handler(event)",
+        "minimumProjectedNodeTextDetail": "context",
+        "minimumProjectedNodeTextOwner": {
+          "kind": "node",
+          "id": "entrada"
+        },
+        "minimumRequiredNodeTextPx": 6,
+        "readabilityOk": true,
+        "hasLegend": true,
+        "hasNavigationDock": true,
+        "legendDockIntersectionArea": 0,
+        "dockStageIntersectionArea": 0,
+        "dockStageGap": 10,
+        "requiredDockStageGap": 10,
+        "viewerChromeStageOk": true,
+        "viewerChromeReserve": 54,
+        "viewerChromeActive": true,
+        "viewerChromeOk": true,
+        "resolvedTheme": "light"
+      },
+      {
+        "width": 1600,
+        "height": 1000,
+        "theme": "light",
+        "innerWidth": 1600,
+        "innerHeight": 1000,
+        "scrollWidth": 1600,
+        "scrollHeight": 1000,
+        "overflowX": false,
+        "overflowY": false,
+        "verticalScrollAccepted": false,
+        "overflowDisposition": "contained",
+        "readerLayout": "adaptive",
+        "readerOverflow": null,
+        "readerFit": "intrinsic-height",
+        "ok": true,
+        "readerWidth": 960,
+        "diagramWidth": 792,
+        "pageComposition": {
+          "bodyPaddingPx": 64,
+          "headerPx": 76,
+          "diagramChromePx": 84,
+          "svgPx": 764,
+          "cardsPx": 0,
+          "viewBoxHeight": 990
+        },
+        "viewBoxWidth": 1026,
+        "workflowLanes": [
+          {
+            "frameId": "lane-5",
+            "heightPx": 137,
+            "nodeCount": 3,
+            "nodeIds": [
+              "artefatos",
+              "checkpoint",
+              "tracer"
+            ],
+            "nodeSpanPx": 102,
+            "spaceAboveNodesPx": 32,
+            "spaceBelowNodesPx": 4
+          },
+          {
+            "frameId": "lane-2",
+            "heightPx": 88,
+            "nodeCount": 3,
+            "nodeIds": [
+              "lease",
+              "contrato",
+              "movimento"
+            ],
+            "nodeSpanPx": 52,
+            "spaceAboveNodesPx": 32,
+            "spaceBelowNodesPx": 4
+          },
+          {
+            "frameId": "lane-1",
+            "heightPx": 82,
+            "nodeCount": 3,
+            "nodeIds": [
+              "montar",
+              "fase",
+              "selecao"
+            ],
+            "nodeSpanPx": 52,
+            "spaceAboveNodesPx": 26,
+            "spaceBelowNodesPx": 3
+          },
+          {
+            "frameId": "lane-3",
+            "heightPx": 82,
+            "nodeCount": 2,
+            "nodeIds": [
+              "agente",
+              "llm"
+            ],
+            "nodeSpanPx": 52,
+            "spaceAboveNodesPx": 26,
+            "spaceBelowNodesPx": 3
+          },
+          {
+            "frameId": "lane-4",
+            "heightPx": 82,
+            "nodeCount": 3,
+            "nodeIds": [
+              "bloqueado",
+              "retry",
+              "falha"
+            ],
+            "nodeSpanPx": 52,
+            "spaceAboveNodesPx": 26,
+            "spaceBelowNodesPx": 3
+          },
+          {
+            "frameId": "lane-0",
+            "heightPx": 80,
+            "nodeCount": 2,
+            "nodeIds": [
+              "entrada",
+              "saida"
+            ],
+            "nodeSpanPx": 40,
+            "spaceAboveNodesPx": 32,
+            "spaceBelowNodesPx": 8
+          }
+        ],
+        "minimumProjectedNodeTextPx": 6.175438596491228,
+        "minimumProjectedNonEdgeTextPx": 6.175438596491228,
+        "minimumProjectedEdgeTextPx": 6.175438596491228,
+        "minimumProjectedNodeText": "handler(event)",
+        "minimumProjectedNodeTextDetail": "context",
+        "minimumProjectedNodeTextOwner": {
+          "kind": "node",
+          "id": "entrada"
+        },
+        "minimumRequiredNodeTextPx": 6,
+        "readabilityOk": true,
+        "hasLegend": true,
+        "hasNavigationDock": true,
+        "legendDockIntersectionArea": 0,
+        "dockStageIntersectionArea": 0,
+        "dockStageGap": 10,
+        "requiredDockStageGap": 10,
+        "viewerChromeStageOk": true,
+        "viewerChromeReserve": 54,
+        "viewerChromeActive": true,
+        "viewerChromeOk": true,
+        "resolvedTheme": "light"
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "theme": "light",
+        "innerWidth": 1920,
+        "innerHeight": 1080,
+        "scrollWidth": 1920,
+        "scrollHeight": 1080,
+        "overflowX": false,
+        "overflowY": false,
+        "verticalScrollAccepted": false,
+        "overflowDisposition": "contained",
+        "readerLayout": "adaptive",
+        "readerOverflow": null,
+        "readerFit": "intrinsic-height",
+        "ok": true,
+        "readerWidth": 960,
+        "diagramWidth": 875,
+        "pageComposition": {
+          "bodyPaddingPx": 64,
+          "headerPx": 76,
+          "diagramChromePx": 84,
+          "svgPx": 844,
+          "cardsPx": 0,
+          "viewBoxHeight": 990
+        },
+        "viewBoxWidth": 1026,
+        "workflowLanes": [
+          {
+            "frameId": "lane-5",
+            "heightPx": 152,
+            "nodeCount": 3,
+            "nodeIds": [
+              "artefatos",
+              "checkpoint",
+              "tracer"
+            ],
+            "nodeSpanPx": 113,
+            "spaceAboveNodesPx": 35,
+            "spaceBelowNodesPx": 4
+          },
+          {
+            "frameId": "lane-2",
+            "heightPx": 97,
+            "nodeCount": 3,
+            "nodeIds": [
+              "lease",
+              "contrato",
+              "movimento"
+            ],
+            "nodeSpanPx": 58,
+            "spaceAboveNodesPx": 35,
+            "spaceBelowNodesPx": 4
+          },
+          {
+            "frameId": "lane-1",
+            "heightPx": 90,
+            "nodeCount": 3,
+            "nodeIds": [
+              "montar",
+              "fase",
+              "selecao"
+            ],
+            "nodeSpanPx": 58,
+            "spaceAboveNodesPx": 29,
+            "spaceBelowNodesPx": 3
+          },
+          {
+            "frameId": "lane-3",
+            "heightPx": 90,
+            "nodeCount": 2,
+            "nodeIds": [
+              "agente",
+              "llm"
+            ],
+            "nodeSpanPx": 58,
+            "spaceAboveNodesPx": 29,
+            "spaceBelowNodesPx": 3
+          },
+          {
+            "frameId": "lane-4",
+            "heightPx": 90,
+            "nodeCount": 3,
+            "nodeIds": [
+              "bloqueado",
+              "retry",
+              "falha"
+            ],
+            "nodeSpanPx": 58,
+            "spaceAboveNodesPx": 29,
+            "spaceBelowNodesPx": 3
+          },
+          {
+            "frameId": "lane-0",
+            "heightPx": 89,
+            "nodeCount": 2,
+            "nodeIds": [
+              "entrada",
+              "saida"
+            ],
+            "nodeSpanPx": 44,
+            "spaceAboveNodesPx": 35,
+            "spaceBelowNodesPx": 9
+          }
+        ],
+        "minimumProjectedNodeTextPx": 6.822612085769981,
+        "minimumProjectedNonEdgeTextPx": 6.822612085769981,
+        "minimumProjectedEdgeTextPx": 6.822612085769981,
+        "minimumProjectedNodeText": "handler(event)",
+        "minimumProjectedNodeTextDetail": "context",
+        "minimumProjectedNodeTextOwner": {
+          "kind": "node",
+          "id": "entrada"
+        },
+        "minimumRequiredNodeTextPx": 6,
+        "readabilityOk": true,
+        "hasLegend": true,
+        "hasNavigationDock": true,
+        "legendDockIntersectionArea": 0,
+        "dockStageIntersectionArea": 0,
+        "dockStageGap": 10,
+        "requiredDockStageGap": 10,
+        "viewerChromeStageOk": true,
+        "viewerChromeReserve": 54,
+        "viewerChromeActive": true,
+        "viewerChromeOk": true,
+        "resolvedTheme": "light"
+      },
+      {
+        "width": 2048,
+        "height": 1320,
+        "theme": "light",
+        "innerWidth": 2048,
+        "innerHeight": 1320,
+        "scrollWidth": 2048,
+        "scrollHeight": 1320,
+        "overflowX": false,
+        "overflowY": false,
+        "verticalScrollAccepted": false,
+        "overflowDisposition": "contained",
+        "readerLayout": "adaptive",
+        "readerOverflow": null,
+        "readerFit": "intrinsic-height",
+        "ok": true,
+        "readerWidth": 1171,
+        "diagramWidth": 1121,
+        "pageComposition": {
+          "bodyPaddingPx": 64,
+          "headerPx": 68,
+          "diagramChromePx": 94,
+          "svgPx": 1082,
+          "cardsPx": 0,
+          "viewBoxHeight": 990
+        },
+        "viewBoxWidth": 1026,
+        "workflowLanes": [
+          {
+            "frameId": "lane-5",
+            "heightPx": 194,
+            "nodeCount": 3,
+            "nodeIds": [
+              "artefatos",
+              "checkpoint",
+              "tracer"
+            ],
+            "nodeSpanPx": 144,
+            "spaceAboveNodesPx": 45,
+            "spaceBelowNodesPx": 5
+          },
+          {
+            "frameId": "lane-2",
+            "heightPx": 125,
+            "nodeCount": 3,
+            "nodeIds": [
+              "lease",
+              "contrato",
+              "movimento"
+            ],
+            "nodeSpanPx": 74,
+            "spaceAboveNodesPx": 45,
+            "spaceBelowNodesPx": 5
+          },
+          {
+            "frameId": "lane-1",
+            "heightPx": 116,
+            "nodeCount": 3,
+            "nodeIds": [
+              "montar",
+              "fase",
+              "selecao"
+            ],
+            "nodeSpanPx": 74,
+            "spaceAboveNodesPx": 37,
+            "spaceBelowNodesPx": 4
+          },
+          {
+            "frameId": "lane-3",
+            "heightPx": 116,
+            "nodeCount": 2,
+            "nodeIds": [
+              "agente",
+              "llm"
+            ],
+            "nodeSpanPx": 74,
+            "spaceAboveNodesPx": 37,
+            "spaceBelowNodesPx": 4
+          },
+          {
+            "frameId": "lane-4",
+            "heightPx": 116,
+            "nodeCount": 3,
+            "nodeIds": [
+              "bloqueado",
+              "retry",
+              "falha"
+            ],
+            "nodeSpanPx": 74,
+            "spaceAboveNodesPx": 37,
+            "spaceBelowNodesPx": 4
+          },
+          {
+            "frameId": "lane-0",
+            "heightPx": 114,
+            "nodeCount": 2,
+            "nodeIds": [
+              "entrada",
+              "saida"
+            ],
+            "nodeSpanPx": 57,
+            "spaceAboveNodesPx": 45,
+            "spaceBelowNodesPx": 12
+          }
+        ],
+        "minimumProjectedNodeTextPx": 8,
+        "minimumProjectedNonEdgeTextPx": 8,
+        "minimumProjectedEdgeTextPx": 8,
+        "minimumProjectedNodeText": "handler(event)",
+        "minimumProjectedNodeTextDetail": "context",
+        "minimumProjectedNodeTextOwner": {
+          "kind": "node",
+          "id": "entrada"
+        },
+        "minimumRequiredNodeTextPx": 6,
+        "readabilityOk": true,
+        "hasLegend": true,
+        "hasNavigationDock": true,
+        "legendDockIntersectionArea": 0,
+        "dockStageIntersectionArea": 0,
+        "dockStageGap": 10,
+        "requiredDockStageGap": 10,
+        "viewerChromeStageOk": true,
+        "viewerChromeReserve": 44,
+        "viewerChromeActive": true,
+        "viewerChromeOk": true,
+        "resolvedTheme": "light"
+      }
+    ]
+  },
+  "captures": {
+    "status": "pass",
+    "screenshots": [
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light",
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scrollWidth": 1440,
+        "scrollHeight": 902,
+        "overflowX": false,
+        "overflowY": true,
+        "verticalScrollAccepted": true,
+        "overflowDisposition": "readable-vertical-scroll",
+        "readerLayout": "adaptive",
+        "readerOverflow": "authored",
+        "readerFit": "intrinsic-height",
+        "ok": true,
+        "readerWidth": 960,
+        "diagramWidth": 770,
+        "pageComposition": {
+          "bodyPaddingPx": 12,
+          "headerPx": 68,
+          "diagramChromePx": 78,
+          "svgPx": 743,
+          "cardsPx": 0,
+          "viewBoxHeight": 990
+        },
+        "viewBoxWidth": 1026,
+        "workflowLanes": [
+          {
+            "frameId": "lane-5",
+            "heightPx": 134,
+            "nodeCount": 3,
+            "nodeIds": [
+              "artefatos",
+              "checkpoint",
+              "tracer"
+            ],
+            "nodeSpanPx": 99,
+            "spaceAboveNodesPx": 31,
+            "spaceBelowNodesPx": 4
+          },
+          {
+            "frameId": "lane-2",
+            "heightPx": 86,
+            "nodeCount": 3,
+            "nodeIds": [
+              "lease",
+              "contrato",
+              "movimento"
+            ],
+            "nodeSpanPx": 51,
+            "spaceAboveNodesPx": 31,
+            "spaceBelowNodesPx": 4
+          },
+          {
+            "frameId": "lane-1",
+            "heightPx": 80,
+            "nodeCount": 3,
+            "nodeIds": [
+              "montar",
+              "fase",
+              "selecao"
+            ],
+            "nodeSpanPx": 51,
+            "spaceAboveNodesPx": 26,
+            "spaceBelowNodesPx": 3
+          },
+          {
+            "frameId": "lane-3",
+            "heightPx": 80,
+            "nodeCount": 2,
+            "nodeIds": [
+              "agente",
+              "llm"
+            ],
+            "nodeSpanPx": 51,
+            "spaceAboveNodesPx": 26,
+            "spaceBelowNodesPx": 3
+          },
+          {
+            "frameId": "lane-4",
+            "heightPx": 80,
+            "nodeCount": 3,
+            "nodeIds": [
+              "bloqueado",
+              "retry",
+              "falha"
+            ],
+            "nodeSpanPx": 51,
+            "spaceAboveNodesPx": 26,
+            "spaceBelowNodesPx": 3
+          },
+          {
+            "frameId": "lane-0",
+            "heightPx": 78,
+            "nodeCount": 2,
+            "nodeIds": [
+              "entrada",
+              "saida"
+            ],
+            "nodeSpanPx": 39,
+            "spaceAboveNodesPx": 31,
+            "spaceBelowNodesPx": 8
+          }
+        ],
+        "minimumProjectedNodeTextPx": 6.003898635477583,
+        "minimumProjectedNonEdgeTextPx": 6.003898635477583,
+        "minimumProjectedEdgeTextPx": 6.003898635477583,
+        "minimumProjectedNodeText": "handler(event)",
+        "minimumProjectedNodeTextDetail": "context",
+        "minimumProjectedNodeTextOwner": {
+          "kind": "node",
+          "id": "entrada"
+        },
+        "minimumRequiredNodeTextPx": 6,
+        "readabilityOk": true,
+        "hasLegend": true,
+        "hasNavigationDock": true,
+        "legendDockIntersectionArea": 0,
+        "dockStageIntersectionArea": 0,
+        "dockStageGap": 10,
+        "requiredDockStageGap": 10,
+        "viewerChromeStageOk": true,
+        "viewerChromeReserve": 54,
+        "viewerChromeActive": true,
+        "viewerChromeOk": true,
+        "resolvedTheme": "light",
+        "file": "loop-agente-work-session.visual-check.1440x900.light.png"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark",
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scrollWidth": 1440,
+        "scrollHeight": 902,
+        "overflowX": false,
+        "overflowY": true,
+        "verticalScrollAccepted": true,
+        "overflowDisposition": "readable-vertical-scroll",
+        "readerLayout": "adaptive",
+        "readerOverflow": "authored",
+        "readerFit": "intrinsic-height",
+        "ok": true,
+        "readerWidth": 960,
+        "diagramWidth": 770,
+        "pageComposition": {
+          "bodyPaddingPx": 12,
+          "headerPx": 68,
+          "diagramChromePx": 78,
+          "svgPx": 743,
+          "cardsPx": 0,
+          "viewBoxHeight": 990
+        },
+        "viewBoxWidth": 1026,
+        "workflowLanes": [
+          {
+            "frameId": "lane-5",
+            "heightPx": 134,
+            "nodeCount": 3,
+            "nodeIds": [
+              "artefatos",
+              "checkpoint",
+              "tracer"
+            ],
+            "nodeSpanPx": 99,
+            "spaceAboveNodesPx": 31,
+            "spaceBelowNodesPx": 4
+          },
+          {
+            "frameId": "lane-2",
+            "heightPx": 86,
+            "nodeCount": 3,
+            "nodeIds": [
+              "lease",
+              "contrato",
+              "movimento"
+            ],
+            "nodeSpanPx": 51,
+            "spaceAboveNodesPx": 31,
+            "spaceBelowNodesPx": 4
+          },
+          {
+            "frameId": "lane-1",
+            "heightPx": 80,
+            "nodeCount": 3,
+            "nodeIds": [
+              "montar",
+              "fase",
+              "selecao"
+            ],
+            "nodeSpanPx": 51,
+            "spaceAboveNodesPx": 26,
+            "spaceBelowNodesPx": 3
+          },
+          {
+            "frameId": "lane-3",
+            "heightPx": 80,
+            "nodeCount": 2,
+            "nodeIds": [
+              "agente",
+              "llm"
+            ],
+            "nodeSpanPx": 51,
+            "spaceAboveNodesPx": 26,
+            "spaceBelowNodesPx": 3
+          },
+          {
+            "frameId": "lane-4",
+            "heightPx": 80,
+            "nodeCount": 3,
+            "nodeIds": [
+              "bloqueado",
+              "retry",
+              "falha"
+            ],
+            "nodeSpanPx": 51,
+            "spaceAboveNodesPx": 26,
+            "spaceBelowNodesPx": 3
+          },
+          {
+            "frameId": "lane-0",
+            "heightPx": 78,
+            "nodeCount": 2,
+            "nodeIds": [
+              "entrada",
+              "saida"
+            ],
+            "nodeSpanPx": 39,
+            "spaceAboveNodesPx": 31,
+            "spaceBelowNodesPx": 8
+          }
+        ],
+        "minimumProjectedNodeTextPx": 6.003898635477583,
+        "minimumProjectedNonEdgeTextPx": 6.003898635477583,
+        "minimumProjectedEdgeTextPx": 6.003898635477583,
+        "minimumProjectedNodeText": "handler(event)",
+        "minimumProjectedNodeTextDetail": "context",
+        "minimumProjectedNodeTextOwner": {
+          "kind": "node",
+          "id": "entrada"
+        },
+        "minimumRequiredNodeTextPx": 6,
+        "readabilityOk": true,
+        "hasLegend": true,
+        "hasNavigationDock": true,
+        "legendDockIntersectionArea": 0,
+        "dockStageIntersectionArea": 0,
+        "dockStageGap": 10,
+        "requiredDockStageGap": 10,
+        "viewerChromeStageOk": true,
+        "viewerChromeReserve": 54,
+        "viewerChromeActive": true,
+        "viewerChromeOk": true,
+        "resolvedTheme": "dark",
+        "file": "loop-agente-work-session.visual-check.1440x900.dark.png"
+      },
+      {
+        "width": 2048,
+        "height": 1320,
+        "theme": "light",
+        "innerWidth": 2048,
+        "innerHeight": 1320,
+        "scrollWidth": 2048,
+        "scrollHeight": 1320,
+        "overflowX": false,
+        "overflowY": false,
+        "verticalScrollAccepted": false,
+        "overflowDisposition": "contained",
+        "readerLayout": "adaptive",
+        "readerOverflow": null,
+        "readerFit": "intrinsic-height",
+        "ok": true,
+        "readerWidth": 1171,
+        "diagramWidth": 1121,
+        "pageComposition": {
+          "bodyPaddingPx": 64,
+          "headerPx": 68,
+          "diagramChromePx": 94,
+          "svgPx": 1082,
+          "cardsPx": 0,
+          "viewBoxHeight": 990
+        },
+        "viewBoxWidth": 1026,
+        "workflowLanes": [
+          {
+            "frameId": "lane-5",
+            "heightPx": 194,
+            "nodeCount": 3,
+            "nodeIds": [
+              "artefatos",
+              "checkpoint",
+              "tracer"
+            ],
+            "nodeSpanPx": 144,
+            "spaceAboveNodesPx": 45,
+            "spaceBelowNodesPx": 5
+          },
+          {
+            "frameId": "lane-2",
+            "heightPx": 125,
+            "nodeCount": 3,
+            "nodeIds": [
+              "lease",
+              "contrato",
+              "movimento"
+            ],
+            "nodeSpanPx": 74,
+            "spaceAboveNodesPx": 45,
+            "spaceBelowNodesPx": 5
+          },
+          {
+            "frameId": "lane-1",
+            "heightPx": 116,
+            "nodeCount": 3,
+            "nodeIds": [
+              "montar",
+              "fase",
+              "selecao"
+            ],
+            "nodeSpanPx": 74,
+            "spaceAboveNodesPx": 37,
+            "spaceBelowNodesPx": 4
+          },
+          {
+            "frameId": "lane-3",
+            "heightPx": 116,
+            "nodeCount": 2,
+            "nodeIds": [
+              "agente",
+              "llm"
+            ],
+            "nodeSpanPx": 74,
+            "spaceAboveNodesPx": 37,
+            "spaceBelowNodesPx": 4
+          },
+          {
+            "frameId": "lane-4",
+            "heightPx": 116,
+            "nodeCount": 3,
+            "nodeIds": [
+              "bloqueado",
+              "retry",
+              "falha"
+            ],
+            "nodeSpanPx": 74,
+            "spaceAboveNodesPx": 37,
+            "spaceBelowNodesPx": 4
+          },
+          {
+            "frameId": "lane-0",
+            "heightPx": 114,
+            "nodeCount": 2,
+            "nodeIds": [
+              "entrada",
+              "saida"
+            ],
+            "nodeSpanPx": 57,
+            "spaceAboveNodesPx": 45,
+            "spaceBelowNodesPx": 12
+          }
+        ],
+        "minimumProjectedNodeTextPx": 8,
+        "minimumProjectedNonEdgeTextPx": 8,
+        "minimumProjectedEdgeTextPx": 8,
+        "minimumProjectedNodeText": "handler(event)",
+        "minimumProjectedNodeTextDetail": "context",
+        "minimumProjectedNodeTextOwner": {
+          "kind": "node",
+          "id": "entrada"
+        },
+        "minimumRequiredNodeTextPx": 6,
+        "readabilityOk": true,
+        "hasLegend": true,
+        "hasNavigationDock": true,
+        "legendDockIntersectionArea": 0,
+        "dockStageIntersectionArea": 0,
+        "dockStageGap": 10,
+        "requiredDockStageGap": 10,
+        "viewerChromeStageOk": true,
+        "viewerChromeReserve": 44,
+        "viewerChromeActive": true,
+        "viewerChromeOk": true,
+        "resolvedTheme": "light",
+        "file": "loop-agente-work-session.visual-check.2048x1320.light.png"
+      },
+      {
+        "width": 2048,
+        "height": 1320,
+        "theme": "dark",
+        "innerWidth": 2048,
+        "innerHeight": 1320,
+        "scrollWidth": 2048,
+        "scrollHeight": 1320,
+        "overflowX": false,
+        "overflowY": false,
+        "verticalScrollAccepted": false,
+        "overflowDisposition": "contained",
+        "readerLayout": "adaptive",
+        "readerOverflow": null,
+        "readerFit": "intrinsic-height",
+        "ok": true,
+        "readerWidth": 1171,
+        "diagramWidth": 1121,
+        "pageComposition": {
+          "bodyPaddingPx": 64,
+          "headerPx": 68,
+          "diagramChromePx": 94,
+          "svgPx": 1082,
+          "cardsPx": 0,
+          "viewBoxHeight": 990
+        },
+        "viewBoxWidth": 1026,
+        "workflowLanes": [
+          {
+            "frameId": "lane-5",
+            "heightPx": 194,
+            "nodeCount": 3,
+            "nodeIds": [
+              "artefatos",
+              "checkpoint",
+              "tracer"
+            ],
+            "nodeSpanPx": 144,
+            "spaceAboveNodesPx": 45,
+            "spaceBelowNodesPx": 5
+          },
+          {
+            "frameId": "lane-2",
+            "heightPx": 125,
+            "nodeCount": 3,
+            "nodeIds": [
+              "lease",
+              "contrato",
+              "movimento"
+            ],
+            "nodeSpanPx": 74,
+            "spaceAboveNodesPx": 45,
+            "spaceBelowNodesPx": 5
+          },
+          {
+            "frameId": "lane-1",
+            "heightPx": 116,
+            "nodeCount": 3,
+            "nodeIds": [
+              "montar",
+              "fase",
+              "selecao"
+            ],
+            "nodeSpanPx": 74,
+            "spaceAboveNodesPx": 37,
+            "spaceBelowNodesPx": 4
+          },
+          {
+            "frameId": "lane-3",
+            "heightPx": 116,
+            "nodeCount": 2,
+            "nodeIds": [
+              "agente",
+              "llm"
+            ],
+            "nodeSpanPx": 74,
+            "spaceAboveNodesPx": 37,
+            "spaceBelowNodesPx": 4
+          },
+          {
+            "frameId": "lane-4",
+            "heightPx": 116,
+            "nodeCount": 3,
+            "nodeIds": [
+              "bloqueado",
+              "retry",
+              "falha"
+            ],
+            "nodeSpanPx": 74,
+            "spaceAboveNodesPx": 37,
+            "spaceBelowNodesPx": 4
+          },
+          {
+            "frameId": "lane-0",
+            "heightPx": 114,
+            "nodeCount": 2,
+            "nodeIds": [
+              "entrada",
+              "saida"
+            ],
+            "nodeSpanPx": 57,
+            "spaceAboveNodesPx": 45,
+            "spaceBelowNodesPx": 12
+          }
+        ],
+        "minimumProjectedNodeTextPx": 8,
+        "minimumProjectedNonEdgeTextPx": 8,
+        "minimumProjectedEdgeTextPx": 8,
+        "minimumProjectedNodeText": "handler(event)",
+        "minimumProjectedNodeTextDetail": "context",
+        "minimumProjectedNodeTextOwner": {
+          "kind": "node",
+          "id": "entrada"
+        },
+        "minimumRequiredNodeTextPx": 6,
+        "readabilityOk": true,
+        "hasLegend": true,
+        "hasNavigationDock": true,
+        "legendDockIntersectionArea": 0,
+        "dockStageIntersectionArea": 0,
+        "dockStageGap": 10,
+        "requiredDockStageGap": 10,
+        "viewerChromeStageOk": true,
+        "viewerChromeReserve": 44,
+        "viewerChromeActive": true,
+        "viewerChromeOk": true,
+        "resolvedTheme": "dark",
+        "file": "loop-agente-work-session.visual-check.2048x1320.dark.png"
+      }
+    ],
+    "contactSheet": "loop-agente-work-session.visual-check.html"
+  },
+  "sidecars": {
+    "directory": "/Users/user/Projetos/Aira/Plataform/.archify/workflow-loop-agente-work-session-20261002-152057/visual-check",
+    "receipt": "loop-agente-work-session.visual-check.json",
+    "contactSheet": "loop-agente-work-session.visual-check.html",
+    "files": [
+      {
+        "sha256": "4beef4cb1e8d591dbdb8b45b0a080acec5a70ee99d258796f293bf3db5a68b4d",
+        "bytes": 2044,
+        "file": "loop-agente-work-session.visual-check.html"
+      },
+      {
+        "sha256": "c18103d0b650bce8fd0e56e8927f2655e26da659db81f2ef5a753ea617f1a6f8",
+        "bytes": 129155,
+        "file": "loop-agente-work-session.visual-check.1440x900.light.png"
+      },
+      {
+        "sha256": "584d854e494a2e5a3e55b6333e6bdb0b15aa0494d6b5a746c04c9990dc1ebbed",
+        "bytes": 142879,
+        "file": "loop-agente-work-session.visual-check.1440x900.dark.png"
+      },
+      {
+        "sha256": "568eb7d6a1ada33f520bf3610f1b970e4676d3d059e792e59149fe760e4efe3d",
+        "bytes": 194403,
+        "file": "loop-agente-work-session.visual-check.2048x1320.light.png"
+      },
+      {
+        "sha256": "c0f42bbe3fddc8efac25fa3eed16f60a872cb6f060de7f0c6f45ea7d06447d31",
+        "bytes": 215086,
+        "file": "loop-agente-work-session.visual-check.2048x1320.dark.png"
+      }
+    ]
+  }
+}

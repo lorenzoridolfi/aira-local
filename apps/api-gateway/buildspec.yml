@@ -1,0 +1,201 @@
+# Buildspec do CodeBuild `API-GATEWAY` — pipeline de CI/CD do api-gateway.
+#
+# 🔴 POR QUE ESTE ARQUIVO EXISTE: o projeto `API-GATEWAY` tem
+# `source.buildspec: apps/api-gateway/buildspec.yml` (conferido em `batch-get-projects`),
+# mas o arquivo NÃO existia em branch nenhuma — nem `develop`, nem `homolog`, nem `main`.
+# O próximo build morreria em `DOWNLOAD_SOURCE` com `YAML_FILE_ERROR`, exatamente como
+# aconteceu com o FRONTEND e com o API-PERSONAS.
+#
+# Consequência boa: NÃO há pedido à infra a fazer — o ponteiro já está certo. Basta este
+# arquivo chegar a `homolog`, que é a branch que o pipeline constrói (NÃO `develop`).
+#
+# O build anterior (#33, 30/07 00:57) falhou em `PRE_BUILD` com
+# `sonar-scanner … -Dsonar.qualitygate.wait=true … exit status 1`. O último deploy do
+# serviço é de 28/07. O conteúdo inline daquele build está preservado em
+# `.specs/features/sonar-api-gateway/inventario.md` como caminho de rollback.
+#
+# ⚠️ OS CAMINHOS AQUI SÃO RELATIVOS À RAIZ DO MONOREPO, não a esta pasta. O valor de
+# `source.buildspec` é resolvido contra `CODEBUILD_SRC_DIR`, e os comandos executam a
+# partir de lá — por isso os `cd` são obrigatórios, mesmo com o arquivo morando dentro
+# do serviço.
+#
+# Spec: .specs/features/sonar-api-gateway/
+# Precedentes: apps/web/buildspec.yml (mesmo pacote e pin do scanner, mesmo stack Node)
+#              apps/api-personas-sinteticas-quali/buildspec.yml
+#
+# Entre aspas pelo mesmo motivo das versões de runtime abaixo: sem elas o YAML lê `0.2`
+# como float.
+version: '0.2'
+
+env:
+  # ⚠️ ESTE BLOCO NÃO É OPCIONAL. `batch-get-projects` mostra `environmentVariables: []`
+  # na definição do projeto — SONAR_TOKEN e SONAR_URL não vêm de lá. Sem isto, os dois
+  # chegam VAZIOS ao scanner e a análise falha longe da causa. `REPO`, `IMAGE`,
+  # `CONTAINER_SERVICE` e `PROJECT` também não estão na definição — chegam pelos
+  # overrides da ação do CodePipeline (ver `printenv` na fase `build`).
+  secrets-manager:
+    SONAR_TOKEN: sonar/auth:SONAR_TOKEN
+    SONAR_URL: sonar/auth:SONAR_URL
+
+phases:
+  install:
+    # ⚠️ A VERSÃO ESTÁ ENTRE ASPAS DE PROPÓSITO. Sem elas o YAML a lê como número.
+    runtime-versions:
+      # 24 é o que o log do FRONTEND provou ser a versão selecionada de fato nesta imagem
+      # (Amazon Linux 2023 x86_64 standard:6.0), e casa com o `runtime-versions` do
+      # buildspec inline anterior deste projeto.
+      nodejs: '24'
+    commands:
+      - echo "Instalando ferramentas de analise globais..."
+      # Mesma dupla de comandos do apps/web: a imagem traz npm, não pnpm.
+      - corepack enable
+      - corepack prepare pnpm@9.15.9 --activate
+      # ⛔ A VERSÃO É FIXA DE PROPÓSITO. NÃO TROQUE POR `sonar-scanner` SOLTO, e NÃO troque
+      # pelo pacote `sonarqube-scanner` do api-ai-squad — são pacotes npm DIFERENTES, com
+      # tabelas de binário diferentes. Um `npm install -g` sem pin resolveu um major que
+      # renomeou o binário e derrubou o API-SQUAD em 31/07 com `exit 127`. `3.1.0` é o
+      # mesmo pin de `apps/web/buildspec.yml`, que usa este mesmo pacote.
+      - npm install -g sonar-scanner@3.1.0
+      # Guarda contra a reintrodução do quality gate neste arquivo e no
+      # sonar-project.properties. Não bloqueante: existe para que uma regressão de
+      # configuração apareça no log do build exatamente onde ela passaria a doer. O
+      # enforcement de verdade é `pnpm sonar:check-buildspec` em code review.
+      #
+      # ⚠️ ENTRE ASPAS: o texto tem `AVISO: `, e dois-pontos seguido de espaço num escalar
+      # YAML sem aspas transforma o comando inteiro num MAPA — o CodeBuild não o executa.
+      - 'node scripts/dev/sonar-buildspec-check.mjs --target=api-gateway || echo "[buildspec] AVISO: a guarda do buildspec reprovou. Ver acima; isto nao derruba o build."'
+
+  pre_build:
+    commands:
+      # ── Guarda de sintaxe do Dockerfile ──────────────────────────────────────
+      # Preventivo, por extensão do que aconteceu no api-app. ⚠️ NÃO havia defeito aqui:
+      # em 15/08/2026 `apps/api-gateway/Dockerfile` passa no `--check` com exit 0, e as 4
+      # execuções mais recentes deste pipeline estão SUCCEEDED. O motivo de existir é o
+      # modo de falha, não uma quebra deste serviço.
+      #
+      # No `API-APP` o Dockerfile quebrou DUAS vezes em dois dias por edição manual, e nas
+      # duas o pipeline só acusou na fase BUILD — depois de instalar o workspace, rodar a
+      # suíte e publicar a análise do Sonar:
+      #
+      #   14/08 (bab2d0f4)  ->  circular dependency detected on stage: builder
+      #   15/08 (693d39cc)  ->  dockerfile parse error on line 55:
+      #                         unknown instruction: /usr/local/include/node
+      #
+      # Naquele build a mensagem real saiu na linha 1073 de um log de 1109, atrás de todo o
+      # output da suíte. `--check` faz a mesma verificação em ~1s e no ponto certo. Custa
+      # quase nada: NÃO executa o build, só carrega o Dockerfile e o `.dockerignore`, sem
+      # transferir o contexto do monorepo.
+      #
+      # Fail-loud, como o `pnpm install`, o `test:coverage` e o `sonar-scanner` deste mesmo
+      # arquivo — aqui não é exceção à convenção (diferente do api-app, onde é o único). Se
+      # o Dockerfile não compila, o `docker build` da fase BUILD derruba o build de
+      # qualquer jeito; sair aqui não perde um deploy que aconteceria.
+      #
+      # O binário existe no ambiente do projeto (`DOCKER_BUILDX_VERSION=0.32.1`;
+      # `--check` exige >= 0.15) e `privilegedMode` é `true`.
+      - echo Validando a sintaxe do Dockerfile antes de gastar a suite...
+      - docker buildx build --check -f apps/api-gateway/Dockerfile .
+
+      - echo Instalando dependencias do workspace...
+      # Na RAIZ do monorepo, não em apps/api-gateway: é um workspace pnpm.
+      #
+      # `--frozen-lockfile` PURO (diferente do apps/web, que usa `=false`): o Dockerfile
+      # deste serviço já exige lockfile íntegro nas linhas 13 e 40, então afrouxar aqui só
+      # adiaria a falha para dentro do `docker build`. Se este comando falhar com
+      # ERR_PNPM_OUTDATED_LOCKFILE, o conserto é rodar `pnpm install` na raiz e commitar o
+      # lockfile — nunca afrouxar a flag.
+      - pnpm install --frozen-lockfile
+
+      # ── Cobertura ────────────────────────────────────────────────────────────────
+      # `rm -f` antes: torna "nunca publicar cobertura de outra origem" verdadeiro por
+      # construção. Hoje é redundante (coverage/ está no .gitignore), e continua barato.
+      - rm -f apps/api-gateway/coverage/lcov.info
+
+      - echo Rodando a suite com cobertura...
+      # ⚠️ `pnpm --filter api-gateway`, NÃO `pnpm run test:coverage`. O script vive em
+      # apps/api-gateway/package.json e não na raiz; da raiz, sem o filtro, isto falha com
+      # ERR_PNPM_NO_SCRIPT.
+      #
+      # ⚠️ BLOQUEANTE — e isto DIVERGE do apps/web de propósito. Lá a cobertura é não
+      # bloqueante porque a suíte do front tem flakiness conhecida e o deploy já ficou
+      # parado por qualidade. Aqui a suíte é 127/127 verde e determinística (sem I/O
+      # externo, `Parallel-Safe: Sim` na TESTING.md), então uma falha é REGRESSÃO de
+      # verdade e deve derrubar o build. Não confundir com o quality gate do Sonar logo
+      # abaixo, que é sinal e NÃO derruba nada.
+      - pnpm --filter api-gateway run test:coverage
+
+      # ── Análise ──────────────────────────────────────────────────────────────────
+      # Separa "binário ausente" de "scanner rodou e falhou". Sem isto, um pin perdido
+      # volta a matar o build com um `exit 127` sem contexto.
+      - 'command -v sonar-scanner || echo "[buildspec] AVISO - binario sonar-scanner inexistente. O pin do install acima provavelmente saiu, e a versao resolvida nao publica esse nome. A analise vai falhar com exit 127."'
+
+      - echo Iniciando analise estatica com SonarQube...
+      # ⚠️ `projectKey`, `sources`, `test.inclusions` e `javascript.lcov.reportPaths` NÃO
+      # estão nesta linha de propósito: vivem em `apps/api-gateway/sonar-project.properties`,
+      # versionado, que o scanner lê deste diretório de trabalho. É isso que faz a análise
+      # local (`pnpm sonar:scan --target=api-gateway`) medir exatamente a mesma coisa que
+      # esta aqui — sem isso, o número da máquina não prevê o do painel.
+      #
+      # ⛔ NÃO ACRESCENTE `-Dsonar.qualitygate.wait=true`. Foi a causa registrada da falha
+      # do build #33 (30/07): o scanner sai 1 quando o gate reprova e, rodando em
+      # `pre_build`, derruba a fase ANTES do `docker build`. O gate é SINAL de qualidade,
+      # não portão de deploy — quem derruba o build aqui é a suíte, logo acima.
+      #
+      # ⚠️ O `cd` é um comando SEPARADO, não `cd … && sonar-scanner …`. Duas razões: o
+      # CodeBuild roda os comandos de uma fase no mesmo shell (o diretório persiste), e a
+      # guarda `sonar-buildspec-check.mjs` procura um comando que COMECE com
+      # `sonar-scanner ` — encadear com `&&` a cega. Mesma forma do apps/web.
+      - cd apps/api-gateway
+      - sonar-scanner -Dsonar.host.url=$SONAR_URL -Dsonar.token=$SONAR_TOKEN -Dsonar.scm.disabled=true
+      # Volta para a raiz: o login no ECR e o `docker build` da próxima fase esperam estar
+      # lá. Redundante entre fases (cada fase recomeça na raiz do source), explícito porque
+      # o custo é zero e a suposição contrária é cara.
+      - cd ../../
+
+      - echo Logging in to ECR
+      # Conta da AWS em que o build roda, tirada do ARN do próprio build (sem chamada de API).
+      # O mesmo arquivo serve à homolog (546494700342) e à main/POC (023413059074): antes a conta
+      # ficava escrita aqui, e cada merge entre as branches levava o registry do outro ambiente.
+      - 'export AWS_ACCOUNT_ID=$(echo "$CODEBUILD_BUILD_ARN" | cut -d: -f5)'
+      - 'case "$AWS_ACCOUNT_ID" in 023413059074|546494700342) ;; *) echo "[buildspec] conta inesperada: $AWS_ACCOUNT_ID"; exit 1 ;; esac'
+      - aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin ${AWS_ACCOUNT_ID}.dkr.ecr.us-east-1.amazonaws.com
+
+  build:
+    commands:
+      - echo Build Started on `date`
+      - echo Build the docker image ...
+      - printenv
+      - echo $REPO $IMAGE
+      - echo $PROJECT
+      # ⚠️ Executa na RAIZ (o `.` no final), mas aponta para o Dockerfile do serviço
+      # (`-f`): o build precisa do contexto do monorepo inteiro (pnpm-lock.yaml,
+      # pnpm-workspace.yaml, packages/*). Forma idêntica à do build #31, que foi o último
+      # a implantar com sucesso (28/07) — não "simplifique" para um `cd apps/api-gateway`
+      # seguido de `docker build .`, isso quebra o contexto do workspace.
+      - docker build -f apps/api-gateway/Dockerfile -t ${AWS_ACCOUNT_ID}.dkr.ecr.us-east-1.amazonaws.com/$REPO:$IMAGE .
+
+  post_build:
+    commands:
+      - echo Build Completed on `date`
+      - echo Pushing the docker image ...
+      - docker push ${AWS_ACCOUNT_ID}.dkr.ecr.us-east-1.amazonaws.com/$REPO:$IMAGE
+      # Escrito na RAIZ do source, que é a base do artefato. É o único arquivo que a fase
+      # `deploy` (ação ECS) lê.
+      - 'echo "[{\"name\":\"$CONTAINER_SERVICE\",\"imageUri\":\"${AWS_ACCOUNT_ID}.dkr.ecr.us-east-1.amazonaws.com/$REPO:$IMAGE\"}]" > imagedefinitions.json'
+      - cat imagedefinitions.json
+
+artifacts:
+  files:
+    - '**/*'
+  name: dev-backend-build-artifact
+  # Entre aspas: sem elas o YAML lê `no` como o booleano `false`. O CodeBuild aceita as
+  # duas formas, mas o valor deixa de ser o mesmo que estava no buildspec inline.
+  discard-paths: 'no'
+  # `node_modules` do monorepo tem milhares de arquivos e nada a fazer no bucket de
+  # artefatos — a fase de deploy só precisa do `imagedefinitions.json`, e a imagem chega
+  # ao ECR pelo `docker push` acima, não pelo artefato. Não substitui o `.dockerignore`:
+  # são dois mecanismos independentes (artefato S3 × contexto do `docker build`).
+  exclude-paths:
+    - '**/node_modules/**/*'
+    - '**/.turbo/**/*'
+    - '**/dist/**/*'

@@ -1,0 +1,17 @@
+{
+  "gerado_em": "2026-09-23",
+  "arquivos_hash": "1a02bbf1e5d4922306c5440c961048dda55687b4bd6b9a7e7bf6c87b75528229",
+  "corpus_hash": "2d0b72814afeed63b82bf9cb03ffad2a7e660903abfb7e68088e400024ea5eb3",
+  "agents": 23,
+  "agent_methods": 109,
+  "agent_dossiers": 45,
+  "agent_tensions": 41,
+  "methods": 43,
+  "dossiers": 1,
+  "dossier_slices": 26,
+  "visual_artifacts": 9,
+  "squads": 7,
+  "squad_members": 31,
+  "squad_phases": 34,
+  "modulos": 43
+}

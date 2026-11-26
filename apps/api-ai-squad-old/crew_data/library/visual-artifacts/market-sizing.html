@@ -1,0 +1,430 @@
+<!-- ARTEFATO: market-sizing
+     Método dono: library/knowledge/methods/market-sizing.md
+     Seções: cabeçalho · contexto da oportunidade · funil TAM-SAM-SOM · receita potencial · bottom-up (collapsible) · premissas críticas · checklist de armadilhas
+     Componentes usados: page-header · section-header · highlight-block · card-criteria · badge · collapsible · funil CSS inline
+     Placeholders:
+       {{NOME_DO_TIME}}        — nome do time/crew que gerou o artefato
+       {{DATA_LEGIVEL}}        — ex.: 25 jun 2026
+       {{TIMESTAMP}}           — ex.: 2026-06-25T14:00
+       {{NN-nome}}             — ex.: 03-market-sizing
+       {{OPORTUNIDADE}}        — nome/título da oportunidade avaliada (1 frase curta)
+       {{DESCRICAO_OPORT}}     — descrição da oportunidade em 1-2 frases
+       {{ABORDAGEM}}           — "Top-down (TAM-SAM-SOM)" ou "Bottom-up (unidade × volume)"
+
+       — TAM —
+       {{TAM_VALOR}}           — ex.: R$ 48 bi / ano
+       {{TAM_DESCRICAO}}       — mercado total se 100% dos clientes potenciais fossem atingidos
+       {{TAM_FONTE}}           — fonte ou proxy usado (ex.: "IBGE — PIB Saúde 2024")
+
+       — SAM —
+       {{SAM_VALOR}}           — ex.: R$ 12 bi / ano
+       {{SAM_DESCRICAO}}       — fatia acessível dado canal, geografia e segmento-alvo
+       {{SAM_FILTROS}}         — filtros aplicados ao TAM (ex.: "PMEs, Sul e Sudeste, canal digital")
+
+       — SOM —
+       {{SOM_VALOR}}           — ex.: R$ 480 mi / ano
+       {{SOM_DESCRICAO}}       — capturável em 3-5 anos considerando competição e execução
+       {{SOM_BENCHMARK}}       — analogia de penetração usada (ex.: "penetração média de novos entrantes: 4%")
+       {{SOM_JANELA}}          — janela de captura (ex.: "3 anos")
+
+       — RECEITA POTENCIAL —
+       {{REC_FORMULA}}         — ex.: SOM × ticket médio × frequência
+       {{REC_TICKET}}          — ticket médio por cliente / transação
+       {{REC_FREQUENCIA}}      — frequência de compra ou recorrência
+       {{REC_RESULTADO}}       — resultado final em receita potencial
+
+       — BOTTOM-UP (opcional) —
+       {{BU_UNIDADE}}          — unidade econômica mínima (ex.: "contrato anual de software")
+       {{BU_VOLUME}}           — volume de unidades no segmento-alvo
+       {{BU_VALOR_UNIT}}       — valor por unidade (ticket / take rate / mensalidade)
+       {{BU_TOTAL}}            — total base (volume × valor)
+       {{BU_CAGR}}             — taxa de crescimento e justificativa
+       {{BU_PROJECAO_3A}}      — projeção em 3 anos
+       {{BU_PROJECAO_5A}}      — projeção em 5 anos
+
+       — PREMISSAS (até 5) —
+       {{P1_TITULO}}..{{P5_TITULO}}           — título da premissa (ex.: "Taxa de penetração")
+       {{P1_VALOR}}..{{P5_VALOR}}             — valor assumido (ex.: "4% do SAM em ano 3")
+       {{P1_IMPACTO}}..{{P5_IMPACTO}}         — o que muda se a premissa falhar
+
+       — ARMADILHAS CHECADAS —
+       (seção usa badges fixos com status OK/RISCO; o designer-de-entregaveis marca qual se aplica)
+       {{ARM_PREMISSA_STATUS}}  — "ok" | "risco" | "n/a"
+       {{ARM_TAM_SAM_STATUS}}   — "ok" | "risco" | "n/a"
+       {{ARM_PRECISAO_STATUS}}  — "ok" | "risco" | "n/a"
+       {{ARM_TEMPO_STATUS}}     — "ok" | "risco" | "n/a"
+       {{ARM_BENCH_STATUS}}     — "ok" | "risco" | "n/a"
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Market Sizing — {{OPORTUNIDADE}}</title>
+<style>
+/* ── TOKENS ── */
+:root{
+  --bg:#f8f7fb; --surface:#ffffff; --ink:#27272a; --ink-soft:#71717a; --line:#e4e4e7; --accent:#7c3aed;
+  --p1:#4f46e5; --p2:#f97316; --p3:#8b5cf6; --p4:#14b8a6; --p5:#3b82f6; --p6:#d946ef;
+  --h1:#f1f5f9; --h2:#ede9fe; --h3:#ddd6fe; --h4:#c4b5fd; --h5:#a78bfa;
+  --tint-accent:#f5f3ff; --tint-accent-2:#ede9fe; --tint-accent-line:#c4b5fd;
+  --tint-warm:#fff7ed; --tint-warm-line:#fdba74; --tint-alert:#fef2f2; --tint-alert-line:#fca5a5; --tint-neutral:#f4f4f5; --tint-win:#f0fdf4;
+  --score1:#dc2626; --score2:#ea580c; --score3:#ca8a04; --score4:#16a34a; --score5:#15803d;
+  /* funil TAM-SAM-SOM */
+  --tam:#4f46e5; --tam-tint:#eef2ff; --tam-line:#c7d2fe;
+  --sam:#8b5cf6; --sam-tint:#f5f3ff; --sam-line:#ddd6fe;
+  --som:#16a34a; --som-tint:#f0fdf4; --som-line:#86efac;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);
+  font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 28px 80px}
+@media print{body{background:#fff}}
+
+/* ── PAGE HEADER ── */
+header{padding:48px 0 0}
+.kicker{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.kicker .brand{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px}
+.kicker .meta{font-size:12px;letter-spacing:.05em;color:var(--ink-soft);text-transform:uppercase}
+.doc-title{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:26px 0 8px}
+footer{margin-top:50px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer code{font-size:12px;background:var(--surface);border:1px solid var(--line);padding:1px 6px;border-radius:4px}
+
+/* ── SECTION HEADER ── */
+.secnum{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin:44px 0 14px}
+
+/* ── CONTEXTO DA OPORTUNIDADE ── */
+.context-block{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:22px 26px;margin-bottom:8px}
+.context-block .label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:6px}
+.context-block .oport-title{font-size:22px;font-weight:700;line-height:1.25;margin-bottom:8px}
+.context-block p{font-size:15px;color:var(--ink-soft);max-width:72ch;line-height:1.6;margin-top:4px}
+.abordagem-pill{display:inline-flex;align-items:center;margin-top:12px;padding:3px 12px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--tint-accent);color:var(--accent);border:1px solid var(--tint-accent-line)}
+
+/* ── FUNIL TAM-SAM-SOM ── */
+.funnel-wrap{margin-top:20px;display:flex;flex-direction:column;gap:0}
+.funnel-tier{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:center;padding:22px 26px;border-radius:10px;margin-bottom:8px;position:relative}
+.funnel-tier.tam{background:var(--tam-tint);border:1.5px solid var(--tam-line);border-left:5px solid var(--tam)}
+.funnel-tier.sam{background:var(--sam-tint);border:1.5px solid var(--sam-line);border-left:5px solid var(--sam)}
+.funnel-tier.som{background:var(--som-tint);border:1.5px solid var(--som-line);border-left:5px solid var(--som)}
+.tier-left{}
+.tier-tag{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:6px}
+.tam .tier-tag{color:var(--tam)}
+.sam .tier-tag{color:var(--sam)}
+.som .tier-tag{color:var(--som)}
+.tier-valor{font-size:30px;font-weight:800;line-height:1;letter-spacing:-.01em}
+.tam .tier-valor{color:var(--tam)}
+.sam .tier-valor{color:var(--sam)}
+.som .tier-valor{color:var(--som)}
+.tier-right{}
+.tier-desc{font-size:14.5px;line-height:1.55;margin-bottom:6px}
+.tier-meta{font-size:12px;color:var(--ink-soft);letter-spacing:.04em}
+.tier-meta strong{font-weight:700;color:var(--ink)}
+.funnel-arrow{text-align:center;margin:0 auto 8px;color:var(--ink-soft);font-size:22px;line-height:1}
+@media(max-width:680px){.funnel-tier{grid-template-columns:1fr;gap:12px}}
+@media print{.funnel-tier{break-inside:avoid}}
+
+/* ── RECEITA POTENCIAL ── */
+.rec-block{background:var(--tint-accent);border:1.5px solid var(--tint-accent-line);border-radius:10px;padding:28px 32px;margin-top:20px}
+.rec-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:10px}
+.rec-formula{font-size:13px;color:var(--ink-soft);margin-bottom:16px;letter-spacing:.03em}
+.rec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px}
+.rec-cell{background:var(--surface);border:1px solid var(--tint-accent-line);border-radius:10px;padding:14px 16px}
+.rec-cell .cell-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);display:block;margin-bottom:4px}
+.rec-cell .cell-val{font-size:17px;font-weight:700;color:var(--ink)}
+.rec-resultado{border-top:1.5px solid var(--tint-accent-line);padding-top:18px;display:flex;align-items:baseline;gap:14px}
+.rec-resultado .res-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.rec-resultado .res-valor{font-size:36px;font-weight:800;color:var(--accent);line-height:1}
+@media(max-width:680px){.rec-grid{grid-template-columns:1fr}}
+
+/* ── BOTTOM-UP COLLAPSIBLE ── */
+details{margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+details summary{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;padding:16px 20px;display:flex;align-items:center;gap:10px;color:var(--ink-soft);list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▶";font-size:10px;transition:transform .18s;flex-shrink:0}
+details[open] summary::before{transform:rotate(90deg)}
+details summary:hover{background:var(--tint-neutral)}
+.details-body{padding:20px 24px 24px;border-top:1px solid var(--line)}
+.bu-table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:16px}
+.bu-table th{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);text-align:left;padding:7px 10px 7px 0;border-bottom:1.5px solid var(--line)}
+.bu-table td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);line-height:1.5;vertical-align:top}
+.bu-table tr:last-child td{border-bottom:none}
+.bu-table .highlight-row td{font-weight:700;color:var(--p4);background:var(--tint-win)}
+.bu-proj{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px}
+.bu-proj-cell{background:var(--tint-neutral);border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-align:center}
+.bu-proj-cell .bp-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);display:block;margin-bottom:4px}
+.bu-proj-cell .bp-val{font-size:20px;font-weight:800;color:var(--p4)}
+@media(max-width:680px){.bu-proj{grid-template-columns:1fr}}
+
+/* ── PREMISSAS ── */
+.premissas-list{display:flex;flex-direction:column;gap:14px;margin-top:20px}
+.premissa-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 20px;display:grid;grid-template-columns:36px 1fr 1fr;gap:16px;align-items:start}
+.premissa-n{font-size:24px;font-weight:800;color:var(--accent);line-height:1}
+.premissa-titulo{font-weight:700;font-size:15px;margin-bottom:4px}
+.premissa-valor{font-size:14px;color:var(--ink-soft);line-height:1.5}
+.premissa-impacto-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p5);display:block;margin-bottom:4px}
+.premissa-impacto{font-size:14px;line-height:1.5;color:var(--ink-soft)}
+@media(max-width:680px){.premissa-card{grid-template-columns:36px 1fr}}
+
+/* ── ARMADILHAS ── */
+.arm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:20px}
+.arm-item{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;align-items:start;gap:12px}
+.arm-badge{flex-shrink:0;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px;margin-top:2px}
+.arm-badge.ok{background:var(--tint-win);color:var(--score4);border:1px solid var(--som-line)}
+.arm-badge.risco{background:var(--tint-alert);color:var(--p5);border:1px solid var(--tint-alert-line)}
+.arm-badge.na{background:var(--tint-neutral);color:var(--ink-soft);border:1px solid var(--line)}
+.arm-text{}
+.arm-titulo{font-weight:700;font-size:14px;margin-bottom:3px}
+.arm-desc{font-size:13px;color:var(--ink-soft);line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- PAGE HEADER -->
+  <header>
+    <div class="kicker">
+      <span class="brand">{{NOME_DO_TIME}} · Market Sizing</span>
+      <span class="meta">{{DATA_LEGIVEL}} · Sessão {{TIMESTAMP}}</span>
+    </div>
+    <p class="doc-title">Estimativa de Tamanho de Oportunidade</p>
+  </header>
+
+  <!-- CONTEXTO DA OPORTUNIDADE -->
+  <span class="secnum">Oportunidade avaliada</span>
+  <div class="context-block">
+    <span class="label">Escopo da estimativa</span>
+    <p class="oport-title">{{OPORTUNIDADE}}</p>
+    <p>{{DESCRICAO_OPORT}}</p>
+    <span class="abordagem-pill">{{ABORDAGEM}}</span>
+  </div>
+
+  <!-- FUNIL TAM-SAM-SOM -->
+  <span class="secnum">Funil de mercado</span>
+  <div class="funnel-wrap">
+
+    <div class="funnel-tier tam">
+      <div class="tier-left">
+        <span class="tier-tag">TAM — Total Addressable Market</span>
+        <span class="tier-valor">{{TAM_VALOR}}</span>
+      </div>
+      <div class="tier-right">
+        <p class="tier-desc">{{TAM_DESCRICAO}}</p>
+        <p class="tier-meta"><strong>Fonte / proxy:</strong> {{TAM_FONTE}}</p>
+      </div>
+    </div>
+
+    <div class="funnel-arrow">↓</div>
+
+    <div class="funnel-tier sam">
+      <div class="tier-left">
+        <span class="tier-tag">SAM — Serviceable Addressable Market</span>
+        <span class="tier-valor">{{SAM_VALOR}}</span>
+      </div>
+      <div class="tier-right">
+        <p class="tier-desc">{{SAM_DESCRICAO}}</p>
+        <p class="tier-meta"><strong>Filtros aplicados:</strong> {{SAM_FILTROS}}</p>
+      </div>
+    </div>
+
+    <div class="funnel-arrow">↓</div>
+
+    <div class="funnel-tier som">
+      <div class="tier-left">
+        <span class="tier-tag">SOM — Serviceable Obtainable Market</span>
+        <span class="tier-valor">{{SOM_VALOR}}</span>
+      </div>
+      <div class="tier-right">
+        <p class="tier-desc">{{SOM_DESCRICAO}}</p>
+        <p class="tier-meta"><strong>Benchmark:</strong> {{SOM_BENCHMARK}}</p>
+        <p class="tier-meta"><strong>Janela de captura:</strong> {{SOM_JANELA}}</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RECEITA POTENCIAL -->
+  <span class="secnum">Receita potencial</span>
+  <div class="rec-block">
+    <span class="rec-label">Cálculo</span>
+    <p class="rec-formula">{{REC_FORMULA}}</p>
+    <div class="rec-grid">
+      <div class="rec-cell">
+        <span class="cell-label">SOM (base de captura)</span>
+        <span class="cell-val">{{SOM_VALOR}}</span>
+      </div>
+      <div class="rec-cell">
+        <span class="cell-label">Ticket médio / cliente</span>
+        <span class="cell-val">{{REC_TICKET}}</span>
+      </div>
+      <div class="rec-cell">
+        <span class="cell-label">Frequência / recorrência</span>
+        <span class="cell-val">{{REC_FREQUENCIA}}</span>
+      </div>
+    </div>
+    <div class="rec-resultado">
+      <span class="res-label">Receita potencial</span>
+      <span class="res-valor">{{REC_RESULTADO}}</span>
+    </div>
+  </div>
+
+  <!-- BOTTOM-UP (opcional) -->
+  <details>
+    <summary>Abordagem bottom-up (unidade × volume)</summary>
+    <div class="details-body">
+      <table class="bu-table">
+        <thead>
+          <tr>
+            <th>Componente</th>
+            <th>Valor</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Unidade econômica mínima</td><td>{{BU_UNIDADE}}</td></tr>
+          <tr><td>Volume de unidades no segmento-alvo</td><td>{{BU_VOLUME}}</td></tr>
+          <tr><td>Valor por unidade</td><td>{{BU_VALOR_UNIT}}</td></tr>
+          <tr class="highlight-row"><td>Total base</td><td>{{BU_TOTAL}}</td></tr>
+          <tr><td>Taxa de crescimento (CAGR)</td><td>{{BU_CAGR}}</td></tr>
+        </tbody>
+      </table>
+      <div class="bu-proj">
+        <div class="bu-proj-cell">
+          <span class="bp-label">Base (ano 1)</span>
+          <span class="bp-val">{{BU_TOTAL}}</span>
+        </div>
+        <div class="bu-proj-cell">
+          <span class="bp-label">Projeção 3 anos</span>
+          <span class="bp-val">{{BU_PROJECAO_3A}}</span>
+        </div>
+        <div class="bu-proj-cell">
+          <span class="bp-label">Projeção 5 anos</span>
+          <span class="bp-val">{{BU_PROJECAO_5A}}</span>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- PREMISSAS CRÍTICAS -->
+  <span class="secnum">Premissas críticas</span>
+  <div class="premissas-list">
+
+    <div class="premissa-card">
+      <span class="premissa-n">1</span>
+      <div>
+        <p class="premissa-titulo">{{P1_TITULO}}</p>
+        <p class="premissa-valor">{{P1_VALOR}}</p>
+      </div>
+      <div>
+        <span class="premissa-impacto-label">Se falhar</span>
+        <p class="premissa-impacto">{{P1_IMPACTO}}</p>
+      </div>
+    </div>
+
+    <div class="premissa-card">
+      <span class="premissa-n">2</span>
+      <div>
+        <p class="premissa-titulo">{{P2_TITULO}}</p>
+        <p class="premissa-valor">{{P2_VALOR}}</p>
+      </div>
+      <div>
+        <span class="premissa-impacto-label">Se falhar</span>
+        <p class="premissa-impacto">{{P2_IMPACTO}}</p>
+      </div>
+    </div>
+
+    <div class="premissa-card">
+      <span class="premissa-n">3</span>
+      <div>
+        <p class="premissa-titulo">{{P3_TITULO}}</p>
+        <p class="premissa-valor">{{P3_VALOR}}</p>
+      </div>
+      <div>
+        <span class="premissa-impacto-label">Se falhar</span>
+        <p class="premissa-impacto">{{P3_IMPACTO}}</p>
+      </div>
+    </div>
+
+    <!-- Premissas 4 e 5 — descomentar se houver -->
+    <!--
+    <div class="premissa-card">
+      <span class="premissa-n">4</span>
+      <div>
+        <p class="premissa-titulo">{{P4_TITULO}}</p>
+        <p class="premissa-valor">{{P4_VALOR}}</p>
+      </div>
+      <div>
+        <span class="premissa-impacto-label">Se falhar</span>
+        <p class="premissa-impacto">{{P4_IMPACTO}}</p>
+      </div>
+    </div>
+    <div class="premissa-card">
+      <span class="premissa-n">5</span>
+      <div>
+        <p class="premissa-titulo">{{P5_TITULO}}</p>
+        <p class="premissa-valor">{{P5_VALOR}}</p>
+      </div>
+      <div>
+        <span class="premissa-impacto-label">Se falhar</span>
+        <p class="premissa-impacto">{{P5_IMPACTO}}</p>
+      </div>
+    </div>
+    -->
+
+  </div>
+
+  <!-- ARMADILHAS CHECADAS -->
+  <span class="secnum">Checklist de armadilhas</span>
+  <div class="arm-grid">
+
+    <div class="arm-item">
+      <span class="arm-badge {{ARM_PREMISSA_STATUS}}">{{ARM_PREMISSA_STATUS}}</span>
+      <div class="arm-text">
+        <p class="arm-titulo">Premissas explicitadas</p>
+        <p class="arm-desc">Estimativa acompanha ao menos 3 premissas que mais afetam o número.</p>
+      </div>
+    </div>
+
+    <div class="arm-item">
+      <span class="arm-badge {{ARM_TAM_SAM_STATUS}}">{{ARM_TAM_SAM_STATUS}}</span>
+      <div class="arm-text">
+        <p class="arm-titulo">TAM ≠ SAM</p>
+        <p class="arm-desc">Filtros de canal, segmento e geografia foram aplicados ao TAM para chegar ao SAM.</p>
+      </div>
+    </div>
+
+    <div class="arm-item">
+      <span class="arm-badge {{ARM_PRECISAO_STATUS}}">{{ARM_PRECISAO_STATUS}}</span>
+      <div class="arm-text">
+        <p class="arm-titulo">Intervalo, não ponto</p>
+        <p class="arm-desc">Resultado apresentado como faixa (ex.: R$ 1,5 bi–R$ 3 bi), sem falsa precisão.</p>
+      </div>
+    </div>
+
+    <div class="arm-item">
+      <span class="arm-badge {{ARM_TEMPO_STATUS}}">{{ARM_TEMPO_STATUS}}</span>
+      <div class="arm-text">
+        <p class="arm-titulo">Janela de captura definida</p>
+        <p class="arm-desc">SOM expressa o que é capturável em janela real (3-5 anos), não o cenário ideal.</p>
+      </div>
+    </div>
+
+    <div class="arm-item">
+      <span class="arm-badge {{ARM_BENCH_STATUS}}">{{ARM_BENCH_STATUS}}</span>
+      <div class="arm-text">
+        <p class="arm-titulo">Benchmark comparável</p>
+        <p class="arm-desc">Analogia usada tem contexto regulatório, de infraestrutura e maturidade semelhante.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>Gerado por <strong>{{NOME_DO_TIME}}</strong> · {{TIMESTAMP}}</span>
+    <span>Fonte: <code>artifacts/{{NN-nome}}.md</code></span>
+  </footer>
+
+</div>
+</body>
+</html>

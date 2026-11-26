@@ -1,0 +1,20 @@
+{
+  "ssh_target": "lorenzo@192.168.1.2",
+  "project_directory": "/home/lorenzo/crew-lambda",
+  "uv_path": "/home/lorenzo/.local/bin/uv",
+  "executable_path": "/home/lorenzo/.local/bin:/usr/local/bin:/usr/bin:/bin",
+  "python_version": "3.13",
+  "build_config": "lambda-build.json",
+  "provision_config": "ministack.json",
+  "sync_excludes": [
+    ".DS_Store",
+    ".env",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".venv",
+    "__pycache__",
+    "build",
+    "dist",
+    "*.pyc"
+  ]
+}

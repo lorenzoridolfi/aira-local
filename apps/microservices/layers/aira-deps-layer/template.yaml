@@ -1,0 +1,40 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  aira-deps-layer — Lambda Layer (Python 3.13 / arm64) com as dependências
+  compartilhadas das funções de personas e embeddings: banco de dados
+  (SQLAlchemy, psycopg2, pgvector), OpenAI, Pydantic e extração de conteúdo
+  (PDF, DOCX, XLSX). Exporta o ARN da versão do layer para uso por outras
+  stacks via Fn::ImportValue.
+
+Parameters:
+  Environment:
+    Type: String
+    Default: dev
+    AllowedValues: [dev, staging, prod]
+
+Resources:
+  AiraDepsLayer:
+    Type: AWS::Serverless::LayerVersion
+    Metadata:
+      # SAM instala o requirements.txt encontrado em ContentUri dentro de python/
+      BuildMethod: python3.13
+      BuildArchitecture: arm64
+    Properties:
+      LayerName: !Sub "aira-deps-${Environment}"
+      Description: >
+        DB (sqlalchemy/psycopg2/pgvector), openai, pydantic e extração de
+        conteúdo (pypdf/python-docx/openpyxl).
+      ContentUri: dependencies/
+      CompatibleRuntimes:
+        - python3.13
+      CompatibleArchitectures:
+        - arm64
+      RetentionPolicy: Retain # mantém versões antigas p/ rollback das funções
+
+Outputs:
+  LayerArn:
+    Description: "ARN da versão publicada do layer (use em Layers: das funções)"
+    Value: !Ref AiraDepsLayer
+    Export:
+      Name: !Sub "aira-deps-layer-arn-${Environment}"

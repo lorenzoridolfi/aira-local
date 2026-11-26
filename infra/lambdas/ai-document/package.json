@@ -1,0 +1,10 @@
+{
+  "name": "lambda-ai-document",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "index.mjs",
+  "dependencies": {
+    "@aws-sdk/client-sfn": "^3.650.0"
+  }
+}

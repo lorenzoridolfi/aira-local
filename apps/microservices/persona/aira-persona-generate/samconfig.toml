@@ -1,0 +1,62 @@
+# samconfig do aira-persona-generate (ROLL-01/03).
+#
+# ORDEM DE DEPLOY: DEPOIS dos dois layers (importa os ARNs via `!ImportValue`) e
+# ANTES do aira-persona-orchestration — aquele resolve o nome desta função por
+# `!Sub "aira-persona-generate-${Environment}"`, que não é uma dependência que o
+# CloudFormation enxergue: a stack sobe mesmo com a função ausente e só quebra
+# em runtime, no primeiro fan-out.
+#
+# ⚠️ TODO valor `<<PEDIR-INFRA>>` abaixo é um placeholder deliberado (ROLL-03):
+# o deploy FALHA com ele, em vez de subir uma função que não alcança a VPC ou o
+# Redis. Os valores reais estão listados em
+# .specs/features/personas-orquestracao-rollout/PEDIDO-INFRA.md e só a infra os
+# tem. Nenhum SEGREDO entra aqui — só ARNs de secret, ids de rede e endpoints.
+version = 0.1
+
+[dev.deploy.parameters]
+stack_name = "aira-persona-generate-dev"
+resolve_s3 = true
+confirm_changeset = false
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = """
+Environment="dev" \
+VpcSubnetIds="subnet-0d460c6b6a2e2a3b5,subnet-0f5d54dd7c3216183" \
+VpcSecurityGroupIds="sg-05ad5c8d72d2a6e57" \
+RedisHost="aira-redis-dev.jbbop0.0001.use1.cache.amazonaws.com" \
+RedisPort="6379" \
+ApiInternalBaseUrl="https://aira-plataform-gateway.mjvmobile.com.br" \
+LlmSecretArn="arn:aws:secretsmanager:us-east-1:546494700342:secret:dev/aira/app-CyRVet" \
+InternalOrchestrationTokenSecretArn="arn:aws:secretsmanager:us-east-1:546494700342:secret:aira/dev/orchestration-internal-token-BrEcPN"
+"""
+
+[staging.deploy.parameters]
+stack_name = "aira-persona-generate-staging"
+resolve_s3 = true
+confirm_changeset = false
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = """
+Environment="staging" \
+VpcSubnetIds="<<PEDIR-INFRA>>" \
+VpcSecurityGroupIds="<<PEDIR-INFRA>>" \
+RedisHost="<<PEDIR-INFRA>>" \
+RedisPort="6379" \
+ApiInternalBaseUrl="<<PEDIR-INFRA>>" \
+LlmSecretArn="<<PEDIR-INFRA>>" \
+InternalOrchestrationTokenSecretArn="<<PEDIR-INFRA>>"
+"""
+
+[prod.deploy.parameters]
+stack_name = "aira-persona-generate-prod"
+resolve_s3 = true
+confirm_changeset = false
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = """
+Environment="prod" \
+VpcSubnetIds="<<PEDIR-INFRA>>" \
+VpcSecurityGroupIds="<<PEDIR-INFRA>>" \
+RedisHost="<<PEDIR-INFRA>>" \
+RedisPort="6379" \
+ApiInternalBaseUrl="<<PEDIR-INFRA>>" \
+LlmSecretArn="<<PEDIR-INFRA>>" \
+InternalOrchestrationTokenSecretArn="<<PEDIR-INFRA>>"
+"""

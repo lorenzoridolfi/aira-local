@@ -1,0 +1,85 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+.next/
+.turbo/
+coverage/
+*.tsbuildinfo
+.lambdas-dist/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.uv/
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+# Runtime EMBUTIDO (pythoncore-*, python-embed). Nao e venv, entao nenhuma das
+# regras acima o pegava: uma distribuicao dessas ja entrou por engano num commit
+# de uma branch deste repo — 3729 arquivos e 1,67 milhao de linhas, com o
+# interpretador, a stdlib e os docs HTML. Nao chegou a subir. A regra existe
+# porque o historico do git nao esquece: desfazer depois exige reescreve-lo.
+apps/*/Python/
+apps/*/python-embed/
+
+# SonarQube local (profile `sonar` do docker-compose)
+# .scannerwork/ é o diretório de trabalho que o sonar-scanner escreve em apps/web
+# .sonar-local/ guarda o token de análise da instância local — NUNCA commite
+.scannerwork/
+.sonar-local/
+
+# Env
+.env
+.env.local
+.env.*.local
+.env.bak.*
+
+# Vault key — NUNCA commite esta chave
+scripts/dev/.vault-key
+
+# Par RS256 gerado para o dev local (assinatura/verificação JWT) — não versionar
+scripts/dev/.local-jwt-keys.json
+
+# Backup local do layout antigo da api-personas (não versionar)
+apps/api-personas-sinteticas-quali_old/
+
+# Editor / OS
+.DS_Store
+desktop.ini
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# Claude Code (personal state — skills/ é compartilhado pelo time)
+.claude/*
+!.claude/skills/
+.claude/skills/**/.local.*
+
+.windsurf
+.cursor
+.agents
+
+/pnpm-lock.yaml
+# Chaves locais (RS256 da auth) — NUNCA commitar a privada
+.keys/
+
+setup-aws-trace.sh
+docs/infra/
+
+.playwright-mcp
+
+myapp/
+web-demo/
+web-mock/
+# Dumps do replicate-rds-to-local.mjs — dados reais do RDS dev
+.db-dumps/
+
+# Cache do Windows criado quando %SystemDrive% não é expandido (ex.: Git Bash)
+%SystemDrive%/

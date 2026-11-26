@@ -1,0 +1,6 @@
+Desafio original: "${challenge}".
+
+Resultado da sessão:
+${context}
+
+${history_block}Pergunta do cliente: ${question}

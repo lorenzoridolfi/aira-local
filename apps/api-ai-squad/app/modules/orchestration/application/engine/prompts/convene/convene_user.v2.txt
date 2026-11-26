@@ -1,0 +1,15 @@
+Desafio:
+$challenge
+
+Fase a convocar: $phase_name (forma de interação: $primitive)
+Tarefa da fase:
+$task
+$role_tasks
+Candidatos, o elenco desta fase:
+
+$candidates
+
+O que as fases anteriores produziram:
+$prior
+
+Responda no formato pedido: convocados (assento), dispensados (assento e motivo) e justificativa.

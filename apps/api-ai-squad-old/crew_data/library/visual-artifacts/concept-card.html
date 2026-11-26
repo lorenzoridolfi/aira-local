@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<!--
+  ARTEFATO VISUAL: concept-card
+  Método dono: methods/concept-card.md (kind: technique)
+  Componentes: page-header · concept-header (título + cluster de origem) · description-block ·
+               dimension-grid (impacto · inovação · viabilidade) · hmw-anchor
+  Slots: {{NOME_DO_TIME}}, {{DATA_LEGIVEL}}, {{TIMESTAMP}}, {{ROTULO_DO_ARTEFATO}},
+         {{TITULO_CONCEITO}}, {{CLUSTER_ORIGEM}},
+         {{DESCRICAO}},
+         {{IMPACTO}}, {{INOVACAO}}, {{VIABILIDADE}},
+         {{HMW}} (pergunta Como Podemos que disparou a ideação),
+         {{NN-nome}}
+  Uso múltiplo: repetir o bloco .concept-card para cada conceito da sessão
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ROTULO_DO_ARTEFATO}} — {{NOME_DO_TIME}}</title>
+<style>
+  /* === TOKENS GLOBAIS (engine/design-system/tokens.md) === */
+  :root{--bg:#f8f7fb;--surface:#ffffff;--ink:#27272a;--ink-soft:#71717a;--line:#e4e4e7;--accent:#7c3aed;--p1:#4f46e5;--p2:#f97316;--p3:#8b5cf6;--p4:#14b8a6;--p5:#3b82f6;--p6:#d946ef;--h1:#f1f5f9;--h2:#ede9fe;--h3:#ddd6fe;--h4:#c4b5fd;--h5:#a78bfa;--tint-accent:#f5f3ff;--tint-accent-2:#ede9fe;--tint-accent-line:#c4b5fd;}
+  *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;font-size:16px}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 28px 80px}
+  @media print{body{background:#fff}}
+
+  /* === page-header === */
+  header{padding:48px 0 0}
+  .kicker{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+  .kicker .brand{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px}
+  .kicker .meta{font-size:12px;letter-spacing:.05em;color:var(--ink-soft);text-transform:uppercase}
+  .doc-title{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:26px 0 8px}
+  footer{margin-top:50px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer code{font-size:12px;background:var(--surface);border:1px solid var(--line);padding:1px 6px;border-radius:4px}
+
+  /* === section-header === */
+  .secnum{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin:44px 0 14px}
+
+  /* === hmw-anchor — pergunta de origem === */
+  .hmw-anchor{background:var(--tint-accent-2);border:1px solid var(--tint-accent-line);border-radius:8px;padding:14px 20px;margin-bottom:36px;display:flex;align-items:baseline;gap:10px}
+  .hmw-anchor .hmw-label{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);white-space:nowrap;flex-shrink:0}
+  .hmw-anchor p{font-size:14px;font-style:italic;color:var(--ink);line-height:1.45}
+
+  /* === concept-card — bloco de um conceito === */
+  .concept-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:24px}
+  .concept-card+.concept-card{margin-top:0}
+
+  /* concept-header */
+  .concept-header{background:var(--ink);color:#fff;padding:22px 28px 18px;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .concept-header .cluster-tag{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--h5);margin-bottom:8px;display:block}
+  .concept-header h2{font-size:clamp(18px,2.4vw,22px);font-weight:700;line-height:1.25;text-wrap:balance}
+
+  /* description-block */
+  .description-block{padding:22px 28px;border-bottom:1px solid var(--line)}
+  .description-block p{font-size:15.5px;line-height:1.65;color:var(--ink)}
+
+  /* dimension-grid */
+  .dimension-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:none}
+  .dimension-cell{padding:18px 22px;border-right:1px solid var(--line)}
+  .dimension-cell:last-child{border-right:none}
+  .dimension-cell .dim-label{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:6px;margin-bottom:8px}
+  .dimension-cell .dim-label .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+  .dimension-cell.impacto .dim-label{color:var(--p1)}
+  .dimension-cell.impacto .dot{background:var(--p1)}
+  .dimension-cell.inovacao .dim-label{color:var(--p3)}
+  .dimension-cell.inovacao .dot{background:var(--p3)}
+  .dimension-cell.viabilidade .dim-label{color:var(--p4)}
+  .dimension-cell.viabilidade .dot{background:var(--p4)}
+  .dimension-cell p{font-size:13.5px;line-height:1.5;color:var(--ink)}
+
+  @media(max-width:680px){
+    .dimension-grid{grid-template-columns:1fr}
+    .dimension-cell{border-right:none;border-bottom:1px solid var(--line)}
+    .dimension-cell:last-child{border-bottom:none}
+  }
+  @media print{.concept-card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">
+      <span class="brand">{{NOME_DO_TIME}} · Concept Cards</span>
+      <span class="meta">{{DATA_LEGIVEL}} · Sessão {{TIMESTAMP}}</span>
+    </div>
+    <p class="doc-title">{{ROTULO_DO_ARTEFATO}}</p>
+  </header>
+
+  <!-- Pergunta HMW que ancorou a ideação -->
+  <span class="secnum">Desafio</span>
+  <div class="hmw-anchor">
+    <span class="hmw-label">Como Podemos</span>
+    <p>{{HMW}}</p>
+  </div>
+
+  <!-- Conceito 1 -->
+  <div class="concept-card">
+    <div class="concept-header">
+      <div>
+        <span class="cluster-tag">Cluster · {{CLUSTER_ORIGEM}}</span>
+        <h2>{{TITULO_CONCEITO}}</h2>
+      </div>
+    </div>
+    <div class="description-block">
+      <p>{{DESCRICAO}}</p>
+    </div>
+    <div class="dimension-grid">
+      <div class="dimension-cell impacto">
+        <div class="dim-label"><span class="dot"></span>Impacto</div>
+        <p>{{IMPACTO}}</p>
+      </div>
+      <div class="dimension-cell inovacao">
+        <div class="dim-label"><span class="dot"></span>Inovação</div>
+        <p>{{INOVACAO}}</p>
+      </div>
+      <div class="dimension-cell viabilidade">
+        <div class="dim-label"><span class="dot"></span>Viabilidade</div>
+        <p>{{VIABILIDADE}}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Conceito 2 (repetir bloco .concept-card para cada cluster) -->
+  <div class="concept-card">
+    <div class="concept-header">
+      <div>
+        <span class="cluster-tag">Cluster · {{CLUSTER_ORIGEM}}</span>
+        <h2>{{TITULO_CONCEITO}}</h2>
+      </div>
+    </div>
+    <div class="description-block">
+      <p>{{DESCRICAO}}</p>
+    </div>
+    <div class="dimension-grid">
+      <div class="dimension-cell impacto">
+        <div class="dim-label"><span class="dot"></span>Impacto</div>
+        <p>{{IMPACTO}}</p>
+      </div>
+      <div class="dimension-cell inovacao">
+        <div class="dim-label"><span class="dot"></span>Inovação</div>
+        <p>{{INOVACAO}}</p>
+      </div>
+      <div class="dimension-cell viabilidade">
+        <div class="dim-label"><span class="dot"></span>Viabilidade</div>
+        <p>{{VIABILIDADE}}</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>Gerado por <strong>{{NOME_DO_TIME}}</strong> · {{TIMESTAMP}}</span>
+    <span>Fonte: <code>artifacts/{{NN-nome}}.md</code></span>
+  </footer>
+
+</div>
+</body>
+</html>

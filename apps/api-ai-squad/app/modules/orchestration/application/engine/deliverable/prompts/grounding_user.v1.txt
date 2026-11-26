@@ -1,0 +1,10 @@
+Registros das fases da sessão (única fonte de verdade):
+"""
+${body}
+"""
+
+Afirmações-chave do entregável:
+${claims}
+
+Julgue o lastro de CADA afirmação listada (todas, na mesma ordem) e devolva SOMENTE este JSON:
+${schema}

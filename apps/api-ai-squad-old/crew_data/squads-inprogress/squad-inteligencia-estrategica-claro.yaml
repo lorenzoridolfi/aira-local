@@ -1,0 +1,23 @@
+# Squad de Inteligência Estratégica MJV-Claro — manifesto do motor (skill V1.7).
+# Receita concept-ideation-sprint (Design Driven Data Science): reenquadramento
+# empático → divergência multidisciplinar → clustering → concept cards → matriz 360º.
+# Fonte de autoria: docs/_Testes_V1.7.../teams/squad-inteligencia-estrategica-claro/team.md
+name: Squad de Inteligência Estratégica Claro
+recipe: concept-ideation-sprint
+description: "Traduz gargalos de infraestrutura de telecom em conceitos priorizados de eficiência (OPEX/CAPEX) e novas receitas → concept cards + priorização 360º."
+language: pt-BR
+
+orchestrator:
+  title: Facilitador
+
+members:
+  - role: methodology-lead
+    agent: design-thinker
+  - role: sector-expert
+    agent: especialista-de-setor-telecom
+  - role: tech-architect
+    agent: arquiteto-de-dados-ia
+  - role: strategist
+    agent: estrategista-de-negocio
+
+synthesizer: analisador-de-padroes

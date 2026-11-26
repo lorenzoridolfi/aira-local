@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "a26da595-c0eb-48eb-8b56-4e22749a411f",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/user/Projetos/Aira/Plataform/.archify/architecture-aws-dev-20261002-112805/candidate.json",
+  "output": "/Users/user/Projetos/Aira/Plataform/.archify/architecture-aws-dev-20261002-112805/aira-aws-dev.html",
+  "specification": {
+    "sha256": "e62e13ef9e4ecdeff71a274aaf7a5dcb6481c80d6b53dade8350eb206461fa93",
+    "bytes": 11097
+  },
+  "artifact": {
+    "sha256": "4842b2ced4a9c60be45e61f44885da9f1ad8d5a7967b3b6b1f67c657b00ce85c",
+    "bytes": 786894
+  }
+}

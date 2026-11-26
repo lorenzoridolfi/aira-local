@@ -1,0 +1,45 @@
+# Virtualenv local (construído no host — binários incompatíveis com o container)
+venv/
+.venv/
+
+# Bytecode e cache do Python
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Segredos e config local — produção usa AWS Secret Manager (AWS_SECRET_ARN)
+.env
+.env.*
+!.env.example
+
+# Controle de versão e CI
+.git/
+.gitignore
+.gitlab-ci.yml
+
+# Testes e specs (não necessários em runtime)
+tests/
+.specs/
+
+# Tooling de dev local (scripts Node) — o container usa entrypoint.sh direto
+scripts/
+package.json
+.turbo/
+
+# Ferramentas de agentes/IDE
+.claude/
+.cursor/
+.windsurf/
+.agents/
+
+# Metadados de SO
+.DS_Store
+
+# Documentação e compose (não necessários em runtime)
+README.md
+docs/
+docker-compose.yml

@@ -1,0 +1,1 @@
+${defect}: células SEMPRE de 1 a 5; total = score normalizado de 0 a 100 (round(100 × Σ células / (5 × nº de critérios))); com `peso` numérico declarado no formato, total = Σ (nota × peso)

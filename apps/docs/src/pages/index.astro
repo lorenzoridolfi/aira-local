@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { MjvLogo } from "@aira/ui/components/mjv-logo";
+---
+<BaseLayout title="MJV Design System">
+  <div class="flex min-h-screen flex-col items-center justify-center px-6 text-center">
+    <div class="flex items-end gap-4 mb-4 text-foreground">
+      <MjvLogo className="h-16 w-auto" />
+      <span class="font-dm-sans text-3xl font-semibold tracking-tight text-muted-foreground leading-none pb-1">
+        Design System
+      </span>
+    </div>
+    <p class="text-xl text-muted-foreground max-w-lg mb-8 leading-relaxed">
+      Design system da plataforma Flint. 60+ componentes, tokens OKLCH, Tailwind v4.
+    </p>
+    <div class="flex gap-3">
+      <a href="/docs" class="inline-flex items-center justify-center h-10 px-6 rounded-[var(--radius-button-md)] bg-primary text-primary-foreground font-medium text-sm hover:bg-primary/90 transition-[background-color]">
+        Documentation
+      </a>
+      <a href="/docs/components/button" class="inline-flex items-center justify-center h-10 px-6 rounded-[var(--radius-button-md)] border border-border text-foreground font-medium text-sm hover:bg-accent/10 transition-[background-color]">
+        Components
+      </a>
+    </div>
+  </div>
+</BaseLayout>

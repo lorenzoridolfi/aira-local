@@ -1,0 +1,5 @@
+Enquadre o desafio num briefing curto e específico para o time: o problema real (não a versão genérica), o resultado buscado, e 2-3 hipóteses ou tensões iniciais concretas.$phase_guidance
+
+ABRA com uma seção '## Resumo' de no máximo 120 palavras, em texto corrido: o enquadramento em uma passada, suficiente para quem só ler isso conseguir trabalhar em cima. Depois dela, o briefing em si. Isto é um ENQUADRAMENTO, não o readout final e não um registro de sessão: não reproduza a estrutura do documento de entrega (mapa de oportunidades, mapa de riscos, recomendação executiva), não liste nem ordene soluções e não decida nada que o time ainda vai produzir. Fica em torno de 400 palavras.
+
+Desafio: "$challenge".

@@ -1,0 +1,45 @@
+# samconfig do aira-deps-layer (ROLL-01).
+#
+# ORDEM DE DEPLOY: este layer é o PRIMEIRO. As funções de persona referenciam o
+# export `aira-deps-layer-arn-${Environment}` via `!ImportValue`, e o
+# CloudFormation RECUSA a stack da função enquanto o export não existir — aqui a
+# ordem é imposta pela infra, não por convenção.
+#
+# AMBIENTES: dev/staging/prod são os únicos aceitos (`AllowedValues` do template).
+# A branch de build do monorepo chama-se `homolog`; o ambiente equivalente aqui é
+# `staging`. Ver PEDIDO-INFRA.md.
+#
+# `use_container = true`: o layer compila wheels nativos (psycopg2/pgvector) para
+# python3.13/arm64. Sem container, o build pega os binários da máquina local e a
+# função quebra em runtime com erro de símbolo — longe da causa.
+version = 0.1
+
+[dev.build.parameters]
+use_container = true
+
+[dev.deploy.parameters]
+stack_name = "aira-deps-layer-dev"
+resolve_s3 = true
+confirm_changeset = false
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = 'Environment="dev"'
+
+[staging.build.parameters]
+use_container = true
+
+[staging.deploy.parameters]
+stack_name = "aira-deps-layer-staging"
+resolve_s3 = true
+confirm_changeset = false
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = 'Environment="staging"'
+
+[prod.build.parameters]
+use_container = true
+
+[prod.deploy.parameters]
+stack_name = "aira-deps-layer-prod"
+resolve_s3 = true
+confirm_changeset = false
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = 'Environment="prod"'

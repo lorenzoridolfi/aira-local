@@ -1,0 +1,32 @@
+{
+  "legacy": "verification._build_user (structured=True)",
+  "config": {
+    "SYNTH_PRIOR_SECTION_MAX_CHARS": 5000,
+    "SYNTH_PRIOR_MAX_CHARS": 24000,
+    "SYNTH_MAX_TOKENS": 4000,
+    "GATE_JSON_SCHEMA": "auto",
+    "AUDIT_LOG": false
+  },
+  "template": {
+    "name": "judge_user",
+    "vars": {
+      "challenge": "Como um banco médio pode monetizar o Open Finance com crédito para PMEs em 2027",
+      "body": "# Entregável\n\n## Recomendação\nLimite pré-aprovado por fluxo de caixa [fonte: setor-financeiro/credito-pme.md].\n\n## Matriz\n| Ideia | Total |\n|---|---|\n| Limite pré-aprovado | 90 |",
+      "dimensions": "- Completude vs. contrato\n    (o que verificar: todas as fases/seções prometidas estão presentes e preenchidas)\n- Consistência interna\n    (o que verificar: as partes não se contradizem; o vencedor é coerente com a matriz/critérios)\n- Dimensão sem ajuda",
+      "rubric": "",
+      "closing": "Liste TODAS as dimensões avaliadas; inclua itens por severidade só se houver ressalva ou falha."
+    }
+  },
+  "builder": "judge_user",
+  "args": {
+    "challenge": "Como um banco médio pode monetizar o Open Finance com crédito para PMEs em 2027",
+    "deliverable_text": "# Entregável\n\n## Recomendação\nLimite pré-aprovado por fluxo de caixa [fonte: setor-financeiro/credito-pme.md].\n\n## Matriz\n| Ideia | Total |\n|---|---|\n| Limite pré-aprovado | 90 |",
+    "dimensions": [
+      "Completude vs. contrato",
+      "Consistência interna",
+      "Dimensão sem ajuda"
+    ],
+    "rubric_text": null,
+    "structured": true
+  }
+}

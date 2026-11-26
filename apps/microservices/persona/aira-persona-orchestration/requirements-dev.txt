@@ -1,0 +1,14 @@
+-r requirements.txt
+pytest>=8.0
+
+# Os pacotes abaixo vêm, em produção, dos Lambda Layers anexados à função
+# (`aira-deps-layer`: openai/pydantic/redis; runtime gerenciado: boto3) — não
+# são empacotados no `requirements.txt` de produção. Para rodar os testes
+# unitários deste repositório localmente (sem os layers anexados), porém,
+# precisam estar instalados no ambiente de teste. Pinados na mesma versão do
+# `aira-deps-layer`/`aira-persona-domain-layer` para fidelidade de
+# comportamento.
+boto3>=1.28.0
+openai==1.58.1
+pydantic==2.10.4
+redis>=5.0.0

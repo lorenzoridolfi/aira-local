@@ -1,0 +1,71 @@
+---
+defaults:
+  - crew_services
+  -
+    memory: default
+  -
+    memory/store: default
+  -
+    memory/search: default
+  -
+    memory/experiential: default
+  -
+    memory/summary: default
+  -
+    memory/context: default
+  -
+    memory/processing: default
+  -
+    memory/optimization: default
+  -
+    memory/schemas: default
+  -
+    memory/execution: default
+  - _self_
+memory:
+  context:
+    material_tokens: 2400
+    response_tokens: 4096
+    window_tokens: 16000
+  execution:
+    mode: immediate
+    shutdown: drain
+  experiential:
+    administrative_operations:
+      - expire_memories
+    comparison_model: language
+  optimization:
+    model: language
+    options:
+      max_reflection_steps: 1
+      min_reflection_steps: 1
+    strategy: metaprompt
+  processing:
+    actions:
+      - create
+      - update
+    extraction_instructions: 'Extraia o relato e seu contexto das mensagens fornecidas, sem inventar causa ou acao corretiva.'
+    extraction_model: language
+    instructions: 'Extraia somente observacoes relatadas e preserve a incerteza. Proponha mudancas apenas quando houver informacao nova.'
+    maximum_steps: 2
+    model: language
+    search_model: language
+    search_prompt: 'Recupere relatos pertinentes ao incidente informado, como dados de referencia.'
+  profile: combined
+  schemas:
+    identifiers:
+      - experience
+  store:
+    connection: application
+    dimension: 1024
+    embedding: application
+    fields:
+      - content
+  summary:
+    input_tokens: 6000
+    max_summary_tokens: 512
+    model: language
+    trigger_tokens: 160
+storage:
+  working_dir: /home/lorenzo/crew/experiments/lightrag_langmem_stategraph/runtime/corpus-api-pedidos
+  workspace: notebook_api_pedidos

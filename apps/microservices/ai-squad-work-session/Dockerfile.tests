@@ -1,0 +1,9 @@
+FROM ghcr.io/astral-sh/uv:python3.13-bookworm-slim
+
+ENV UV_PROJECT_ENVIRONMENT=/opt/crew-venv
+WORKDIR /workspace
+
+COPY pyproject.toml uv.lock ./
+RUN uv sync --frozen --no-install-project
+
+ENTRYPOINT ["/opt/crew-venv/bin/python", "-m", "pytest"]

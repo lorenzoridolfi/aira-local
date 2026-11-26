@@ -1,0 +1,79 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+const h = vi.hoisted(() => ({
+  loadSecretIntoEnv: vi.fn(),
+  buildApp: vi.fn(),
+  listen: vi.fn(),
+  info: vi.fn(),
+  pinoOptions: vi.fn(),
+}));
+
+vi.mock('../config/secret-loader.js', () => ({ loadSecretIntoEnv: h.loadSecretIntoEnv }));
+vi.mock('../app.js', () => ({ buildApp: h.buildApp }));
+vi.mock('pino', () => ({
+  default: (options: unknown) => {
+    h.pinoOptions(options);
+    return { info: h.info };
+  },
+}));
+
+describe('server bootstrap', () => {
+  let exitSpy: ReturnType<typeof vi.spyOn>;
+  let errSpy: ReturnType<typeof vi.spyOn>;
+
+  beforeEach(() => {
+    vi.resetModules();
+    h.loadSecretIntoEnv.mockReset().mockResolvedValue(new Set(['API_APP_URL']));
+    h.listen.mockReset().mockResolvedValue(undefined);
+    h.buildApp.mockReset().mockResolvedValue({ listen: h.listen });
+    h.info.mockReset();
+    h.pinoOptions.mockReset();
+    exitSpy = vi.spyOn(process, 'exit').mockImplementation((() => undefined) as never);
+    errSpy = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('sobe: carrega secret, loga StartupConfig e escuta', async () => {
+    await import('../server.js');
+
+    expect(h.loadSecretIntoEnv).toHaveBeenCalledOnce();
+    expect(h.listen).toHaveBeenCalledOnce();
+    expect(exitSpy).not.toHaveBeenCalled();
+
+    const [payload, msg] = h.info.mock.calls[0]!;
+    expect(msg).toContain('upstreams');
+    expect(payload.context).toBe('StartupConfig');
+    expect(payload.upstreams.API_APP_URL.origin).toBe('secret');
+    expect(payload.upstreams.API_AUTH_URL.origin).toBe('default');
+  });
+
+  it('o logger de boot emite nivel e timestamp no formato estruturado', async () => {
+    await import('../server.js');
+
+    const options = h.pinoOptions.mock.calls[0]![0] as {
+      base: { service: string };
+      formatters: { level: (label: string) => unknown };
+      timestamp: () => string;
+    };
+
+    expect(options.base.service).toBe('api-gateway');
+    expect(options.formatters.level('warn')).toEqual({ level: 'warn' });
+    expect(options.timestamp()).toMatch(/^,"timestamp":"\d{4}-\d{2}-\d{2}T[\d:.]+Z"$/);
+  });
+
+  it('falha de boot: loga fatal e sai com 1', async () => {
+    h.loadSecretIntoEnv.mockRejectedValue(new Error('secret indisponivel'));
+
+    await import('../server.js');
+
+    expect(exitSpy).toHaveBeenCalledWith(1);
+    const line = JSON.parse(errSpy.mock.calls[0]![0] as string);
+    expect(line.level).toBe('fatal');
+    expect(line.service).toBe('api-gateway');
+    expect(line.err).toContain('secret indisponivel');
+    expect(h.listen).not.toHaveBeenCalled();
+  });
+});

@@ -1,0 +1,23 @@
+# Cluster kind para emular o EKS localmente (feature: emular-eks-local).
+# Single-node control-plane.
+#
+# - extraPortMappings expõe o NodePort do api-gateway (30080) na porta 8088 do host.
+# - containerdConfigPatches habilita o config_path /etc/containerd/certs.d, onde o
+#   orquestrador (scripts/dev/eks-local.mjs) escreve um hosts.toml que espelha o
+#   hostname do ECR para o registry local (kind-registry:5000). Assim os manifestos
+#   de staging continuam apontando para 465004565677.dkr.ecr.us-east-1.amazonaws.com
+#   e o containerd puxa, de forma transparente, do registry local.
+#   Padrão oficial do kind: https://kind.sigs.k8s.io/docs/user/local-registry/
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: aira-local
+containerdConfigPatches:
+  - |-
+    [plugins."io.containerd.grpc.v1.cri".registry]
+      config_path = "/etc/containerd/certs.d"
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      - containerPort: 30080
+        hostPort: 8088
+        protocol: TCP

@@ -1,0 +1,34 @@
+# Baseline de falhas — crew-corpus-fonte-configuravel
+# Branch: develop | Commit: fc4749acdf127ab872afdecd1a84b7448f689b9b | Data: 2026-07-28
+#
+# ⚠ A PRIMEIRA captura desta sessão foi INVÁLIDA: o diretório estava temporariamente
+# na branch feat/squad-progresso-fase-e-prefetch (reflog 10:40->11:38), que tem testes
+# a mais (515 passes). O baseline válido do develop é o abaixo.
+
+## Gate default (.venv/bin/pytest -q) — 22 failed, 504 passed, 139 skipped
+FAILED tests/test_concept_ideation_sprint.py::test_recipe_and_agents_resolve[docs_skill]
+FAILED tests/test_concept_ideation_sprint.py::test_readout_template_and_context_exist[/Users/user/Projetos/Aira/Plataform/docs/_Testes_V1.7_Times_Agentes_Claude_Code]
+FAILED tests/test_concept_ideation_sprint.py::test_pipeline_concept_ideation_sprint
+FAILED tests/test_concept_ideation_sprint.py::test_sprint_template_renders_with_own_example
+FAILED tests/test_crisis_committee.py::test_recipe_and_agents_resolve[docs_skill]
+FAILED tests/test_crisis_committee.py::test_readout_template_and_context_exist[/Users/user/Projetos/Aira/Plataform/docs/_Testes_V1.7_Times_Agentes_Claude_Code]
+FAILED tests/test_crisis_committee.py::test_pipeline_crisis_committee[comite-de-crise-comportamento-do-consumidor-agents0]
+FAILED tests/test_crisis_committee.py::test_pipeline_crisis_committee[comite-de-crise-risco-agents1]
+FAILED tests/test_crisis_committee.py::test_pipeline_crisis_committee[comite-de-crise-pensadores-agents2]
+FAILED tests/test_crisis_committee.py::test_phase0_declares_auto_variant[docs_skill]
+FAILED tests/test_crisis_committee.py::test_auto_mode_frames_without_interview
+FAILED tests/test_crisis_committee.py::test_manual_mode_keeps_two_turn_script
+FAILED tests/test_crisis_committee.py::test_crisis_template_renders_with_own_example
+FAILED tests/test_opportunity_committee.py::test_pipeline_opportunity_committee
+FAILED tests/test_opportunity_committee.py::test_load_dossier_reads_slices
+FAILED tests/test_opportunity_committee.py::test_dossier_injected_only_into_owner_spawns
+FAILED tests/test_opportunity_committee.py::test_context_and_posture_reach_prompts
+FAILED tests/test_opportunity_committee.py::test_frame_challenge_receives_orchestrator_task
+FAILED tests/test_opportunity_committee.py::test_opportunity_template_renders_with_own_example
+FAILED tests/test_opportunity_committee.py::test_verification_rendered_in_template_and_data
+FAILED tests/test_opportunity_committee.py::test_verification_absent_keeps_template_clean
+FAILED tests/test_opportunity_committee.py::test_quality_gate_runs_before_render_for_committee
+
+## Gate -m pg — NÃO CAPTURADO (blocker de ambiente, ver B-2 em tasks.md)
+# Postgres do docker-compose em restart loop: 'No space left on device' na VM do Docker.
+# Baseline esperado, de TESTING.md: 7 falhas.

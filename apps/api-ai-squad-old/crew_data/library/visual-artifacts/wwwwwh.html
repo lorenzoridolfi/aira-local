@@ -1,0 +1,239 @@
+<!-- ARTEFATO: wwwwwh
+     Método dono: library/knowledge/methods/wwwwwh.md
+     Seções: cabeçalho · declaração inicial · grade 6 dimensões · lacunas · problema reformulado
+     Componentes usados: page-header · section-header · highlight-block
+
+     Placeholders:
+       {{NOME_DO_TIME}}        — nome do time/crew
+       {{DATA_LEGIVEL}}        — ex.: 25 jun 2026
+       {{TIMESTAMP}}           — ex.: 2026-06-25T14:00
+       {{NN-nome}}             — ex.: 01-wwwwwh
+       {{PROBLEMA_INICIAL}}    — declaração de problema ou briefing recebido (verbatim)
+
+       — 6 dimensões —
+       {{WHO}}                 — Quem tem o problema / stakeholders
+       {{WHAT}}                — O que é o problema exatamente / o que já foi tentado
+       {{WHERE}}               — Onde ocorre / onde pode ser implementado
+       {{WHEN}}                — Quando ocorre / quando precisa ser resolvido
+       {{WHY}}                 — Por que é um problema / por que ainda sem solução
+       {{HOW}}                 — Como surgiu / como já tentaram resolver
+
+       — pós-análise —
+       {{LACUNAS}}             — dimensões ou pontos sem resposta → viram perguntas de pesquisa
+       {{PROBLEMA_REFINADO}}   — declaração reformulada após preencher as 6 dimensões
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WWWWWH — {{NOME_DO_TIME}}</title>
+<style>
+/* ── TOKENS ── */
+:root{
+  --bg:#f8f7fb; --surface:#ffffff; --ink:#27272a; --ink-soft:#71717a; --line:#e4e4e7; --accent:#7c3aed;
+  --p1:#4f46e5; --p2:#f97316; --p3:#8b5cf6; --p4:#14b8a6; --p5:#3b82f6; --p6:#d946ef;
+  --tint-accent:#f5f3ff; --tint-accent-2:#ede9fe; --tint-accent-line:#c4b5fd;
+  --tint-alert:#fef2f2; --tint-alert-line:#fca5a5;
+  --tint-win:#f0fdf4;
+  /* dimensão colors — mapeadas para novo p1-p6 */
+  --who-b:#4f46e5;   --who-t:#eef2ff;
+  --what-b:#f97316;  --what-t:#fff7ed;
+  --where-b:#8b5cf6; --where-t:#f5f3ff;
+  --when-b:#14b8a6;  --when-t:#f0fdfa;
+  --why-b:#3b82f6;   --why-t:#eff6ff;
+  --how-b:#d946ef;   --how-t:#fdf4ff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);
+  font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 28px 80px}
+@media print{body{background:#fff}}
+
+/* ── PAGE HEADER ── */
+header{padding:48px 0 0}
+.kicker{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.kicker .brand{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px}
+.kicker .meta{font-size:12px;letter-spacing:.05em;color:var(--ink-soft);text-transform:uppercase}
+.doc-title{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:26px 0 8px}
+footer{margin-top:50px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer code{font-size:12px;background:var(--surface);border:1px solid var(--line);padding:1px 6px;border-radius:4px}
+
+/* ── SECTION HEADER ── */
+.secnum{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin:44px 0 14px}
+
+/* ── DECLARAÇÃO INICIAL ── */
+.statement{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--ink);border-radius:10px;padding:20px 26px}
+.statement .lbl{font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);display:block;margin-bottom:8px}
+.statement p{font-size:16px;line-height:1.6;max-width:74ch;font-style:italic}
+
+/* ── 6W GRID ── */
+.w-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px}
+.w-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.w-header{padding:12px 16px 10px;display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line)}
+.w-letter{font-size:36px;font-weight:900;line-height:1;letter-spacing:-.02em}
+.w-word{display:flex;flex-direction:column;gap:1px}
+.w-word .en{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.w-word .pt{font-size:10px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;opacity:.65}
+.w-body{padding:14px 16px 18px;font-size:14px;line-height:1.6;flex:1;color:var(--ink)}
+.w-body ul{margin:0;padding:0;list-style:none}
+.w-body ul li{position:relative;padding-left:14px;margin-bottom:6px}
+.w-body ul li::before{content:"—";position:absolute;left:0;font-weight:600}
+.w-body ul li:last-child{margin-bottom:0}
+/* guiding question */
+.w-question{font-size:11px;color:var(--ink-soft);font-style:italic;margin-bottom:10px;line-height:1.45}
+
+/* per-dimension colors */
+.w-who   .w-header{background:var(--who-t)} .w-who   .w-letter{color:var(--who-b)}  .w-who   .w-word .en{color:var(--who-b)}
+.w-what  .w-header{background:var(--what-t)}.w-what  .w-letter{color:var(--what-b)} .w-what  .w-word .en{color:var(--what-b)}
+.w-where .w-header{background:var(--where-t)}.w-where .w-letter{color:var(--where-b)}.w-where .w-word .en{color:var(--where-b)}
+.w-when  .w-header{background:var(--when-t)}.w-when  .w-letter{color:var(--when-b)} .w-when  .w-word .en{color:var(--when-b)}
+.w-why   .w-header{background:var(--why-t)} .w-why   .w-letter{color:var(--why-b)}  .w-why   .w-word .en{color:var(--why-b)}
+.w-how   .w-header{background:var(--how-t)} .w-how   .w-letter{color:var(--how-b)}  .w-how   .w-word .en{color:var(--how-b)}
+.w-body ul li.w-who::before{color:var(--who-b)}
+.w-body ul li.w-what::before{color:var(--what-b)}
+
+@media(max-width:780px){.w-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:500px){.w-grid{grid-template-columns:1fr}}
+@media print{.w-card{break-inside:avoid}}
+
+/* ── LACUNAS ── */
+.gap-list{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.gap-item{background:var(--surface);border:1px solid var(--tint-alert-line);border-left:5px solid var(--p5);border-radius:10px;padding:12px 18px;font-size:14px;display:flex;align-items:baseline;gap:10px}
+.gap-item .gap-dim{font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--p5);flex-shrink:0;min-width:52px}
+
+/* ── PROBLEMA REFORMULADO ── */
+.refined{background:var(--tint-accent);border:1px solid var(--tint-accent-line);border-left:5px solid var(--accent);border-radius:10px;padding:22px 28px;margin-top:16px}
+.refined .lbl{font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:10px}
+.refined p{font-size:17px;font-weight:600;line-height:1.55;max-width:72ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- PAGE HEADER -->
+  <header>
+    <div class="kicker">
+      <span class="brand">{{NOME_DO_TIME}} · Decomposição do Problema</span>
+      <span class="meta">{{DATA_LEGIVEL}} · Sessão {{TIMESTAMP}}</span>
+    </div>
+    <p class="doc-title">WWWWWH</p>
+  </header>
+
+  <!-- DECLARAÇÃO INICIAL -->
+  <span class="secnum">Declaração inicial</span>
+  <div class="statement">
+    <span class="lbl">Problema / briefing recebido</span>
+    <p>{{PROBLEMA_INICIAL}}</p>
+  </div>
+
+  <!-- 6 DIMENSÕES -->
+  <span class="secnum">As seis dimensões</span>
+  <div class="w-grid">
+
+    <!-- WHO -->
+    <div class="w-card w-who">
+      <div class="w-header">
+        <span class="w-letter">W</span>
+        <div class="w-word"><span class="en">Who</span><span class="pt">Quem</span></div>
+      </div>
+      <div class="w-body">
+        <p class="w-question">Quem tem o problema? Quem se interessa pela solução? Quais stakeholders?</p>
+        <ul><li>{{WHO}}</li></ul>
+      </div>
+    </div>
+
+    <!-- WHAT -->
+    <div class="w-card w-what">
+      <div class="w-header">
+        <span class="w-letter">W</span>
+        <div class="w-word"><span class="en">What</span><span class="pt">O quê</span></div>
+      </div>
+      <div class="w-body">
+        <p class="w-question">Qual é o problema exatamente? O que já foi tentado para resolvê-lo?</p>
+        <ul><li>{{WHAT}}</li></ul>
+      </div>
+    </div>
+
+    <!-- WHERE -->
+    <div class="w-card w-where">
+      <div class="w-header">
+        <span class="w-letter">W</span>
+        <div class="w-word"><span class="en">Where</span><span class="pt">Onde</span></div>
+      </div>
+      <div class="w-body">
+        <p class="w-question">Onde o problema ocorre? Onde a solução poderia ser implementada?</p>
+        <ul><li>{{WHERE}}</li></ul>
+      </div>
+    </div>
+
+    <!-- WHEN -->
+    <div class="w-card w-when">
+      <div class="w-header">
+        <span class="w-letter">W</span>
+        <div class="w-word"><span class="en">When</span><span class="pt">Quando</span></div>
+      </div>
+      <div class="w-body">
+        <p class="w-question">Quando o problema ocorre? Quando precisa ser resolvido?</p>
+        <ul><li>{{WHEN}}</li></ul>
+      </div>
+    </div>
+
+    <!-- WHY -->
+    <div class="w-card w-why">
+      <div class="w-header">
+        <span class="w-letter">W</span>
+        <div class="w-word"><span class="en">Why</span><span class="pt">Por quê</span></div>
+      </div>
+      <div class="w-body">
+        <p class="w-question">Por que é um problema? Por que ainda não existe solução?</p>
+        <ul><li>{{WHY}}</li></ul>
+      </div>
+    </div>
+
+    <!-- HOW -->
+    <div class="w-card w-how">
+      <div class="w-header">
+        <span class="w-letter">H</span>
+        <div class="w-word"><span class="en">How</span><span class="pt">Como</span></div>
+      </div>
+      <div class="w-body">
+        <p class="w-question">Como o problema surgiu? Como os stakeholders já tentaram resolvê-lo?</p>
+        <ul><li>{{HOW}}</li></ul>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- LACUNAS -->
+  <span class="secnum">Lacunas identificadas → perguntas de pesquisa</span>
+  <div class="gap-list">
+    <div class="gap-item">
+      <span class="gap-dim">{{LACUNA_1_DIM}}</span>
+      <span>{{LACUNA_1_TEXTO}}</span>
+    </div>
+    <div class="gap-item">
+      <span class="gap-dim">{{LACUNA_2_DIM}}</span>
+      <span>{{LACUNA_2_TEXTO}}</span>
+    </div>
+    <!-- adicione ou remova .gap-item conforme necessário -->
+  </div>
+
+  <!-- PROBLEMA REFORMULADO -->
+  <span class="secnum">Problema reformulado</span>
+  <div class="refined">
+    <span class="lbl">Declaração refinada — input para problem-definition</span>
+    <p>{{PROBLEMA_REFINADO}}</p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>Gerado por <strong>{{NOME_DO_TIME}}</strong> · {{TIMESTAMP}}</span>
+    <span>Fonte: <code>artifacts/{{NN-nome}}.md</code></span>
+  </footer>
+
+</div>
+</body>
+</html>

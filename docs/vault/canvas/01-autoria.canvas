@@ -1,0 +1,273 @@
+{
+ "nodes": [
+  {
+   "id": "c0001",
+   "type": "file",
+   "file": "10-entidades/squad-studio.md",
+   "x": 0,
+   "y": 0,
+   "width": 280,
+   "height": 90,
+   "color": "6"
+  },
+  {
+   "id": "c0002",
+   "type": "file",
+   "file": "10-entidades/compositor.md",
+   "x": 0,
+   "y": 150,
+   "width": 280,
+   "height": 90,
+   "color": "6"
+  },
+  {
+   "id": "c0003",
+   "type": "text",
+   "text": "**Criar squad**\nnasce rascunho",
+   "x": 340,
+   "y": 0,
+   "width": 280,
+   "height": 90,
+   "color": "6"
+  },
+  {
+   "id": "c0004",
+   "type": "text",
+   "text": "**Bloco a bloco**\ndecisão e contexto · elenco · processo · entregável · roteiro de chat 🧪",
+   "x": 680,
+   "y": 0,
+   "width": 320,
+   "height": 110,
+   "color": "6"
+  },
+  {
+   "id": "c0005",
+   "type": "text",
+   "text": "**Revisar**\nerro impede publicar; recomendação só avisa",
+   "x": 1020,
+   "y": 0,
+   "width": 280,
+   "height": 90,
+   "color": "6"
+  },
+  {
+   "id": "c0006",
+   "type": "text",
+   "text": "**Publicar**\na versão vira Ativa e imutável",
+   "x": 1360,
+   "y": 0,
+   "width": 280,
+   "height": 90,
+   "color": "6"
+  },
+  {
+   "id": "c0007",
+   "type": "file",
+   "file": "10-entidades/audiencia.md",
+   "x": 1700,
+   "y": 0,
+   "width": 280,
+   "height": 90,
+   "color": "2"
+  },
+  {
+   "id": "c0014",
+   "type": "file",
+   "file": "10-entidades/squad.md",
+   "x": 340,
+   "y": 330,
+   "width": 280,
+   "height": 90,
+   "color": "6"
+  },
+  {
+   "id": "c0015",
+   "type": "file",
+   "file": "10-entidades/assento.md",
+   "x": 680,
+   "y": 330,
+   "width": 280,
+   "height": 90,
+   "color": "6"
+  },
+  {
+   "id": "c0016",
+   "type": "file",
+   "file": "10-entidades/fase.md",
+   "x": 1020,
+   "y": 330,
+   "width": 280,
+   "height": 90,
+   "color": "5"
+  },
+  {
+   "id": "c0017",
+   "type": "file",
+   "file": "10-entidades/entregavel.md",
+   "x": 1360,
+   "y": 330,
+   "width": 280,
+   "height": 90,
+   "color": "3"
+  },
+  {
+   "id": "c0018",
+   "type": "file",
+   "file": "10-entidades/roteiro-de-chat.md",
+   "x": 1700,
+   "y": 330,
+   "width": 280,
+   "height": 90,
+   "color": "5"
+  },
+  {
+   "id": "c0019",
+   "type": "file",
+   "file": "10-entidades/agente.md",
+   "x": 680,
+   "y": 510,
+   "width": 280,
+   "height": 90,
+   "color": "4"
+  },
+  {
+   "id": "c0026",
+   "type": "file",
+   "file": "20-chaves/chaves-do-squad.md",
+   "x": 0,
+   "y": 690,
+   "width": 280,
+   "height": 90
+  },
+  {
+   "id": "c0027",
+   "type": "file",
+   "file": "20-chaves/chaves-da-fase.md",
+   "x": 340,
+   "y": 690,
+   "width": 280,
+   "height": 90
+  },
+  {
+   "id": "c0028",
+   "type": "file",
+   "file": "20-chaves/chaves-do-assento.md",
+   "x": 680,
+   "y": 690,
+   "width": 280,
+   "height": 90
+  },
+  {
+   "id": "c0029",
+   "type": "file",
+   "file": "30-chains/01-autoria.md",
+   "x": 1360,
+   "y": 690,
+   "width": 280,
+   "height": 90,
+   "color": "6"
+  },
+  {
+   "id": "c0030",
+   "type": "file",
+   "file": "60-jornadas/criar-um-squad.md",
+   "x": 1700,
+   "y": 690,
+   "width": 280,
+   "height": 90,
+   "color": "6"
+  }
+ ],
+ "edges": [
+  {
+   "id": "c0008",
+   "fromNode": "c0001",
+   "fromSide": "right",
+   "toNode": "c0003",
+   "toSide": "left"
+  },
+  {
+   "id": "c0009",
+   "fromNode": "c0003",
+   "fromSide": "right",
+   "toNode": "c0004",
+   "toSide": "left"
+  },
+  {
+   "id": "c0010",
+   "fromNode": "c0004",
+   "fromSide": "right",
+   "toNode": "c0005",
+   "toSide": "left"
+  },
+  {
+   "id": "c0011",
+   "fromNode": "c0005",
+   "fromSide": "right",
+   "toNode": "c0006",
+   "toSide": "left"
+  },
+  {
+   "id": "c0012",
+   "fromNode": "c0006",
+   "fromSide": "right",
+   "toNode": "c0007",
+   "toSide": "left",
+   "label": "associar a clientes"
+  },
+  {
+   "id": "c0013",
+   "fromNode": "c0002",
+   "fromSide": "right",
+   "toNode": "c0004",
+   "toSide": "bottom",
+   "label": "Sugerir squad 🧪"
+  },
+  {
+   "id": "c0020",
+   "fromNode": "c0004",
+   "fromSide": "bottom",
+   "toNode": "c0014",
+   "toSide": "top",
+   "label": "grava a versão"
+  },
+  {
+   "id": "c0021",
+   "fromNode": "c0014",
+   "fromSide": "right",
+   "toNode": "c0015",
+   "toSide": "left",
+   "label": "elenco"
+  },
+  {
+   "id": "c0022",
+   "fromNode": "c0015",
+   "fromSide": "right",
+   "toNode": "c0016",
+   "toSide": "left",
+   "label": "a fase convoca"
+  },
+  {
+   "id": "c0023",
+   "fromNode": "c0016",
+   "fromSide": "right",
+   "toNode": "c0017",
+   "toSide": "left"
+  },
+  {
+   "id": "c0024",
+   "fromNode": "c0017",
+   "fromSide": "right",
+   "toNode": "c0018",
+   "toSide": "left"
+  },
+  {
+   "id": "c0025",
+   "fromNode": "c0015",
+   "fromSide": "bottom",
+   "toNode": "c0019",
+   "toSide": "top",
+   "label": "aponta, não contém"
+  }
+ ]
+}

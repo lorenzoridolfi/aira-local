@@ -1,0 +1,4 @@
+-- AlterTable
+ALTER TABLE "llm_usage_events" ALTER COLUMN "id" DROP DEFAULT,
+ALTER COLUMN "occurred_at" SET DATA TYPE TIMESTAMP(3),
+ALTER COLUMN "created_at" SET DATA TYPE TIMESTAMP(3);

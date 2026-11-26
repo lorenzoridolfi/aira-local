@@ -1,0 +1,37 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import CodeBlock from "../../components/CodeBlock.astro";
+---
+<DocsLayout title="Installation">
+  <div class="space-y-8">
+    <div>
+      <h1 class="font-dm-sans text-3xl font-semibold tracking-tight mb-2">Installation</h1>
+      <p class="text-lg text-muted-foreground">Adicione o MJV Design System ao seu app dentro do monorepo.</p>
+    </div>
+
+    <section>
+      <h2 class="text-xl font-semibold mb-4">1. Add workspace dependency</h2>
+      <CodeBlock lang="json" filename="package.json" code={`{
+  "dependencies": {
+    "@aira/ui": "file:../../apps/web/packages/aira-ui",
+    "@aira/design-tokens": "file:../../apps/web/packages/aira-design-tokens"
+  }
+}`} />
+    </section>
+
+    <section>
+      <h2 class="text-xl font-semibold mb-4">2. Import tokens in your CSS entry</h2>
+      <CodeBlock lang="css" filename="global.css" code={`@import "@aira/design-tokens/tailwind-preset.css";
+@import "tailwindcss";`} />
+    </section>
+
+    <section>
+      <h2 class="text-xl font-semibold mb-4">3. Import a component</h2>
+      <CodeBlock lang="tsx" code={`import { Button } from "@aira/ui/components/button";
+
+export default function Page() {
+  return <Button>Save</Button>;
+}`} />
+    </section>
+  </div>
+</DocsLayout>

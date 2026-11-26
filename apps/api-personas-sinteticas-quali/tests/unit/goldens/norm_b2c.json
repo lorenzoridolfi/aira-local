@@ -1,0 +1,85 @@
+{
+  "categorias": [
+    {
+      "atributos": [
+        {
+          "id": "faixa_etaria",
+          "nome": "Idade Mínima/Máxima",
+          "tags": [
+            "25-34",
+            "35-44"
+          ]
+        },
+        {
+          "id": "genero",
+          "nome": "Gênero",
+          "tags": [
+            "Feminino",
+            "Masculino"
+          ]
+        },
+        {
+          "id": "localizacao",
+          "nome": "Localização",
+          "tags": [
+            "Brasil"
+          ]
+        },
+        {
+          "id": "ocupacao",
+          "nome": "Ocupação",
+          "tags": [
+            "Profissional liberal",
+            "Autônomo"
+          ]
+        },
+        {
+          "id": "escolaridade",
+          "nome": "Escolaridade",
+          "tags": [
+            "Ensino Médio",
+            "Superior Completo"
+          ]
+        },
+        {
+          "id": "estado_civil",
+          "nome": "Estado Civil",
+          "tags": [
+            "Solteiro",
+            "Casado"
+          ]
+        },
+        {
+          "id": "classe_social",
+          "nome": "Classe Social",
+          "tags": [
+            "B2",
+            "C1"
+          ]
+        }
+      ],
+      "id": "demograficos"
+    },
+    {
+      "atributos": [
+        {
+          "id": "compra_online",
+          "nome": "Compra online",
+          "tags": [
+            "Sempre",
+            "Às vezes"
+          ]
+        },
+        {
+          "id": "sem_tags",
+          "nome": "Vazio",
+          "tags": [
+            "—"
+          ]
+        }
+      ],
+      "id": "comportamentais"
+    }
+  ],
+  "tipo_publico": "B2C"
+}

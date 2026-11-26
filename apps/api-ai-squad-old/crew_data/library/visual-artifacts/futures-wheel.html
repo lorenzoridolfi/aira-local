@@ -1,0 +1,167 @@
+<!-- ARTEFATO: futures-wheel
+     Método dono: library/knowledge/methods/futures-wheel.md
+     Seções: cabeçalho · nó central · primeira ordem (com segunda/terceira ordem aninhadas) · nós prioritários
+     Componentes usados: page-header · section-header · root-block · branch-grid · branch-card (polaridade) · highlight-block
+
+     Placeholders:
+       {{NOME_DO_TIME}}        — nome do time/crew
+       {{DATA_LEGIVEL}}        — ex.: 25 jun 2026
+       {{TIMESTAMP}}           — ex.: 2026-06-25T14:00
+       {{NN-nome}}              — ex.: 04-futures-wheel
+       {{MUDANCA_CENTRAL}}      — a mudança/evento/decisão central
+
+       — por consequência de 1ª ordem (repita .branch-card) —
+       {{CONSEQ_1A_N}}          — texto da consequência direta
+       {{POLARIDADE_1A}}        — positiva | negativa | ambígua (classe: .pos / .neg / .ambig)
+       {{CONSEQ_2A}}            — consequência de 2ª ordem derivada (repita <li> conforme necessário)
+       {{CONSEQ_3A}}            — nota de 3ª ordem associada a uma 2ª ordem (chip opcional)
+
+       — síntese —
+       {{NOS_PRIORITARIOS}}     — nós de maior impacto (qualquer ordem) → input para recomendação
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Futures Wheel — {{NOME_DO_TIME}}</title>
+<style>
+/* ── TOKENS ── */
+:root{
+  --bg:#f8f7fb; --surface:#ffffff; --ink:#27272a; --ink-soft:#71717a; --line:#e4e4e7; --accent:#7c3aed;
+  --p1:#4f46e5; --p2:#f97316; --p3:#8b5cf6; --p4:#14b8a6; --p5:#3b82f6; --p6:#d946ef;
+  --h5:#a78bfa;
+  --tint-accent:#f5f3ff; --tint-accent-line:#c4b5fd;
+  --tint-win:#f0fdf4; --tint-win-line:#86efac;
+  --tint-alert:#fef2f2; --tint-alert-line:#fca5a5;
+  --tint-neutral:#f4f4f5;
+  --score1:#dc2626; --score5:#15803d;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);
+  font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 28px 80px}
+@media print{body{background:#fff}}
+
+/* ── PAGE HEADER ── */
+header{padding:48px 0 0}
+.kicker{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.kicker .brand{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px}
+.kicker .meta{font-size:12px;letter-spacing:.05em;color:var(--ink-soft);text-transform:uppercase}
+.doc-title{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:26px 0 8px}
+footer{margin-top:50px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer code{font-size:12px;background:var(--surface);border:1px solid var(--line);padding:1px 6px;border-radius:4px}
+
+/* ── SECTION HEADER ── */
+.secnum{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin:44px 0 14px}
+
+/* ── ROOT BLOCK ── */
+.root-block{background:var(--ink);color:#fff;border-radius:12px;padding:22px 28px;position:relative}
+.root-block .root-label{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--h5);display:block;margin-bottom:8px}
+.root-block p{font-size:clamp(18px,2.5vw,23px);font-weight:700;line-height:1.3;text-wrap:balance}
+.root-connector{width:2px;height:24px;background:var(--line);margin:0 auto}
+
+/* ── BRANCH GRID (1ª ordem) ── */
+.branch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.branch-card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--ink-soft);border-radius:10px;padding:16px 18px}
+.branch-card.pos{border-top-color:var(--p4)}
+.branch-card.neg{border-top-color:var(--score1)}
+.branch-card.ambig{border-top-color:var(--p5)}
+.branch-num{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.branch-num .lvl{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.pol-tag{font-size:9.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:20px}
+.pos .pol-tag{background:var(--tint-win);color:var(--score5);border:1px solid var(--tint-win-line)}
+.neg .pol-tag{background:var(--tint-alert);color:var(--score1);border:1px solid var(--tint-alert-line)}
+.ambig .pol-tag{background:var(--tint-neutral);color:var(--ink-soft);border:1px solid var(--line)}
+.branch-card h4{font-size:14.5px;font-weight:700;line-height:1.35;margin-bottom:12px}
+
+/* 2ª ordem aninhada */
+.branch-card ul{list-style:none;margin:0;display:flex;flex-direction:column;gap:8px}
+.branch-card ul li{font-size:13px;color:var(--ink);padding-top:8px;border-top:1px solid var(--line)}
+.branch-card ul li:first-child{border-top:none;padding-top:0}
+.branch-card ul li .bullet{color:var(--accent);margin-right:6px;font-weight:700}
+.branch-card ul li .third{display:block;font-size:11.5px;color:var(--ink-soft);font-style:italic;margin-top:3px;padding-left:14px}
+.branch-card ul li .third::before{content:"↳ 3ª ordem: "}
+
+@media(max-width:680px){.branch-grid{grid-template-columns:1fr}}
+@media print{.branch-card{break-inside:avoid}}
+
+/* ── NÓS PRIORITÁRIOS ── */
+.priority{background:var(--tint-accent);border:1px solid var(--tint-accent-line);border-left:5px solid var(--accent);border-radius:10px;padding:22px 28px;margin-top:16px}
+.priority .lbl{font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:10px}
+.priority p{font-size:16px;font-weight:600;line-height:1.55;max-width:72ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- PAGE HEADER -->
+  <header>
+    <div class="kicker">
+      <span class="brand">{{NOME_DO_TIME}} · Consequências de Segunda e Terceira Ordem</span>
+      <span class="meta">{{DATA_LEGIVEL}} · Sessão {{TIMESTAMP}}</span>
+    </div>
+    <p class="doc-title">Futures Wheel</p>
+  </header>
+
+  <!-- NÓ CENTRAL -->
+  <span class="secnum">Mudança central</span>
+  <div class="root-block">
+    <span class="root-label">O que estamos radiando</span>
+    <p>{{MUDANCA_CENTRAL}}</p>
+  </div>
+  <div class="root-connector"></div>
+
+  <!-- 1ª, 2ª E 3ª ORDEM -->
+  <span class="secnum">Camadas de consequência</span>
+  <div class="branch-grid">
+
+    <!-- Cada .branch-card = 1 consequência de 1ª ordem, com 2ª ordem em <li> e 3ª ordem em .third -->
+    <div class="branch-card pos">
+      <div class="branch-num"><span class="lvl">1ª ordem</span><span class="pol-tag">{{POLARIDADE_1A}}</span></div>
+      <h4>{{CONSEQ_1A_N}}</h4>
+      <ul>
+        <li><span class="bullet">—</span>{{CONSEQ_2A}}<span class="third">{{CONSEQ_3A}}</span></li>
+        <li><span class="bullet">—</span>{{CONSEQ_2A}}</li>
+      </ul>
+    </div>
+
+    <div class="branch-card neg">
+      <div class="branch-num"><span class="lvl">1ª ordem</span><span class="pol-tag">{{POLARIDADE_1A}}</span></div>
+      <h4>{{CONSEQ_1A_N}}</h4>
+      <ul>
+        <li><span class="bullet">—</span>{{CONSEQ_2A}}<span class="third">{{CONSEQ_3A}}</span></li>
+      </ul>
+    </div>
+
+    <div class="branch-card ambig">
+      <div class="branch-num"><span class="lvl">1ª ordem</span><span class="pol-tag">{{POLARIDADE_1A}}</span></div>
+      <h4>{{CONSEQ_1A_N}}</h4>
+      <ul>
+        <li><span class="bullet">—</span>{{CONSEQ_2A}}</li>
+        <li><span class="bullet">—</span>{{CONSEQ_2A}}</li>
+      </ul>
+    </div>
+
+    <!-- adicione ou remova .branch-card conforme o número de consequências de 1ª ordem -->
+
+  </div>
+
+  <!-- NÓS PRIORITÁRIOS -->
+  <span class="secnum">Nós prioritários — maior impacto, qualquer ordem</span>
+  <div class="priority">
+    <span class="lbl">O que vira recomendação</span>
+    <p>{{NOS_PRIORITARIOS}}</p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>Gerado por <strong>{{NOME_DO_TIME}}</strong> · {{TIMESTAMP}}</span>
+    <span>Fonte: <code>artifacts/{{NN-nome}}.md</code></span>
+  </footer>
+
+</div>
+</body>
+</html>

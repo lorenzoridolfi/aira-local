@@ -1,0 +1,30 @@
+{
+  "_regras": [
+    {
+      "regra": "linha-da-matriz",
+      "dente": "matriz",
+      "caminho": "decisao.matriz[]",
+      "criterios": "decisao.criterios[]",
+      "celulas": "celulas",
+      "total": "total",
+      "escala": [
+        1,
+        5
+      ],
+      "nome": "ideia"
+    }
+  ],
+  "decisao": {
+    "matriz": [
+      {
+        "ideia": "Nome da ideia",
+        "vencedora": true,
+        "celulas": [
+          5,
+          4
+        ],
+        "total": 42
+      }
+    ]
+  }
+}

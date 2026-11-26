@@ -1,0 +1,26 @@
+# Ingress (ALB internet-facing) gerenciado pelo AWS Load Balancer Controller.
+# Expõe o api-gateway. Requer subnets públicas com a tag kubernetes.io/role/elb=1.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: aira
+  namespace: aira
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80}]'
+    alb.ingress.kubernetes.io/healthcheck-path: /
+    # o api-gateway responde 401 em / (auth) — aceitar como saudável até haver /health
+    alb.ingress.kubernetes.io/success-codes: "200-401"
+spec:
+  ingressClassName: alb
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: api-gateway
+                port:
+                  number: 80

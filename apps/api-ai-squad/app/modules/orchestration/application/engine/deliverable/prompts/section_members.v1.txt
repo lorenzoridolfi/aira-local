@@ -1,0 +1,1 @@
+ Participantes (lentes) reais desta sessão, nesta ordem: ${members}. Nos campos de nome/autor (ex.: ideias_por_participante, critica_por_participante), use EXATAMENTE estes nomes reais — NUNCA rótulos genéricos como 'Nome do participante 1'.

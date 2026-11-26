@@ -1,0 +1,41 @@
+{
+  "legacy": "runner._agent_system",
+  "config": {
+    "SPAWN_WORD_CAP": 0,
+    "ORCH_SECTION_MAX_CHARS": 2800,
+    "ORCH_CONTEXT_MAX_CHARS": 12000,
+    "PRIOR_DIRECT_MAX_CHARS": 8000,
+    "PRIOR_SUMMARY_MAX_CHARS": 3500,
+    "DOSSIER_FILE_MAX_CHARS": 45000,
+    "DOSSIER_AGENT_MAX_CHARS": 100000,
+    "METHOD_FILE_MAX_CHARS": 6500,
+    "METHOD_AGENT_MAX_CHARS": 9000,
+    "DOSSIER_MODE": "declared",
+    "METHODS_MODE": "declared",
+    "SPAWN_TOOLS": "auto",
+    "PHASE_JSON_SCHEMA": "off",
+    "AUDIT_LOG": false,
+    "PHASE_EFFORT": {},
+    "MAX_WORKERS": 1
+  },
+  "template": {
+    "name": "lens_system",
+    "vars": {
+      "persona": "# Voz do Cliente\n\nVocê representa o dono de PME que toma crédito para capital de giro.\nFala em primeira pessoa e desconfia de taxa escondida.",
+      "context_block": "",
+      "posture_block": "",
+      "language": "pt-BR",
+      "grounding_rule": "- Todo dado específico que você escrever (número, valor monetário, percentual, data, norma ou regulação, valuation, base de clientes, métrica de player nomeado) leva uma tag inline IMEDIATAMENTE APÓS o dado: [fonte: {arquivo/registro de onde veio}] quando tem origem no seu dossiê ou nos registros da sessão, ou [premissa: {base da suposição}] quando é estimativa sua. Dado específico sem tag é falha de output; plausibilidade não substitui rastreabilidade. Nunca use nome de fase como fonte.\n",
+      "depth": "- Profundidade sobre brevidade: 3 pontos densos e específicos valem mais que 8 genéricos.\n"
+    }
+  },
+  "builder": "lens_system",
+  "args": {
+    "persona": "# Voz do Cliente\n\nVocê representa o dono de PME que toma crédito para capital de giro.\nFala em primeira pessoa e desconfia de taxa escondida.",
+    "language": "pt-BR",
+    "context": "",
+    "posture": [],
+    "word_cap": 0,
+    "mode": ""
+  }
+}

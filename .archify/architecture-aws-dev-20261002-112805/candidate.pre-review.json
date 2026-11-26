@@ -1,0 +1,564 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Plataforma Aira na AWS — ambiente dev",
+    "output": ".archify/architecture-aws-dev-20261002-112805/aira-aws-dev.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://gitlab.mjv.com.br/mjv-aira/aira-plataform.git",
+      "link_mode": "local-only",
+      "revision": "9b659067aa36b655a7bfd797fccb5fc06d8b9d0e"
+    }
+  },
+  "components": [
+    {
+      "id": "internet",
+      "type": "external",
+      "label": "Internet",
+      "sublabel": "navegador do usuário",
+      "pos": [
+        30,
+        20
+      ],
+      "size": [
+        140,
+        60
+      ]
+    },
+    {
+      "id": "alb02",
+      "type": "security",
+      "label": "ALB loadBalancer02",
+      "sublabel": "443 HTTPS · com WAF",
+      "tag": "público",
+      "pos": [
+        270,
+        150
+      ],
+      "size": [
+        160,
+        60
+      ],
+      "sources": [
+        {
+          "path": ".specs/features/aws-inventario-custos/ANALISE.md",
+          "line": 114,
+          "label": "ALB02 + WAF"
+        }
+      ]
+    },
+    {
+      "id": "alb01",
+      "type": "security",
+      "label": "ALB loadBalancer01",
+      "sublabel": "443 HTTPS · sem WAF",
+      "tag": "público",
+      "pos": [
+        30,
+        490
+      ],
+      "size": [
+        140,
+        120
+      ],
+      "sources": [
+        {
+          "path": ".specs/features/aws-inventario-custos/ANALISE.md",
+          "line": 113,
+          "label": "ALB01 regras"
+        }
+      ]
+    },
+    {
+      "id": "front",
+      "type": "frontend",
+      "label": "AIRA-FRONT",
+      "sublabel": "nginx · :80 · 1 vCPU / 2 GB",
+      "pos": [
+        270,
+        260
+      ],
+      "size": [
+        160,
+        60
+      ],
+      "sources": [
+        {
+          "path": ".specs/features/aws-inventario-custos/ANALISE.md",
+          "line": 86
+        }
+      ]
+    },
+    {
+      "id": "gateway",
+      "type": "backend",
+      "label": "AIRA-GATEWAY",
+      "sublabel": ":3000 · 0,5 vCPU / 1 GB",
+      "pos": [
+        270,
+        360
+      ],
+      "size": [
+        160,
+        60
+      ],
+      "sources": [
+        {
+          "path": ".specs/features/aws-inventario-custos/ANALISE.md",
+          "line": 87
+        }
+      ]
+    },
+    {
+      "id": "app",
+      "type": "backend",
+      "label": "AIRA-APP",
+      "sublabel": ":3001 · 0,5 vCPU / 1 GB",
+      "pos": [
+        270,
+        440
+      ],
+      "size": [
+        160,
+        60
+      ],
+      "sources": [
+        {
+          "path": ".specs/features/aws-inventario-custos/ANALISE.md",
+          "line": 88
+        }
+      ]
+    },
+    {
+      "id": "auth",
+      "type": "backend",
+      "label": "AIRA-AUTH",
+      "sublabel": ":3002 · 0,5 vCPU / 1 GB",
+      "pos": [
+        270,
+        520
+      ],
+      "size": [
+        160,
+        60
+      ],
+      "sources": [
+        {
+          "path": ".specs/features/aws-inventario-custos/ANALISE.md",
+          "line": 89
+        }
+      ]
+    },
+    {
+      "id": "personas",
+      "type": "backend",
+      "label": "AIRA-PERSONAS",
+      "sublabel": ":5802 · 1 vCPU / 2 GB",
+      "pos": [
+        270,
+        600
+      ],
+      "size": [
+        160,
+        60
+      ],
+      "sources": [
+        {
+          "path": ".specs/features/aws-inventario-custos/ANALISE.md",
+          "line": 90
+        }
+      ]
+    },
+    {
+      "id": "squad",
+      "type": "backend",
+      "label": "AIRA-SQUAD",
+      "sublabel": ":5802 · 1 vCPU / 2 GB",
+      "pos": [
+        270,
+        680
+      ],
+      "size": [
+        160,
+        60
+      ],
+      "sources": [
+        {
+          "path": ".specs/features/aws-inventario-custos/ANALISE.md",
+          "line": 91
+        }
+      ]
+    },
+    {
+      "id": "rds",
+      "type": "database",
+      "label": "RDS PostgreSQL 18.4",
+      "sublabel": "db.t3.small · Single-AZ",
+      "pos": [
+        510,
+        490
+      ],
+      "size": [
+        160,
+        120
+      ],
+      "sources": [
+        {
+          "path": ".specs/features/aws-inventario-custos/ANALISE.md",
+          "line": 146,
+          "end_line": 158
+        }
+      ]
+    },
+    {
+      "id": "redis",
+      "type": "database",
+      "label": "ElastiCache Redis 7.1",
+      "sublabel": "cache.t4g.small · sem TLS",
+      "pos": [
+        270,
+        820
+      ],
+      "size": [
+        160,
+        64
+      ],
+      "sources": [
+        {
+          "path": ".specs/features/aws-inventario-custos/ANALISE.md",
+          "line": 160,
+          "end_line": 168
+        }
+      ]
+    },
+    {
+      "id": "lambdas",
+      "type": "backend",
+      "label": "λ personas e RAG",
+      "sublabel": "persona, interview, embedding",
+      "pos": [
+        740,
+        380
+      ],
+      "size": [
+        190,
+        80
+      ],
+      "sources": [
+        {
+          "path": ".specs/features/aws-inventario-custos/ANALISE.md",
+          "line": 130,
+          "end_line": 136
+        }
+      ]
+    },
+    {
+      "id": "orch",
+      "type": "backend",
+      "label": "λ aira-orchestration",
+      "sublabel": "py3.13 · batch 1",
+      "pos": [
+        510,
+        260
+      ],
+      "size": [
+        160,
+        64
+      ],
+      "sources": [
+        {
+          "path": ".specs/features/aws-inventario-custos/ANALISE.md",
+          "line": 129
+        }
+      ]
+    },
+    {
+      "id": "sqs",
+      "type": "messagebus",
+      "label": "SQS FIFO",
+      "sublabel": "dev-aira-queue · sem DLQ",
+      "pos": [
+        510,
+        150
+      ],
+      "size": [
+        160,
+        64
+      ],
+      "sources": [
+        {
+          "path": ".specs/features/aws-inventario-custos/ANALISE.md",
+          "line": 210,
+          "end_line": 216
+        }
+      ]
+    },
+    {
+      "id": "nat",
+      "type": "cloud",
+      "label": "NAT Gateway",
+      "sublabel": "public1-1a · saída 0.0.0.0/0",
+      "pos": [
+        740,
+        150
+      ],
+      "size": [
+        190,
+        60
+      ],
+      "sources": [
+        {
+          "path": ".specs/features/aws-inventario-custos/ANALISE.md",
+          "line": 195
+        }
+      ]
+    },
+    {
+      "id": "llm",
+      "type": "external",
+      "label": "LLM e APIs externas",
+      "sublabel": "fora da AWS da Aira",
+      "pos": [
+        740,
+        20
+      ],
+      "size": [
+        190,
+        64
+      ]
+    },
+    {
+      "id": "tgw",
+      "type": "cloud",
+      "label": "Transit Gateway",
+      "sublabel": "anexo do TGW da MJV",
+      "pos": [
+        510,
+        820
+      ],
+      "size": [
+        160,
+        64
+      ],
+      "sources": [
+        {
+          "path": ".specs/features/aws-inventario-custos/ANALISE.md",
+          "line": 189,
+          "end_line": 194
+        }
+      ]
+    },
+    {
+      "id": "mjv",
+      "type": "external",
+      "label": "Rede MJV",
+      "sublabel": "VPN · GitLab MJV",
+      "pos": [
+        510,
+        960
+      ],
+      "size": [
+        160,
+        64
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "AWS us-east-1 · conta 546494700342 · AiraPlatformDevStack",
+      "wraps": [
+        "alb02",
+        "alb01",
+        "front",
+        "gateway",
+        "app",
+        "auth",
+        "personas",
+        "squad",
+        "rds",
+        "redis",
+        "lambdas",
+        "orch",
+        "sqs",
+        "nat",
+        "tgw"
+      ],
+      "pad": 24
+    },
+    {
+      "kind": "security-group",
+      "label": "VPC 172.18.32.0/24 · subnets privadas",
+      "wraps": [
+        "front",
+        "gateway",
+        "app",
+        "auth",
+        "personas",
+        "squad",
+        "rds",
+        "redis",
+        "lambdas",
+        "orch",
+        "tgw"
+      ],
+      "pad": 14
+    }
+  ],
+  "connections": [
+    {
+      "from": "internet",
+      "to": "alb02",
+      "label": "HTTPS 443",
+      "variant": "emphasis"
+    },
+    {
+      "from": "internet",
+      "to": "alb01",
+      "label": "HTTPS 443",
+      "variant": "emphasis"
+    },
+    {
+      "from": "alb02",
+      "to": "front",
+      "label": "default",
+      "variant": "emphasis",
+      "route": "straight"
+    },
+    {
+      "from": "alb01",
+      "to": "gateway",
+      "label": "/api/*"
+    },
+    {
+      "from": "alb01",
+      "to": "app",
+      "label": "/app/*"
+    },
+    {
+      "from": "alb01",
+      "to": "auth",
+      "label": "/auth",
+      "route": "straight"
+    },
+    {
+      "from": "alb01",
+      "to": "personas",
+      "label": "/personas/*"
+    },
+    {
+      "from": "alb01",
+      "to": "squad",
+      "label": "/squad/*"
+    },
+    {
+      "from": "gateway",
+      "to": "rds"
+    },
+    {
+      "from": "app",
+      "to": "rds"
+    },
+    {
+      "from": "auth",
+      "to": "rds",
+      "label": "SQL"
+    },
+    {
+      "from": "personas",
+      "to": "rds"
+    },
+    {
+      "from": "squad",
+      "to": "rds"
+    },
+    {
+      "from": "squad",
+      "to": "redis",
+      "label": "cache :6379 (os 5)",
+      "route": "straight"
+    },
+    {
+      "from": "lambdas",
+      "to": "rds",
+      "label": "SQL"
+    },
+    {
+      "from": "sqs",
+      "to": "orch",
+      "label": "poll",
+      "variant": "dashed",
+      "route": "straight"
+    },
+    {
+      "from": "lambdas",
+      "to": "nat",
+      "label": "saída",
+      "variant": "dashed",
+      "route": "straight"
+    },
+    {
+      "from": "nat",
+      "to": "llm",
+      "label": "HTTPS",
+      "variant": "dashed",
+      "route": "straight"
+    },
+    {
+      "from": "mjv",
+      "to": "tgw",
+      "label": "VPN",
+      "variant": "security",
+      "route": "straight"
+    },
+    {
+      "from": "tgw",
+      "to": "rds",
+      "label": ":5432",
+      "variant": "security",
+      "route": "straight"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Runtime",
+      "items": [
+        "6 serviços ECS Fargate no Aira-Cluster, imagem única repo:<serviço> no ECR",
+        "Autoscaling min 1 / max 2; CPU média < 1%",
+        "aira-dev-work-hours-controller (fora da VPC) liga as tasks ~16 h por dia útil",
+        "O RDS deveria parar junto, mas é cobrado 744 h/mês"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "CI/CD e suporte",
+      "items": [
+        "16 CodePipelines + CodeBuild (6 apps, 10 Lambdas/layers)",
+        "Secrets Manager (5 segredos) + KMS Aira-Dev-KMS",
+        "CloudWatch Container Insights enhanced; Inspector faz scan do ECR",
+        "CloudFront + S3 do front existem, mas estão desligados"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Achados",
+      "items": [
+        "ALB01 recebe todas as APIs (196 k req/mês) sem WAF",
+        "Redis sem TLS e sem criptografia em repouso",
+        "RDS Single-AZ, deletion protection OFF",
+        "Subnets /28 esgotadas (private3 = 0 IPs)"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Custo",
+      "items": [
+        "~US$ 305/mês antes de impostos, ~US$ 345 com impostos",
+        "62% é infra fixa 24/7: TGW, NAT, 2 ALBs, IPv4, RDS, Redis, WAF",
+        "Economia possível estimada em ~US$ 100/mês"
+      ]
+    }
+  ]
+}

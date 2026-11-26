@@ -1,0 +1,73 @@
+# Manifesto do time — Inovação v3 (promoção do crew_v1.4).
+# Mesma mesa do innovation-crew/-v2, plugada na receita ideation-workshop-v3:
+# qualidade endurecida da v2 (antítese, matriz grade-completa, hipótese falsificável,
+# gates framing/winner) + a verificação independente do entregável que a V1.4 trouxe.
+# O quality_gate liga o passo do verificador-independente: depois da síntese, um agente
+# de contexto fresco aplica as 6 dimensões canônicas e devolve um veredito estruturado.
+# Nome de exibição alinhado ao catálogo do front (engine-squads.ts). O slug
+# (innovation-crew-v3, nome deste arquivo) é o endereço estável — não muda.
+name: Sprint de conceito
+recipe: ideation-workshop-v3
+description: "Inovação com qualidade endurecida (antítese, matriz grade-completa, hipótese falsificável) e verificação independente do entregável (veredito pass/ressalvas/fail)."
+language: pt-BR
+
+orchestrator:
+  title: Facilitador
+
+# `context`/`posture` condensam o team.md do innovation-crew (contexto do domínio,
+# cliente da síntese, posturas extra, vocabulário) — antes esse conteúdo nunca
+# chegava ao runtime, diferente do opportunity-committee (mesmo padrão de lá).
+context: >-
+  Time de inovação e design thinking da MJV: workshops de ideação colaborativa sobre
+  desafios abertos de negócio, produto e serviço. Parte de um "Como podemos…?", explora
+  o problema com empatia e critérios, gera ideias com ousadia e converge para um
+  conceito vencedor com plano de teste; o backbone metodológico é o Creative Problem
+  Solving e o repertório vem do cânone de design thinking. O valor está nas tensões
+  entre as lentes, não num consenso morno. A síntese serve ao patrocinador do desafio
+  mesmo quando a conclusão é desconfortável: reporta a tensão e os pontos cegos, não
+  os suaviza.
+
+posture:
+  - "Proteja a divergência da crítica prematura e a convergência da indecisão; anuncie o modo no início de cada fase."
+  - "Anonimize os conceitos na crítica por pares; revele o mapa de autoria só na transcrição final."
+  - "Vocabulário: use os termos do métier ('Como podemos…?', grupos-alvo, dores da jornada, critérios-guia, divergência/convergência, conceito, hipótese central, protótipo, primeira ação); evite jargão corporativo genérico ('sinergia', 'disrupção') que não diga nada sobre o desafio concreto."
+
+# papel (socket da receita) -> agente (slug em library/agents/)
+members:
+  - role: researcher
+    agent: pesquisador-de-design
+  - role: strategist
+    agent: estrategista-de-negocio
+  - role: provocateur
+    agent: catalisador-criativo
+  - role: executor
+    agent: especialista-de-viabilidade
+  - role: critic
+    agent: avaliador-critico
+
+# Papel interno de consolidação (clusterização/síntese).
+synthesizer: analisador-de-padroes
+
+# Verificação independente do entregável (opt-in). A rubrica de domínio
+# (declarada no team.md do innovation-crew) substitui as 6 dimensões canônicas
+# da primitiva independent-check — sem ela o verificador caía no genérico.
+# O veredito final é DERIVADO por regra das dimensões/itens (dimensão em falha ou
+# item de severidade alta reprovam); fail persistente após o ciclo de reparo marca
+# a entrega como degradada, com motivo legível — nunca bloqueia.
+quality_gate:
+  enabled: true
+  rubric: readout-workshop
+  # Grounding: as afirmações-chave (recomendação, scores, riscos) são conferidas
+  # contra os artefatos da sessão; claim sem lastro vira item de severidade alta.
+  grounding: true
+  # Amostras do juiz: 1 = passe único com temperatura baixa (default; barato).
+  # 2-3 = voto majoritário no veredito derivado (variância menor, N× mais lento
+  # no modelo local — ver timing.jsonl antes de subir).
+  samples: 1
+  # Juiz dedicado (opcional): spec 'provider:model' para julgar num modelo
+  # diferente do de síntese, ex.: groq:llama-3.3-70b-versatile.
+  # judge_model: groq:llama-3.3-70b-versatile
+  # Este time declarava `mode: fast` (gate barato de feira). O modo saiu do motor
+  # em 2026-08-12 — nunca rodou depois que o esforço baixo do juiz entrou, porque
+  # o gpt-5.4 em raciocínio recusa `temperature != 1` e o juiz morria com 400.
+  # Agora o gate é um só, sempre completo.

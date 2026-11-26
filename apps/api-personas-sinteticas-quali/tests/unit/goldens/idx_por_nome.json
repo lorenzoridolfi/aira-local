@@ -1,0 +1,16 @@
+{
+  "comp": [
+    {
+      "id": "certificacao",
+      "nome": "Certificação",
+      "tags": [
+        "ISO"
+      ]
+    }
+  ],
+  "demo": {
+    "genero": [
+      "F"
+    ]
+  }
+}

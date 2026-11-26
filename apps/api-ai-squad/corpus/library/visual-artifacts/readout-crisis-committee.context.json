@@ -1,0 +1,52 @@
+{
+  "_opcionais": [
+    "leitura_transversal"
+  ],
+  "titulo": "Manchete de impacto: uma frase forte que resume o cenário e a deliberação do comitê (não repita a pergunta literal).",
+  "contexto_uma_linha": "Uma frase explicativa curta que expande a manchete.",
+  "cenario": {
+    "cenario_original": "O cenário fictício de futuro exatamente como o usuário o trouxe.",
+    "preocupacao_central": "O que mais preocupa o usuário neste cenário (resposta do segundo turno do enquadramento).",
+    "reenquadramento": "O recorte específico do cenário autorado na orquestração (um parágrafo, até 100 palavras)."
+  },
+  "matriz_impacto": [
+    {
+      "especialista": "Nome do especialista do painel.",
+      "lente": "A lente do especialista, em poucas palavras.",
+      "impactos": ["Um item de impacto na área do especialista (máximo 4 itens curtos)."],
+      "efeitos": ["Um item de efeito ou desdobramento (máximo 4 itens curtos)."],
+      "recomendacoes": ["Um item de recomendação acionável (máximo 4 itens curtos)."]
+    }
+  ],
+  "leitura_transversal": [
+    "Um ponto que a deliberação de fato revelou: convergência entre lentes, divergência dura, ponto cego ou tensão. Sem cota fixa; liste só o que tem sinal real."
+  ],
+  "mapa_impactos": [
+    {
+      "area": "De 5 a 8 impactos priorizados no total, destilados da deliberação. Área ou dimensão afetada dentro do domínio da lente (produto, processo, segmento, linha de P&L).",
+      "descricao": "1-2 frases específicas ao cenário simulado, nomeando o produto, processo ou segmento real afetado.",
+      "horizonte": "Quando o impacto se materializa. É um JULGAMENTO da síntese, não um dado a extrair dos registros: todo impacto tem horizonte, nunca deixe em branco nem 'não disponível'. Escreva só o rótulo: imediato | curto prazo | medio-longo prazo",
+      "severidade": "Gravidade do impacto. É um JULGAMENTO da síntese, não um dado a extrair dos registros: todo impacto tem severidade, nunca deixe em branco nem 'não disponível'. Escreva só o rótulo, sem grau intermediário nem qualificação: alta | media | baixa",
+      "probabilidade": "Confiança da simulação neste impacto. É um JULGAMENTO da síntese, não um dado a extrair dos registros: nunca deixe em branco nem 'não disponível'. Escreva só o rótulo, sem grau intermediário nem qualificação: alta | media | baixa",
+      "acao_dependencia": "O que precisa acontecer a seguir e de qual área depende."
+    }
+  ],
+  "recomendacao_estrategica": {
+    "postura": "A postura recomendada diante do cenário, ancorada nos impactos de maior severidade do mapa. Escreva só o rótulo, sem complemento nem parêntese: Proativa | Defensiva-Preventiva | Monitoramento",
+    "sintese_executiva": "2-3 frases que justificam a postura citando os impactos de MAIOR severidade do mapa de impactos.",
+    "acoes_prioritarias": [
+      {
+        "acao": "De 3 a 5 ações no total. Ação concreta e priorizada, ligada a um impacto do mapa ou a uma recomendação da matriz.",
+        "responsavel": "Área ou papel responsável sugerido (ex.: 'Diretoria de Produtos Digitais'), nunca pessoa inventada.",
+        "prazo": "Prazo sugerido para a ação.",
+        "esforco": "Escreva só o rótulo, sem grau intermediário: Baixo | Médio | Alto"
+      }
+    ],
+    "custo_de_inacao": "O que acontece se nada for feito. Quantifique sempre que a deliberação der base numérica (valor, faixa de perda, percentual, prazo regulatório), citando a tag [fonte:] ou [premissa:] de origem; sem base numérica nos registros, descreva o mecanismo concreto da perda — nunca uma frase genérica de urgência.",
+    "confianca": "Nível de certeza da recomendação. Escreva só o rótulo: Alta | Média | Baixa"
+  },
+  "processo": {
+    "resumo_enquadramento": "Como o cenário bruto foi estreitado nos dois turnos até o reenquadramento.",
+    "dinamica_do_painel": "Como as lentes se comportaram: onde concordaram sem combinar e onde leram o mesmo cenário de formas incompatíveis."
+  }
+}

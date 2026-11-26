@@ -1,0 +1,31 @@
+Desafio: "Como um banco médio pode monetizar o Open Finance com crédito para PMEs em 2027".
+
+Briefing da sessão (o enquadramento a que estas lentes reagem):
+## Resumo
+O banco quer receita nova com dados de Open Finance sem canibalizar a carteira atual de capital de giro. A tensão central é risco de crédito versus velocidade de aprovação.
+
+## Briefing
+Problema real: 62% das PMEs da base usam outro banco como principal [premissa: base do CRM].
+
+Unidades da fase anterior (o objeto desta fase; as lentes abaixo as detalham e as citam por id, nunca as repetem na íntegra):
+## Enquadramento
+O banco quer receita nova com dados de Open Finance sem canibalizar a carteira atual de capital de giro. A tensão central é risco de crédito versus velocidade de aprovação.
+
+## Leitura setorial
+Crédito PME cresce 9% ao ano; Open Finance reduz custo de análise.
+
+## Ideação
+## Resumo
+Três ideias: limite pré-aprovado por fluxo de caixa, antecipação de recebíveis via Pix e score compartilhado com cooperativas.
+
+Fase: Refinamento. Consolide as contribuições abaixo num registro único em markdown, PRESERVANDO o que cada lente trouxe de mais específico e afiado (exemplos, números, táticas, discordâncias). Não suavize em resumo genérico nem repita platitude. Não invente além do que veio. Esta fase REGISTRA, não decide: não ranqueie, não elimine, não recomende, não eleja vencedor nem trate um item como já escolhido. Divergência entre as lentes é resultado, não problema a resolver: registre-a como divergência. A escolha é de outra fase, com outro método. ABRA o registro com uma seção '## Resumo' de no máximo 120 palavras: o que esta fase concluiu, em texto corrido, suficiente para quem só ler isso conseguir trabalhar em cima. Depois dela, o registro completo. Este é um registro INTERMEDIÁRIO de fase, não o readout final: não reproduza a estrutura do documento de entrega (brief, mapas, recomendação executiva), não repita o briefing e não abra seção que esta fase não produziu. NÃO comente o processo nem a qualidade do insumo: nada de 'material truncado', 'pendências para fechar a fase', 'não encerrar', pedido de reenvio ou avaliação de completude. Registre o que veio; a checagem de qualidade é de outra etapa. PRESERVE A AUTORIA: mantenha os cabeçalhos '### Nome (papel)' exatamente como aparecem nas contribuições — mesmos nomes, mesma grafia — e ao citar um ponto de uma lente, atribua-o a esse nome. Nunca mencione um especialista que não esteja entre os cabeçalhos abaixo.
+
+### Especialista Setorial (especialista-setorial)
+## Leitura
+Carteira PME de R$ 1,1 tri [fonte: setor-financeiro/credito-pme.md].
+
+### Voz do Cliente (voz-do-cliente)
+Quero limite sem papelada.
+
+### Analista de Risco (analista-de-risco)
+_(contribuição indisponível: timeout)_

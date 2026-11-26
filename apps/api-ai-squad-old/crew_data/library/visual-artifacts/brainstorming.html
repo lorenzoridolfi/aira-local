@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!--
+  ARTEFATO VISUAL: brainstorming
+  Método dono: methods/brainstorming.md (kind: technique)
+  Componentes: page-header · hmw-block · agent-legend · agent-section · idea-list · badge-bold
+  Slots: {{NOME_DO_TIME}}, {{DATA_LEGIVEL}}, {{TIMESTAMP}}, {{TITULO_OU_HMW}},
+         {{N_ITENS}}, {{PERSONA_1}}, {{PERSONA_2}}, {{PERSONA_3}}, {{PERSONA_4}}, {{PERSONA_5}}, {{PERSONA_6}},
+         {{NUMERO}}, {{TITULO_DA_IDEIA}}, {{DESCRICAO_DA_IDEIA}}, {{HEURISTICA_USADA}}, {{NN-nome}}
+  Badges opcionais: .bold (ousada) — adicionar à ideia conforme aplicável
+-->
+<html lang="{{pt-BR}}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{TITULO_OU_HMW}} — {{NOME_DO_TIME}}</title>
+<style>
+  /* === TOKENS GLOBAIS (engine/design-system/tokens.md) === */
+  :root{--bg:#f8f7fb;--surface:#ffffff;--ink:#27272a;--ink-soft:#71717a;--line:#e4e4e7;--accent:#7c3aed;--p1:#4f46e5;--p2:#f97316;--p3:#8b5cf6;--p4:#14b8a6;--p5:#3b82f6;--p6:#d946ef;--h1:#f1f5f9;--h2:#ede9fe;--h3:#ddd6fe;--h4:#c4b5fd;--h5:#a78bfa;--tint-accent:#f5f3ff;--tint-accent-2:#ede9fe;--tint-accent-line:#c4b5fd;--tint-warm:#fff7ed;--tint-warm-line:#fdba74;--tint-alert:#fef2f2;--tint-alert-line:#fca5a5;--tint-neutral:#f4f4f5;--tint-win:#f0fdf4;}
+  *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;font-size:16px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px 80px}
+  @media print{body{background:#fff}}
+
+  /* === page-header (layout/page-header.html) === */
+  header{padding:48px 0 0}
+  .kicker{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+  .kicker .brand{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px}
+  .kicker .meta{font-size:12px;letter-spacing:.05em;color:var(--ink-soft);text-transform:uppercase}
+  .doc-title{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:26px 0 4px}
+  footer{margin-top:54px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer code{font-size:12px;background:var(--surface);border:1px solid var(--line);padding:1px 6px;border-radius:4px}
+
+  /* === hmw-block como título principal === */
+  .hmw{font-size:clamp(20px,3vw,28px);font-weight:600;line-height:1.28;max-width:34ch;text-wrap:balance;margin-bottom:6px}
+  .count{font-size:13px;color:var(--ink-soft)}
+
+  /* === author-legend (navigation/agent-legend.html) === */
+  .legend{display:flex;flex-wrap:wrap;gap:8px 18px;padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:24px;margin-top:18px}
+  .dot{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink-soft)}
+  .dot::before{content:"";display:block;width:10px;height:10px;border-radius:50%;flex-shrink:0}
+  .dot.p1::before{background:var(--p1)}.dot.p2::before{background:var(--p2)}.dot.p3::before{background:var(--p3)}
+  .dot.p4::before{background:var(--p4)}.dot.p5::before{background:var(--p5)}.dot.p6::before{background:var(--p6)}
+
+  /* === agent-section (organization/agent-section.html) === */
+  .agent-section{margin-bottom:40px;margin-top:48px}
+  .agent-header{display:flex;align-items:center;gap:12px;background:var(--h1);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:14px 16px;margin-bottom:16px}
+  .agent-header .dot{margin:0;border:2px solid var(--accent);padding:2px}
+  .agent-header .dot::before{width:14px;height:14px}
+  .agent-header h3{font-size:17px;font-weight:700;margin:0;flex:1}
+  .agent-header .hint{font-size:12px;color:var(--ink-soft);font-style:italic;margin:0}
+
+  /* === idea-grid (cards/idea-grid.html) === */
+  .ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:14px;list-style:none}
+  .idea-card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+  .idea-card.p1{border-top-color:var(--p1)}.idea-card.p2{border-top-color:var(--p2)}.idea-card.p3{border-top-color:var(--p3)}
+  .idea-card.p4{border-top-color:var(--p4)}.idea-card.p5{border-top-color:var(--p5)}.idea-card.p6{border-top-color:var(--p6)}
+  .idea-number{font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--ink-soft);display:block}
+  .idea-title{font-size:15px;font-weight:600;line-height:1.3;margin-bottom:4px;color:var(--ink)}
+  .idea-desc{font-size:13.5px;color:var(--ink-soft);line-height:1.4;flex:1}
+  .idea-meta{display:flex;flex-wrap:wrap;gap:6px;font-size:11px;color:var(--ink-soft);align-items:center;margin-top:4px;padding-top:8px;border-top:1px solid var(--line)}
+  .idea-meta .heuristic{color:var(--accent);font-weight:600;font-size:11px}
+
+  /* === badge (navigation/badge.html) === */
+  .badge{font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 9px;border-radius:999px;display:inline-block}
+  .badge.bold{background:var(--tint-warm);color:var(--p2);border:1px solid var(--tint-warm-line)}
+
+  @media print{.agent-section,.idea-card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">
+      <span class="brand">{{NOME_DO_TIME}} · Inventário de Ideias</span>
+      <span class="meta">{{DATA_LEGIVEL}} · Sessão {{TIMESTAMP}}</span>
+    </div>
+    <p class="doc-title">Brainstorming</p>
+    <h1 class="hmw">{{TITULO_OU_HMW}}</h1>
+    <p class="count">{{N_ITENS}} ideias geradas · destaque = ousada</p>
+    <div class="legend">
+      <!-- Repita .dot.pN por persona/agente -->
+      <span class="dot p1">{{PERSONA_1}}</span>
+      <span class="dot p2">{{PERSONA_2}}</span>
+      <span class="dot p3">{{PERSONA_3}}</span>
+      <span class="dot p4">{{PERSONA_4}}</span>
+    </div>
+  </header>
+
+  <!-- Repita .agent-section por persona geradora de ideias -->
+  <section class="agent-section">
+    <div class="agent-header">
+      <span class="dot p1"></span>
+      <div>
+        <h3>{{PERSONA_1}}</h3>
+        <p class="hint">lente: perspectiva/heurística utilizada</p>
+      </div>
+    </div>
+    <div class="ideas">
+      <!-- Repita .idea-card.pN por ideia; pN = cor da persona -->
+      <article class="idea-card p1">
+        <span class="idea-number">{{NUMERO}}</span>
+        <h4 class="idea-title">{{TITULO_DA_IDEIA}}</h4>
+        <p class="idea-desc">{{DESCRICAO_DA_IDEIA}}</p>
+        <div class="idea-meta">
+          <span class="heuristic">*{{HEURISTICA_USADA}}*</span>
+          <span class="badge bold">Ousada</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <span>Gerado por <strong>{{NOME_DO_TIME}}</strong> · {{TIMESTAMP}}</span>
+    <span>Fonte: <code>artifacts/{{NN-nome}}.md</code></span>
+  </footer>
+
+</div>
+</body>
+</html>

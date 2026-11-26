@@ -1,0 +1,253 @@
+---
+skills:
+  read_default_lines: 100
+catalog:
+  methods:
+    minimax:
+      alternatives:
+        instruction: "Independently author one alternative using type 'alternative'. State its content, benefits, costs, and requirements. Do not assume or request peer responses."
+      evaluation:
+        instruction: "Independently evaluate every supplied alternative using type 'evaluation'. Apply the configured loss rubric, explain the score and any missing information, and do not assume peer evaluations."
+      facilitation:
+        instruction: "Use type 'facilitation'. Choose advance, review, or end. Use review only to route concrete questions to the responsible specialists. Do not author, combine, rank, select, or revise a technical alternative."
+      id: minimax
+      loss_rubric:
+        '0': "No material loss under the specialist's lens."
+        '1': 'Minor loss that is acceptable without additional mitigation.'
+        '2': 'Significant loss that requires explicit mitigation.'
+        '3': "Critical loss that makes the alternative unacceptable under the specialist's lens."
+      loss_scale:
+        - 0
+        - 1
+        - 2
+        - 3
+      revision:
+        instruction: "Use type 'revision'. Answer the questions addressed to you and provide a new version of your own alternative. Do not evaluate alternatives in this invocation."
+      version: '1'
+  participants:
+    id: crew-participants
+    participants:
+      -
+        deployment: gpt-5.4
+        description: 'Assess evidence about user needs, behaviors, contexts, and unresolved assumptions.'
+        id: usage_research
+        name: 'Usage Research'
+        role: specialist
+        skills: []
+        tools: []
+        version: '1'
+      -
+        deployment: gpt-5.4
+        description: 'Assess experience boundaries, product scope, measurable outcomes, and the smallest coherent solution.'
+        id: product_design
+        name: 'Product Design'
+        role: specialist
+        skills:
+          -
+            id: proposal-evaluation
+            path: config/skills/proposal-evaluation/SKILL.md
+            version: '1'
+        tools: []
+        version: '1'
+      -
+        deployment: gpt-5.4
+        description: 'Separate observed evidence from hypotheses and identify the decision-relevant problem.'
+        id: problem_discovery
+        name: 'Problem Discovery'
+        role: specialist
+        skills: []
+        tools: []
+        version: '1'
+      -
+        deployment: gpt-5.4
+        description: 'Design the smallest safe experiment that tests a configured hypothesis.'
+        id: experiment_design
+        name: 'Experiment Design'
+        role: specialist
+        skills:
+          -
+            id: innovation-experiment
+            path: config/skills/innovation-experiment/SKILL.md
+            version: '1'
+        tools: []
+        version: '1'
+      -
+        deployment: gpt-5.4
+        description: 'Assess technical feasibility, dependencies, implementation risk, and delivery trade-offs.'
+        id: feasibility
+        name: Feasibility
+        role: specialist
+        skills: []
+        tools: []
+        version: '1'
+      -
+        deployment: gpt-5.4
+        description: 'Organize discussion, identify unanswered questions, and route objections without authoring or selecting technical alternatives.'
+        id: facilitator
+        name: Facilitator
+        role: facilitator
+        skills: []
+        tools: []
+        version: '1'
+    version: '1'
+  squads:
+    technical-incident-triage:
+      id: technical-incident-triage
+      max_revision_rounds: 1
+      method:
+        id: minimax
+        path: config/hydra/crew_catalog.yaml
+        version: '1'
+      name: 'Technical Incident Triage'
+      participant_ids:
+        - problem_discovery
+        - experiment_design
+        - facilitator
+      process:
+        entry: alternatives
+        phases:
+          -
+            id: alternatives
+            inputs: []
+            next: evaluation
+            operation: alternatives
+            participant_ids:
+              - problem_discovery
+              - experiment_design
+          -
+            id: evaluation
+            inputs:
+              - initial_alternatives
+            next: facilitation
+            operation: evaluation
+            participant_ids:
+              - problem_discovery
+              - experiment_design
+          -
+            id: facilitation
+            inputs:
+              - initial_alternatives
+              - initial_assessments
+            'on':
+              advance: selection
+              end: end
+              review: revision
+            operation: facilitation
+            participant_ids:
+              - facilitator
+          -
+            id: revision
+            inputs:
+              - initial_alternatives
+              - facilitator_movement
+            next: reevaluation
+            operation: revision
+            participant_ids:
+              - problem_discovery
+              - experiment_design
+          -
+            id: reevaluation
+            inputs:
+              - frozen_alternatives
+            next: selection
+            operation: reevaluation
+            participant_ids:
+              - problem_discovery
+              - experiment_design
+          -
+            id: selection
+            inputs:
+              - initial_alternatives
+              - initial_assessments
+              - frozen_alternatives
+              - final_assessments
+            operation: selection
+            participant_ids: []
+          -
+            id: end
+            inputs:
+              - facilitator_movement
+            operation: end
+            participant_ids: []
+      version: '1'
+    technical-incident-triage-early-facilitation:
+      id: technical-incident-triage-early-facilitation
+      max_revision_rounds: 1
+      method:
+        id: minimax
+        path: config/hydra/crew_catalog.yaml
+        version: '1'
+      name: 'Technical Incident Triage — Facilitation Before Evaluation'
+      participant_ids:
+        - problem_discovery
+        - experiment_design
+        - facilitator
+      process:
+        entry: proposals
+        phases:
+          -
+            id: proposals
+            inputs: []
+            next: triage
+            operation: alternatives
+            participant_ids:
+              - problem_discovery
+              - experiment_design
+          -
+            id: triage
+            inputs:
+              - initial_alternatives
+            'on':
+              advance: assess
+              end: stop
+              review: revise
+            operation: facilitation
+            participant_ids:
+              - facilitator
+          -
+            id: assess
+            inputs:
+              - initial_alternatives
+            next: choose
+            operation: evaluation
+            participant_ids:
+              - problem_discovery
+              - experiment_design
+          -
+            id: revise
+            inputs:
+              - initial_alternatives
+              - facilitator_movement
+            next: reassess
+            operation: revision
+            participant_ids:
+              - problem_discovery
+              - experiment_design
+          -
+            id: reassess
+            inputs:
+              - frozen_alternatives
+            next: choose
+            operation: reevaluation
+            participant_ids:
+              - problem_discovery
+              - experiment_design
+          -
+            id: choose
+            inputs:
+              - initial_alternatives
+              - initial_assessments
+              - frozen_alternatives
+              - final_assessments
+            operation: selection
+            participant_ids: []
+          -
+            id: stop
+            inputs:
+              - facilitator_movement
+            operation: end
+            participant_ids: []
+      version: '1'
+defaults:
+  - crew_schema
+  - _self_

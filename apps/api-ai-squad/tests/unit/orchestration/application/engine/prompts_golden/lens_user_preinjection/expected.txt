@@ -1,0 +1,50 @@
+Desafio: "Como um banco médio pode monetizar o Open Finance com crédito para PMEs em 2027".
+
+Seu dossiê (base factual desta lente). Estas são as ÚNICAS fontes que você pode citar em [fonte: …]:
+- setor-financeiro/credito-pme.md, setor-financeiro/inadimplencia.md — Números de carteira e risco de PMEs
+- setor-financeiro/open-finance.md — Regras e adesão ao Open Finance
+Fora desta lista, declare premissa explícita — não cite fonte que você não recebeu.
+
+### credito-pme.md
+---
+titulo: Crédito PME
+---
+# Crédito para PMEs
+
+Carteira PME no SFN: R$ 1,1 tri em 2026.
+
+### inadimplencia.md
+# Inadimplência
+
+Inadimplência PME acima de 90 dias: 4,8%.
+
+### open-finance.md
+# Open Finance
+
+45 milhões de consentimentos ativos.
+
+Seu repertório de métodos. Escolha o que melhor serve à tarefa (pode ser mais de um) e EXECUTE-O de fato, não o descreva:
+- jobs-to-be-done: Entender o trabalho que a PME contrata
+- pre-mortem: Antecipar como a ideia falha
+Ao final do output, numa linha isolada: 'método-usado: <slug>' (ou 'método-usado: nenhum' se nenhum ajudou).
+
+### jobs-to-be-done
+1. Liste o progresso que o cliente busca.
+2. Separe o funcional do emocional.
+
+### pre-mortem
+1. Imagine que a ideia falhou em 12 meses.
+2. Liste as causas mais prováveis.
+
+Registros das fases anteriores:
+## Enquadramento
+O banco quer receita nova com dados de Open Finance sem canibalizar a carteira atual de capital de giro. A tensão central é risco de crédito versus velocidade de aprovação.
+
+## Leitura setorial
+Crédito PME cresce 9% ao ano; Open Finance reduz custo de análise.
+
+## Ideação
+## Resumo
+Três ideias: limite pré-aprovado por fluxo de caixa, antecipação de recebíveis via Pix e score compartilhado com cooperativas.
+
+Sua tarefa nesta fase (Leitura setorial): Leia o desafio pela ótica de crédito e risco de PMEs.

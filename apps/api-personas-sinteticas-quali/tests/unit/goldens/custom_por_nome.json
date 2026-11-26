@@ -1,0 +1,12 @@
+{
+  "demo_custom": [],
+  "firmo_custom": [
+    {
+      "id": "certificacao",
+      "nome": "Certificação",
+      "tags": [
+        "ISO"
+      ]
+    }
+  ]
+}

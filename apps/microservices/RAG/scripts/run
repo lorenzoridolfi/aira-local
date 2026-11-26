@@ -1,0 +1,25 @@
+#!/bin/sh
+# Sincroniza, constrói e provisiona a Lambda atual. Proteger com root e modo 0555.
+set -eu
+if [ "$#" -ne 0 ]; then
+  printf '%s\n' 'Este script não aceita argumentos.' >&2
+  exit 1
+fi
+if [ "$(stat -f '%u' "$0")" -ne 0 ] || \
+  [ "$(stat -f '%Lp' "$0")" != 555 ] || [ -w "$0" ]; then
+  printf '%s\n' 'Este script deve pertencer a root e ter modo 0555.' >&2
+  exit 1
+fi
+crew_script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
+"$crew_script_dir/sync"
+ssh -o BatchMode=yes lorenzo@192.168.1.20 'bash -lse' <<'REMOTE'
+cd /home/lorenzo/crew/src/lambda
+export PATH=/home/lorenzo/.cargo/bin:/usr/local/bin:/usr/bin:/bin
+/home/lorenzo/.cargo/bin/uv run --frozen --no-sync python - <<'PY'
+import json
+
+from infrastructure.lambda_deployment import prepare_runtime
+
+print(json.dumps(prepare_runtime(include_integration=False), sort_keys=True))
+PY
+REMOTE

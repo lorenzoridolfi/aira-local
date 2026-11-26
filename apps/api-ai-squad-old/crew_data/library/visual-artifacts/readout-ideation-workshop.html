@@ -1,0 +1,269 @@
+{% import "_readout.html" as r -%}
+<!DOCTYPE html>
+<!--
+  ARTEFATO VISUAL: readout-ideation-workshop (forma do motor — Jinja)
+  Receita: ideation-workshop (CPS + crítica cega + decisão por matriz + plano de teste)
+  Base/design-system compartilhado: _readout-base.css + macros _readout.html.
+  Navegação: abas em CSS puro (radio-input + :checked), sandbox-safe, sem JS.
+             No print/PDF todas as abas viram seções (display:block).
+  Slots: meta.*, titulo, problem_statement_hmw,
+    sintese.{concordancias,divergencias,pontos_cegos,nome_da_recomendacao,
+      descricao_recomendacao,racional,primeira_acao}
+    bastidores.{ideias_por_participante[{nome,ideias[]}],resumo_problem_definition,
+      critica_resumida,critica_por_participante[{nome,critica}],resumo_decisao}
+    decisao.{criterios[{nome}],ranking[{ideia,score,vencedora,impacto,viabilidade}],
+      matriz[{ideia,celulas[],total,vencedora}]}
+    plano.{hipotese_central,formato_teste,com_quem,o_que_medir,
+      responsaveis[{quem,o_que}],recursos[],riscos_adocao[]}
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ titulo if titulo != "não disponível" else meta.question }} · {{ meta.squad }}</title>
+<style>
+{% include "_readout-base.css" %}
+  /* === navegador de abas (radio-input, sem JS) === */
+  .tabnav{position:absolute;width:0;height:0;opacity:0;pointer-events:none}
+  .tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line);margin:28px 0 0}
+  .tabs label{font-family:"Inter","Segoe UI",sans-serif;font-size:13.5px;font-weight:600;letter-spacing:.01em;color:var(--ink-soft);padding:11px 15px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;user-select:none;white-space:nowrap}
+  .tabs label:hover{color:var(--ink)}
+  .panel{display:none;margin-top:8px;padding-top:14px}
+  #tab-sintese:checked~.tabs label[for=tab-sintese],
+  #tab-ideias:checked~.tabs label[for=tab-ideias],
+  #tab-prior:checked~.tabs label[for=tab-prior],
+  #tab-plano:checked~.tabs label[for=tab-plano],
+  #tab-bast:checked~.tabs label[for=tab-bast]{color:var(--accent);border-bottom-color:var(--accent)}
+  #tab-sintese:checked~#p-sintese,
+  #tab-ideias:checked~#p-ideias,
+  #tab-prior:checked~#p-prior,
+  #tab-plano:checked~#p-plano,
+  #tab-bast:checked~#p-bast{display:block}
+  /* === score-bar === */
+  .bars{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+  .barrow{display:grid;grid-template-columns:200px 1fr 56px;align-items:center;gap:14px}
+  .barrow .name{font-weight:600;font-size:15px}
+  .barrow.win .name::after{content:" ★";color:var(--accent)}
+  .track{background:var(--surface);border:1px solid var(--line);border-radius:6px;height:28px;overflow:hidden}
+  .bar{height:100%;background:var(--h4)}
+  .barrow.win .bar{background:linear-gradient(90deg,var(--h4),var(--h5))}
+  .barrow .score{font-family:"Inter","Segoe UI",sans-serif;font-variant-numeric:tabular-nums;font-weight:700;font-size:17px;text-align:right}
+  .barrow.win .name{color:var(--accent)}
+  /* === scatter impacto × viabilidade === */
+  .scatter{display:grid;grid-template-columns:1fr 250px;gap:20px;align-items:center;margin:8px 0 4px}
+  .plot{position:relative;height:260px;border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden}
+  .plot .q{position:absolute;width:50%;height:50%}
+  .plot .q.tl{left:0;top:0;background:rgba(194,97,26,.08)}
+  .plot .q.tr{right:0;top:0;background:rgba(63,125,51,.09)}
+  .plot .q.bl{left:0;bottom:0;background:rgba(156,47,62,.07)}
+  .plot .q.br{right:0;bottom:0;background:rgba(52,81,140,.08)}
+  .plot .ql{position:absolute;font-family:"Inter","Segoe UI",sans-serif;font-size:10px;font-weight:600;color:var(--ink-soft);opacity:.85}
+  .plot .axis-v{position:absolute;top:8px;bottom:8px;left:50%;border-left:1px dashed var(--line)}
+  .plot .axis-h{position:absolute;left:8px;right:8px;top:50%;border-top:1px dashed var(--line)}
+  .plot .pt{position:absolute;width:24px;height:24px;border-radius:50%;transform:translate(-50%,50%);display:flex;align-items:center;justify-content:center;font-family:"Inter","Segoe UI",sans-serif;font-size:11px;font-weight:700;color:#fff}
+  .plot .pt.win{box-shadow:0 0 0 3px rgba(28,26,23,.28)}
+  .axis-label{font-family:"Inter","Segoe UI",sans-serif;font-size:10px;color:var(--ink-soft);text-align:center;margin-top:4px}
+  .scatter-legend{list-style:none}
+  .scatter-legend li{display:flex;align-items:center;gap:8px;font-size:13.5px;margin-bottom:7px}
+  .scatter-legend .num{width:20px;height:20px;border-radius:50%;color:#fff;font-family:"Inter","Segoe UI",sans-serif;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .scatter-legend .iv{color:var(--ink-soft);font-size:11px;font-variant-numeric:tabular-nums}
+  /* === matrix-table ===
+     Colunas compactas: o cabeçalho vira o código do critério (C1…Cn) e o nome
+     completo vive na legenda de chips acima — matriz larga deixava os títulos
+     espremidos em 3+ linhas e a grade ilegível no A4. */
+  .weights{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+  .weights .chip{font-family:"Inter","Segoe UI",sans-serif;font-size:12px;font-weight:600;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 12px;display:flex;align-items:center;gap:7px}
+  .weights .chip b{color:var(--p3);font-weight:700}
+  .weights .chip .cnum{font-size:10px;font-weight:700;color:var(--accent);letter-spacing:.03em}
+  th .thp{display:block;font-weight:600;font-size:10px;color:var(--ink-soft)}
+  /* === badge de entregável parcial === */
+  .degraded{display:flex;align-items:center;gap:8px;margin-top:14px;padding:8px 14px;border:1px solid rgba(194,97,26,.45);border-radius:8px;background:rgba(194,97,26,.08);font-family:"Inter","Segoe UI",sans-serif;font-size:12.5px;font-weight:600;color:var(--ink)}
+  .table-wrap{overflow-x:auto;margin-top:4px}
+  table{width:100%;border-collapse:separate;border-spacing:3px;font-size:14px}
+  caption{caption-side:bottom;font-size:13px;color:var(--ink-soft);text-align:left;padding-top:8px;font-style:italic}
+  th{font-family:"Inter","Segoe UI",sans-serif;font-size:11px;font-weight:700;letter-spacing:.02em;color:var(--ink-soft);text-align:center;padding:6px 8px;vertical-align:bottom}
+  th.rowh{text-align:left}
+  td{text-align:center;padding:10px 8px;border-radius:5px;font-variant-numeric:tabular-nums;font-family:"Inter","Segoe UI",sans-serif;font-weight:600}
+  td.rowh{text-align:left;font-family:"Inter","Segoe UI",sans-serif;font-weight:600;background:var(--surface);border:1px solid var(--line)}
+  td.s1{background:var(--h1)}td.s2{background:var(--h2)}td.s3{background:var(--h3)}td.s4{background:var(--h4)}td.s5{background:var(--h5)}
+  td.total{background:var(--ink);color:var(--bg);font-weight:700;font-size:15px}
+  tr.win td.rowh{border-color:var(--accent);border-left:4px solid var(--accent)}
+  @media(max-width:680px){.barrow{grid-template-columns:120px 1fr 44px}.scatter{grid-template-columns:1fr}}
+  @media print{.tabs{display:none}.panel{display:block!important;margin-top:36px;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  {% set catcolors = ['var(--p1)','var(--p2)','var(--p3)','var(--p4)','var(--p5)','var(--p6)'] %}
+
+  <header>
+    <div class="kicker">
+      <span class="brand">Workshop de Ideação</span>
+      <span class="meta">{{ meta.date }}</span>
+    </div>
+    <h1 class="headline">{{ titulo if titulo != "não disponível" else meta.question }}</h1>
+    <p class="q-sub">Desafio: {{ meta.question }}</p>
+    <span class="hmw-label">Como podemos…?</span>
+    <p class="hmw-statement">{{ problem_statement_hmw }}</p>
+    {{ r.legend(meta) }}
+    {% if degradacao and degradacao.degraded %}
+    <div class="degraded">⚠ Entregável parcial: {{ degradacao.panel_ok }}/{{ degradacao.panel_total }} contribuições do painel{% if degradacao.faltando %} · {{ degradacao.faltando }} campo(s) sem fonte{% endif %}. Considere reexecutar a sessão.</div>
+    {% endif %}
+  </header>
+
+  <!-- Navegador de abas (radio-input + :checked, sem JS). -->
+  <input class="tabnav" type="radio" name="nav" id="tab-sintese" checked>
+  <input class="tabnav" type="radio" name="nav" id="tab-ideias">
+  <input class="tabnav" type="radio" name="nav" id="tab-prior">
+  <input class="tabnav" type="radio" name="nav" id="tab-plano">
+  <input class="tabnav" type="radio" name="nav" id="tab-bast">
+
+  <nav class="tabs">
+    <label for="tab-sintese">Síntese</label>
+    <label for="tab-ideias">Ideias</label>
+    <label for="tab-prior">Priorização</label>
+    <label for="tab-plano">Plano de ação</label>
+    <label for="tab-bast">Bastidores</label>
+  </nav>
+
+  <!-- 01 · SÍNTESE -->
+  <section class="panel" id="p-sintese">
+    <span class="secnum">01 · Síntese</span>
+    <h2>O veredito da sessão</h2>
+    {% call r.verdict() %}
+      <h3>Onde a equipe concorda</h3>
+      <p>{{ sintese.concordancias }}</p>
+      <h3>Onde diverge</h3>
+      <p>{{ sintese.divergencias }}</p>
+      <h3>Pontos cegos capturados</h3>
+      <p>{{ sintese.pontos_cegos }}</p>
+    {% endcall %}
+    {% call r.recommendation('Recomendação', sintese.nome_da_recomendacao) %}
+      <p>{{ sintese.descricao_recomendacao }}</p>
+      <p><strong>Por que:</strong> {{ sintese.racional }}</p>
+    {% endcall %}
+    {{ r.first_action(sintese.primeira_acao) }}
+  </section>
+
+  <!-- 02 · IDEIAS -->
+  <section class="panel" id="p-ideias">
+    <span class="secnum">02 · Ideias</span>
+    <h2>O inventário do squad</h2>
+    <p class="lead">As ideias geradas na sessão, por participante e lente.</p>
+    {% for p in bastidores.ideias_por_participante or [] %}
+    <div class="author-block {{ ['p1','p2','p3','p4','p5','p6'][loop.index0 % 6] }}">
+      <div class="who">{{ p.nome }}</div>
+      <ul class="plain">{% for i in p.ideias or [] %}<li>{{ i }}</li>{% endfor %}</ul>
+    </div>
+    {% endfor %}
+  </section>
+
+  <!-- 03 · PRIORIZAÇÃO -->
+  <section class="panel" id="p-prior">
+    <span class="secnum">03 · Priorização</span>
+    <h2>Ranking das ideias finalistas</h2>
+    {% set top = (decisao.ranking[0].score if decisao.ranking and (decisao.ranking[0].score is number) else 0) %}
+    <div class="bars">
+      {% for item in decisao.ranking or [] %}
+      <div class="barrow {{ 'win' if item.vencedora else '' }}">
+        <span class="name">{{ item.ideia }}</span>
+        <div class="track"><div class="bar" style="width:{{ ((item.score / top * 100) | round) if (item.score is number and top) else 0 }}%"></div></div>
+        <span class="score">{{ item.score }}</span>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% set scatter_pts = (decisao.ranking or []) | selectattr('impacto','number') | selectattr('viabilidade','number') | list %}
+    {% if scatter_pts %}
+    <h3>Impacto × viabilidade</h3>
+    <div class="scatter">
+      <div>
+        <div class="plot">
+          <div class="q tl"></div><div class="q tr"></div><div class="q bl"></div><div class="q br"></div>
+          <span class="ql" style="left:10px;top:8px">Apostas</span>
+          <span class="ql" style="right:10px;top:8px">Prioritárias</span>
+          <span class="ql" style="left:10px;bottom:6px">Reavaliar</span>
+          <span class="ql" style="right:10px;bottom:6px">Ganhos rápidos</span>
+          <div class="axis-v"></div><div class="axis-h"></div>
+          {% for it in scatter_pts %}
+          <span class="pt {{ 'win' if it.vencedora else '' }}" style="left:{{ it.viabilidade }}%;bottom:{{ it.impacto }}%;background:{{ catcolors[loop.index0 % 6] }}" title="{{ it.ideia }}">{{ loop.index }}</span>
+          {% endfor %}
+        </div>
+        <div class="axis-label">Viabilidade →</div>
+      </div>
+      <ol class="scatter-legend">
+        {% for it in scatter_pts %}
+        <li><span class="num" style="background:{{ catcolors[loop.index0 % 6] }}">{{ loop.index }}</span> {{ it.ideia }} <span class="iv">(I{{ it.impacto }}·V{{ it.viabilidade }})</span></li>
+        {% endfor %}
+      </ol>
+    </div>
+    {% endif %}
+
+    <div class="weights">
+      {% for c in decisao.criterios or [] %}<span class="chip"><span class="cnum">C{{ loop.index }}</span> {{ c.nome }}</span>{% endfor %}
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption>C1–C{{ (decisao.criterios or []) | length }} = critérios da legenda acima. Calor = pontuação por critério (1 frio → 5 quente). Total = média das pontuações, normalizada /100.</caption>
+        <thead><tr><th class="rowh">Ideia</th>{% for c in decisao.criterios or [] %}<th title="{{ c.nome }}">C{{ loop.index }}</th>{% endfor %}<th>Total</th></tr></thead>
+        <tbody>
+          {% for r2 in decisao.matriz or [] %}
+          <tr class="{{ 'win' if r2.vencedora else '' }}"><td class="rowh">{{ r2.ideia }}</td>{% for cel in r2.celulas or [] %}<td class="s{{ cel }}">{{ cel }}</td>{% endfor %}<td class="total">{{ r2.total }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 04 · PLANO DE AÇÃO -->
+  <section class="panel" id="p-plano">
+    <span class="secnum">04 · Plano de ação</span>
+    <h2>Como testar e o que vem depois</h2>
+    {% call r.verdict() %}
+      <h3>Hipótese central</h3>
+      <p>{{ plano.hipotese_central }}</p>
+      <h3>Como testar</h3>
+      <p><strong>Formato:</strong> {{ plano.formato_teste }}</p>
+      <p><strong>Com quem:</strong> {{ plano.com_quem }}</p>
+      <p><strong>O que medir:</strong> {{ plano.o_que_medir }}</p>
+    {% endcall %}
+    <h3>Responsáveis</h3>
+    <ul class="plain">
+      {% for resp in plano.responsaveis or [] %}<li><strong>{{ resp.quem }}:</strong> {{ resp.o_que }}</li>{% endfor %}
+    </ul>
+    <div class="two">
+      <div>
+        <h3>Recursos</h3>
+        <ul class="plain">{% for x in plano.recursos or [] %}<li>{{ x }}</li>{% endfor %}</ul>
+      </div>
+      <div>
+        <h3>Riscos de adoção</h3>
+        <ul class="plain">{% for x in plano.riscos_adocao or [] %}<li>{{ x }}</li>{% endfor %}</ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · BASTIDORES -->
+  <section class="panel" id="p-bast">
+    <span class="secnum">05 · Bastidores</span>
+    <h2>O caminho até aqui</h2>
+    {% call r.collapsible('Enquadramento e definição de problema', open=true) %}<p>{{ bastidores.resumo_problem_definition }}</p>{% endcall %}
+    {% call r.collapsible('Crítica por pares (anonimizada)') %}
+      <div class="author-block p5"><p>{{ bastidores.critica_resumida }}</p></div>
+    {% endcall %}
+    {% if bastidores.critica_por_participante %}
+    {% call r.collapsible('A crítica de cada lente') %}
+      {% for c in bastidores.critica_por_participante %}
+      {% if c.nome != "não disponível" and c.critica != "não disponível" %}
+      <div class="author-block {{ ['p1','p2','p3','p4','p5','p6'][loop.index0 % 6] }}"><div class="who">{{ c.nome }}</div><p>{{ c.critica }}</p></div>
+      {% endif %}
+      {% endfor %}
+    {% endcall %}
+    {% endif %}
+    {% call r.collapsible('Racional da decisão') %}<p>{{ bastidores.resumo_decisao }}</p>{% endcall %}
+  </section>
+
+  {{ r.footer(meta, 'ideation-workshop') }}
+</div>
+</body>
+</html>

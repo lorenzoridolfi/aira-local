@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<!--
+  ARTEFATO VISUAL: analogies-metaphors
+  Método dono: methods/analogies-metaphors.md (kind: technique)
+  Componentes: page-header · section-header · highlight-block · mapping-card · badge
+  Slots: {{NOME_DO_TIME}}, {{DATA_LEGIVEL}}, {{TIMESTAMP}},
+         {{PROBLEMA_OU_QUALIDADE}}, {{N_ANALOGIAS}}, {{N_METAFORAS}},
+         {{NUMERO}}, {{DOMINIO_FONTE}}, {{ABSTRACAO}}, {{APLICACAO}},
+         {{ENTIDADE_METAFORA}}, {{QUALIDADE_EVOCADA}}, {{EXPRESSAO_NO_DESIGN}},
+         {{NN-nome}}
+  Badges opcionais: .selected (mapeamento selecionado para desenvolver)
+  Seção A: repita .mapping-card.pN por analogia explorada
+  Seção B: repita .mapping-card.pN por metáfora explorada (classe .meta no card ativa tint diferente)
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analogias & Metáforas — {{NOME_DO_TIME}}</title>
+<style>
+  /* === TOKENS GLOBAIS (engine/design-system/tokens.md) === */
+  :root{--bg:#f8f7fb;--surface:#ffffff;--ink:#27272a;--ink-soft:#71717a;--line:#e4e4e7;--accent:#7c3aed;--p1:#4f46e5;--p2:#f97316;--p3:#8b5cf6;--p4:#14b8a6;--p5:#3b82f6;--p6:#d946ef;--h1:#f1f5f9;--h2:#ede9fe;--h3:#ddd6fe;--h4:#c4b5fd;--h5:#a78bfa;--tint-accent:#f5f3ff;--tint-accent-2:#ede9fe;--tint-accent-line:#c4b5fd;--tint-warm:#fff7ed;--tint-warm-line:#fdba74;--tint-alert:#fef2f2;--tint-alert-line:#fca5a5;--tint-neutral:#f4f4f5;--tint-win:#f0fdf4;}
+  *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;font-size:16px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px 80px}
+  @media print{body{background:#fff}}
+
+  /* === page-header (layout/page-header.html) === */
+  header{padding:48px 0 0}
+  .kicker{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+  .kicker .brand{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px}
+  .kicker .meta{font-size:12px;letter-spacing:.05em;color:var(--ink-soft);text-transform:uppercase}
+  .doc-title{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:26px 0 4px}
+  .main-title{font-size:clamp(20px,3vw,28px);font-weight:600;line-height:1.28;max-width:34ch;text-wrap:balance;margin-bottom:6px}
+  .count{font-size:13px;color:var(--ink-soft);margin-top:4px}
+  footer{margin-top:54px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer code{font-size:12px;background:var(--surface);border:1px solid var(--line);padding:1px 6px;border-radius:4px}
+
+  /* === section-header (layout/section-header.html) === */
+  .secnum{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin:44px 0 12px}
+
+  /* === highlight-block (text/highlight-block.html) — problema / qualidade de partida === */
+  .concept-block{background:linear-gradient(135deg,var(--tint-accent),var(--tint-accent-2));border:1px solid var(--tint-accent-line);border-radius:12px;padding:20px 24px;margin-top:20px}
+  .concept-block .label{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .concept-block .concept-text{font-size:17px;font-weight:600;line-height:1.4;color:var(--ink)}
+
+  /* === section divider entre Analogias e Metáforas === */
+  .track-header{display:flex;align-items:center;gap:14px;margin:48px 0 16px}
+  .track-label{font-size:15px;font-weight:700;letter-spacing:.04em}
+  .track-pip{flex:1;height:1px;background:var(--line)}
+  .track-badge{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:999px}
+  .track-badge.analogy{background:var(--tint-accent-2);color:var(--accent);border:1px solid var(--tint-accent-line)}
+  .track-badge.metaphor{background:var(--tint-warm);color:var(--p2);border:1px solid var(--tint-warm-line)}
+
+  /* === mapping-grid === */
+  .mapping-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+
+  /* === mapping-card === */
+  .mapping-card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:0}
+  .mapping-card.p1{border-top-color:var(--p1)}.mapping-card.p2{border-top-color:var(--p2)}.mapping-card.p3{border-top-color:var(--p3)}
+  .mapping-card.p4{border-top-color:var(--p4)}.mapping-card.p5{border-top-color:var(--p5)}.mapping-card.p6{border-top-color:var(--p6)}
+
+  /* card top row */
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+  .card-num{font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--ink-soft)}
+
+  /* domain badge */
+  .domain-badge{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mapping-card.p1 .domain-badge{background:#eef2ff;color:var(--p1)}
+  .mapping-card.p2 .domain-badge{background:var(--tint-warm);color:var(--p2)}
+  .mapping-card.p3 .domain-badge{background:var(--tint-accent);color:var(--p3)}
+  .mapping-card.p4 .domain-badge{background:#f0fdfa;color:var(--p4)}
+  .mapping-card.p5 .domain-badge{background:#eff6ff;color:var(--p5)}
+  .mapping-card.p6 .domain-badge{background:#fdf4ff;color:var(--p6)}
+
+  /* mapping steps */
+  .step{display:flex;flex-direction:column;gap:2px;padding:10px 0}
+  .step+.step{border-top:1px dashed var(--line)}
+  .step-label{font-size:10px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--ink-soft);display:flex;align-items:center;gap:6px}
+  .step-label::before{font-size:11px;flex-shrink:0}
+  .step.frame .step-label::before{content:"①"}
+  .step.abstract .step-label::before{content:"②"}
+  .step.apply .step-label::before{content:"③"}
+  .step-text{font-size:14px;color:var(--ink);line-height:1.45;margin-top:4px}
+  .step.abstract .step-text{font-style:italic;color:var(--ink-soft)}
+  .step.apply .step-text{font-weight:500;color:var(--ink)}
+
+  /* selected highlight */
+  .mapping-card.selected{box-shadow:0 0 0 2px var(--accent)}
+  .mapping-card.selected .step.apply .step-text{color:var(--accent)}
+
+  /* === badge (navigation/badge.html) === */
+  .badge{font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:999px;display:inline-block;margin-top:10px;align-self:flex-start}
+  .badge.selected{background:var(--tint-warm);color:var(--p2);border:1px solid var(--tint-warm-line)}
+  .badge.neutral{background:var(--tint-neutral);color:var(--ink-soft)}
+
+  @media print{.mapping-card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">
+      <span class="brand">{{NOME_DO_TIME}} · Analogias & Metáforas</span>
+      <span class="meta">{{DATA_LEGIVEL}} · Sessão {{TIMESTAMP}}</span>
+    </div>
+    <p class="doc-title">Analogias & Metáforas</p>
+    <h1 class="main-title">Mapeamentos explorados</h1>
+    <p class="count">{{N_ANALOGIAS}} analogias · {{N_METAFORAS}} metáforas · ★ = selecionada para desenvolver</p>
+
+    <div class="concept-block">
+      <p class="label">Problema / Qualidade de partida</p>
+      <p class="concept-text">{{PROBLEMA_OU_QUALIDADE}}</p>
+    </div>
+  </header>
+
+  <!-- ── TRACK A: ANALOGIAS ── -->
+  <div class="track-header">
+    <span class="track-badge analogy">Analogia</span>
+    <span class="track-label">Domínios que resolveram um problema similar</span>
+    <span class="track-pip"></span>
+  </div>
+
+  <div class="mapping-grid">
+
+    <!-- Repita .mapping-card.pN por analogia explorada; adicione .selected se selecionada -->
+    <article class="mapping-card p1 selected">
+      <div class="card-top">
+        <span class="card-num">01</span>
+        <span class="domain-badge">{{DOMINIO_FONTE}}</span>
+      </div>
+      <div class="step frame">
+        <span class="step-label">Domínio-fonte</span>
+        <p class="step-text">{{DOMINIO_FONTE}} — por que se associa ao problema: {{RACIONAL_DE_ASSOCIACAO}}</p>
+      </div>
+      <div class="step abstract">
+        <span class="step-label">Relação abstraída</span>
+        <p class="step-text">{{ABSTRACAO}}</p>
+      </div>
+      <div class="step apply">
+        <span class="step-label">Transferida para o problema</span>
+        <p class="step-text">{{APLICACAO}}</p>
+      </div>
+      <span class="badge selected">★ Selecionada</span>
+    </article>
+
+    <article class="mapping-card p3">
+      <div class="card-top">
+        <span class="card-num">02</span>
+        <span class="domain-badge">{{DOMINIO_FONTE}}</span>
+      </div>
+      <div class="step frame">
+        <span class="step-label">Domínio-fonte</span>
+        <p class="step-text">{{DOMINIO_FONTE}} — por que se associa ao problema: {{RACIONAL_DE_ASSOCIACAO}}</p>
+      </div>
+      <div class="step abstract">
+        <span class="step-label">Relação abstraída</span>
+        <p class="step-text">{{ABSTRACAO}}</p>
+      </div>
+      <div class="step apply">
+        <span class="step-label">Transferida para o problema</span>
+        <p class="step-text">{{APLICACAO}}</p>
+      </div>
+      <span class="badge neutral">Explorada</span>
+    </article>
+
+  </div>
+
+  <!-- ── TRACK B: METÁFORAS ── -->
+  <div class="track-header">
+    <span class="track-badge metaphor">Metáfora</span>
+    <span class="track-label">Entidades que já possuem a qualidade desejada</span>
+    <span class="track-pip"></span>
+  </div>
+
+  <div class="mapping-grid">
+
+    <!-- Repita .mapping-card.pN por metáfora explorada; adicione .selected se selecionada -->
+    <!-- Nos cards de metáfora: DOMINIO_FONTE = entidade metafórica; ABSTRACAO = essência da propriedade; APLICACAO = como se expressa no design -->
+    <article class="mapping-card p2 selected">
+      <div class="card-top">
+        <span class="card-num">01</span>
+        <span class="domain-badge">{{ENTIDADE_METAFORA}}</span>
+      </div>
+      <div class="step frame">
+        <span class="step-label">Entidade & qualidade evocada</span>
+        <p class="step-text">{{ENTIDADE_METAFORA}} — qualidade: {{QUALIDADE_EVOCADA}}</p>
+      </div>
+      <div class="step abstract">
+        <span class="step-label">Essência das propriedades</span>
+        <p class="step-text">{{ABSTRACAO}}</p>
+      </div>
+      <div class="step apply">
+        <span class="step-label">Expressão no design</span>
+        <p class="step-text">{{EXPRESSAO_NO_DESIGN}}</p>
+      </div>
+      <span class="badge selected">★ Selecionada</span>
+    </article>
+
+    <article class="mapping-card p4">
+      <div class="card-top">
+        <span class="card-num">02</span>
+        <span class="domain-badge">{{ENTIDADE_METAFORA}}</span>
+      </div>
+      <div class="step frame">
+        <span class="step-label">Entidade & qualidade evocada</span>
+        <p class="step-text">{{ENTIDADE_METAFORA}} — qualidade: {{QUALIDADE_EVOCADA}}</p>
+      </div>
+      <div class="step abstract">
+        <span class="step-label">Essência das propriedades</span>
+        <p class="step-text">{{ABSTRACAO}}</p>
+      </div>
+      <div class="step apply">
+        <span class="step-label">Expressão no design</span>
+        <p class="step-text">{{EXPRESSAO_NO_DESIGN}}</p>
+      </div>
+      <span class="badge neutral">Explorada</span>
+    </article>
+
+  </div>
+
+  <footer>
+    <span>Gerado por <strong>{{NOME_DO_TIME}}</strong> · {{TIMESTAMP}}</span>
+    <span>Fonte: <code>artifacts/{{NN-nome}}.md</code></span>
+  </footer>
+
+</div>
+</body>
+</html>

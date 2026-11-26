@@ -1,0 +1,15 @@
+# Endpoints reais da AiraPlatformStaging (não-sensíveis). As credenciais do DB ficam
+# num Secret `aira-db` criado fora do git (ver README — kubectl create secret).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: aira-config
+  namespace: aira
+data:
+  AWS_REGION: us-east-1
+  GOOGLE_CLIENT_ID: 636596546902-og2u4qilv76va4s270d7fomi86rv21pt.apps.googleusercontent.com
+  RDS_HOST: aira-staging.cil5ydbdztpx.us-east-1.rds.amazonaws.com
+  RDS_PORT: "5432"
+  RDS_DB: aira
+  REDIS_HOST: master.air19dleudikp1lu.8jodhx.use1.cache.amazonaws.com
+  REDIS_PORT: "6379"

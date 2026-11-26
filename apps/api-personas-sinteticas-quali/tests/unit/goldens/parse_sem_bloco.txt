@@ -1,0 +1,1 @@
+[{'bloco': 'Geral', 'pergunta': 'Você usa o produto?'}, {'bloco': 'Geral', 'pergunta': 'Com que frequência?'}]

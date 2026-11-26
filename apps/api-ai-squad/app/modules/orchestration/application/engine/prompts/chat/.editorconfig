@@ -1,0 +1,5 @@
+# The chat intent prompts: each file is the prompt plus ONE terminal newline, which the loader
+# strips (``chat_prompt_repository``), so keep the final newline and never trim whitespace here.
+[*.txt]
+trim_trailing_whitespace = false
+insert_final_newline = true

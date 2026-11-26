@@ -1,0 +1,3 @@
+Fase: $phase_name. Abaixo está o debate por rodadas. Consolide num registro fiel em markdown, preservando os argumentos específicos e como cada posição evoluiu ao longo das rodadas. Não invente além do que foi dito.
+
+$transcript

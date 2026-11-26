@@ -1,0 +1,633 @@
+{
+ "nodes": [
+  {
+   "id": "n0001",
+   "type": "file",
+   "file": "40-acervo/squads/squad-inteligencia-estrategica-claro.md",
+   "x": 0,
+   "y": 0,
+   "width": 360,
+   "height": 120,
+   "color": "6"
+  },
+  {
+   "id": "n0002",
+   "type": "group",
+   "label": "Processo",
+   "x": 430,
+   "y": -60,
+   "width": 2420,
+   "height": 260,
+   "color": "5"
+  },
+  {
+   "id": "n0003",
+   "type": "file",
+   "file": "40-acervo/fases/squad-inteligencia-estrategica-claro--setup-e-enquadramento.md",
+   "x": 460,
+   "y": 0,
+   "width": 300,
+   "height": 120,
+   "color": "5"
+  },
+  {
+   "id": "n0005",
+   "type": "file",
+   "file": "40-acervo/fases/squad-inteligencia-estrategica-claro--reenquadramento.md",
+   "x": 800,
+   "y": 0,
+   "width": 300,
+   "height": 120,
+   "color": "5"
+  },
+  {
+   "id": "n0007",
+   "type": "file",
+   "file": "40-acervo/fases/squad-inteligencia-estrategica-claro--ideacao-divergencia.md",
+   "x": 1140,
+   "y": 0,
+   "width": 300,
+   "height": 120,
+   "color": "5"
+  },
+  {
+   "id": "n0009",
+   "type": "file",
+   "file": "40-acervo/fases/squad-inteligencia-estrategica-claro--clusterizacao.md",
+   "x": 1480,
+   "y": 0,
+   "width": 300,
+   "height": 120,
+   "color": "5"
+  },
+  {
+   "id": "n0011",
+   "type": "file",
+   "file": "40-acervo/fases/squad-inteligencia-estrategica-claro--detalhamento.md",
+   "x": 1820,
+   "y": 0,
+   "width": 300,
+   "height": 120,
+   "color": "5"
+  },
+  {
+   "id": "n0013",
+   "type": "file",
+   "file": "40-acervo/fases/squad-inteligencia-estrategica-claro--priorizacao-matriz-360o.md",
+   "x": 2160,
+   "y": 0,
+   "width": 300,
+   "height": 120,
+   "color": "5"
+  },
+  {
+   "id": "n0015",
+   "type": "file",
+   "file": "40-acervo/fases/squad-inteligencia-estrategica-claro--sintese-e-readout.md",
+   "x": 2500,
+   "y": 0,
+   "width": 300,
+   "height": 120,
+   "color": "5"
+  },
+  {
+   "id": "n0017",
+   "type": "group",
+   "label": "Elenco",
+   "x": 430,
+   "y": 260,
+   "width": 1400,
+   "height": 260,
+   "color": "4"
+  },
+  {
+   "id": "n0018",
+   "type": "file",
+   "file": "40-acervo/agentes/design-thinker.md",
+   "x": 460,
+   "y": 320,
+   "width": 300,
+   "height": 120,
+   "color": "4"
+  },
+  {
+   "id": "n0020",
+   "type": "file",
+   "file": "40-acervo/agentes/especialista-de-setor-telecom.md",
+   "x": 800,
+   "y": 320,
+   "width": 300,
+   "height": 120,
+   "color": "4"
+  },
+  {
+   "id": "n0022",
+   "type": "file",
+   "file": "40-acervo/agentes/arquiteto-de-dados-ia.md",
+   "x": 1140,
+   "y": 320,
+   "width": 300,
+   "height": 120,
+   "color": "4"
+  },
+  {
+   "id": "n0024",
+   "type": "file",
+   "file": "40-acervo/agentes/estrategista-de-negocio.md",
+   "x": 1480,
+   "y": 320,
+   "width": 300,
+   "height": 120,
+   "color": "4"
+  },
+  {
+   "id": "n0026",
+   "type": "file",
+   "file": "40-acervo/agentes/analisador-de-padroes.md",
+   "x": 1820,
+   "y": 320,
+   "width": 300,
+   "height": 120,
+   "color": "4"
+  },
+  {
+   "id": "n0039",
+   "type": "file",
+   "file": "40-acervo/artefatos/readout-concept-ideation-sprint.html.md",
+   "x": 0,
+   "y": 640,
+   "width": 360,
+   "height": 110,
+   "color": "1"
+  },
+  {
+   "id": "n0041",
+   "type": "group",
+   "label": "Entregável · módulos escolhidos (entregavel.modulos)",
+   "x": 430,
+   "y": 900,
+   "width": 3440,
+   "height": 240,
+   "color": "1"
+  },
+  {
+   "id": "n0042",
+   "type": "file",
+   "file": "40-acervo/modulos/modulo--cabecalho-do-sprint.md",
+   "x": 460,
+   "y": 960,
+   "width": 300,
+   "height": 100,
+   "color": "1"
+  },
+  {
+   "id": "n0044",
+   "type": "file",
+   "file": "40-acervo/modulos/modulo--territorios.md",
+   "x": 800,
+   "y": 960,
+   "width": 300,
+   "height": 100,
+   "color": "1"
+  },
+  {
+   "id": "n0046",
+   "type": "file",
+   "file": "40-acervo/modulos/modulo--cartoes-de-conceito.md",
+   "x": 1140,
+   "y": 960,
+   "width": 300,
+   "height": 100,
+   "color": "1"
+  },
+  {
+   "id": "n0048",
+   "type": "file",
+   "file": "40-acervo/modulos/modulo--criterios-360.md",
+   "x": 1480,
+   "y": 960,
+   "width": 300,
+   "height": 100,
+   "color": "1"
+  },
+  {
+   "id": "n0050",
+   "type": "file",
+   "file": "40-acervo/modulos/modulo--ranking-de-conceitos.md",
+   "x": 1820,
+   "y": 960,
+   "width": 300,
+   "height": 100,
+   "color": "1"
+  },
+  {
+   "id": "n0052",
+   "type": "file",
+   "file": "40-acervo/modulos/modulo--matriz-360.md",
+   "x": 2160,
+   "y": 960,
+   "width": 300,
+   "height": 100,
+   "color": "1"
+  },
+  {
+   "id": "n0054",
+   "type": "file",
+   "file": "40-acervo/modulos/modulo--veredito-do-sprint.md",
+   "x": 2500,
+   "y": 960,
+   "width": 300,
+   "height": 100,
+   "color": "1"
+  },
+  {
+   "id": "n0056",
+   "type": "file",
+   "file": "40-acervo/modulos/modulo--percurso-do-sprint.md",
+   "x": 2840,
+   "y": 960,
+   "width": 300,
+   "height": 100,
+   "color": "1"
+  },
+  {
+   "id": "n0058",
+   "type": "file",
+   "file": "40-acervo/modulos/modulo--dispersao-de-conceitos.md",
+   "x": 3180,
+   "y": 960,
+   "width": 300,
+   "height": 100,
+   "color": "1"
+  },
+  {
+   "id": "n0060",
+   "type": "file",
+   "file": "40-acervo/modulos/modulo--experts-da-sessao.md",
+   "x": 3520,
+   "y": 960,
+   "width": 300,
+   "height": 100,
+   "color": "1"
+  }
+ ],
+ "edges": [
+  {
+   "id": "n0004",
+   "fromNode": "n0001",
+   "fromSide": "right",
+   "toNode": "n0003",
+   "toSide": "left",
+   "label": "processo"
+  },
+  {
+   "id": "n0006",
+   "fromNode": "n0003",
+   "fromSide": "right",
+   "toNode": "n0005",
+   "toSide": "left"
+  },
+  {
+   "id": "n0008",
+   "fromNode": "n0005",
+   "fromSide": "right",
+   "toNode": "n0007",
+   "toSide": "left"
+  },
+  {
+   "id": "n0010",
+   "fromNode": "n0007",
+   "fromSide": "right",
+   "toNode": "n0009",
+   "toSide": "left"
+  },
+  {
+   "id": "n0012",
+   "fromNode": "n0009",
+   "fromSide": "right",
+   "toNode": "n0011",
+   "toSide": "left"
+  },
+  {
+   "id": "n0014",
+   "fromNode": "n0011",
+   "fromSide": "right",
+   "toNode": "n0013",
+   "toSide": "left"
+  },
+  {
+   "id": "n0016",
+   "fromNode": "n0013",
+   "fromSide": "right",
+   "toNode": "n0015",
+   "toSide": "left"
+  },
+  {
+   "id": "n0019",
+   "fromNode": "n0001",
+   "fromSide": "bottom",
+   "toNode": "n0018",
+   "toSide": "top",
+   "label": "assento 1"
+  },
+  {
+   "id": "n0021",
+   "fromNode": "n0001",
+   "fromSide": "bottom",
+   "toNode": "n0020",
+   "toSide": "top",
+   "label": "assento 2"
+  },
+  {
+   "id": "n0023",
+   "fromNode": "n0001",
+   "fromSide": "bottom",
+   "toNode": "n0022",
+   "toSide": "top",
+   "label": "assento 3"
+  },
+  {
+   "id": "n0025",
+   "fromNode": "n0001",
+   "fromSide": "bottom",
+   "toNode": "n0024",
+   "toSide": "top",
+   "label": "assento 4"
+  },
+  {
+   "id": "n0027",
+   "fromNode": "n0001",
+   "fromSide": "bottom",
+   "toNode": "n0026",
+   "toSide": "top",
+   "label": "sintetizador"
+  },
+  {
+   "id": "n0028",
+   "fromNode": "n0005",
+   "fromSide": "bottom",
+   "toNode": "n0018",
+   "toSide": "top",
+   "color": "5"
+  },
+  {
+   "id": "n0029",
+   "fromNode": "n0007",
+   "fromSide": "bottom",
+   "toNode": "n0018",
+   "toSide": "top",
+   "color": "5"
+  },
+  {
+   "id": "n0030",
+   "fromNode": "n0007",
+   "fromSide": "bottom",
+   "toNode": "n0020",
+   "toSide": "top",
+   "color": "5"
+  },
+  {
+   "id": "n0031",
+   "fromNode": "n0007",
+   "fromSide": "bottom",
+   "toNode": "n0022",
+   "toSide": "top",
+   "color": "5"
+  },
+  {
+   "id": "n0032",
+   "fromNode": "n0007",
+   "fromSide": "bottom",
+   "toNode": "n0024",
+   "toSide": "top",
+   "color": "5"
+  },
+  {
+   "id": "n0033",
+   "fromNode": "n0009",
+   "fromSide": "bottom",
+   "toNode": "n0026",
+   "toSide": "top",
+   "color": "5"
+  },
+  {
+   "id": "n0034",
+   "fromNode": "n0011",
+   "fromSide": "bottom",
+   "toNode": "n0018",
+   "toSide": "top",
+   "color": "5"
+  },
+  {
+   "id": "n0035",
+   "fromNode": "n0013",
+   "fromSide": "bottom",
+   "toNode": "n0018",
+   "toSide": "top",
+   "color": "5"
+  },
+  {
+   "id": "n0036",
+   "fromNode": "n0013",
+   "fromSide": "bottom",
+   "toNode": "n0020",
+   "toSide": "top",
+   "color": "5"
+  },
+  {
+   "id": "n0037",
+   "fromNode": "n0013",
+   "fromSide": "bottom",
+   "toNode": "n0022",
+   "toSide": "top",
+   "color": "5"
+  },
+  {
+   "id": "n0038",
+   "fromNode": "n0013",
+   "fromSide": "bottom",
+   "toNode": "n0024",
+   "toSide": "top",
+   "color": "5"
+  },
+  {
+   "id": "n0040",
+   "fromNode": "n0001",
+   "fromSide": "bottom",
+   "toNode": "n0039",
+   "toSide": "top",
+   "label": "entregável"
+  },
+  {
+   "id": "n0043",
+   "fromNode": "n0039",
+   "fromSide": "right",
+   "toNode": "n0042",
+   "toSide": "left",
+   "label": "compõe, nesta ordem",
+   "color": "1"
+  },
+  {
+   "id": "n0045",
+   "fromNode": "n0042",
+   "fromSide": "right",
+   "toNode": "n0044",
+   "toSide": "left",
+   "color": "1"
+  },
+  {
+   "id": "n0047",
+   "fromNode": "n0044",
+   "fromSide": "right",
+   "toNode": "n0046",
+   "toSide": "left",
+   "color": "1"
+  },
+  {
+   "id": "n0049",
+   "fromNode": "n0046",
+   "fromSide": "right",
+   "toNode": "n0048",
+   "toSide": "left",
+   "color": "1"
+  },
+  {
+   "id": "n0051",
+   "fromNode": "n0048",
+   "fromSide": "right",
+   "toNode": "n0050",
+   "toSide": "left",
+   "color": "1"
+  },
+  {
+   "id": "n0053",
+   "fromNode": "n0050",
+   "fromSide": "right",
+   "toNode": "n0052",
+   "toSide": "left",
+   "color": "1"
+  },
+  {
+   "id": "n0055",
+   "fromNode": "n0052",
+   "fromSide": "right",
+   "toNode": "n0054",
+   "toSide": "left",
+   "color": "1"
+  },
+  {
+   "id": "n0057",
+   "fromNode": "n0054",
+   "fromSide": "right",
+   "toNode": "n0056",
+   "toSide": "left",
+   "color": "1"
+  },
+  {
+   "id": "n0059",
+   "fromNode": "n0056",
+   "fromSide": "right",
+   "toNode": "n0058",
+   "toSide": "left",
+   "color": "1"
+  },
+  {
+   "id": "n0061",
+   "fromNode": "n0058",
+   "fromSide": "right",
+   "toNode": "n0060",
+   "toSide": "left",
+   "color": "1"
+  },
+  {
+   "id": "n0062",
+   "fromNode": "n0005",
+   "fromSide": "bottom",
+   "toNode": "n0042",
+   "toSide": "top",
+   "label": "pergunta_de_abertura",
+   "color": "5"
+  },
+  {
+   "id": "n0063",
+   "fromNode": "n0005",
+   "fromSide": "bottom",
+   "toNode": "n0056",
+   "toSide": "top",
+   "label": "processo.resumo_reenquadramento",
+   "color": "5"
+  },
+  {
+   "id": "n0064",
+   "fromNode": "n0007",
+   "fromSide": "bottom",
+   "toNode": "n0056",
+   "toSide": "top",
+   "label": "processo.divergencia_por_lente",
+   "color": "5"
+  },
+  {
+   "id": "n0065",
+   "fromNode": "n0009",
+   "fromSide": "bottom",
+   "toNode": "n0044",
+   "toSide": "top",
+   "label": "territorios",
+   "color": "5"
+  },
+  {
+   "id": "n0066",
+   "fromNode": "n0009",
+   "fromSide": "bottom",
+   "toNode": "n0056",
+   "toSide": "top",
+   "label": "processo.criterio_de_clustering",
+   "color": "5"
+  },
+  {
+   "id": "n0067",
+   "fromNode": "n0011",
+   "fromSide": "bottom",
+   "toNode": "n0046",
+   "toSide": "top",
+   "label": "conceitos",
+   "color": "5"
+  },
+  {
+   "id": "n0068",
+   "fromNode": "n0013",
+   "fromSide": "bottom",
+   "toNode": "n0048",
+   "toSide": "top",
+   "label": "decisao",
+   "color": "5"
+  },
+  {
+   "id": "n0069",
+   "fromNode": "n0013",
+   "fromSide": "bottom",
+   "toNode": "n0050",
+   "toSide": "top",
+   "label": "decisao",
+   "color": "5"
+  },
+  {
+   "id": "n0070",
+   "fromNode": "n0013",
+   "fromSide": "bottom",
+   "toNode": "n0052",
+   "toSide": "top",
+   "label": "decisao",
+   "color": "5"
+  },
+  {
+   "id": "n0071",
+   "fromNode": "n0015",
+   "fromSide": "bottom",
+   "toNode": "n0054",
+   "toSide": "top",
+   "label": "recomendacao",
+   "color": "5"
+  }
+ ]
+}

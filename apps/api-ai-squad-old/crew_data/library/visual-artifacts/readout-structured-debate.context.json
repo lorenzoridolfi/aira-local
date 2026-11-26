@@ -1,0 +1,30 @@
+{
+  "titulo": "Título curto e neutro do tema da sessão (4 a 8 palavras). Nomeie o assunto; não repita a pergunta literal.",
+  "contexto_uma_linha": "Uma frase de contexto: o que a tese afirma e por que importa.",
+  "papeis": {
+    "proponente": "Nome de quem defendeu a tese",
+    "oponente": "Nome de quem contestou",
+    "mediador": "Nome de quem julgou o mérito"
+  },
+  "veredito": {
+    "concordancias": "Onde proponente e oponente convergem.",
+    "divergencias": "Onde o conflito persiste.",
+    "pontos_cegos": "Pontos cegos que o debate revelou.",
+    "primeira_acao": "A próxima ação concreta."
+  },
+  "tese": {
+    "resultado": "sustentada | refutada | parcial",
+    "argumento_decisivo": "O argumento que decidiu o veredito."
+  },
+  "argumentos": {
+    "sobreviveram": ["Argumento que resistiu à contestação."],
+    "cairam": ["Argumento que foi refutado."],
+    "ressalvas": "Ressalvas ou condições do veredito."
+  },
+  "debate": {
+    "defesa": "Resumo fiel da defesa (turno 1).",
+    "contestacao": "Resumo fiel da contestação (turno 2).",
+    "replica": "Resumo fiel da réplica (turno 3); null se não houve.",
+    "mediacao": "Resumo fiel da mediação (turno 4)."
+  }
+}

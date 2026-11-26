@@ -1,0 +1,10 @@
+{
+  "extends": "@aira/tsconfig/nest.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "src",
+    "baseUrl": ".",
+    "types": ["vitest/globals", "node"]
+  },
+  "include": ["src/**/*"]
+}

@@ -1,0 +1,103 @@
+{
+  "legacy": "deliverable dentes (_matrix_integrity_defect, _mapa_integrity_defect, _matriz_parity_defect, _conceitos_parity_defect, _fonte_defect)",
+  "config": {
+    "SYNTH_PRIOR_SECTION_MAX_CHARS": 5000,
+    "SYNTH_PRIOR_MAX_CHARS": 24000,
+    "SYNTH_MAX_TOKENS": 4000,
+    "GATE_JSON_SCHEMA": "auto",
+    "AUDIT_LOG": false
+  },
+  "data": {
+    "file": "defect_texts",
+    "cases": {
+      "matrix_missing": {
+        "entry": "matrix_missing",
+        "vars": {}
+      },
+      "weights_partial": {
+        "entry": "weights_partial",
+        "vars": {}
+      },
+      "row_not_numeric": {
+        "entry": "row_not_numeric",
+        "vars": {
+          "name": "Antecipação via Pix"
+        }
+      },
+      "row_out_of_scale": {
+        "entry": "row_out_of_scale",
+        "vars": {
+          "name": "Antecipação via Pix"
+        }
+      },
+      "ranking_without_score": {
+        "entry": "ranking_without_score",
+        "vars": {
+          "name": "Score compartilhado"
+        }
+      },
+      "matrix_incomplete": {
+        "entry": "matrix_incomplete",
+        "vars": {
+          "summary": "ranking de «Score compartilhado» sem score numérico"
+        }
+      },
+      "impact_map_count": {
+        "entry": "impact_map_count",
+        "vars": {
+          "count": "2"
+        }
+      },
+      "impact_map_enums": {
+        "entry": "impact_map_enums",
+        "vars": {
+          "areas": "Crédito, item 2"
+        }
+      },
+      "posture_out_of_enum": {
+        "entry": "posture_out_of_enum",
+        "vars": {
+          "posture": "Agressiva"
+        }
+      },
+      "actions_count": {
+        "entry": "actions_count",
+        "vars": {
+          "count": "1"
+        }
+      },
+      "actions_incomplete": {
+        "entry": "actions_incomplete",
+        "vars": {
+          "count": "1"
+        }
+      },
+      "impact_matrix_authorship": {
+        "entry": "impact_matrix_authorship",
+        "vars": {
+          "count": "2",
+          "names": "Especialista Setorial, Analista de Risco"
+        }
+      },
+      "concepts_parity": {
+        "entry": "concepts_parity",
+        "vars": {
+          "cards": "1",
+          "rows": "2"
+        }
+      },
+      "source_not_injected": {
+        "entry": "source_not_injected",
+        "vars": {
+          "files": "nao-lido.md"
+        }
+      },
+      "source_missing": {
+        "entry": "source_missing",
+        "vars": {
+          "files": "inventado.md"
+        }
+      }
+    }
+  }
+}

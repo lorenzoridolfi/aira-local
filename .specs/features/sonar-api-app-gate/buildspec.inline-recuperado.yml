@@ -1,0 +1,43 @@
+version: 0.2
+
+env:
+  secrets-manager:
+    SONAR_TOKEN: "sonar/auth:SONAR_TOKEN"
+    SONAR_URL: "sonar/auth:SONAR_URL"
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 24
+    commands:
+      - echo "Instalando ferramentas de analise globais..."
+      - npm install -g sonar-scanner
+      - yum update -y && yum install -y jq
+  pre_build:
+    commands:
+      - echo "Iniciando analise estatica com SonarQube..."
+      # Caminhos e projectKey atualizados para apontar para o api-app
+      - sonar-scanner -Dsonar.projectKey=Aira-Plataform-Dev-Api-App -Dsonar.sources=apps/api-app/src -Dsonar.host.url=$SONAR_URL -Dsonar.token=$SONAR_TOKEN -Dsonar.javascript.lcov.reportPaths=apps/api-app/coverage/lcov.info -Dsonar.qualitygate.wait=true -Dsonar.scm.disabled=true
+      
+      - echo Logging in to ECR
+      - aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 546494700342.dkr.ecr.us-east-1.amazonaws.com
+  build:
+    commands:
+       - echo Build Started on `date`
+       - echo Build the docker image ...
+       - printenv
+       - echo $REPO $IMAGE
+       - echo $PROJECT
+       # Executa na raiz (o '.' no final), mas aponta para o Dockerfile correto (-f)
+       - docker build -f apps/api-app/Dockerfile -t 546494700342.dkr.ecr.us-east-1.amazonaws.com/$REPO:$IMAGE .
+  post_build:
+    commands:
+      - echo Build Completed on `date`
+      - echo Pushing the docker image ...
+      - docker push 546494700342.dkr.ecr.us-east-1.amazonaws.com/$REPO:$IMAGE
+      - echo "[{\"name\":\"$CONTAINER_SERVICE\",\"imageUri\":\"546494700342.dkr.ecr.us-east-1.amazonaws.com/$REPO:$IMAGE\"}]" > imagedefinitions.json
+artifacts:
+  files:
+    - '**/*'
+  name: dev-backend-build-artifact
+  discard-paths: no

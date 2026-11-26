@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Crew engine — laboratório</title>
+<style>
+  :root {
+    --bg:#0b0b0f; --card:#16161d; --muted:#8a8a99; --fg:#ececf1;
+    --accent:#8b5cf6; --line:#26262f; --ok:#3f9d6b; --warn:#c9913f;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.55 system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--fg); }
+  header { padding:20px 24px; border-bottom:1px solid var(--line); }
+  h1 { margin:0; font-size:17px; font-weight:600; }
+  .sub { color:var(--muted); font-size:13px; margin-top:3px; }
+  main { max-width:880px; margin:0 auto; padding:24px; }
+  form { display:flex; gap:8px; margin-bottom:10px; }
+  input[type=text] { flex:1; background:var(--card); border:1px solid var(--line); color:var(--fg);
+          padding:11px 13px; border-radius:9px; font:inherit; }
+  input:focus { outline:none; border-color:var(--accent); }
+  button { background:var(--accent); color:#fff; border:0; padding:0 18px; border-radius:9px;
+           font:inherit; font-weight:600; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:default; }
+  button.ghost { background:transparent; color:var(--accent); border:1px solid var(--line); padding:7px 12px; }
+  .status { color:var(--muted); font-size:13px; min-height:18px; margin-bottom:18px; }
+  .phase { background:var(--card); border:1px solid var(--line); border-radius:11px;
+           padding:16px 18px; margin-bottom:12px; animation:in .25s ease; }
+  @keyframes in { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+  .phase h3 { margin:0 0 4px; font-size:14px; }
+  .authors { color:var(--accent); font-size:12px; margin-bottom:10px; }
+  .text { white-space:pre-wrap; color:#d4d4dd; font-size:13.5px; }
+  .reasoning { white-space:pre-wrap; color:var(--muted); font-size:12.5px; font-style:italic;
+               border-left:2px solid var(--line); padding-left:10px; margin-bottom:8px; max-height:200px; overflow:auto; }
+  .readout { border-color:var(--accent); }
+  .readout h3 { color:var(--accent); }
+  .live { border-style:dashed; }
+  .gate { border-color:var(--warn); }
+  .gate h3 { color:var(--warn); }
+  .gate .row { display:flex; gap:8px; margin-top:10px; }
+  .gate input[type=text] { flex:1; }
+  .dot { display:inline-block; width:7px; height:7px; border-radius:50%;
+         background:var(--accent); margin-right:7px; animation:pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity:.3; } }
+  .controls { display:flex; align-items:center; gap:14px; margin-bottom:14px; flex-wrap:wrap; }
+  .controls label { color:var(--muted); font-size:13px; display:flex; align-items:center; gap:7px; }
+  select { background:var(--card); border:1px solid var(--line); color:var(--fg); padding:7px 9px;
+           border-radius:8px; font:inherit; font-size:13px; max-width:240px; }
+  select:focus { outline:none; border-color:var(--accent); }
+  .adv-head { color:var(--muted); font-size:12px; margin-bottom:10px; }
+  .badge { font-size:11px; padding:2px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); }
+  .badge.deg { color:var(--warn); border-color:var(--warn); }
+  .deliverable { margin-top:18px; }
+  .deliverable iframe { width:100%; height:560px; border:1px solid var(--line); border-radius:11px; background:#fff; }
+  .deliverable .bar { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Crew engine — laboratório</h1>
+    <div class="sub">um time de agentes roda as fases de uma sessão e entrega um artefato por fase + o readout. LLM local via Ollama.</div>
+  </header>
+  <main>
+    <form id="f">
+      <input id="q" type="text" autocomplete="off"
+             placeholder="descreva um desafio (ex.: reduzir o desperdício de alimentos no supermercado)" />
+      <button id="b" type="submit">rodar</button>
+    </form>
+    <div class="controls">
+      <label><input type="checkbox" id="hitl" /> validar nos gates (HITL)</label>
+    </div>
+    <div class="adv-head">Com HITL, o motor pausa nos gates (problema/critérios e vencedora) esperando confirmação. Vale só nesta sessão, sem restart. A escolha de modelo saiu daqui: quem roda cada fase é o que o operador configurou no ambiente.</div>
+    <div class="status" id="status"></div>
+    <div id="phases"></div>
+    <div class="deliverable" id="deliverable"></div>
+  </main>
+
+  <script>
+    const f = document.getElementById("f");
+    const q = document.getElementById("q");
+    const b = document.getElementById("b");
+    const hitlEl = document.getElementById("hitl");
+    const statusEl = document.getElementById("status");
+    const phasesEl = document.getElementById("phases");
+    const deliverableEl = document.getElementById("deliverable");
+    let currentSid = null;
+    let liveEl = null; // card da fase em geração (streaming de tokens)
+
+    function setStatus(text, running) {
+      statusEl.innerHTML = (running ? '<span class="dot"></span>' : "") + text;
+    }
+    function escapeHtml(s) {
+      return (s || "").replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+    }
+    function addPhase(a) {
+      // fase concluída chega: finaliza o card ao vivo (se houver) ou cria um novo.
+      const isReadout = a.primitive === "synthesis";
+      const el = liveEl || document.createElement("div");
+      liveEl = null;
+      el.className = "phase" + (isReadout ? " readout" : "");
+      const authors =
+        a.contributors && a.contributors.length
+          ? `<div class="authors">${a.contributors.map(escapeHtml).join(" · ")}</div>`
+          : "";
+      el.innerHTML =
+        `<h3>${isReadout ? "★ " : ""}${escapeHtml(a.name)}</h3>` +
+        authors +
+        `<div class="text">${escapeHtml(a.text)}</div>`;
+      if (!el.parentNode) phasesEl.appendChild(el);
+    }
+    // Token ao vivo (raciocínio + resposta) da fase em geração. Acumula num card
+    // "ao vivo" até a fase concluir (evento phase), quando addPhase o finaliza.
+    function onToken(t) {
+      if (!liveEl) {
+        liveEl = document.createElement("div");
+        liveEl.className = "phase live";
+        liveEl.innerHTML =
+          '<h3><span class="dot"></span>gerando…</h3><div class="reasoning"></div><div class="text"></div>';
+        phasesEl.appendChild(liveEl);
+      }
+      const target = liveEl.querySelector(t.kind === "reasoning" ? ".reasoning" : ".text");
+      target.textContent += t.delta;
+      target.scrollTop = target.scrollHeight;
+    }
+    // Gate HITL: a sessão pausou. Mostra um card com "aprovar e continuar" (+ ajuste
+    // opcional). A vencedora, no gate de decisão, vai no mesmo campo de ajuste/winner.
+    function onGate(g) {
+      setStatus(`pausado no gate "${g.kind}" — revise e confirme para continuar.`, false);
+      const el = document.createElement("div");
+      el.className = "phase gate";
+      const isWinner = g.kind === "winner";
+      el.innerHTML =
+        `<h3>⏸ checkpoint: ${g.kind === "framing" ? "problema & critérios" : "conceito vencedor"}</h3>` +
+        `<div class="text">${isWinner
+          ? "confirme a vencedora (ou deixe em branco para seguir com a do time) e ajuste se quiser."
+          : "valide o enquadramento e os critérios (ajuste se quiser) e confirme para a divergência."}</div>` +
+        `<div class="row">` +
+        (isWinner ? `<input type="text" class="gw" placeholder="vencedora (opcional)" />` : "") +
+        `<input type="text" class="ga" placeholder="ajuste (opcional)" />` +
+        `<button class="gb">aprovar e continuar</button></div>`;
+      phasesEl.appendChild(el);
+      el.querySelector(".gb").addEventListener("click", async () => {
+        const body = {};
+        const adj = el.querySelector(".ga").value.trim();
+        const win = el.querySelector(".gw");
+        if (adj) body.adjustment = adj;
+        if (win && win.value.trim()) body.winner = win.value.trim();
+        el.querySelector(".gb").disabled = true;
+        try {
+          const r = await fetch(`/squad/sessions/${currentSid}/approve`, {
+            method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+          });
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          el.remove();
+          setStatus("retomando a sessão…", true);
+        } catch (err) {
+          el.querySelector(".gb").disabled = false;
+          setStatus("falha ao aprovar: " + err.message);
+        }
+      });
+    }
+    // Entregável final: renderiza o HTML do readout num iframe sandbox (o lab antes
+    // só mostrava o texto da síntese; agora dá pra ver o entregável montado).
+    function showDeliverable(d) {
+      deliverableEl.innerHTML = "";
+      if (!d || !d.readout || d.readout_format !== "html") return;
+      const deg = d.degraded
+        ? `<span class="badge deg">parcial · painel ${d.panel_ok}/${d.panel_total}</span>`
+        : `<span class="badge">completo</span>`;
+      const bar = document.createElement("div");
+      bar.className = "bar";
+      bar.innerHTML = `<strong>entregável</strong> ${deg}`;
+      const open = document.createElement("button");
+      open.className = "ghost";
+      open.textContent = "abrir em nova aba";
+      open.addEventListener("click", () => {
+        const w = window.open();
+        w.document.write(d.readout);
+        w.document.close();
+      });
+      bar.appendChild(open);
+      const frame = document.createElement("iframe");
+      frame.setAttribute("sandbox", "allow-same-origin");
+      frame.srcdoc = d.readout;
+      deliverableEl.appendChild(bar);
+      deliverableEl.appendChild(frame);
+    }
+
+    // ── Seleção de modelo: REMOVIDA ──────────────────────────────────────────
+    // Os 2 selects (comportamento geral + síntese) liam `GET /squad/models` e mandavam
+    // `models` no POST. As duas coisas saíram do serviço: `/squad/*` é publicado pelo
+    // ALB sem auth, então o catálogo entregava a config de LLM da plataforma para a
+    // internet, e o override deixava qualquer cliente escolher o modelo que rodaria.
+    // O lab agora roda no que o OPERADOR configurou por env, como o resto do serviço.
+
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const challenge = q.value.trim();
+      if (!challenge) return;
+      phasesEl.innerHTML = "";
+      deliverableEl.innerHTML = "";
+      liveEl = null;
+      b.disabled = true;
+      setStatus("iniciando a sessão…", true);
+
+      // Squad fixo: o lab exercita o innovation-crew. Sem `models` — o contrato do
+      // POST /sessions rejeita campo desconhecido (extra="forbid").
+      const payload = { challenge, squad: "innovation-crew" };
+      if (hitlEl.checked) payload.hitl = true;
+
+      try {
+        const r = await fetch("/squad/sessions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        currentSid = (await r.json()).session_id;
+      } catch (err) {
+        setStatus("falha ao iniciar: " + err.message);
+        b.disabled = false;
+        return;
+      }
+
+      setStatus("time trabalhando — as fases aparecem aqui conforme ficam prontas…", true);
+      const es = new EventSource(`/squad/sessions/${currentSid}/stream`);
+      es.addEventListener("phase", (ev) => {
+        addPhase(JSON.parse(ev.data));
+        setStatus("time trabalhando…", true);
+      });
+      es.addEventListener("token", (ev) => onToken(JSON.parse(ev.data)));
+      es.addEventListener("gate", (ev) => onGate(JSON.parse(ev.data)));
+      es.addEventListener("ended", (ev) => {
+        const d = JSON.parse(ev.data);
+        es.close();
+        b.disabled = false;
+        liveEl = null;
+        if (d.status === "done") {
+          setStatus("sessão concluída.");
+          showDeliverable(d);
+        } else {
+          setStatus("erro na sessão: " + (d.error || "desconhecido"));
+        }
+      });
+      es.onerror = () => { /* queda de conexão; a sessão segue no servidor */ };
+    });
+  </script>
+</body>
+</html>

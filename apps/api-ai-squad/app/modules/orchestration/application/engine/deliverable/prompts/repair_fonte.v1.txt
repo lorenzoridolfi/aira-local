@@ -1,0 +1,1 @@
+${defect}. Cite APENAS as fontes que aparecem no bloco de dossiê recebido; quando o dossiê não cobrir o dado, escreva [premissa: …] em vez de [fonte: …]

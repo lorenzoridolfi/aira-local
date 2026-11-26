@@ -1,0 +1,60 @@
+{
+  "id": "technical-incident-triage-early-facilitation",
+  "version": "1",
+  "name": "Technical Incident Triage — Facilitation Before Evaluation",
+  "participant_ids": ["problem_discovery", "experiment_design", "facilitator"],
+  "dossiers": {
+    "problem_discovery": {
+      "id": "incident-problem-discovery", "version": "1",
+      "path": "config/materials/technical-incident-triage/problem-discovery/DOSSIER.md"
+    },
+    "experiment_design": {
+      "id": "incident-experiment-design", "version": "1",
+      "path": "config/materials/technical-incident-triage/experiment-design/DOSSIER.md"
+    },
+    "facilitator": {
+      "id": "incident-facilitation", "version": "1",
+      "path": "config/materials/technical-incident-triage/facilitator/DOSSIER.md"
+    }
+  },
+  "method": {"id": "minimax", "version": "1", "path": "config/methods/minimax.json"},
+  "max_revision_rounds": 1,
+  "process": {
+    "entry": "proposals",
+    "phases": [
+      {
+        "id": "proposals", "operation": "alternatives",
+        "participant_ids": ["problem_discovery", "experiment_design"],
+        "inputs": [], "next": "triage"
+      },
+      {
+        "id": "triage", "operation": "facilitation",
+        "participant_ids": ["facilitator"], "inputs": ["initial_alternatives"],
+        "on": {"advance": "assess", "review": "revise", "end": "stop"}
+      },
+      {
+        "id": "assess", "operation": "evaluation",
+        "participant_ids": ["problem_discovery", "experiment_design"],
+        "inputs": ["initial_alternatives"], "next": "choose"
+      },
+      {
+        "id": "revise", "operation": "revision",
+        "participant_ids": ["problem_discovery", "experiment_design"],
+        "inputs": ["initial_alternatives", "facilitator_movement"], "next": "reassess"
+      },
+      {
+        "id": "reassess", "operation": "reevaluation",
+        "participant_ids": ["problem_discovery", "experiment_design"],
+        "inputs": ["frozen_alternatives"], "next": "choose"
+      },
+      {
+        "id": "choose", "operation": "selection", "participant_ids": [],
+        "inputs": ["initial_alternatives", "initial_assessments", "frozen_alternatives", "final_assessments"]
+      },
+      {
+        "id": "stop", "operation": "end", "participant_ids": [],
+        "inputs": ["facilitator_movement"]
+      }
+    ]
+  }
+}

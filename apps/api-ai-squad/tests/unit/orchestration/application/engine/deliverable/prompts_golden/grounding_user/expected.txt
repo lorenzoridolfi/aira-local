@@ -1,0 +1,23 @@
+Registros das fases da sessão (única fonte de verdade):
+"""
+## Leitura setorial
+Carteira PME de R$ 1,1 tri [fonte: setor-financeiro/credito-pme.md].
+
+## Priorização
+Vencedora: limite pré-aprovado, 90.
+"""
+
+Afirmações-chave do entregável:
+1. A carteira PME no SFN é de R$ 1,1 tri em 2026.
+2. O limite pré-aprovado venceu a priorização com 90.
+
+Julgue o lastro de CADA afirmação listada (todas, na mesma ordem) e devolva SOMENTE este JSON:
+{
+  "claims": [
+    {
+      "claim": "<a afirmação, copiada>",
+      "suporte": "suportada | parcial | sem-lastro",
+      "fonte": "<fase/trecho dos registros que dá o lastro, ou vazio>"
+    }
+  ]
+}

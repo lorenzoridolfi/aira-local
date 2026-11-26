@@ -1,0 +1,4 @@
+Conversa até agora:
+user: qual venceu?
+assistant: o limite pré-aprovado.
+

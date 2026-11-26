@@ -1,0 +1,33 @@
+{
+  "legacy": "verification._response_format (canonical + rubric dimensions)",
+  "config": {
+    "SYNTH_PRIOR_SECTION_MAX_CHARS": 5000,
+    "SYNTH_PRIOR_MAX_CHARS": 24000,
+    "SYNTH_MAX_TOKENS": 4000,
+    "GATE_JSON_SCHEMA": "auto",
+    "AUDIT_LOG": false
+  },
+  "builder": "judge_response_format",
+  "args": {
+    "dimensions": [
+      "Completude vs. contrato",
+      "Consistência interna",
+      "Diversidade de lentes preservada",
+      "Grounding e proveniência",
+      "Pontos cegos preservados",
+      "Acionabilidade"
+    ]
+  },
+  "data": {
+    "file": "judge",
+    "key": "response_format",
+    "dimensions": [
+      "Completude vs. contrato",
+      "Consistência interna",
+      "Diversidade de lentes preservada",
+      "Grounding e proveniência",
+      "Pontos cegos preservados",
+      "Acionabilidade"
+    ]
+  }
+}

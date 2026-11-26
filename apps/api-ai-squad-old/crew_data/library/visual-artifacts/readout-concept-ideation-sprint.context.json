@@ -1,0 +1,42 @@
+{
+  "titulo": "Título curto do sprint (4 a 8 palavras). Nomeie o tema; não repita a pergunta literal.",
+  "pergunta_de_abertura": "A pergunta de abertura validada no reenquadramento (formato 'Como podemos...?'), exatamente como guiou a divergência.",
+  "territorios": [
+    {
+      "nome": "Nome do território de solução (cluster temático).",
+      "descricao": "O que agrupa as ideias deste território, em uma frase.",
+      "ideias": ["Uma ideia concreta que pertence a este território."]
+    }
+  ],
+  "conceitos": [
+    {
+      "nome": "Nome do concept card (um por cluster detalhado).",
+      "territorio": "O território de origem do conceito.",
+      "proposta_de_valor": "Para quem e qual atrito real o conceito elimina ou qual novo comportamento habilita.",
+      "tecnologia_habilitadora": "A tecnologia ou dado que viabiliza o conceito (o mecanismo, não só o rótulo).",
+      "logica_financeira": "Como o conceito reduz OPEX/CAPEX ou abre nova receita, com o modelo em uma frase.",
+      "primeiro_passo": "O primeiro passo concreto para testar o conceito."
+    }
+  ],
+  "decisao": {
+    "criterios": [{ "nome": "Nome do critério da matriz 360º (um por lente avaliadora)" }],
+    "ranking": [
+      { "ideia": "Nome do conceito", "score": 0, "vencedora": false, "impacto": 50, "viabilidade": 50 }
+    ],
+    "matriz": [
+      { "ideia": "Nome do conceito", "vencedora": false, "celulas": [3, 4, 2, 5], "total": 0 }
+    ]
+  },
+  "recomendacao": {
+    "principal": "O conceito vencedor e a condição de avanço, em uma frase.",
+    "racional": "Por que este conceito venceu, ancorado nas notas e argumentos reais.",
+    "proximos_passos": ["Um próximo passo acionável (quem faz o quê)."]
+  },
+  "processo": {
+    "resumo_reenquadramento": "Como o desafio bruto virou a pergunta de abertura (a lente humana aplicada).",
+    "divergencia_por_lente": [
+      { "nome": "Nome do participante", "contribuicao": "O que esta lente trouxe de mais específico na divergência." }
+    ],
+    "criterio_de_clustering": "O critério de agrupamento declarado na consolidação dos clusters."
+  }
+}

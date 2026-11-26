@@ -1,0 +1,46 @@
+{
+  "canonical_dimensions": [
+    "Completude vs. contrato",
+    "Consistência interna",
+    "Diversidade de lentes preservada",
+    "Grounding e proveniência",
+    "Pontos cegos preservados",
+    "Acionabilidade"
+  ],
+  "dimension_help": {
+    "Completude vs. contrato": "todas as fases/seções prometidas estão presentes e preenchidas",
+    "Consistência interna": "as partes não se contradizem; o vencedor é coerente com a matriz/critérios",
+    "Diversidade de lentes preservada": "cada lente aparece como autor; nenhuma foi apagada na síntese",
+    "Grounding e proveniência": "afirmações ancoradas no que a sessão produziu, sem confabulação",
+    "Pontos cegos preservados": "riscos e dissidências não foram suavizados",
+    "Acionabilidade": "recomendações e próximos passos são concretos e operáveis"
+  },
+  "text_schema": {
+    "veredito": "pass | pass-com-ressalvas | fail",
+    "dimensoes": [
+      {
+        "dimensao": "<nome da dimensão>",
+        "status": "ok | ressalva | falha",
+        "observacao": "<1-2 linhas>"
+      }
+    ],
+    "itens": [
+      {
+        "severidade": "alta | media | baixa",
+        "item": "<o que corrigir>",
+        "citacao": "<trecho LITERAL do entregável que sustenta isto>"
+      }
+    ]
+  },
+  "grounding_schema": {
+    "claims": [
+      {
+        "claim": "<a afirmação, copiada>",
+        "suporte": "suportada | parcial | sem-lastro",
+        "fonte": "<fase/trecho dos registros que dá o lastro, ou vazio>"
+      }
+    ]
+  },
+  "temperature": 0.0,
+  "sample_temperature": 0.3
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "bff6b787-9c74-40ff-9cb5-f5eebeb62149",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "/Users/user/Projetos/Aira/Plataform/.archify/sequence-geracao-grupo-personas-20261002-145703/candidate.json",
+  "output": "/Users/user/Projetos/Aira/Plataform/.archify/sequence-geracao-grupo-personas-20261002-145703/geracao-grupo-personas.html",
+  "specification": {
+    "sha256": "44ee5f65bbcf8f35f815d855711492976ab513bf03a3e52f9faa2b44c4ae93ec",
+    "bytes": 18103
+  },
+  "artifact": {
+    "sha256": "51b3b07414df28d6dd2f91d2474f3a0653931dc16ab1dc0970a0003d0fadc912",
+    "bytes": 797730
+  }
+}

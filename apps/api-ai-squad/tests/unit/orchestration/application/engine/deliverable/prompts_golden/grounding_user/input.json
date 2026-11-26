@@ -1,0 +1,30 @@
+{
+  "legacy": "verification.ground_claims user",
+  "config": {
+    "SYNTH_PRIOR_SECTION_MAX_CHARS": 5000,
+    "SYNTH_PRIOR_MAX_CHARS": 24000,
+    "SYNTH_MAX_TOKENS": 4000,
+    "GATE_JSON_SCHEMA": "auto",
+    "AUDIT_LOG": false
+  },
+  "template": {
+    "name": "grounding_user",
+    "vars": {
+      "body": "## Leitura setorial\nCarteira PME de R$ 1,1 tri [fonte: setor-financeiro/credito-pme.md].\n\n## Priorização\nVencedora: limite pré-aprovado, 90.",
+      "claims": "1. A carteira PME no SFN é de R$ 1,1 tri em 2026.\n2. O limite pré-aprovado venceu a priorização com 90.",
+      "schema": "{\n  \"claims\": [\n    {\n      \"claim\": \"<a afirmação, copiada>\",\n      \"suporte\": \"suportada | parcial | sem-lastro\",\n      \"fonte\": \"<fase/trecho dos registros que dá o lastro, ou vazio>\"\n    }\n  ]\n}"
+    }
+  },
+  "builder": "grounding_user",
+  "args": {
+    "claims": [
+      "A carteira PME no SFN é de R$ 1,1 tri em 2026.",
+      "O limite pré-aprovado venceu a priorização com 90."
+    ],
+    "artifacts_text": "## Leitura setorial\nCarteira PME de R$ 1,1 tri [fonte: setor-financeiro/credito-pme.md].\n\n## Priorização\nVencedora: limite pré-aprovado, 90.",
+    "sections": [
+      "Leitura setorial",
+      "Priorização"
+    ]
+  }
+}

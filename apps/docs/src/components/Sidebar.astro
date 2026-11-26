@@ -1,0 +1,179 @@
+---
+import { staticNav, componentGroups, groupOrder, type NavGroup } from "../config/navigation";
+import { HIDE_ENTRIES_WITHOUT_PREVIEW, PENDING_PREVIEW_IDS } from "../config/sidebar-display";
+import { registry } from "../lib/catalog-discovery";
+import { MjvLogo } from "@aira/ui/components/mjv-logo";
+import { buttonVariants } from "@aira/ui/components/button";
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+function isActive(href: string): boolean {
+  const a = currentPath.replace(/\/$/, "");
+  const b = href.replace(/\/$/, "");
+  return a === b;
+}
+
+// Filtro reversível: ver `src/config/sidebar-display.ts`.
+const hasRenderablePreview = (e: typeof registry[number]) => {
+  if (!HIDE_ENTRIES_WITHOUT_PREVIEW) return true;
+  if (e.preview === null) return false;
+  if (PENDING_PREVIEW_IDS.has(e.id)) return false;
+  return true;
+};
+
+const componentsByGroup = new Map<string, { title: string; href: string }[]>();
+for (const entry of registry.filter((e) => e.category === "components" && hasRenderablePreview(e))) {
+  const group = componentGroups[entry.id] ?? "Other";
+  const arr = componentsByGroup.get(group) ?? [];
+  arr.push({ title: entry.name, href: entry.route });
+  componentsByGroup.set(group, arr);
+}
+
+const patterns = registry
+  .filter((e) => e.category === "patterns" && hasRenderablePreview(e))
+  .map((e) => ({ title: e.name, href: e.route }));
+
+const dynamicGroups: NavGroup[] = [];
+for (const groupName of groupOrder) {
+  const items = componentsByGroup.get(groupName);
+  if (items && items.length > 0) {
+    items.sort((a, b) => a.title.localeCompare(b.title));
+    dynamicGroups.push({ title: groupName, items });
+  }
+}
+if (patterns.length > 0) {
+  patterns.sort((a, b) => a.title.localeCompare(b.title));
+  dynamicGroups.push({ title: "Patterns", items: patterns });
+}
+
+const allGroups = [...staticNav, ...dynamicGroups];
+---
+
+<nav class="flex flex-col w-full h-full overflow-y-auto py-6">
+  <a href="/" class="flex items-center gap-2 mb-10 px-6 text-foreground">
+    <MjvLogo className="h-5 w-auto" />
+    <span class="text-muted-foreground text-xs">Design System</span>
+  </a>
+  {allGroups.map((group) => {
+    const hasActive = group.items.some((item) => isActive(item.href));
+    return (
+      <details open={hasActive} class="sidebar-group">
+        <summary class="flex items-center gap-2 px-6 py-1.5 text-tiny font-mono text-muted-foreground cursor-pointer hover:bg-accent/10 hover:text-foreground select-none transition-[color,background-color]">
+          <svg class="size-3 shrink-0 sidebar-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+          <span>{group.title.toLowerCase()}</span>
+        </summary>
+        <ul class="list-none p-0 mb-2 mt-0.5 space-y-0.5">
+          {group.items.map((item) => (
+            <li class="relative group/item">
+              <a
+                href={item.href}
+                class:list={[
+                  buttonVariants({ variant: "ghost", size: "sm" }),
+                  "w-full justify-start font-normal rounded-none pl-6 pr-10",
+                  isActive(item.href)
+                    ? "text-accent-foreground font-medium hover:bg-transparent hover:text-accent-foreground"
+                    : "text-muted-foreground",
+                ]}
+              >
+                {item.title}
+              </a>
+              <button
+                type="button"
+                class="status-toggle absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 inline-flex items-center justify-center rounded opacity-0 group-hover/item:opacity-100 focus-visible:opacity-100 hover:bg-accent/30 transition-opacity cursor-pointer"
+                data-status-id={item.href}
+                aria-label="Alternar status: pronto / em construção"
+                title="Em construção"
+              >
+                <svg class="size-3 status-icon-construction text-warning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" x2="12" y1="8" y2="12" />
+                  <line x1="12" x2="12.01" y1="16" y2="16" />
+                </svg>
+                <svg class="size-3 status-icon-ready text-success hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="9 12 11 14 15 10" />
+                </svg>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </details>
+    );
+  })}
+</nav>
+
+<style is:global>
+  .sidebar-group > summary { list-style: none; }
+  .sidebar-group > summary::-webkit-details-marker { display: none; }
+  .sidebar-chevron { transition: transform 200ms ease; }
+  .sidebar-group[open] > summary .sidebar-chevron { transform: rotate(90deg); }
+
+  /* Items with "ready" status keep the toggle visible at full opacity */
+  .status-toggle[data-status="ready"] { opacity: 1; }
+
+  /* Status filter — hide items whose status doesn't match the active filter */
+  html[data-status-filter="ready"] .sidebar-group li:has(.status-toggle[data-status="construction"]) {
+    display: none;
+  }
+  html[data-status-filter="construction"] .sidebar-group li:has(.status-toggle[data-status="ready"]) {
+    display: none;
+  }
+
+  /* Hide a whole group if filter empties it out */
+  html[data-status-filter="ready"] .sidebar-group:not(:has(.status-toggle[data-status="ready"])) {
+    display: none;
+  }
+  html[data-status-filter="construction"] .sidebar-group:not(:has(.status-toggle[data-status="construction"])) {
+    display: none;
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const KEY = "aira-docs-component-status";
+    const read = () => {
+      try { return JSON.parse(localStorage.getItem(KEY) || "{}"); }
+      catch { return {}; }
+    };
+    const write = (s) => localStorage.setItem(KEY, JSON.stringify(s));
+
+    function paint(btn) {
+      const id = btn.dataset.statusId;
+      const status = read()[id] || "construction";
+      const construction = btn.querySelector(".status-icon-construction");
+      const ready = btn.querySelector(".status-icon-ready");
+      if (status === "ready") {
+        construction.classList.add("hidden");
+        ready.classList.remove("hidden");
+        btn.setAttribute("aria-pressed", "true");
+        btn.dataset.status = "ready";
+        btn.title = "Pronto";
+      } else {
+        construction.classList.remove("hidden");
+        ready.classList.add("hidden");
+        btn.setAttribute("aria-pressed", "false");
+        btn.dataset.status = "construction";
+        btn.title = "Em construção";
+      }
+    }
+
+    document.querySelectorAll("[data-status-id]").forEach((btn) => {
+      paint(btn);
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const id = btn.dataset.statusId;
+        const state = read();
+        state[id] = state[id] === "ready" ? "construction" : "ready";
+        write(state);
+        paint(btn);
+      });
+    });
+  })();
+</script>

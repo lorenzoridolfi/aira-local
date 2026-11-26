@@ -1,0 +1,22 @@
+# Baseline de testes — 2026-09-07, ANTES de qualquer mudança (branch feat/modulos-do-entregavel @ aec247c9)
+
+## web — `pnpm --filter web test -- --run src/features/aira-squad`
+Test Files  3 failed | 95 passed (98) · Tests 4 failed | 1250 passed (1254) · 120s (cache frio)
+
+Falhas pré-existentes (não são regressão):
+- src/features/aira-squad/library/SquadSessionCard.test.tsx
+    × mostra a receita como subtítulo, em forma legível
+    × o subtítulo com a receita continua na tela
+  (persistem na rodada quente; dívida anterior a esta execução)
+- src/features/aira-squad/components/readout-print.test.tsx
+    × troca as abas por capítulos em sequência, com todo o conteúdo junto (38s — timeout de cache frio)
+- src/features/aira-squad/components/DeliverableReadout.test.tsx
+    × renderiza o título, as abas disponíveis e a recomendação (default) (40s — timeout de cache frio)
+  Os dois de timeout PASSAM na rodada quente imediatamente seguinte (49 passed / 2 failed nos 3 arquivos):
+  são o "flaky entre rodadas" já registrado na memória do projeto, não vermelho de código.
+
+Régua: só falha nova além das 2 do SquadSessionCard conta como regressão.
+
+## api-ai-squad — `PYTHONPATH=src .venv/Scripts/python.exe -m pytest tests/v2 -x --continue-on-collection-errors -q -k "readout or deliverable or structured"`
+70 passed, 256 deselected in 35.87s · exit 0
+Sem falha no baseline deste recorte.

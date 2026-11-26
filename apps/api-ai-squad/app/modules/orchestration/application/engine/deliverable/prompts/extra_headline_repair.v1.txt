@@ -1,0 +1,1 @@
+ATENÇÃO: a vencedora da priorização é «${winner}». A recomendação e o plano DEVEM tratar dela (mesmo nome, mesmo mecanismo); não recomende nem planeje outro conceito.

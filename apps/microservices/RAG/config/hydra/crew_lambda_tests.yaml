@@ -1,0 +1,16 @@
+---
+defaults:
+  - crew_services
+  -
+    runtime: ministack_tests
+  - _self_
+runtime:
+  aws_access_key_id: test
+  aws_endpoint_url: http://127.0.0.1:4566
+  aws_region: us-east-1
+  aws_secret_access_key: test
+  dead_letter_queue_name: crew-sessions-dlq
+  function_name: crew-session-worker
+  input_queue_name: crew-sessions
+  input_queue_url: http://127.0.0.1:4566/000000000000/crew-sessions
+  output_queue_url: http://127.0.0.1:4566/000000000000/crew-session-results

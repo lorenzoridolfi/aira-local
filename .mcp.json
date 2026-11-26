@@ -1,0 +1,12 @@
+{
+    "mcpServers": {
+        "cdk-mcp": {
+            "command": "/Users/user/.local/bin/uvx",
+            "args": ["awslabs.aws-iac-mcp-server@latest"]
+        },
+            "playwright": {
+            "command": "npx",
+            "args": ["@playwright/mcp@latest"]
+        }
+    }
+}

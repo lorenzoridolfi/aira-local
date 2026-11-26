@@ -1,0 +1,24 @@
+{
+  "ambiente": "dev (aira-postgres-dev/airadb)",
+  "capturado_em": "2026-09-30, antes do migrate deploy de 19:56 UTC",
+  "nota": "Reconstruído: o arquivo original (com ids) sumiu do disco antes do commit. feature_flags vêm da saída do SELECT capturada antes do drop; ids lidos da tabela plans depois do drop.",
+  "plans": [
+    {
+      "id": "26289a48-eff7-4e1c-9a6e-2c7f33a5b88e",
+      "name": "Padrão",
+      "feature_flags": [
+        "personas_sinteticas",
+        "workspaces",
+        "ai_squad"
+      ]
+    },
+    {
+      "id": "04a99ad2-f3c4-4a49-9c66-4898f062f0be",
+      "name": "Teste Diogo",
+      "feature_flags": [
+        "personas_sinteticas",
+        "workspaces"
+      ]
+    }
+  ]
+}

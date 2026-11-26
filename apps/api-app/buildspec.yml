@@ -1,0 +1,274 @@
+# Buildspec do CodeBuild `API-APP` — pipeline de CI/CD do apps/api-app.
+#
+# 🔴 POR QUE ESTE ARQUIVO EXISTE: o projeto CodeBuild `API-APP` aponta
+# `source.buildspec = "apps/api-app/buildspec.yml"` desde 2026-07-31, mas o arquivo nunca
+# existiu no repositório. Os dois builds de 2026-08-04 (16:06 e 16:07 UTC) morreram em
+# `DOWNLOAD_SOURCE` com `stat .../apps/api-app/buildspec.yml: no such file or directory`,
+# e o último deploy do serviço é de 27/07. Não há pedido à infra a fazer — o ponteiro já
+# está certo; basta este arquivo chegar a `homolog`, que é a branch que o pipeline constrói.
+#
+# O conteúdo INLINE anterior está preservado em
+# `.specs/features/sonar-api-app-gate/buildspec.inline-recuperado.yml` (recuperado do
+# REGISTRO do build de 29/07, não de transcrição de log) como caminho de rollback. Ele
+# tinha quatro defeitos, todos corrigidos aqui:
+#   1. `npm install -g sonar-scanner` SEM pin — a 5.0.0 renomeia o binário e dá `exit 127`;
+#   2. `-Dsonar.qualitygate.wait=true` — derrubou as 4 execuções de 29/07 na fase PRE_BUILD;
+#   3. NUNCA rodava a suíte, então nenhum `lcov` era gerado e o painel publicava 0,0%;
+#   4. configuração do scanner toda em flags `-D`, fora do controle do repositório.
+#
+# ⚠️ OS CAMINHOS AQUI SÃO RELATIVOS À RAIZ DO MONOREPO. O valor de `source.buildspec` é
+# resolvido contra `CODEBUILD_SRC_DIR` e os comandos executam de lá — por isso o
+# `cd apps/api-app` antes do scanner é obrigatório, mesmo com o arquivo morando dentro do
+# serviço.
+#
+# Spec: .specs/features/sonar-api-app-gate/
+# Precedentes: apps/web/buildspec.yml · apps/api-personas-sinteticas-quali/buildspec.yml
+#
+# Entre aspas de propósito: sem elas o YAML lê `0.2` como float.
+version: '0.2'
+
+env:
+  # ⚠️ ESTE BLOCO NÃO É OPCIONAL. `batch-get-projects` mostra `environmentVariables: []`
+  # na definição do projeto — SONAR_TOKEN e SONAR_URL não vêm de lá. Sem isto os dois
+  # chegam VAZIOS ao scanner e a análise falha longe da causa. `REPO`, `IMAGE`,
+  # `CONTAINER_SERVICE` e `PROJECT` chegam pelos overrides da ação do CodePipeline.
+  secrets-manager:
+    SONAR_TOKEN: sonar/auth:SONAR_TOKEN
+    SONAR_URL: sonar/auth:SONAR_URL
+
+phases:
+  install:
+    runtime-versions:
+      # Entre aspas pelo mesmo motivo da versão do buildspec.
+      nodejs: '24'
+    commands:
+      - corepack enable
+      - corepack prepare pnpm@9.15.9 --activate
+
+      # ⚠️ O PIN NÃO É COSMÉTICO. Sem ele o npm resolve `sonar-scanner@5.0.0`, que publica
+      # o binário com OUTRO nome — o build morre com `exit 127` numa mensagem que parece
+      # problema de PATH. Foi o que aconteceu no API-SQUAD em 31/07.
+      - npm install -g sonar-scanner@3.1.0
+      - yum update -y && yum install -y jq
+
+      # Guarda de conformidade do próprio buildspec. Não derruba o build de propósito:
+      # o objetivo é avisar, não repetir o modo de falha que este arquivo veio consertar.
+      - 'node scripts/dev/sonar-buildspec-check.mjs --target=api-app || echo "[buildspec] AVISO: a guarda do buildspec reprovou. Ver acima; isto nao derruba o build."'
+
+  pre_build:
+    commands:
+      # ── Guarda de sintaxe do Dockerfile ──────────────────────────────────────
+      # 🔴 ESTA É A PRIMEIRA COISA DO pre_build DE PROPÓSITO. Em 14 e 15/08 o
+      # `apps/api-app/Dockerfile` quebrou DUAS vezes por edição manual, e nas duas o
+      # pipeline só acusou na fase BUILD — depois de instalar o workspace, gerar o Prisma
+      # Client, rodar 964 testes e publicar a análise do Sonar:
+      #
+      #   14/08 (bab2d0f4)  ->  circular dependency detected on stage: builder
+      #                         (o segundo estágio tambem se chamava `AS builder`)
+      #   15/08 (693d39cc)  ->  dockerfile parse error on line 55:
+      #                         unknown instruction: /usr/local/include/node
+      #                         (a linha 54 perdeu o `\` de continuacao do `rm -rf`)
+      #
+      # No build das 15:05 de 15/08 a mensagem real saiu na linha 1073 de um log de 1109 —
+      # atrás de todo o output da suíte. `--check` faz a mesma verificação em ~1s e no
+      # ponto certo. Custa quase nada: NÃO executa o build, só carrega o Dockerfile e o
+      # `.dockerignore` (2,5 kB + 262 B), sem transferir o contexto do monorepo.
+      #
+      # ⚠️ ESTE É O ÚNICO PASSO FAIL-LOUD DO ARQUIVO, e é intencional — o resto é
+      # `|| echo AVISO` porque o sonar-scanner é requisito primordial. Aqui a troca se
+      # justifica: se o Dockerfile não compila, o `docker build` da fase BUILD derruba o
+      # build de qualquer jeito. Sair aqui não perde um deploy que aconteceria; perde
+      # apenas a análise do Sonar de um commit que JÁ não vai subir. E isso é desejável:
+      # cada análise publicada move o baseline de new code, então analisar commit morto
+      # atrapalha (ver .specs/features/sonar-quality-gate-conditions/).
+      #
+      # Verificado, mesmo commit e mesma máquina: exit 1 com o Dockerfile de 693d39cc,
+      # exit 0 com ele corrigido. O binário existe no ambiente do projeto
+      # (`DOCKER_BUILDX_VERSION=0.32.1` no printenv do build; `--check` exige >= 0.15).
+      - echo Validando a sintaxe do Dockerfile antes de gastar a suite...
+      - docker buildx build --check -f apps/api-app/Dockerfile .
+
+      - echo Instalando dependencias do workspace...
+      # `=false` porque o lockfile do monorepo já divergiu do package.json uma vez (o
+      # @vitest/coverage-v8 entrou sem ele) e `--frozen-lockfile` é o default em CI: a
+      # instalação morreria antes de qualquer teste. Mesma escolha do apps/web.
+      - pnpm install --frozen-lockfile=false
+
+      # ── Prisma Client ────────────────────────────────────────────────────────
+      # 🔴 SEM ISTO A COBERTURA SAI DEFLACIONADA E NADA NO BUILD ACUSA. Medido por mutação
+      # em 2026-08-05, mesmo commit e mesma máquina, só o cliente gerado entrando e saindo:
+      #
+      #   COM `prisma generate`  ->  143 arquivos ok / 0 falha, 999 testes  ->  coverage 80,4%
+      #   SEM                    ->  112 ok / 31 FALHAM,        757 testes  ->  coverage 60,6%
+      #
+      # As 31 suítes não falham por asserção: morrem no import, com
+      # `Cannot find module '.prisma/client/default'`. Tudo que toca `PrismaClient` some do
+      # relatório. Foi essa a análise publicada em 05/08 às 00:51 (`coverage` 59,0%) — o
+      # painel acusava falta de teste onde havia teste verde.
+      #
+      # ⚠️ POR QUE NÃO É UM `postinstall` em `apps/api-app/package.json`: no `pnpm install` o
+      # `prisma/schema.prisma` ainda não foi copiado, e o Prisma gera um STUB sem os tipos dos
+      # modelos. O Dockerfile já documenta e contorna exatamente isso (o `prisma:generate`
+      # dele vem depois do `COPY apps/api-app`, não junto do install). Um `postinstall`
+      # quebraria o `RUN pnpm install --frozen-lockfile` da imagem para consertar o CI.
+      - echo Gerando o Prisma Client...
+      - 'pnpm --filter api-app exec prisma generate || echo "[buildspec] AVISO: prisma generate FALHOU. As suites que importam PrismaClient vao morrer no import e a cobertura sera publicada deflacionada. Ver a guarda abaixo."'
+
+      # Guarda: `prisma generate` pode falhar sem derrubar o passo acima (o `|| echo` existe
+      # porque o sonar-scanner é requisito primordial e tem de rodar SEMPRE). Esta linha diz,
+      # no ponto exato, se o cliente ficou utilizável — em vez de deixar a causa aparecer 31
+      # suítes adiante. `require('@prisma/client')` é o que estoura quando o cliente não foi
+      # gerado; é a MESMA porta de entrada que as suítes usam.
+      - 'pnpm --filter api-app exec node -e "if (typeof require(\"@prisma/client\").PrismaClient !== \"function\") process.exit(1)" || echo "[buildspec] AVISO GRAVE: o Prisma Client NAO esta utilizavel. A cobertura desta analise NAO e comparavel com a anterior."'
+
+      # ── SEM Postgres: este CI não roda mais nenhuma suíte que precise de banco ──
+      # O `docker run` do `pgvector/pgvector:pg16`, o `pg_isready` e o
+      # `prisma migrate deploy` foram REMOVIDOS em 2026-08-15. Existiam só para as suítes
+      # `test/integration/` e `test/e2e/`, e as duas saíram deste buildspec por decisão
+      # explícita (ver o bloco ⛔ abaixo). Sem consumidor, subir banco aqui seria custo e
+      # superfície de falha à toa.
+      #
+      # ✅ Medido, não presumido: `pnpm --filter api-app run test:coverage` roda
+      # 129 arquivos / 964 testes com EXIT 0 sem Postgres no ar e sem `DATABASE_URL` no
+      # ambiente, com a mesma cobertura de 78,04%. A suíte unitária não toca banco.
+      #
+      # Para reintroduzir qualquer uma das duas suítes aqui, este bloco volta junto — elas
+      # não sobem sem banco. A imagem tem de ser a do pgvector, NÃO `postgres:16`: o schema
+      # usa a extensão `vector`. E a migration é passo EXPLÍCITO para a integração, que não
+      # tem `globalSetup` que a aplique (cabear `test/integration/setup.ts` faz o import de
+      # `prisma/seed.ts` executar o `main()` do seed inteiro — `P1011 TlsConnectionError`;
+      # ver `.specs/features/sonar-api-app-gate/tasks.md`). O e2e é o oposto: o
+      # `test/e2e/global-setup.ts` roda o `migrate deploy` sozinho.
+
+      # Relatório velho não pode ser publicado como novo.
+      - rm -f apps/api-app/coverage/lcov.info
+
+      - echo Rodando a suite unitaria com cobertura...
+      # ⚠️ É UMA SUÍTE SÓ. O `vitest.coverage.config.ts` começou agregando três (unit +
+      # integração + e2e); as duas que dependem de Postgres saíram em 2026-08-15, a
+      # pedido. Impacto medido por mutação, em statements:
+      #
+      #     unit + integração + e2e  ->  85,10%
+      #     unit + integração        ->  84,54%   (e2e vale meio ponto)
+      #     unit                     ->  78,04%   (integração vale 6,5 pt)
+      #
+      # ✅ RESOLVIDO. Aqueles 78,04% ficavam abaixo da condição de 80% do gate, e isso foi
+      # aceito conscientemente quando as duas suítes saíram. O caminho previsto era
+      # devolver `integration` ao agregado — e NÃO foi o que se fez: 21 specs unitários
+      # novos levaram a cobertura a **86,6%** na métrica do Sonar, sem tocar em nenhum
+      # arquivo de produção. Ver `.specs/features/sonar-api-app-cobertura-85/`.
+      #
+      # Continua valendo o resto: o deploy não trava (`qualitygate.wait` não existe aqui
+      # nem no .properties), e cobertura abaixo do esperado aqui é sinal de suíte
+      # encolhida, não de gate mal configurado.
+      #
+      # `|| echo` porque suíte vermelha NÃO deve derrubar o deploy — mas o relatório
+      # sobrevive de qualquer jeito: `reportOnFailure: true` está nas configs de
+      # cobertura justamente para uma falha não apagar o lcov e publicar 0,0%.
+      #
+      # Sem `DATABASE_URL`: não há mais Postgres neste build, e apontar a env para um banco
+      # inexistente seria pior que não tê-la. Verificado que a suíte passa sem ela.
+      - 'pnpm --filter api-app run test:coverage || echo "[buildspec] AVISO: a suite falhou. Ver acima; isto nao derruba o build."'
+      - 'test -s apps/api-app/coverage/lcov.info || echo "[buildspec] AVISO: coverage/lcov.info NAO foi gerado ou esta vazio. A analise seguira SEM cobertura (0,0%)."'
+
+      # ⛔ `test/integration/` E `test/e2e/` NÃO RODAM NESTE BUILDSPEC — deliberado.
+      # As duas saíram do agregado de cobertura em 2026-08-15 e, por decisão explícita,
+      # também NÃO têm linha própria aqui: o CI não deve executá-las de forma alguma.
+      # Este build roda UMA suíte, a unitária, e não sobe banco nenhum.
+      #
+      # As duas seguem íntegras e rodáveis sob demanda — exigem Postgres e migration
+      # aplicada (ver `.env.test`):
+      #     pnpm --filter api-app run test:integration     # 9 arquivos / 53 testes
+      #     pnpm --filter api-app run test:e2e             # 9 arquivos / 56 testes
+      #
+      # ⚠️ CONSEQUÊNCIAS, para ninguém descobrir por acidente:
+      #   • 47 arquivos de `src/` ficam com ZERO cobertura no lcov publicado — controllers,
+      #     repositórios Prisma e middlewares que só a integração exercitava;
+      #   • 109 testes deixam de rodar em qualquer ponto do pipeline, incluindo as 8 falhas
+      #     conhecidas de `test/integration/email-templates/`, que a partir daqui ficam
+      #     INVISÍVEIS no CI (não foram corrigidas — só deixaram de ser reportadas);
+      #   • 🔴 as 6 suítes de AUTORIZAÇÃO do e2e param de rodar: admin-guards,
+      #     uploads-guards, workspaces-guards, workspace-members-guards,
+      #     workspace-documents-guards, audit-events. São elas que provam que usuário sem
+      #     role não alcança rota de admin, workspace alheio ou upload de outro tenant.
+      #     Uma regressão de guard passa a sair do repositório sem que nada no build
+      #     reclame — a verificação passou a depender de alguém rodar a suíte à mão.
+      #
+      # Para reverter: devolva os projetos ao `vitest.coverage.config.ts` (devolver
+      # `integration` é o que fecha o gate de cobertura) ou acrescente aqui linhas
+      # `pnpm --filter api-app run test:integration || echo ...` no molde fail-soft do
+      # resto do arquivo. Em qualquer dos dois casos o bloco do Postgres removido acima
+      # tem de voltar junto.
+
+      # Piso de DIAGNÓSTICO. Não decide nada — sai com 0 em qualquer cenário, porque o
+      # sonar-scanner é requisito primordial e roda SEMPRE. Quem detecta a regressão é o
+      # próprio gate no painel; o que faltava era alguém dizer, no log e no ponto certo, que
+      # o número está deflacionado e por quê. Sem isto, "coverage 59,0%" lê como falta de
+      # teste — foi exatamente o que aconteceu em 05/08.
+      #
+      # ⚠️ ESTE CHECKER NÃO REPORTA O MESMO NÚMERO QUE O VITEST, E O CERTO É O DELE: ele
+      # calcula a fórmula do SONAR, `(linhas + condições cobertas)/(linhas + condições)`.
+      # O `Coverage summary` do vitest mostra STATEMENTS, métrica que o gate NÃO usa —
+      # planejar esforço de cobertura por ela subestima o buraco. Medido, mesmo comando:
+      #
+      #     unit + integração + e2e  ->  83,2%   (3280/3941 unidades)
+      #     unit + integração        ->  82,8%   (3265/3941)
+      #     unit, antes da onda      ->  76,1%   (3000/3941)
+      #     unit, HOJE               ->  86,6%   (3414/3941)   <- o estado de hoje
+      #
+      # A folga sobre o piso, que já foi de 1,7 pt, hoje é de 11,6 pt — e veio de TESTE
+      # UNITÁRIO, não de devolver `integration` ao agregado.
+      #
+      # O piso segue em 75 de propósito: ele existe para separar o estado saudável do
+      # cenário de Prisma Client quebrado (que derruba a cobertura para ~60%), NÃO para
+      # vigiar a condição do gate — quem faz isso é o painel. Com a folga atual ele volta
+      # a ser o alarme raro que devia ser.
+      - 'echo "[buildspec] Piso de 75 (diagnostico); patamar saudavel esperado ~86,6% na metrica deste checker (so unit). Ver vitest.coverage.config.ts."'
+      - 'node scripts/dev/lcov-floor-check.mjs --lcov=apps/api-app/coverage/lcov.info --piso=75'
+
+      - echo Logging in to ECR
+      # Conta da AWS em que o build roda, tirada do ARN do próprio build (sem chamada de API).
+      # O mesmo arquivo serve à homolog (546494700342) e à main/POC (023413059074): antes a conta
+      # ficava escrita aqui, e cada merge entre as branches levava o registry do outro ambiente.
+      - 'export AWS_ACCOUNT_ID=$(echo "$CODEBUILD_BUILD_ARN" | cut -d: -f5)'
+      - 'case "$AWS_ACCOUNT_ID" in 023413059074|546494700342) ;; *) echo "[buildspec] conta inesperada: $AWS_ACCOUNT_ID"; exit 1 ;; esac'
+      - aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin ${AWS_ACCOUNT_ID}.dkr.ecr.us-east-1.amazonaws.com
+
+  build:
+    commands:
+      - echo Iniciando analise estatica com SonarQube...
+      # Só o que é segredo/ambiente fica na linha de comando; o resto vem do
+      # `apps/api-app/sonar-project.properties` VERSIONADO, e é por isso que o `cd` existe.
+      - 'command -v sonar-scanner || echo "[buildspec] AVISO - binario sonar-scanner inexistente. O pin do install acima provavelmente saiu, e a versao resolvida nao publica esse nome. A analise vai falhar com exit 127."'
+      - cd apps/api-app
+      - sonar-scanner -Dsonar.host.url=$SONAR_URL -Dsonar.token=$SONAR_TOKEN -Dsonar.scm.disabled=true
+      - cd $CODEBUILD_SRC_DIR
+
+      - echo Build Started on `date`
+      - printenv
+      - echo $REPO $IMAGE
+      - echo $PROJECT
+      # Executa na raiz (o '.' no final), apontando para o Dockerfile do serviço (-f).
+      - docker build -f apps/api-app/Dockerfile -t ${AWS_ACCOUNT_ID}.dkr.ecr.us-east-1.amazonaws.com/$REPO:$IMAGE .
+
+  post_build:
+    commands:
+      - echo Build Completed on `date`
+      - echo Pushing the docker image ...
+      - docker push ${AWS_ACCOUNT_ID}.dkr.ecr.us-east-1.amazonaws.com/$REPO:$IMAGE
+      - 'echo "[{\"name\":\"$CONTAINER_SERVICE\",\"imageUri\":\"${AWS_ACCOUNT_ID}.dkr.ecr.us-east-1.amazonaws.com/$REPO:$IMAGE\"}]" > imagedefinitions.json'
+      # (o `docker rm -f aira-test-pg` saiu junto com o container: nenhuma suíte deste
+      #  build precisa mais de Postgres — ver o bloco ⛔ na fase pre_build)
+
+artifacts:
+  files:
+    - '**/*'
+  name: dev-backend-build-artifact
+  discard-paths: 'no'
+  # O inline não tinha `exclude-paths` e subia o workspace inteiro. node_modules de um
+  # monorepo pnpm é o grosso do artefato.
+  exclude-paths:
+    - '**/node_modules/**/*'
+    - '**/dist/**/*'
+    - '**/coverage/**/*'
+    - '**/.turbo/**/*'

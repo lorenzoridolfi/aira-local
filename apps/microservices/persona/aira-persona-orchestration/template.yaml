@@ -1,0 +1,105 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  aira-persona-orchestration — Lambda (Python 3.13 / arm64) de orquestração
+  assíncrona de personas. Invocada DIRETAMENTE por `aira-orchestration`
+  (`InvocationType=Event`), não mais por SQS — a fila/DLQ próprias deste
+  serviço foram removidas por ficarem órfãs sob o novo padrão de invoke
+  direto (ver .specs/features/personas-orquestracao-assincrona/design.md,
+  "Achado de infra" + Tech Decisions #5). Gera os perfis básicos do lote (1
+  chamada LLM, com possível top-up) e faz fan-out de 1 invocação de
+  `aira-persona-generate` por persona. Roda em VPC (mesma rede do
+  ElastiCache) e usa os layers `aira-deps-layer` + `aira-persona-domain-layer`.
+
+Parameters:
+  Environment:
+    Type: String
+    Default: dev
+    AllowedValues: [dev, staging, prod]
+
+  VpcSubnetIds:
+    Type: CommaDelimitedList
+    Description: >
+      IDs das subnets (privadas, com rota de saída via NAT Gateway) onde a
+      função roda — mesma VPC do ElastiCache (infra/cdk/lib/elasticache-construct.ts).
+      Sem export CloudFormation hoje (a VPC é importada por variáveis de
+      ambiente no CDK, ver infra/cdk/lib/network-construct.ts) — os valores
+      reais devem ser passados via --parameter-overrides no deploy de cada
+      ambiente até que um export seja criado no CDK.
+
+  VpcSecurityGroupIds:
+    Type: CommaDelimitedList
+    Description: >
+      IDs dos Security Groups anexados à função — precisam permitir egress
+      6379 para o SG do Redis e egress 443 (via NAT) para as APIs de LLM
+      (OpenAI/Azure). Mesma ressalva de ausência de export do VpcSubnetIds.
+
+  RedisHost:
+    Type: String
+    Description: Endpoint do ElastiCache Redis (sem AUTH, acesso só por rede/VPC).
+
+  RedisPort:
+    Type: String
+    Default: "6379"
+    Description: Porta do ElastiCache Redis.
+
+  LlmSecretArn:
+    Type: String
+    Description: >
+      ARN do secret no Secrets Manager com as credenciais do provider de LLM
+      (OpenAI/Azure) usadas por `aira-persona-domain-layer::llm_provider`.
+
+Globals:
+  Function:
+    Runtime: python3.13
+    Architectures: [arm64]
+    # Esta lambda faz 1 chamada LLM para os perfis básicos (com possível
+    # top-up de até 3 tentativas — gerador_personas.gerar_perfis_basicos) e
+    # depois N invokes (Event, assíncronos e rápidos de submeter) para o
+    # fan-out — o gargalo real é a chamada LLM do lote, não o fan-out em si.
+    # 30s (herdado do template original, dimensionado para o antigo consumer
+    # SQS) é insuficiente para cobrir o pior caso de top-up; 90s dá margem
+    # confortável sem chegar perto do limite de invocação síncrona de 15min.
+    Timeout: 90
+    MemorySize: 256
+
+Resources:
+  # ------------------------------------------------------------------
+  # Lambda
+  # ------------------------------------------------------------------
+  PersonaOrchestrationFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "aira-persona-orchestration-${Environment}"
+      CodeUri: src/
+      Handler: handler.lambda_handler
+      VpcConfig:
+        SubnetIds: !Ref VpcSubnetIds
+        SecurityGroupIds: !Ref VpcSecurityGroupIds
+      Layers:
+        - !ImportValue
+            "Fn::Sub": "aira-deps-layer-arn-${Environment}"
+        - !ImportValue
+            "Fn::Sub": "aira-persona-domain-layer-arn-${Environment}"
+      Environment:
+        Variables:
+          ENVIRONMENT: !Ref Environment
+          REDIS_HOST: !Ref RedisHost
+          REDIS_PORT: !Ref RedisPort
+          PERSONA_GENERATE_FUNCTION_NAME: !Sub "aira-persona-generate-${Environment}"
+      Policies:
+        # Fan-out: invocar aira-persona-generate uma vez por perfil.
+        - LambdaInvokePolicy:
+            FunctionName: !Sub "aira-persona-generate-${Environment}"
+        # Credenciais do provider de LLM (OpenAI/Azure) usadas pelo
+        # aira-persona-domain-layer (llm_provider.get_llm_provider).
+        - AWSSecretsManagerGetSecretValuePolicy:
+            SecretArn: !Ref LlmSecretArn
+        # Nota: com VpcConfig presente, o SAM anexa automaticamente a managed
+        # policy AWSLambdaVPCAccessExecutionRole (ENI create/describe/delete)
+        # ao papel de execução, além das Policies acima.
+
+Outputs:
+  FunctionArn:
+    Description: ARN da função Lambda
+    Value: !GetAtt PersonaOrchestrationFunction.Arn

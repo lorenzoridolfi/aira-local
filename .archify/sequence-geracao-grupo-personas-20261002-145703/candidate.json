@@ -1,0 +1,709 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Geração de um grupo de personas — api-personas",
+    "output": ".archify/sequence-geracao-grupo-personas-20261002-145703/geracao-grupo-personas.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://gitlab.mjv.com.br/mjv-aira/aira-plataform.git",
+      "link_mode": "local-only",
+      "revision": "1c7a4918049e7f23e387642ccc735a6b94d0c04a"
+    }
+  },
+  "participants": [
+    {
+      "id": "web",
+      "type": "frontend",
+      "label": "web",
+      "sublabel": "Review view",
+      "sources": [
+        {
+          "path": "apps/web/src/features/review/ReviewAttributesView.tsx",
+          "line": 188,
+          "end_line": 197,
+          "label": "gerarAtributos"
+        },
+        {
+          "path": "apps/web/src/features/review/ReviewAttributesView.tsx",
+          "line": 257,
+          "end_line": 280,
+          "label": "criarGrupo + payload"
+        },
+        {
+          "path": "apps/web/src/features/review/ReviewAttributesView.tsx",
+          "line": 303,
+          "end_line": 330,
+          "label": "flag async × síncrono"
+        }
+      ]
+    },
+    {
+      "id": "rotas",
+      "type": "backend",
+      "label": "Rotas",
+      "sublabel": "FastAPI",
+      "sources": [
+        {
+          "path": ".specs/codebase/API-PERSONAS-METODOS.md",
+          "line": 131,
+          "end_line": 187,
+          "label": "catálogo de endpoints"
+        },
+        {
+          "path": ".specs/codebase/API-PERSONAS-METODOS.md",
+          "line": 21,
+          "end_line": 38,
+          "label": "gateway injeta identidade"
+        }
+      ]
+    },
+    {
+      "id": "servicos",
+      "type": "backend",
+      "label": "Serviços",
+      "sublabel": "grupo · orquestração",
+      "sources": [
+        {
+          "path": ".specs/codebase/API-PERSONAS-METODOS.md",
+          "line": 1968,
+          "end_line": 2014,
+          "label": "GrupoService + stream"
+        },
+        {
+          "path": ".specs/codebase/API-PERSONAS-METODOS.md",
+          "line": 2016,
+          "end_line": 2058,
+          "label": "Orquestracao*Service"
+        },
+        {
+          "path": ".specs/codebase/API-PERSONAS-METODOS.md",
+          "line": 1278,
+          "end_line": 1288,
+          "label": "JobTicketService"
+        }
+      ]
+    },
+    {
+      "id": "geracao",
+      "type": "backend",
+      "label": "Geração",
+      "sublabel": "gerador · camada",
+      "sources": [
+        {
+          "path": ".specs/codebase/API-PERSONAS-METODOS.md",
+          "line": 1584,
+          "end_line": 1649,
+          "label": "PersonaService, Generation, GerarDireto"
+        },
+        {
+          "path": ".specs/codebase/API-PERSONAS-METODOS.md",
+          "line": 1393,
+          "end_line": 1459,
+          "label": "GeradorPersonas"
+        },
+        {
+          "path": ".specs/codebase/API-PERSONAS-METODOS.md",
+          "line": 1793,
+          "end_line": 1895,
+          "label": "CamadaPsicografica"
+        }
+      ]
+    },
+    {
+      "id": "redis",
+      "type": "database",
+      "label": "Redis",
+      "sublabel": "tickets · jobs",
+      "sources": [
+        {
+          "path": ".specs/codebase/API-PERSONAS-METODOS.md",
+          "line": 3259,
+          "end_line": 3278,
+          "label": "RedisJobStore"
+        }
+      ]
+    },
+    {
+      "id": "fila",
+      "type": "messagebus",
+      "label": "SQS",
+      "sublabel": "+ lambdas",
+      "sources": [
+        {
+          "path": ".specs/codebase/API-PERSONAS-METODOS.md",
+          "line": 3299,
+          "end_line": 3317,
+          "label": "SQSOrchestrationQueue"
+        },
+        {
+          "path": ".specs/codebase/API-PERSONAS-METODOS.md",
+          "line": 843,
+          "end_line": 868,
+          "label": "callback interno"
+        },
+        {
+          "path": ".specs/codebase/API-PERSONAS-METODOS.md",
+          "line": 2386,
+          "end_line": 2447,
+          "label": "fluxo assíncrono"
+        }
+      ]
+    },
+    {
+      "id": "pg",
+      "type": "database",
+      "label": "Postgres",
+      "sublabel": "schema personas",
+      "sources": [
+        {
+          "path": ".specs/codebase/API-PERSONAS-METODOS.md",
+          "line": 2653,
+          "end_line": 2700,
+          "label": "repositórios"
+        }
+      ]
+    },
+    {
+      "id": "llm",
+      "type": "external",
+      "label": "Azure",
+      "sublabel": "OpenAI",
+      "sources": [
+        {
+          "path": ".specs/codebase/API-PERSONAS-METODOS.md",
+          "line": 3211,
+          "end_line": 3246,
+          "label": "OpenAILLMClient"
+        },
+        {
+          "path": ".specs/codebase/API-PERSONAS-METODOS.md",
+          "line": 3349,
+          "end_line": 3377,
+          "label": "uso → api-app"
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": 170,
+      "to": 362,
+      "label": "1 · Briefing do grupo"
+    },
+    {
+      "from": 414,
+      "to": 576,
+      "label": "2 · Criar o grupo"
+    },
+    {
+      "from": 628,
+      "to": 1180,
+      "label": "3A · Assíncrono (flag ligada)"
+    },
+    {
+      "from": 1232,
+      "to": 1814,
+      "label": "3B · Síncrono (flag desligada)"
+    },
+    {
+      "from": 1866,
+      "to": 1998,
+      "label": "4 · Personas do grupo"
+    }
+  ],
+  "messages": [
+    {
+      "id": "web-rotas",
+      "from": "web",
+      "to": "rotas",
+      "y": 200,
+      "label": "POST gerar-atributos",
+      "variant": "emphasis",
+      "note": "via api-gateway: JWT validado e x-user-sub / x-tenant-id injetados"
+    },
+    {
+      "id": "rotas-geracao",
+      "from": "rotas",
+      "to": "geracao",
+      "y": 230,
+      "label": "PersonaService.gerar_atributos()",
+      "variant": "default",
+      "note": "_validar_quantidade 1..20 (400) · generation_usage_scope"
+    },
+    {
+      "id": "geracao-llm",
+      "from": "geracao",
+      "to": "llm",
+      "y": 260,
+      "label": "_gerar_atributos · PersonaSchemaV3",
+      "variant": "emphasis",
+      "note": "structured, temperature 0.3; uso publicado no api-app"
+    },
+    {
+      "id": "llm-geracao",
+      "from": "llm",
+      "to": "geracao",
+      "y": 290,
+      "label": "briefing v3",
+      "variant": "return",
+      "note": "em exceção: fallback mínimo (perde nome e resumo)"
+    },
+    {
+      "id": "geracao-rotas",
+      "from": "geracao",
+      "to": "rotas",
+      "y": 320,
+      "label": "_adapter_v3_to_legacy",
+      "variant": "return",
+      "note": "+ _normalizar_demograficos"
+    },
+    {
+      "id": "rotas-web",
+      "from": "rotas",
+      "to": "web",
+      "y": 350,
+      "label": "200 atributos (chips)",
+      "variant": "return"
+    },
+    {
+      "id": "web-rotas-2",
+      "from": "web",
+      "to": "rotas",
+      "y": 444,
+      "label": "POST /personas/grupos",
+      "variant": "emphasis",
+      "note": "label, tipo, participantes, attributes, briefing"
+    },
+    {
+      "id": "rotas-servicos",
+      "from": "rotas",
+      "to": "servicos",
+      "y": 474,
+      "label": "GrupoService.criar()",
+      "variant": "default",
+      "note": "criar_grupo(): dono = user_id, tenant = user.tenant_id"
+    },
+    {
+      "id": "servicos-pg",
+      "from": "servicos",
+      "to": "pg",
+      "y": 504,
+      "label": "INSERT grupos_persona",
+      "variant": "default",
+      "note": "grupos.criar + commit"
+    },
+    {
+      "id": "servicos-redis",
+      "from": "servicos",
+      "to": "redis",
+      "y": 534,
+      "label": "PUBLISH personas_grupos",
+      "variant": "dashed",
+      "note": "_publicar → GruposStreamService.publicar_mudanca"
+    },
+    {
+      "id": "rotas-web-2",
+      "from": "rotas",
+      "to": "web",
+      "y": 564,
+      "label": "201 grupo_id",
+      "variant": "return"
+    },
+    {
+      "id": "web-rotas-3",
+      "from": "web",
+      "to": "rotas",
+      "y": 658,
+      "label": "POST /orquestracao",
+      "variant": "emphasis",
+      "note": "PERSONAS_ASYNC_ENABLED; payload com grupo_id e atributos"
+    },
+    {
+      "id": "rotas-servicos-2",
+      "from": "rotas",
+      "to": "servicos",
+      "y": 688,
+      "label": "OrquestracaoService.solicitar()",
+      "variant": "default",
+      "note": "solicitar_orquestracao(): quantidade 1..20"
+    },
+    {
+      "id": "servicos-fila",
+      "from": "servicos",
+      "to": "fila",
+      "y": 718,
+      "label": "enviar · SendMessage",
+      "variant": "emphasis",
+      "note": "503 FilaNaoConfigurada · 502 FalhaAoPublicar · sem tenant_id"
+    },
+    {
+      "id": "rotas-servicos-3",
+      "from": "rotas",
+      "to": "servicos",
+      "y": 748,
+      "label": "JobTicketService.emitir()",
+      "variant": "security",
+      "note": "JWT HS256 reutilizável com claim job_id"
+    },
+    {
+      "id": "rotas-web-3",
+      "from": "rotas",
+      "to": "web",
+      "y": 778,
+      "label": "202 job_id + ticket",
+      "variant": "return"
+    },
+    {
+      "id": "fila-redis",
+      "from": "fila",
+      "to": "redis",
+      "y": 808,
+      "label": "lambdas: HSET persona_job",
+      "variant": "dashed",
+      "note": "meta, persona i, sub_etapa, pendentes"
+    },
+    {
+      "id": "web-rotas-4",
+      "from": "web",
+      "to": "rotas",
+      "y": 838,
+      "label": "GET /orquestracao/{job}/stream",
+      "variant": "emphasis",
+      "note": "EventSource com ?ticket"
+    },
+    {
+      "id": "rotas-servicos-4",
+      "from": "rotas",
+      "to": "servicos",
+      "y": 868,
+      "label": "JobTicketService.validar()",
+      "variant": "security",
+      "note": "401 inválido · 403 outro job"
+    },
+    {
+      "id": "servicos-redis-2",
+      "from": "servicos",
+      "to": "redis",
+      "y": 898,
+      "label": "status() · buscar_status",
+      "variant": "default",
+      "note": "EXISTS + HGETALL; 404 se o job não existe"
+    },
+    {
+      "id": "servicos-redis-3",
+      "from": "servicos",
+      "to": "redis",
+      "y": 928,
+      "label": "stream() · polling",
+      "variant": "dashed",
+      "note": "OrquestracaoStreamService a cada poll_seconds"
+    },
+    {
+      "id": "servicos-web",
+      "from": "servicos",
+      "to": "web",
+      "y": 958,
+      "label": "data progresso",
+      "variant": "return",
+      "note": "_evento_progresso quando _assinatura muda"
+    },
+    {
+      "id": "servicos-web-2",
+      "from": "servicos",
+      "to": "web",
+      "y": 988,
+      "label": "data concluido + falhas",
+      "variant": "return",
+      "note": "_terminou → _evento_terminal"
+    },
+    {
+      "id": "fila-rotas",
+      "from": "fila",
+      "to": "rotas",
+      "y": 1018,
+      "label": "POST /interno/.../concluido",
+      "variant": "security",
+      "note": "callback da lambda com X-Internal-Token"
+    },
+    {
+      "id": "rotas-servicos-5",
+      "from": "rotas",
+      "to": "servicos",
+      "y": 1048,
+      "label": "OrquestracaoService.persistir()",
+      "variant": "default",
+      "note": "concluir_orquestracao(): exceção → 502"
+    },
+    {
+      "id": "servicos-redis-4",
+      "from": "servicos",
+      "to": "redis",
+      "y": 1078,
+      "label": "personas_concluidas",
+      "variant": "default",
+      "note": "status persistido → 0 (idempotente pela flag)"
+    },
+    {
+      "id": "servicos-pg-2",
+      "from": "servicos",
+      "to": "pg",
+      "y": 1108,
+      "label": "personas.inserir + commit",
+      "variant": "emphasis",
+      "note": "grupo_id via _ou_nulo; tenant do dono"
+    },
+    {
+      "id": "servicos-redis-5",
+      "from": "servicos",
+      "to": "redis",
+      "y": 1138,
+      "label": "marcar_persistido",
+      "variant": "dashed",
+      "note": "HSET status persistido"
+    },
+    {
+      "id": "rotas-fila",
+      "from": "rotas",
+      "to": "fila",
+      "y": 1168,
+      "label": "204",
+      "variant": "return"
+    },
+    {
+      "id": "web-rotas-5",
+      "from": "web",
+      "to": "rotas",
+      "y": 1262,
+      "label": "POST /gerar-direto/ticket",
+      "variant": "emphasis",
+      "note": "mesmo payload, com grupo_id"
+    },
+    {
+      "id": "rotas-geracao-2",
+      "from": "rotas",
+      "to": "geracao",
+      "y": 1292,
+      "label": "GerarDiretoStream.emitir()",
+      "variant": "security",
+      "note": "JWT HS256 de uso único (sub, tenant, jti)"
+    },
+    {
+      "id": "geracao-redis",
+      "from": "geracao",
+      "to": "redis",
+      "y": 1322,
+      "label": "SET gerar_direto_payload",
+      "variant": "default",
+      "note": "EX ticket_ttl"
+    },
+    {
+      "id": "rotas-web-4",
+      "from": "rotas",
+      "to": "web",
+      "y": 1352,
+      "label": "ticket + expires_in",
+      "variant": "return"
+    },
+    {
+      "id": "web-rotas-6",
+      "from": "web",
+      "to": "rotas",
+      "y": 1382,
+      "label": "GET /gerar-direto/stream",
+      "variant": "emphasis",
+      "note": "EventSource com ?ticket"
+    },
+    {
+      "id": "rotas-geracao-3",
+      "from": "rotas",
+      "to": "geracao",
+      "y": 1412,
+      "label": "validar_e_carregar()",
+      "variant": "security",
+      "note": "inválido, reusado ou expirado → 401"
+    },
+    {
+      "id": "geracao-redis-2",
+      "from": "geracao",
+      "to": "redis",
+      "y": 1442,
+      "label": "SET NX · GET + DEL",
+      "variant": "default",
+      "note": "sse_ticket_used:{jti}; fail-open em RedisError"
+    },
+    {
+      "id": "rotas-geracao-4",
+      "from": "rotas",
+      "to": "geracao",
+      "y": 1472,
+      "label": "gerar_direto_sse()",
+      "variant": "emphasis",
+      "note": "PersonaGenerationService; força llm.model = gpt-5.4"
+    },
+    {
+      "id": "geracao-web",
+      "from": "geracao",
+      "to": "web",
+      "y": 1502,
+      "label": "data progresso · perfis",
+      "variant": "return"
+    },
+    {
+      "id": "geracao-llm-2",
+      "from": "geracao",
+      "to": "llm",
+      "y": 1532,
+      "label": "_gerar_perfis_basicos",
+      "variant": "emphasis",
+      "note": "_gerar_lote · ListaPersonasV3; até 3 retries e 3 top-ups"
+    },
+    {
+      "id": "llm-geracao-2",
+      "from": "llm",
+      "to": "geracao",
+      "y": 1562,
+      "label": "perfis demográficos",
+      "variant": "return",
+      "note": "_validar_e_corrigir_perfis + _agregar_metadata; falta → PersonaCountError"
+    },
+    {
+      "id": "geracao-llm-3",
+      "from": "geracao",
+      "to": "llm",
+      "y": 1592,
+      "label": "criar_narrativa",
+      "variant": "default",
+      "note": "_worker_persona × N (Semaphore); antes: perfil_voz e JTBD sem LLM"
+    },
+    {
+      "id": "geracao-llm-4",
+      "from": "geracao",
+      "to": "llm",
+      "y": 1622,
+      "label": "gerar_personalidade_e_axiomas",
+      "variant": "default",
+      "note": "Big Five de generate_psychological_profile"
+    },
+    {
+      "id": "geracao-llm-5",
+      "from": "geracao",
+      "to": "llm",
+      "y": 1652,
+      "label": "gerar_conhecimento_e_ignorancia",
+      "variant": "default"
+    },
+    {
+      "id": "geracao-llm-6",
+      "from": "geracao",
+      "to": "llm",
+      "y": 1682,
+      "label": "gerar_ancoras_e_hierarquia_midia",
+      "variant": "default"
+    },
+    {
+      "id": "geracao-llm-7",
+      "from": "geracao",
+      "to": "llm",
+      "y": 1712,
+      "label": "gerar_resumo_persona",
+      "variant": "default",
+      "note": "depois gerar_prompt_simulacao (template, sem LLM)"
+    },
+    {
+      "id": "geracao-pg",
+      "from": "geracao",
+      "to": "pg",
+      "y": 1742,
+      "label": "personas.inserir + commit",
+      "variant": "emphasis",
+      "note": "UoW própria por worker, com grupo_id"
+    },
+    {
+      "id": "geracao-web-2",
+      "from": "geracao",
+      "to": "web",
+      "y": 1772,
+      "label": "data progresso (N × 8)",
+      "variant": "return",
+      "note": "monotônico, limitado a 99.9"
+    },
+    {
+      "id": "geracao-web-3",
+      "from": "geracao",
+      "to": "web",
+      "y": 1802,
+      "label": "data concluido",
+      "variant": "return",
+      "note": "evento_concluido"
+    },
+    {
+      "id": "web-rotas-7",
+      "from": "web",
+      "to": "rotas",
+      "y": 1896,
+      "label": "GET /grupos/{id}/personas",
+      "variant": "emphasis",
+      "note": "tela /personas/selection"
+    },
+    {
+      "id": "rotas-servicos-6",
+      "from": "rotas",
+      "to": "servicos",
+      "y": 1926,
+      "label": "listar_personas_grupo()",
+      "variant": "default",
+      "note": "sem Depends de identidade"
+    },
+    {
+      "id": "servicos-pg-3",
+      "from": "servicos",
+      "to": "pg",
+      "y": 1956,
+      "label": "personas.por_grupo",
+      "variant": "default",
+      "note": "SELECT por grupo_id, sem filtro de tenant"
+    },
+    {
+      "id": "rotas-web-5",
+      "from": "rotas",
+      "to": "web",
+      "y": 1986,
+      "label": "Persona.detalhe()",
+      "variant": "return"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Como o front decide o caminho",
+      "items": [
+        "Sempre: gerar-atributos (briefing) e depois POST /grupos (grupo_id real)",
+        "PERSONAS_ASYNC_ENABLED ligada → orquestração SQS + lambdas, sem fallback",
+        "Desligada → ticket + SSE gerar-direto dentro do processo da API",
+        "Os dois SSE usam o mesmo contrato de progress.py (progresso / concluido / erro)"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Pipeline por persona (8 etapas)",
+      "items": [
+        "perfis → voz → narrativa → personalidade_axiomas",
+        "conhecimento_ignorancia → ancoras_midia → resumo → prompt",
+        "5 chamadas de LLM por persona + 1 a 4 lotes de perfis por grupo",
+        "Cada persona é gravada com grupo_id assim que termina"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Achados do documento",
+      "items": [
+        "GET /grupos/{id}/personas não exige identidade nem filtra tenant",
+        "SQS sem tenant_id: usuário MJV num cliente grava no tenant do dono",
+        "GET /orquestracao/{job}/status não confere o dono do job",
+        "persistir só é idempotente pela flag no Redis; retry após commit duplica",
+        "gpt-5.4 fixo em _worker_persona e gerar_direto_sse, ignora LLM_MODEL"
+      ]
+    }
+  ]
+}

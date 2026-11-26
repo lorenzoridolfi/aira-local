@@ -1,0 +1,26 @@
+# Comitê de Crise (cenários de futuro) — lentes de pensamento especulativo.
+# Existe para extrapolar, não para validar: sistemas complexos, ficção, história, antropologia.
+# Fonte de autoria: docs/_Testes_V1.7.../teams/comite-de-crise-pensadores/team.md
+name: "Comitê de Crise: Pensadores"
+recipe: crisis-committee
+description: "Stress-test de um cenário fictício de futuro por lentes especulativas (sistemas complexos, design fiction, longa duração, antropologia) → manchete + matriz de impacto."
+language: pt-BR
+
+orchestrator:
+  title: Coordenador do Comitê
+
+members:
+  - role: panelist
+    agent: cientista-de-sistemas-complexos
+  - role: panelist
+    agent: ficcionista-especulativo
+  - role: panelist
+    agent: historiador-de-longa-duracao
+  - role: panelist
+    agent: antropologo-especulativo
+
+# Gate ligado em 2026-08-03 (P4 do endurecimento da Simulação): rubrica
+# readout-crisis + bloco `verificacao` no readout de crise.
+quality_gate:
+  enabled: true
+  rubric: readout-crisis

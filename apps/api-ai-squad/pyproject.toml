@@ -1,0 +1,235 @@
+[project]
+name = "api-ai-squad"
+version = "0.1.0"
+description = "API do Orquestrador de Squad de Agentes (api-ai-squad v4)"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "fastapi==0.142.2",
+    "uvicorn[standard]==0.54.0",
+    "pydantic==2.13.5",
+    "pydantic-settings==2.15.0",
+    "sqlalchemy[asyncio]==2.1.3",
+    "asyncpg==0.31.0",
+    "alembic==1.20.0",
+    "pgvector==0.5.0",
+    "redis==8.1.0",
+    "openai==3.24.0",
+    "cohere==7.2.0",
+    "jsonschema==4.26.0",
+    "structlog==26.1.0",
+    "opentelemetry-api==1.45.0",
+    "opentelemetry-sdk==1.45.0",
+    "opentelemetry-instrumentation-fastapi==0.66b0",
+    "opentelemetry-instrumentation-sqlalchemy==0.66b0",
+    "opentelemetry-instrumentation-redis==0.66b0",
+    "opentelemetry-exporter-otlp==1.45.0",
+    "boto3==1.43.108",
+    "pyjwt[crypto]==2.15.1",
+    "httpx==0.28.1",
+    # SPEC_DEVIATION (T2): langchain-core 1.6.9 requires uuid-utils<1.0; only uuid7() is used.
+    "uuid-utils==0.17.1",
+    "sse-starlette==3.5.0",
+    "langgraph==1.2.14",
+    "langchain-openai==1.7.0",
+    "langchain-core==1.6.9",
+    # Readout render of the template deliverable (DLV-02); same version as the legacy v1/v2.
+    "jinja2==3.1.6",
+    # Client RAG (spec api-ai-squad-v4-rag-do-cliente): multipart upload and text extraction
+    # of the user's attachments (PDF, DOCX).
+    "python-multipart==0.0.32",
+    "pypdf==6.21.2",
+    "python-docx==1.2.0",
+    # IANA tz database for zoneinfo on Windows, which has no system copy (LLM usage report).
+    "tzdata==2025.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.1.1",
+    "pytest-asyncio==1.4.0",
+    "pytest-cov==7.1.0",
+    "testcontainers[postgres,redis]==4.15.0",
+    "ruff==0.16.10",
+    "mypy==2.4.0",
+    "import-linter==2.15",
+    "respx==0.23.1",
+    "types-jsonschema==4.26.0.20260518",
+    "boto3-stubs[secretsmanager,s3]==1.43.108",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+extend-exclude = ["migrations/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "ASYNC", "RUF", "N", "PL", "S", "TID"]
+ignore = ["PLR0913", "PLR2004"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "PLR2004"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+warn_unreachable = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["testcontainers.*", "asyncpg.*", "pgvector.*", "sse_starlette.*"]
+ignore_missing_imports = true
+
+# Caminhos RELATIVOS no coverage.xml: o scanner do Sonar roda num container com outra raiz
+# (/usr/src no local, CODEBUILD_SRC_DIR no CI) e descartaria os absolutos do host.
+[tool.coverage.run]
+relative_files = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+markers = [
+    "external: smoke tests against real Azure OpenAI / Cohere (disabled by default)",
+    "integration: needs Docker (testcontainers: PostgreSQL 18 + pgvector, Redis)",
+    "e2e: HTTP end to end over the real app (needs Docker)",
+]
+addopts = "-m 'not external'"
+
+# Regra de dependência da arquitetura hexagonal (seção 4 da spec).
+[tool.importlinter]
+root_packages = ["app"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "orchestration layers"
+type = "layers"
+containers = ["app.modules.orchestration"]
+layers = ["interfaces | infrastructure", "application", "domain"]
+
+[[tool.importlinter.contracts]]
+name = "dossiers layers"
+type = "layers"
+containers = ["app.modules.dossiers"]
+layers = ["interfaces | infrastructure", "application", "domain"]
+
+[[tool.importlinter.contracts]]
+name = "admin layers"
+type = "layers"
+containers = ["app.modules.admin"]
+layers = ["interfaces | infrastructure", "application", "domain"]
+
+[[tool.importlinter.contracts]]
+name = "shared layers"
+type = "layers"
+containers = ["app.shared"]
+layers = ["interfaces | infrastructure", "application", "domain"]
+
+[[tool.importlinter.contracts]]
+name = "domain and application stay framework-free"
+type = "forbidden"
+source_modules = [
+    "app.shared.domain",
+    "app.shared.application",
+    "app.modules.orchestration.domain",
+    "app.modules.orchestration.application",
+    "app.modules.dossiers.domain",
+    "app.modules.dossiers.application",
+    "app.modules.admin.domain",
+    "app.modules.admin.application",
+]
+forbidden_modules = [
+    "fastapi",
+    "starlette",
+    "sqlalchemy",
+    "asyncpg",
+    "alembic",
+    "pgvector",
+    "redis",
+    "openai",
+    "cohere",
+    "pydantic",
+    "pydantic_settings",
+    "boto3",
+    "httpx",
+    "jwt",
+    "structlog",
+    "opentelemetry",
+    "langgraph",
+    "langchain",
+    "langchain_core",
+    "langchain_openai",
+    "jinja2",
+    "pypdf",
+    "docx",
+    "app.bootstrap",
+]
+
+[[tool.importlinter.contracts]]
+name = "domain depends only on stdlib and shared domain"
+type = "forbidden"
+source_modules = [
+    "app.modules.orchestration.domain",
+    "app.modules.dossiers.domain",
+    "app.modules.admin.domain",
+]
+forbidden_modules = [
+    "app.shared.application",
+    "app.shared.infrastructure",
+    "app.shared.interfaces",
+    "jsonschema",
+    "uuid_utils",
+]
+
+[[tool.importlinter.contracts]]
+name = "modules are independent (they talk through ports wired in bootstrap)"
+type = "independence"
+modules = ["app.modules.orchestration", "app.modules.dossiers", "app.modules.admin"]
+
+[[tool.importlinter.contracts]]
+name = "shared and modules never import the composition root"
+type = "forbidden"
+source_modules = ["app.shared", "app.modules"]
+forbidden_modules = ["app.bootstrap", "app.main"]
+
+[[tool.importlinter.contracts]]
+name = "shared does not depend on business modules"
+type = "forbidden"
+source_modules = ["app.shared"]
+forbidden_modules = ["app.modules"]
+
+# LG-42: LangGraph and LangChain stay behind their adapters. Only *direct* imports are
+# checked, so wiring an adapter through its factory or the composition root stays allowed.
+# ``langchain_*`` may be imported only by ``orchestration.infrastructure.llm``.
+[[tool.importlinter.contracts]]
+name = "langchain only in the orchestration LLM adapter (LG-42)"
+type = "protected"
+protected_modules = ["langchain_core", "langchain_openai"]
+allowed_importers = ["app.modules.orchestration.infrastructure.llm"]
+
+# ``langgraph`` may be imported only by the LangGraph adapter of the ``graph`` engine
+# (``orchestration.infrastructure.engine.graph``, T10).
+[[tool.importlinter.contracts]]
+name = "langgraph only in the orchestration engine adapter (LG-42)"
+type = "protected"
+protected_modules = ["langgraph"]
+allowed_importers = ["app.modules.orchestration.infrastructure.engine.graph"]
+
+# RAG-01 (spec api-ai-squad-v4-rag-do-cliente): the attachment parsers stay behind the
+# ``TextExtractor`` port, in the dossiers extraction adapter.
+[[tool.importlinter.contracts]]
+name = "attachment parsers only in the dossiers extraction adapter (RAG-01)"
+type = "protected"
+protected_modules = ["pypdf", "docx"]
+allowed_importers = ["app.modules.dossiers.infrastructure.extraction"]
+
+# DLV-02: Jinja renders the readout behind the ``TemplateRenderer`` port. ``jinja2`` may be
+# imported only by the render adapter, never by domain or application.
+[[tool.importlinter.contracts]]
+name = "jinja2 only in the orchestration render adapter (DLV-02)"
+type = "protected"
+protected_modules = ["jinja2"]
+allowed_importers = ["app.modules.orchestration.infrastructure.render"]

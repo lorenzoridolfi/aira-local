@@ -1,0 +1,13 @@
+{
+  "legacy": "verification CANONICAL_DIMENSIONS, _DIMENSION_HELP, _SCHEMA, _GROUNDING_SCHEMA, JUDGE_TEMPERATURE, JUDGE_SAMPLE_TEMPERATURE",
+  "config": {
+    "SYNTH_PRIOR_SECTION_MAX_CHARS": 5000,
+    "SYNTH_PRIOR_MAX_CHARS": 24000,
+    "SYNTH_MAX_TOKENS": 4000,
+    "GATE_JSON_SCHEMA": "auto",
+    "AUDIT_LOG": false
+  },
+  "data": {
+    "file": "judge"
+  }
+}

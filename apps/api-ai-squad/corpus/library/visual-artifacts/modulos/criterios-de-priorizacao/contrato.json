@@ -1,0 +1,33 @@
+{
+  "_regras": [
+    {
+      "regra": "todos-ou-nenhum",
+      "dente": "matriz",
+      "caminho": "decisao.criterios[].peso",
+      "tipo": "numero",
+      "mensagem": "pesos dos critérios parcialmente numéricos"
+    }
+  ],
+  "decisao": {
+    "criterios": [
+      {
+        "nome": "Setorial"
+      },
+      {
+        "nome": "Cliente"
+      },
+      {
+        "nome": "Crescimento"
+      },
+      {
+        "nome": "Viabilidade"
+      },
+      {
+        "nome": "Parceria"
+      },
+      {
+        "nome": "Regulatória"
+      }
+    ]
+  }
+}

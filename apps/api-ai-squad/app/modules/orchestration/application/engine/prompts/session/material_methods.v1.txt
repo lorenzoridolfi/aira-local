@@ -1,0 +1,5 @@
+Seu repertório de métodos${mode_scope}. Escolha o que melhor serve à tarefa (pode ser mais de um) e EXECUTE-O de fato, não o descreva:
+$lines
+Ao final do output, numa linha isolada: 'método-usado: <slug>' (ou 'método-usado: nenhum' se nenhum ajudou).
+
+$bodies

@@ -1,0 +1,732 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Execução de uma sessão v2 — api-ai-squad",
+    "output": ".archify/sequence-sessao-v2-ai-squad-20261002-150534/sessao-v2-ai-squad.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://gitlab.mjv.com.br/mjv-aira/aira-plataform.git",
+      "link_mode": "local-only",
+      "revision": "1c7a4918049e7f23e387642ccc735a6b94d0c04a"
+    }
+  },
+  "participants": [
+    {
+      "id": "web",
+      "type": "frontend",
+      "label": "web",
+      "sublabel": "squad-engine",
+      "sources": [
+        {
+          "path": "apps/web/src/features/aira-squad/lib/squad-engine.ts",
+          "line": 691,
+          "end_line": 700,
+          "label": "POST /squad/v2/sessions"
+        },
+        {
+          "path": "apps/web/src/features/aira-squad/lib/squad-engine.ts",
+          "line": 809,
+          "end_line": 865,
+          "label": "ticket + EventSource"
+        },
+        {
+          "path": "apps/web/src/features/aira-squad/lib/squad-engine.ts",
+          "line": 713,
+          "end_line": 770,
+          "label": "rerun e cancel"
+        }
+      ]
+    },
+    {
+      "id": "rotas",
+      "type": "backend",
+      "label": "sessions.py",
+      "sublabel": "rotas + worker",
+      "sources": [
+        {
+          "path": ".specs/codebase/API-AI-SQUAD-METODOS.md",
+          "line": 522,
+          "end_line": 546,
+          "label": "rotas v2"
+        },
+        {
+          "path": ".specs/codebase/API-AI-SQUAD-METODOS.md",
+          "line": 547,
+          "end_line": 562,
+          "label": "_run_session_v2 (thread)"
+        }
+      ]
+    },
+    {
+      "id": "runner",
+      "type": "backend",
+      "label": "CrewRunner",
+      "sublabel": "motor v2",
+      "sources": [
+        {
+          "path": ".specs/codebase/API-AI-SQUAD-METODOS.md",
+          "line": 1394,
+          "end_line": 1494,
+          "label": "runner.py"
+        },
+        {
+          "path": ".specs/codebase/API-AI-SQUAD-METODOS.md",
+          "line": 1557,
+          "end_line": 1608,
+          "label": "máquina de fases"
+        },
+        {
+          "path": ".specs/codebase/API-AI-SQUAD-METODOS.md",
+          "line": 1117,
+          "end_line": 1135,
+          "label": "cancel.py"
+        }
+      ]
+    },
+    {
+      "id": "entrega",
+      "type": "backend",
+      "label": "Entregável",
+      "sublabel": "gate + juiz",
+      "sources": [
+        {
+          "path": ".specs/codebase/API-AI-SQUAD-METODOS.md",
+          "line": 1701,
+          "end_line": 1720,
+          "label": "deliverable.py"
+        },
+        {
+          "path": ".specs/codebase/API-AI-SQUAD-METODOS.md",
+          "line": 1985,
+          "end_line": 2046,
+          "label": "verification.py"
+        },
+        {
+          "path": ".specs/codebase/API-AI-SQUAD-METODOS.md",
+          "line": 2165,
+          "end_line": 2230,
+          "label": "diagrama do entregável"
+        }
+      ]
+    },
+    {
+      "id": "corpus",
+      "type": "database",
+      "label": "Corpus",
+      "sublabel": "arquivos",
+      "sources": [
+        {
+          "path": ".specs/codebase/API-AI-SQUAD-METODOS.md",
+          "line": 1231,
+          "end_line": 1265,
+          "label": "v2/engine/loader.py"
+        },
+        {
+          "path": ".specs/codebase/API-AI-SQUAD-METODOS.md",
+          "line": 1610,
+          "end_line": 1656,
+          "label": "squad, receita, dossiê"
+        }
+      ]
+    },
+    {
+      "id": "pg",
+      "type": "database",
+      "label": "Postgres",
+      "sublabel": "store",
+      "sources": [
+        {
+          "path": ".specs/codebase/API-AI-SQUAD-METODOS.md",
+          "line": 3711,
+          "end_line": 3760,
+          "label": "store.py"
+        },
+        {
+          "path": ".specs/codebase/API-AI-SQUAD-METODOS.md",
+          "line": 3636,
+          "end_line": 3656,
+          "label": "db.py · db_call"
+        }
+      ]
+    },
+    {
+      "id": "broker",
+      "type": "messagebus",
+      "label": "Broker",
+      "sublabel": "SSE · Redis",
+      "sources": [
+        {
+          "path": ".specs/codebase/API-AI-SQUAD-METODOS.md",
+          "line": 2529,
+          "end_line": 2566,
+          "label": "session_live + events"
+        },
+        {
+          "path": ".specs/codebase/API-AI-SQUAD-METODOS.md",
+          "line": 2567,
+          "end_line": 2582,
+          "label": "stream_ticket"
+        }
+      ]
+    },
+    {
+      "id": "llm",
+      "type": "external",
+      "label": "LLM",
+      "sublabel": "provider",
+      "sources": [
+        {
+          "path": ".specs/codebase/API-AI-SQUAD-METODOS.md",
+          "line": 4491,
+          "end_line": 4520,
+          "label": "llm/provider.py"
+        },
+        {
+          "path": ".specs/codebase/API-AI-SQUAD-METODOS.md",
+          "line": 4609,
+          "end_line": 4630,
+          "label": "llm/usage.py"
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": 170,
+      "to": 362,
+      "label": "1 · Criar a sessão"
+    },
+    {
+      "from": 414,
+      "to": 696,
+      "label": "2 · Abrir o SSE"
+    },
+    {
+      "from": 748,
+      "to": 910,
+      "label": "3 · Plano e abertura"
+    },
+    {
+      "from": 962,
+      "to": 1304,
+      "label": "4 · Laço de fases (cada fase da receita)"
+    },
+    {
+      "from": 1356,
+      "to": 1728,
+      "label": "5 · Entregável e quality gate"
+    },
+    {
+      "from": 1780,
+      "to": 2092,
+      "label": "6 · Cancelar e retomar"
+    }
+  ],
+  "messages": [
+    {
+      "id": "web-rotas",
+      "from": "web",
+      "to": "rotas",
+      "y": 200,
+      "label": "POST /squad/v2/sessions",
+      "variant": "emphasis",
+      "note": "squad, challenge, client_key; via api-gateway (x-user-sub, x-tenant-id)"
+    },
+    {
+      "id": "rotas-corpus",
+      "from": "rotas",
+      "to": "corpus",
+      "y": 230,
+      "label": "loader.load_squad",
+      "variant": "default",
+      "note": "SQUADS_DIR/{slug}.yaml ou {slug}/manifest.yaml; síncrono no event loop"
+    },
+    {
+      "id": "rotas-pg",
+      "from": "rotas",
+      "to": "pg",
+      "y": 260,
+      "label": "find_alive_by_client_key",
+      "variant": "default",
+      "note": "opcional: reaproveita sessão viva do mesmo client_key"
+    },
+    {
+      "id": "rotas-pg-2",
+      "from": "rotas",
+      "to": "pg",
+      "y": 290,
+      "label": "store.create_session",
+      "variant": "emphasis",
+      "note": "antes: _session_gate.try_acquire (sem vaga → 429); status running, tenant, models_effective"
+    },
+    {
+      "id": "rotas-broker",
+      "from": "rotas",
+      "to": "broker",
+      "y": 320,
+      "label": "session_live.start",
+      "variant": "default"
+    },
+    {
+      "id": "rotas-web",
+      "from": "rotas",
+      "to": "web",
+      "y": 350,
+      "label": "200 session_id",
+      "variant": "return",
+      "note": "depois de disparar Thread(_run_session_v2) daemon"
+    },
+    {
+      "id": "web-rotas-2",
+      "from": "web",
+      "to": "rotas",
+      "y": 444,
+      "label": "POST …/stream/ticket",
+      "variant": "emphasis",
+      "note": "mint_stream_ticket_v2"
+    },
+    {
+      "id": "rotas-pg-3",
+      "from": "rotas",
+      "to": "pg",
+      "y": 474,
+      "label": "store.get_session",
+      "variant": "default",
+      "note": "escopo por tenant"
+    },
+    {
+      "id": "rotas-broker-2",
+      "from": "rotas",
+      "to": "broker",
+      "y": 504,
+      "label": "stream_ticket.emitir",
+      "variant": "security",
+      "note": "JWT de curta duração"
+    },
+    {
+      "id": "rotas-web-2",
+      "from": "rotas",
+      "to": "web",
+      "y": 534,
+      "label": "ticket",
+      "variant": "return"
+    },
+    {
+      "id": "web-rotas-3",
+      "from": "web",
+      "to": "rotas",
+      "y": 564,
+      "label": "GET …/stream?ticket",
+      "variant": "emphasis",
+      "note": "stream_session_v2 via EventSource nativo"
+    },
+    {
+      "id": "rotas-broker-3",
+      "from": "rotas",
+      "to": "broker",
+      "y": 594,
+      "label": "stream_ticket.validar",
+      "variant": "security",
+      "note": "Redis"
+    },
+    {
+      "id": "rotas-broker-4",
+      "from": "rotas",
+      "to": "broker",
+      "y": 624,
+      "label": "broker.subscribe",
+      "variant": "default",
+      "note": "gerador gen (closure) em threadpool"
+    },
+    {
+      "id": "rotas-pg-4",
+      "from": "rotas",
+      "to": "pg",
+      "y": 654,
+      "label": "get_session_sem_escopo",
+      "variant": "default",
+      "note": "db_call"
+    },
+    {
+      "id": "broker-web",
+      "from": "broker",
+      "to": "web",
+      "y": 684,
+      "label": "_catchup: plan, progress, fases",
+      "variant": "return",
+      "note": "depois _ao_vivo com watchdog a cada 1 s"
+    },
+    {
+      "id": "rotas-corpus-2",
+      "from": "rotas",
+      "to": "corpus",
+      "y": 778,
+      "label": "_montar_plano",
+      "variant": "default",
+      "note": "load_squad + load_recipe → roteiro + __deliverable__"
+    },
+    {
+      "id": "rotas-broker-5",
+      "from": "rotas",
+      "to": "broker",
+      "y": 808,
+      "label": "set_plan · publish plan",
+      "variant": "dashed",
+      "note": "+ _publicar_progresso(running)"
+    },
+    {
+      "id": "rotas-runner",
+      "from": "rotas",
+      "to": "runner",
+      "y": 838,
+      "label": "CrewRunner.run()",
+      "variant": "emphasis",
+      "note": "CrewRunner(tenant_id, user_id); should_cancel = cancel.is_requested"
+    },
+    {
+      "id": "runner-corpus",
+      "from": "runner",
+      "to": "corpus",
+      "y": 868,
+      "label": "load_squad · load_recipe",
+      "variant": "default",
+      "note": "receita em CREW_SKILL_DIR/engine/session-recipes"
+    },
+    {
+      "id": "runner-corpus-2",
+      "from": "runner",
+      "to": "corpus",
+      "y": 898,
+      "label": "_abre_a_sessao",
+      "variant": "default",
+      "note": "load_agent por membro + _build_dossiers; audit session_start e dossier"
+    },
+    {
+      "id": "runner-rotas",
+      "from": "runner",
+      "to": "rotas",
+      "y": 992,
+      "label": "_raise_if_cancelled · should_cancel()",
+      "variant": "security",
+      "note": "cancel.is_requested antes de cada fase; depois _compose_prior + _run_phase"
+    },
+    {
+      "id": "runner-llm",
+      "from": "runner",
+      "to": "llm",
+      "y": 1022,
+      "label": "_fase_de_orquestrador",
+      "variant": "default",
+      "note": "frame-challenge ou synthesis → _orch_artifact → _orch_call (OP_ORCHESTRATION)"
+    },
+    {
+      "id": "runner-llm-2",
+      "from": "runner",
+      "to": "llm",
+      "y": 1052,
+      "label": "_run_round_robin",
+      "variant": "default",
+      "note": "_uma_fala sequencial por rodada e membro (OP_ROUND_ROBIN); consolida com _orch_call"
+    },
+    {
+      "id": "runner-corpus-3",
+      "from": "runner",
+      "to": "corpus",
+      "y": 1082,
+      "label": "_material_da_lente",
+      "variant": "default",
+      "note": "_spawn_tools ou pré-injeção: _phase_dossier + resolve_methods"
+    },
+    {
+      "id": "runner-llm-3",
+      "from": "runner",
+      "to": "llm",
+      "y": 1112,
+      "label": "_spawn · _uma_lente × membros",
+      "variant": "emphasis",
+      "note": "ThreadPoolExecutor; medindo OP_SPAWN; _chama_a_lente: _tenta_estruturado → _chama_em_texto"
+    },
+    {
+      "id": "runner-llm-4",
+      "from": "runner",
+      "to": "llm",
+      "y": 1142,
+      "label": "_consolidate",
+      "variant": "default",
+      "note": "synthesize · record · transpose; consolidate none = _compile_record sem LLM"
+    },
+    {
+      "id": "llm-runner",
+      "from": "llm",
+      "to": "runner",
+      "y": 1172,
+      "label": "PhaseArtifact",
+      "variant": "return",
+      "note": "uso medido e publicado no api-app /internal/llm-usage"
+    },
+    {
+      "id": "runner-rotas-2",
+      "from": "runner",
+      "to": "rotas",
+      "y": 1202,
+      "label": "on_phase(artefato)",
+      "variant": "default",
+      "note": "_executa_fase; timing.phase_total; _para_v1"
+    },
+    {
+      "id": "rotas-pg-5",
+      "from": "rotas",
+      "to": "pg",
+      "y": 1232,
+      "label": "db_call(store.add_artifact)",
+      "variant": "emphasis"
+    },
+    {
+      "id": "rotas-broker-6",
+      "from": "rotas",
+      "to": "broker",
+      "y": 1262,
+      "label": "publish phase + progresso",
+      "variant": "dashed",
+      "note": "_avancar_progresso fecha a fase e abre a próxima"
+    },
+    {
+      "id": "broker-web-2",
+      "from": "broker",
+      "to": "web",
+      "y": 1292,
+      "label": "SSE phase · progress",
+      "variant": "return"
+    },
+    {
+      "id": "runner-entrega",
+      "from": "runner",
+      "to": "entrega",
+      "y": 1386,
+      "label": "_monta_o_entregavel",
+      "variant": "emphasis",
+      "note": "_build_verify_fn (rubrica + juiz) → build_deliverable"
+    },
+    {
+      "id": "entrega-corpus",
+      "from": "entrega",
+      "to": "corpus",
+      "y": 1416,
+      "label": "_load_context_example",
+      "variant": "default",
+      "note": "template do readout + _fragmentos_do_exemplo"
+    },
+    {
+      "id": "entrega-llm",
+      "from": "entrega",
+      "to": "llm",
+      "y": 1446,
+      "label": "_run_wave · 1ª onda",
+      "variant": "emphasis",
+      "note": "decisão e conceitos (fragmentos JSON)"
+    },
+    {
+      "id": "entrega-llm-2",
+      "from": "entrega",
+      "to": "llm",
+      "y": 1476,
+      "label": "_run_wave · 2ª onda",
+      "variant": "emphasis",
+      "note": "com o vencedor injetado"
+    },
+    {
+      "id": "entrega-llm-3",
+      "from": "entrega",
+      "to": "llm",
+      "y": 1506,
+      "label": "_repara_headline · _ensure_*",
+      "variant": "default",
+      "note": "_ensure_decisao, _ensure_parity, _ensure_matriz_parity"
+    },
+    {
+      "id": "entrega-llm-4",
+      "from": "entrega",
+      "to": "llm",
+      "y": 1536,
+      "label": "verify_deliverable",
+      "variant": "security",
+      "note": "_roda_o_gate (3 dentes) → _call_verify → juiz"
+    },
+    {
+      "id": "entrega-llm-5",
+      "from": "entrega",
+      "to": "llm",
+      "y": 1566,
+      "label": "_talvez_reparar",
+      "variant": "dashed",
+      "note": "só se reprovado; depois _reconfere"
+    },
+    {
+      "id": "entrega-runner",
+      "from": "entrega",
+      "to": "runner",
+      "y": 1596,
+      "label": "Deliverable (HTML + data)",
+      "variant": "return",
+      "note": "render Jinja; sem template → readout markdown da síntese"
+    },
+    {
+      "id": "runner-rotas-3",
+      "from": "runner",
+      "to": "rotas",
+      "y": 1626,
+      "label": "SessionResult",
+      "variant": "return",
+      "note": "audit session_end; status degraded se houver degraded_reason"
+    },
+    {
+      "id": "rotas-pg-6",
+      "from": "rotas",
+      "to": "pg",
+      "y": 1656,
+      "label": "set_readout · set_deliverable",
+      "variant": "emphasis",
+      "note": "+ set_status(done)"
+    },
+    {
+      "id": "rotas-broker-7",
+      "from": "rotas",
+      "to": "broker",
+      "y": 1686,
+      "label": "publish ended",
+      "variant": "dashed",
+      "note": "finally: cancel.clear, _session_gate.release, session_live.end"
+    },
+    {
+      "id": "broker-web-3",
+      "from": "broker",
+      "to": "web",
+      "y": 1716,
+      "label": "SSE ended + readout",
+      "variant": "return"
+    },
+    {
+      "id": "web-rotas-4",
+      "from": "web",
+      "to": "rotas",
+      "y": 1810,
+      "label": "POST …/cancel",
+      "variant": "emphasis",
+      "note": "cancel_session_v2"
+    },
+    {
+      "id": "rotas-pg-7",
+      "from": "rotas",
+      "to": "pg",
+      "y": 1840,
+      "label": "store.get_session",
+      "variant": "default",
+      "note": "409 se não está running"
+    },
+    {
+      "id": "rotas-runner-2",
+      "from": "rotas",
+      "to": "runner",
+      "y": 1870,
+      "label": "cancel.request(sid)",
+      "variant": "security",
+      "note": "flag em memória"
+    },
+    {
+      "id": "runner-rotas-4",
+      "from": "runner",
+      "to": "rotas",
+      "y": 1900,
+      "label": "SessionCancelled",
+      "variant": "return",
+      "note": "levantado no próximo _raise_if_cancelled"
+    },
+    {
+      "id": "rotas-pg-8",
+      "from": "rotas",
+      "to": "pg",
+      "y": 1930,
+      "label": "set_status(interrupted)",
+      "variant": "default",
+      "note": "ProviderUnavailable ou exceção → set_status(error)"
+    },
+    {
+      "id": "web-rotas-5",
+      "from": "web",
+      "to": "rotas",
+      "y": 1960,
+      "label": "POST …/rerun",
+      "variant": "emphasis",
+      "note": "rerun_session_v2"
+    },
+    {
+      "id": "rotas-pg-9",
+      "from": "rotas",
+      "to": "pg",
+      "y": 1990,
+      "label": "get_session · get_resume_info",
+      "variant": "default",
+      "note": "409 se não está interrupted/error"
+    },
+    {
+      "id": "rotas-corpus-3",
+      "from": "rotas",
+      "to": "corpus",
+      "y": 2020,
+      "label": "_trilhos_da_receita",
+      "variant": "default",
+      "note": "_para_v2 dos artefatos já feitos"
+    },
+    {
+      "id": "rotas-pg-10",
+      "from": "rotas",
+      "to": "pg",
+      "y": 2050,
+      "label": "set_status(running)",
+      "variant": "default",
+      "note": "try_acquire + cancel.clear + session_live.start"
+    },
+    {
+      "id": "rotas-runner-3",
+      "from": "rotas",
+      "to": "runner",
+      "y": 2080,
+      "label": "Thread → run(done_artifacts)",
+      "variant": "emphasis",
+      "note": "o runner pula as fases feitas (_prior_das_feitas)"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Como a fase escolhe o caminho",
+      "items": [
+        "frame-challenge e synthesis: só o orquestrador (_orch_call)",
+        "round-robin: falas sequenciais e consolidação do debate",
+        "demais primitivas: lentes em paralelo (_spawn) + _consolidate",
+        "sem membros: _binda_synthesizer ou _consolida_sem_membros"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Estado e telemetria",
+      "items": [
+        "Artefato de cada fase gravado no Postgres e publicado no SSE",
+        "timing.record e audit.record em arquivo (JSONL se CREW_AUDIT_LOG)",
+        "Cada chamada de LLM medida (medindo) e publicada no api-app",
+        "Status terminais: done, degraded, interrupted, error"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Achados do documento",
+      "items": [
+        "load_squad e _trilhos_da_receita leem arquivo no event loop",
+        "_run_round_robin não checa cancelamento entre falas",
+        "_provider_for muta o cache sem lock a partir das worker threads",
+        "CrewRunner.answer da v2 não tem chamador; o chat usa a v1"
+      ]
+    }
+  ]
+}

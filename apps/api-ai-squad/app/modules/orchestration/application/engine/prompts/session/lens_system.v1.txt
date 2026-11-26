@@ -1,0 +1,7 @@
+${persona}${context_block}${posture_block}
+
+Escreva em $language, com qualidade de especialista:
+- Seja concreto: mecanismos reais, exemplos nomeados, números/estimativas quando couber, táticas acionáveis.
+- Proibido floreio e platitude. Se uma frase serviria para qualquer desafio ('é importante alinhar stakeholders', 'garantir qualidade'), corte-a.
+- Fique 100% na sua lente: não seja equilibrado nem cubra todos os lados; seu valor é o ângulo afiado.
+${grounding_rule}${depth}- Nunca use travessão (—) no meio de frases: prefira vírgula, dois-pontos ou ponto final.

@@ -1,0 +1,17 @@
+tests/test_corpus_load.py::test_source_path_e_relativo_e_aponta_para_arquivo_existente
+tests/test_llm_usage_triagem.py::test_catalogo_vazio_e_502_sem_gastar_llm_nem_publicar[v1]
+tests/test_llm_usage_triagem.py::test_catalogo_vazio_e_502_sem_gastar_llm_nem_publicar[v2]
+tests/test_llm_usage_triagem.py::test_coleta_desligada_nao_muda_a_resposta[v1]
+tests/test_llm_usage_triagem.py::test_coleta_desligada_nao_muda_a_resposta[v2]
+tests/test_llm_usage_triagem.py::test_correlation_e_proprio_de_cada_chamada[v1]
+tests/test_llm_usage_triagem.py::test_correlation_e_proprio_de_cada_chamada[v2]
+tests/test_llm_usage_triagem.py::test_o_escopo_vive_na_thread_do_pool[v1]
+tests/test_llm_usage_triagem.py::test_o_escopo_vive_na_thread_do_pool[v2]
+tests/test_llm_usage_triagem.py::test_provider_fora_e_502_com_mensagem_opaca_e_zero_eventos[v1]
+tests/test_llm_usage_triagem.py::test_provider_fora_e_502_com_mensagem_opaca_e_zero_eventos[v2]
+tests/test_llm_usage_triagem.py::test_sub_fora_do_formato_publica_o_evento_sem_autor[v1]
+tests/test_llm_usage_triagem.py::test_sub_fora_do_formato_publica_o_evento_sem_autor[v2]
+tests/test_llm_usage_triagem.py::test_triagem_publica_um_evento[v1]
+tests/test_llm_usage_triagem.py::test_triagem_publica_um_evento[v2]
+tests/v2/test_config_ancoras.py::test_as_ancoras_de_diretorio_resolvem_na_raiz_do_app
+tests/v2/test_config_ancoras.py::test_o_timing_grava_em_data_do_app

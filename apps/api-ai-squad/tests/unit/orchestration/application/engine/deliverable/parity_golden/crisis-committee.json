@@ -1,0 +1,461 @@
+{
+ "legacy": "v2.engine.deliverable.build_deliverable + verification.verify_deliverable",
+ "now": "2026-10-09T15:30:00+00:00",
+ "challenge": "Como um banco médio pode monetizar o Open Finance com crédito para PMEs em 2027?",
+ "squad_name": "Comitê de Crise",
+ "orchestrator_title": "Coordenador de Crise",
+ "gate": true,
+ "rubric": null,
+ "acervo": [
+  [
+   "setor",
+   "credito-pme.md",
+   "# Crédito PME no SFN\nA carteira PME soma R$ 1,1 tri."
+  ],
+  [
+   "setor",
+   "outro.md",
+   "# Outro estudo — fintechs\nCorpo."
+  ],
+  [
+   "regulacao",
+   "open-finance.md",
+   "# Open Finance: fases e consentimento\nCorpo."
+  ]
+ ],
+ "phases": [
+  {
+   "key": "enquadrar",
+   "name": "Enquadramento do cenário",
+   "primitive": "frame-challenge",
+   "artifact": "",
+   "text": "## Resumo\nCenário: o BCB limita o compartilhamento de dados em 2027.",
+   "contributors_ok": 0,
+   "contributors_total": 0,
+   "phase_ok": true,
+   "lenses": []
+  },
+  {
+   "key": "deliberar",
+   "name": "Deliberação do painel",
+   "primitive": "parallel-inquiry",
+   "artifact": "02-deliberacao",
+   "text": "## Resumo\nO painel vê perda de receita e risco regulatório [fonte: regulacao/open-finance.md].",
+   "contributors_ok": 3,
+   "contributors_total": 3,
+   "phase_ok": true,
+   "lenses": [
+    {
+     "name": "Estrategista de Negócio",
+     "role": "estrategia",
+     "text": "Receita PME cai 15% [premissa: 1/3 da carteira depende de dados].",
+     "ok": true,
+     "citations": [
+      "regulacao/open-finance.md",
+      "open-finance.md"
+     ]
+    },
+    {
+     "name": "Regulador / Compliance",
+     "role": "regulatoria",
+     "text": "Consentimento renovado a cada 12 meses.",
+     "ok": true,
+     "citations": []
+    },
+    {
+     "name": "Analista de Mercado",
+     "role": "mercado",
+     "text": "Fintechs perdem vantagem.",
+     "ok": true,
+     "citations": []
+    }
+   ]
+  },
+  {
+   "key": "sintese",
+   "name": "Síntese do comitê",
+   "primitive": "synthesis",
+   "artifact": "04-sintese",
+   "text": "## Resumo\nPostura proativa: renegociar consentimentos.",
+   "contributors_ok": 0,
+   "contributors_total": 0,
+   "phase_ok": false,
+   "lenses": []
+  }
+ ],
+ "member_names": [
+  "Estrategista de Negócio",
+  "Regulador / Compliance",
+  "Analista de Mercado"
+ ],
+ "example": {
+  "_opcionais": [
+   "leitura_transversal"
+  ],
+  "titulo": "Manchete de impacto: uma frase forte que resume o cenário e a deliberação do comitê (não repita a pergunta literal).",
+  "contexto_uma_linha": "Uma frase explicativa curta que expande a manchete.",
+  "cenario": {
+   "cenario_original": "O cenário fictício de futuro exatamente como o usuário o trouxe.",
+   "preocupacao_central": "O que mais preocupa o usuário neste cenário (resposta do segundo turno do enquadramento).",
+   "reenquadramento": "O recorte específico do cenário autorado na orquestração (um parágrafo, até 100 palavras)."
+  },
+  "matriz_impacto": [
+   {
+    "especialista": "Nome do especialista do painel.",
+    "lente": "A lente do especialista, em poucas palavras.",
+    "impactos": [
+     "Um item de impacto na área do especialista (máximo 4 itens curtos)."
+    ],
+    "efeitos": [
+     "Um item de efeito ou desdobramento (máximo 4 itens curtos)."
+    ],
+    "recomendacoes": [
+     "Um item de recomendação acionável (máximo 4 itens curtos)."
+    ]
+   }
+  ],
+  "leitura_transversal": [
+   "Um ponto que a deliberação de fato revelou: convergência entre lentes, divergência dura, ponto cego ou tensão. Sem cota fixa; liste só o que tem sinal real."
+  ],
+  "mapa_impactos": [
+   {
+    "area": "De 5 a 8 impactos priorizados no total, destilados da deliberação. Área ou dimensão afetada dentro do domínio da lente (produto, processo, segmento, linha de P&L).",
+    "descricao": "1-2 frases específicas ao cenário simulado, nomeando o produto, processo ou segmento real afetado.",
+    "horizonte": "Quando o impacto se materializa. É um JULGAMENTO da síntese, não um dado a extrair dos registros: todo impacto tem horizonte, nunca deixe em branco nem 'não disponível'. Escreva só o rótulo: imediato | curto prazo | medio-longo prazo",
+    "severidade": "Gravidade do impacto. É um JULGAMENTO da síntese, não um dado a extrair dos registros: todo impacto tem severidade, nunca deixe em branco nem 'não disponível'. Escreva só o rótulo, sem grau intermediário nem qualificação: alta | media | baixa",
+    "probabilidade": "Confiança da simulação neste impacto. É um JULGAMENTO da síntese, não um dado a extrair dos registros: nunca deixe em branco nem 'não disponível'. Escreva só o rótulo, sem grau intermediário nem qualificação: alta | media | baixa",
+    "acao_dependencia": "O que precisa acontecer a seguir e de qual área depende."
+   }
+  ],
+  "recomendacao_estrategica": {
+   "postura": "A postura recomendada diante do cenário, ancorada nos impactos de maior severidade do mapa. Escreva só o rótulo, sem complemento nem parêntese: Proativa | Defensiva-Preventiva | Monitoramento",
+   "sintese_executiva": "2-3 frases que justificam a postura citando os impactos de MAIOR severidade do mapa de impactos.",
+   "acoes_prioritarias": [
+    {
+     "acao": "De 3 a 5 ações no total. Ação concreta e priorizada, ligada a um impacto do mapa ou a uma recomendação da matriz.",
+     "responsavel": "Área ou papel responsável sugerido (ex.: 'Diretoria de Produtos Digitais'), nunca pessoa inventada.",
+     "prazo": "Prazo sugerido para a ação.",
+     "esforco": "Escreva só o rótulo, sem grau intermediário: Baixo | Médio | Alto"
+    }
+   ],
+   "custo_de_inacao": "O que acontece se nada for feito. Quantifique sempre que a deliberação der base numérica (valor, faixa de perda, percentual, prazo regulatório), citando a tag [fonte:] ou [premissa:] de origem; sem base numérica nos registros, descreva o mecanismo concreto da perda — nunca uma frase genérica de urgência.",
+   "confianca": "Nível de certeza da recomendação. Escreva só o rótulo: Alta | Média | Baixa"
+  },
+  "processo": {
+   "resumo_enquadramento": "Como o cenário bruto foi estreitado nos dois turnos até o reenquadramento.",
+   "dinamica_do_painel": "Como as lentes se comportaram: onde concordaram sem combinar e onde leram o mesmo cenário de formas incompatíveis."
+  }
+ },
+ "calls": {
+  "023a0f352ff7aee173dd87c844fbec1d51d05c6459fad44db04244c8c4e9ac49": [
+   "```json\n{\n \"mapa_impactos\": [\n  {\n   \"area\": \"Área 1\",\n   \"descricao\": \"Impacto 1 no crédito PME.\",\n   \"horizonte\": \"imediato\",\n   \"severidade\": \"alta\",\n   \"probabilidade\": \"media\",\n   \"acao_dependencia\": \"Depende de Produtos.\"\n  },\n  {\n   \"area\": \"Área 2\",\n   \"descricao\": \"Impacto 2 no crédito PME.\",\n   \"horizonte\": \"curto prazo\",\n   \"severidade\": \"media\",\n   \"probabilidade\": \"baixa\",\n   \"acao_dependencia\": \"Depende de Produtos.\"\n  },\n  {\n   \"area\": \"Área 3\",\n   \"descricao\": \"Impacto 3 no crédito PME.\",\n   \"horizonte\": \"medio-longo prazo\",\n   \"severidade\": \"baixa\",\n   \"probabilidade\": \"alta, confiança da simulação\",\n   \"acao_dependencia\": \"Depende de Produtos.\"\n  },\n  {\n   \"area\": \"Área 4\",\n   \"descricao\": \"Impacto 4 no crédito PME.\",\n   \"horizonte\": \"curto prazo\",\n   \"severidade\": \"alta, confiança da simulação\",\n   \"probabilidade\": \"media\",\n   \"acao_dependencia\": \"Depende de Produtos.\"\n  },\n  {\n   \"area\": \"Área 5\",\n   \"descricao\": \"Impacto 5 no crédito PME.\",\n   \"horizonte\": \"imediato\",\n   \"severidade\": \"media\",\n   \"probabilidade\": \"alta\",\n   \"acao_dependencia\": \"Depende de Produtos.\"\n  }\n ]\n}\n```"
+  ],
+  "02b1501581fd6ffa41b5bdf4234ecc869b3d622e3f89c8807c0e55d2fbc3201a": [
+   "```json\n{\n \"leitura_transversal\": [\n  \"Conteúdo de .leitura_transversal[0] na sessão.\",\n  \"Conteúdo de .leitura_transversal[1] na sessão.\"\n ]\n}\n```"
+  ],
+  "09d1fdf7fe132ea5078719a6d070d39b9d6377f5bffcbee9389fff3ae1d92ecb": [
+   "```json\n{\n \"leitura_transversal\": [\n  \"Conteúdo de .leitura_transversal[0] na sessão.\",\n  \"Conteúdo de .leitura_transversal[1] na sessão.\"\n ]\n}\n```"
+  ],
+  "12d4da6438fc5f0cf51882334b0bacee1ffdc74bc021b47bd15a9c27d29f1f81": [
+   "```json\n{\n \"matriz_impacto\": [\n  {\n   \"especialista\": \"Regulador / Compliance\",\n   \"lente\": \"Conteúdo de matriz_impacto[0].lente na sessão.\",\n   \"impactos\": [\n    \"Conteúdo de matriz_impacto[0].impactos[0] na sessão.\",\n    \"Conteúdo de matriz_impacto[0].impactos[1] na sessão.\"\n   ],\n   \"efeitos\": [\n    \"Conteúdo de matriz_impacto[0].efeitos[0] na sessão.\",\n    \"Conteúdo de matriz_impacto[0].efeitos[1] na sessão.\"\n   ],\n   \"recomendacoes\": [\n    \"Conteúdo de matriz_impacto[0].recomendacoes[0] na sessão.\",\n    \"Conteúdo de matriz_impacto[0].recomendacoes[1] na sessão.\"\n   ]\n  }\n ]\n}\n```",
+   "```json\n{\n \"matriz_impacto\": [\n  {\n   \"especialista\": \"Regulador / Compliance\",\n   \"lente\": \"Conteúdo de matriz_impacto[0].lente na sessão.\",\n   \"impactos\": [\n    \"Conteúdo de matriz_impacto[0].impactos[0] na sessão.\",\n    \"Conteúdo de matriz_impacto[0].impactos[1] na sessão.\"\n   ],\n   \"efeitos\": [\n    \"Conteúdo de matriz_impacto[0].efeitos[0] na sessão.\",\n    \"Conteúdo de matriz_impacto[0].efeitos[1] na sessão.\"\n   ],\n   \"recomendacoes\": [\n    \"Conteúdo de matriz_impacto[0].recomendacoes[0] na sessão.\",\n    \"Conteúdo de matriz_impacto[0].recomendacoes[1] na sessão.\"\n   ]\n  }\n ]\n}\n```"
+  ],
+  "1a679b8fdbcd6e81b0a649f3adbcc161bd37e0977cb1cf19253d1c11a38050bb": [
+   "```json\n{\n \"matriz_impacto\": [\n  {\n   \"especialista\": \"Estrategista de Negócio\",\n   \"lente\": \"Conteúdo de matriz_impacto[0].lente na sessão.\",\n   \"impactos\": [\n    \"Conteúdo de matriz_impacto[0].impactos[0] na sessão.\",\n    \"Conteúdo de matriz_impacto[0].impactos[1] na sessão.\"\n   ],\n   \"efeitos\": [\n    \"Conteúdo de matriz_impacto[0].efeitos[0] na sessão.\",\n    \"Conteúdo de matriz_impacto[0].efeitos[1] na sessão.\"\n   ],\n   \"recomendacoes\": [\n    \"Conteúdo de matriz_impacto[0].recomendacoes[0] na sessão.\",\n    \"Conteúdo de matriz_impacto[0].recomendacoes[1] na sessão.\"\n   ]\n  },\n  {\n   \"especialista\": \"(Inferido da Deliberação)\",\n   \"lente\": \"Conteúdo de matriz_impacto[0].lente na sessão.\",\n   \"impactos\": [\n    \"Conteúdo de matriz_impacto[0].impactos[0] na sessão.\",\n    \"Conteúdo de matriz_impacto[0].impactos[1] na sessão.\"\n   ],\n   \"efeitos\": [\n    \"Conteúdo de matriz_impacto[0].efeitos[0] na sessão.\",\n    \"Conteúdo de matriz_impacto[0].efeitos[1] na sessão.\"\n   ],\n   \"recomendacoes\": [\n    \"Conteúdo de matriz_impacto[0].recomendacoes[0] na sessão.\",\n    \"Conteúdo de matriz_impacto[0].recomendacoes[1] na sessão.\"\n   ]\n  }\n ]\n}\n```"
+  ],
+  "2271c680cd9d1c819d5587c41c8f2585b341de43cf7eac90da34950e7fbe1607": [
+   "```json\n{\n \"titulo\": \"Conteúdo de .titulo na sessão.\",\n \"contexto_uma_linha\": \"Conteúdo de .contexto_uma_linha na sessão.\"\n}\n```"
+  ],
+  "2c9de37a416b5939143ee17a4b07d9984299a012157ed81f1e87d186d6a73bb9": [
+   "{\"claims\": [{\"claim\": \"Recomendação estratégica (Proativa): Conteúdo de.recomendacao_estrategica.sintese_executiva na sessão.\", \"suporte\": \"sem-lastro\", \"fonte\": \"\"}, {\"claim\": \"Custo de inação: Perda de R$ 40 milhões ao ano [fonte: setor/outro.md].\", \"suporte\": \"parcial\", \"fonte\": \"02-deliberacao.md\"}]}",
+   "{\"claims\": [{\"claim\": \"Recomendação estratégica (Proativa): Conteúdo de.recomendacao_estrategica.sintese_executiva na sessão.\", \"suporte\": \"sem-lastro\", \"fonte\": \"\"}, {\"claim\": \"Custo de inação: Perda de R$ 40 milhões ao ano [fonte: setor/outro.md].\", \"suporte\": \"parcial\", \"fonte\": \"02-deliberacao.md\"}]}"
+  ],
+  "4798ab329096b163ea31a5e91473b28547d3f3ed9080bddacc333be30f76ced5": [
+   "{\"veredito\": \"pass\", \"dimensoes\": [{\"dimensao\": \"Completude vs. contrato\", \"status\": \"ok\", \"observacao\": \"ok\"}, {\"dimensao\": \"Consistência interna\", \"status\": \"ok\", \"observacao\": \"ok\"}, {\"dimensao\": \"Acionabilidade\", \"status\": \"ok\", \"observacao\": \"ok\"}], \"itens\": [{\"severidade\": \"baixa\", \"item\": \"encurtar o título\", \"citacao\": \"\"}]}",
+   "{\"veredito\": \"pass\", \"dimensoes\": [{\"dimensao\": \"Completude vs. contrato\", \"status\": \"ok\", \"observacao\": \"ok\"}, {\"dimensao\": \"Consistência interna\", \"status\": \"ok\", \"observacao\": \"ok\"}, {\"dimensao\": \"Acionabilidade\", \"status\": \"ok\", \"observacao\": \"ok\"}], \"itens\": [{\"severidade\": \"baixa\", \"item\": \"encurtar o título\", \"citacao\": \"\"}]}"
+  ],
+  "69ebb2f4760d899a503fe189f4def362512516edd79f00f617c35672835b2767": [
+   "```json\n{\n \"recomendacao_estrategica\": {\n  \"postura\": \"Proativa\",\n  \"sintese_executiva\": \"Conteúdo de .recomendacao_estrategica.sintese_executiva na sessão.\",\n  \"acoes_prioritarias\": [\n   {\n    \"acao\": \"Ação 1\",\n    \"responsavel\": \"Diretoria de Produtos\",\n    \"prazo\": \"90 dias\",\n    \"esforco\": \"Médio\"\n   },\n   {\n    \"acao\": \"Ação 2\",\n    \"responsavel\": \"Diretoria de Produtos\",\n    \"prazo\": \"90 dias\",\n    \"esforco\": \"Médio\"\n   },\n   {\n    \"acao\": \"Ação 3\",\n    \"responsavel\": \"Diretoria de Produtos\",\n    \"prazo\": \"90 dias\",\n    \"esforco\": \"Médio\"\n   }\n  ],\n  \"custo_de_inacao\": \"Perda de R$ 40 milhões ao ano [fonte: setor/outro.md].\",\n  \"confianca\": \"Alta\"\n }\n}\n```"
+  ],
+  "6b082a518d4834741763dfa9f00fcdf841f50144d8f8690153b806d3a2d259df": [
+   "```json\n{\n \"processo\": {\n  \"resumo_enquadramento\": \"Conteúdo de .processo.resumo_enquadramento na sessão.\",\n  \"dinamica_do_painel\": \"Conteúdo de .processo.dinamica_do_painel na sessão.\"\n }\n}\n```"
+  ],
+  "7def680162338e882a8bd487634c9d771b767c83074c49da4626f124d0a199fa": [
+   "```json\n{\n \"recomendacao_estrategica\": {\n  \"postura\": \"Proativa\",\n  \"sintese_executiva\": \"Conteúdo de .recomendacao_estrategica.sintese_executiva na sessão.\",\n  \"acoes_prioritarias\": [\n   {\n    \"acao\": \"Ação 1\",\n    \"responsavel\": \"Diretoria de Produtos\",\n    \"prazo\": \"90 dias\",\n    \"esforco\": \"Médio\"\n   },\n   {\n    \"acao\": \"Ação 2\",\n    \"responsavel\": \"Diretoria de Produtos\",\n    \"prazo\": \"90 dias\",\n    \"esforco\": \"Médio\"\n   },\n   {\n    \"acao\": \"Ação 3\",\n    \"responsavel\": \"Diretoria de Produtos\",\n    \"prazo\": \"90 dias\",\n    \"esforco\": \"Médio\"\n   }\n  ],\n  \"custo_de_inacao\": \"Perda de R$ 40 milhões ao ano [fonte: setor/outro.md].\",\n  \"confianca\": \"Alta\"\n }\n}\n```"
+  ],
+  "80bce07dd78edcb7300f84bfd0a7b482e001ec3f75d6daac206ca253a790f3c0": [
+   "```json\n{\n \"cenario\": {\n  \"cenario_original\": \"Conteúdo de .cenario.cenario_original na sessão.\",\n  \"preocupacao_central\": \"Conteúdo de .cenario.preocupacao_central na sessão.\",\n  \"reenquadramento\": \"Conteúdo de .cenario.reenquadramento na sessão.\"\n }\n}\n```"
+  ],
+  "a06612b97c9b6fbb05194e5b0f137745da55c277c9c70eef3a3ed98a74c31c45": [
+   "```json\n{\n \"matriz_impacto\": [\n  {\n   \"especialista\": \"Analista de Mercado\",\n   \"lente\": \"Conteúdo de matriz_impacto[0].lente na sessão.\",\n   \"impactos\": [\n    \"Conteúdo de matriz_impacto[0].impactos[0] na sessão.\",\n    \"Conteúdo de matriz_impacto[0].impactos[1] na sessão.\"\n   ],\n   \"efeitos\": [\n    \"Conteúdo de matriz_impacto[0].efeitos[0] na sessão.\",\n    \"Conteúdo de matriz_impacto[0].efeitos[1] na sessão.\"\n   ],\n   \"recomendacoes\": [\n    \"Conteúdo de matriz_impacto[0].recomendacoes[0] na sessão.\",\n    \"Conteúdo de matriz_impacto[0].recomendacoes[1] na sessão.\"\n   ]\n  }\n ]\n}\n```",
+   "```json\n{\n \"matriz_impacto\": [\n  {\n   \"especialista\": \"Analista de Mercado\",\n   \"lente\": \"Conteúdo de matriz_impacto[0].lente na sessão.\",\n   \"impactos\": [\n    \"Conteúdo de matriz_impacto[0].impactos[0] na sessão.\",\n    \"Conteúdo de matriz_impacto[0].impactos[1] na sessão.\"\n   ],\n   \"efeitos\": [\n    \"Conteúdo de matriz_impacto[0].efeitos[0] na sessão.\",\n    \"Conteúdo de matriz_impacto[0].efeitos[1] na sessão.\"\n   ],\n   \"recomendacoes\": [\n    \"Conteúdo de matriz_impacto[0].recomendacoes[0] na sessão.\",\n    \"Conteúdo de matriz_impacto[0].recomendacoes[1] na sessão.\"\n   ]\n  }\n ]\n}\n```"
+  ],
+  "a59678d8929fc70b71f03c00c6f71f7e8fda1f083277149659dcd85fa9016a23": [
+   "```json\n{\n \"matriz_impacto\": [\n  {\n   \"especialista\": \"Estrategista de Negócio\",\n   \"lente\": \"Conteúdo de matriz_impacto[0].lente na sessão.\",\n   \"impactos\": [\n    \"Conteúdo de matriz_impacto[0].impactos[0] na sessão.\",\n    \"Conteúdo de matriz_impacto[0].impactos[1] na sessão.\"\n   ],\n   \"efeitos\": [\n    \"Conteúdo de matriz_impacto[0].efeitos[0] na sessão.\",\n    \"Conteúdo de matriz_impacto[0].efeitos[1] na sessão.\"\n   ],\n   \"recomendacoes\": [\n    \"Conteúdo de matriz_impacto[0].recomendacoes[0] na sessão.\",\n    \"Conteúdo de matriz_impacto[0].recomendacoes[1] na sessão.\"\n   ]\n  },\n  {\n   \"especialista\": \"(Inferido da Deliberação)\",\n   \"lente\": \"Conteúdo de matriz_impacto[0].lente na sessão.\",\n   \"impactos\": [\n    \"Conteúdo de matriz_impacto[0].impactos[0] na sessão.\",\n    \"Conteúdo de matriz_impacto[0].impactos[1] na sessão.\"\n   ],\n   \"efeitos\": [\n    \"Conteúdo de matriz_impacto[0].efeitos[0] na sessão.\",\n    \"Conteúdo de matriz_impacto[0].efeitos[1] na sessão.\"\n   ],\n   \"recomendacoes\": [\n    \"Conteúdo de matriz_impacto[0].recomendacoes[0] na sessão.\",\n    \"Conteúdo de matriz_impacto[0].recomendacoes[1] na sessão.\"\n   ]\n  }\n ]\n}\n```"
+  ],
+  "a8cebc10ca7bf6142bff51e27e1b91b45af7d3dffe9dbc72a6c78b11f82a7461": [
+   "```json\n{\n \"titulo\": \"Conteúdo de .titulo na sessão.\",\n \"contexto_uma_linha\": \"Conteúdo de .contexto_uma_linha na sessão.\"\n}\n```"
+  ],
+  "b428176360fab6115bbbdc1944ff46e13f4c77e09bd57c8414d9a862f254fdc1": [
+   "```json\n{\n \"mapa_impactos\": [\n  {\n   \"area\": \"Área 1\",\n   \"descricao\": \"Impacto 1 no crédito PME.\",\n   \"horizonte\": \"imediato\",\n   \"severidade\": \"alta\",\n   \"probabilidade\": \"media\",\n   \"acao_dependencia\": \"Depende de Produtos.\"\n  },\n  {\n   \"area\": \"Área 2\",\n   \"descricao\": \"Impacto 2 no crédito PME.\",\n   \"horizonte\": \"curto prazo\",\n   \"severidade\": \"media\",\n   \"probabilidade\": \"baixa\",\n   \"acao_dependencia\": \"Depende de Produtos.\"\n  },\n  {\n   \"area\": \"Área 3\",\n   \"descricao\": \"Impacto 3 no crédito PME.\",\n   \"horizonte\": \"medio-longo prazo\",\n   \"severidade\": \"baixa\",\n   \"probabilidade\": \"alta, confiança da simulação\",\n   \"acao_dependencia\": \"Depende de Produtos.\"\n  },\n  {\n   \"area\": \"Área 4\",\n   \"descricao\": \"Impacto 4 no crédito PME.\",\n   \"horizonte\": \"curto prazo\",\n   \"severidade\": \"alta, confiança da simulação\",\n   \"probabilidade\": \"media\",\n   \"acao_dependencia\": \"Depende de Produtos.\"\n  },\n  {\n   \"area\": \"Área 5\",\n   \"descricao\": \"Impacto 5 no crédito PME.\",\n   \"horizonte\": \"imediato\",\n   \"severidade\": \"media\",\n   \"probabilidade\": \"alta\",\n   \"acao_dependencia\": \"Depende de Produtos.\"\n  }\n ]\n}\n```"
+  ],
+  "f51d425f79715dca67b848b36e22b8d030fbad24e0ba9e8057a36161ae125ed1": [
+   "```json\n{\n \"processo\": {\n  \"resumo_enquadramento\": \"Conteúdo de .processo.resumo_enquadramento na sessão.\",\n  \"dinamica_do_painel\": \"Conteúdo de .processo.dinamica_do_painel na sessão.\"\n }\n}\n```"
+  ],
+  "f5ec102327c0ea11d8e84299a740b782e52ea9af2ea1ba34e229c1c11ced89aa": [
+   "```json\n{\n \"cenario\": {\n  \"cenario_original\": \"Conteúdo de .cenario.cenario_original na sessão.\",\n  \"preocupacao_central\": \"Conteúdo de .cenario.preocupacao_central na sessão.\",\n  \"reenquadramento\": \"Conteúdo de .cenario.reenquadramento na sessão.\"\n }\n}\n```"
+  ]
+ },
+ "call_count": 22,
+ "expected": {
+  "data": {
+   "meta": {
+    "squad": "Comitê de Crise",
+    "question": "Como um banco médio pode monetizar o Open Finance com crédito para PMEs em 2027?",
+    "orchestrator": "Coordenador de Crise",
+    "date": "9 de outubro de 2026",
+    "timestamp": "2026-10-09 15:30 UTC",
+    "members": [
+     {
+      "name": "Estrategista de Negócio",
+      "lens": "p1"
+     },
+     {
+      "name": "Regulador / Compliance",
+      "lens": "p2"
+     },
+     {
+      "name": "Analista de Mercado",
+      "lens": "p3"
+     }
+    ]
+   },
+   "_opcionais": [],
+   "titulo": "Conteúdo de.titulo na sessão.",
+   "contexto_uma_linha": "Conteúdo de.contexto_uma_linha na sessão.",
+   "cenario": {
+    "cenario_original": "Conteúdo de.cenario.cenario_original na sessão.",
+    "preocupacao_central": "Conteúdo de.cenario.preocupacao_central na sessão.",
+    "reenquadramento": "Conteúdo de.cenario.reenquadramento na sessão."
+   },
+   "matriz_impacto": [
+    {
+     "especialista": "Estrategista de Negócio",
+     "lente": "Conteúdo de matriz_impacto[0].lente na sessão.",
+     "impactos": [
+      "Conteúdo de matriz_impacto[0].impactos[0] na sessão.",
+      "Conteúdo de matriz_impacto[0].impactos[1] na sessão."
+     ],
+     "efeitos": [
+      "Conteúdo de matriz_impacto[0].efeitos[0] na sessão.",
+      "Conteúdo de matriz_impacto[0].efeitos[1] na sessão."
+     ],
+     "recomendacoes": [
+      "Conteúdo de matriz_impacto[0].recomendacoes[0] na sessão.",
+      "Conteúdo de matriz_impacto[0].recomendacoes[1] na sessão."
+     ]
+    },
+    {
+     "especialista": "Regulador / Compliance",
+     "lente": "Conteúdo de matriz_impacto[0].lente na sessão.",
+     "impactos": [
+      "Conteúdo de matriz_impacto[0].impactos[0] na sessão.",
+      "Conteúdo de matriz_impacto[0].impactos[1] na sessão."
+     ],
+     "efeitos": [
+      "Conteúdo de matriz_impacto[0].efeitos[0] na sessão.",
+      "Conteúdo de matriz_impacto[0].efeitos[1] na sessão."
+     ],
+     "recomendacoes": [
+      "Conteúdo de matriz_impacto[0].recomendacoes[0] na sessão.",
+      "Conteúdo de matriz_impacto[0].recomendacoes[1] na sessão."
+     ]
+    },
+    {
+     "especialista": "Analista de Mercado",
+     "lente": "Conteúdo de matriz_impacto[0].lente na sessão.",
+     "impactos": [
+      "Conteúdo de matriz_impacto[0].impactos[0] na sessão.",
+      "Conteúdo de matriz_impacto[0].impactos[1] na sessão."
+     ],
+     "efeitos": [
+      "Conteúdo de matriz_impacto[0].efeitos[0] na sessão.",
+      "Conteúdo de matriz_impacto[0].efeitos[1] na sessão."
+     ],
+     "recomendacoes": [
+      "Conteúdo de matriz_impacto[0].recomendacoes[0] na sessão.",
+      "Conteúdo de matriz_impacto[0].recomendacoes[1] na sessão."
+     ]
+    }
+   ],
+   "leitura_transversal": [
+    "Conteúdo de.leitura_transversal[0] na sessão.",
+    "Conteúdo de.leitura_transversal[1] na sessão."
+   ],
+   "mapa_impactos": [
+    {
+     "area": "Área 1",
+     "descricao": "Impacto 1 no crédito PME.",
+     "horizonte": "imediato",
+     "severidade": "alta",
+     "probabilidade": "media",
+     "acao_dependencia": "Depende de Produtos."
+    },
+    {
+     "area": "Área 2",
+     "descricao": "Impacto 2 no crédito PME.",
+     "horizonte": "curto prazo",
+     "severidade": "media",
+     "probabilidade": "baixa",
+     "acao_dependencia": "Depende de Produtos."
+    },
+    {
+     "area": "Área 3",
+     "descricao": "Impacto 3 no crédito PME.",
+     "horizonte": "medio-longo prazo",
+     "severidade": "baixa",
+     "probabilidade": "alta",
+     "acao_dependencia": "Depende de Produtos."
+    },
+    {
+     "area": "Área 4",
+     "descricao": "Impacto 4 no crédito PME.",
+     "horizonte": "curto prazo",
+     "severidade": "alta",
+     "probabilidade": "media",
+     "acao_dependencia": "Depende de Produtos."
+    },
+    {
+     "area": "Área 5",
+     "descricao": "Impacto 5 no crédito PME.",
+     "horizonte": "imediato",
+     "severidade": "media",
+     "probabilidade": "alta",
+     "acao_dependencia": "Depende de Produtos."
+    }
+   ],
+   "recomendacao_estrategica": {
+    "postura": "Proativa",
+    "sintese_executiva": "Conteúdo de.recomendacao_estrategica.sintese_executiva na sessão.",
+    "acoes_prioritarias": [
+     {
+      "acao": "Ação 1",
+      "responsavel": "Diretoria de Produtos",
+      "prazo": "90 dias",
+      "esforco": "Médio"
+     },
+     {
+      "acao": "Ação 2",
+      "responsavel": "Diretoria de Produtos",
+      "prazo": "90 dias",
+      "esforco": "Médio"
+     },
+     {
+      "acao": "Ação 3",
+      "responsavel": "Diretoria de Produtos",
+      "prazo": "90 dias",
+      "esforco": "Médio"
+     }
+    ],
+    "custo_de_inacao": "Perda de R$ 40 milhões ao ano [fonte: setor/outro.md].",
+    "confianca": "Alta"
+   },
+   "processo": {
+    "resumo_enquadramento": "Conteúdo de.processo.resumo_enquadramento na sessão.",
+    "dinamica_do_painel": "Conteúdo de.processo.dinamica_do_painel na sessão."
+   },
+   "fontes": [
+    {
+     "id": "setor-outro-md",
+     "rotulo": "Outro estudo",
+     "ref": "setor/outro.md",
+     "dossie": "setor",
+     "arquivo": "outro.md",
+     "tipo": "dossie",
+     "ancora": null
+    }
+   ],
+   "degradacao": {
+    "degraded": true,
+    "panel_ok": 3,
+    "panel_total": 3,
+    "faltando": 0,
+    "motivo": "reprovado no quality-gate: fonte citada mas não injetada neste spawn: outro.md",
+    "motivos": [
+     "reprovado no quality-gate: fonte citada mas não injetada neste spawn: outro.md",
+     "fase sem sucesso: Síntese do comitê"
+    ]
+   },
+   "verificacao": {
+    "veredito": "fail",
+    "dimensoes": [
+     {
+      "dimensao": "Completude vs. contrato",
+      "status": "ok",
+      "observacao": "ok",
+      "severidade": "alta"
+     },
+     {
+      "dimensao": "Consistência interna",
+      "status": "ok",
+      "observacao": "ok",
+      "severidade": "alta"
+     },
+     {
+      "dimensao": "Acionabilidade",
+      "status": "ok",
+      "observacao": "ok",
+      "severidade": "alta"
+     }
+    ],
+    "itens": [
+     {
+      "severidade": "baixa",
+      "item": "encurtar o título",
+      "citacao": ""
+     },
+     {
+      "severidade": "alta",
+      "item": "afirmação sem lastro nos registros da sessão: «Recomendação estratégica (Proativa): Conteúdo de.recomendacao_estrategica.sintese_executiva na sessão.»",
+      "citacao": ""
+     }
+    ],
+    "ok": true,
+    "veredito_llm": "pass",
+    "claims": [
+     {
+      "claim": "Recomendação estratégica (Proativa): Conteúdo de.recomendacao_estrategica.sintese_executiva na sessão.",
+      "suporte": "sem-lastro",
+      "fonte": ""
+     },
+     {
+      "claim": "Custo de inação: Perda de R$ 40 milhões ao ano [fonte: setor/outro.md].",
+      "suporte": "parcial",
+      "fonte": "02-deliberacao.md"
+     }
+    ],
+    "grounding_ok": false,
+    "itens_rebaixados": 0,
+    "citacoes_conferiveis": null,
+    "itens_alta": 0,
+    "itens_alta_grounding": 1,
+    "corpus_grounding_cortado": 0,
+    "claims_rebaixadas_por_corte": 0,
+    "amostras_perdidas": 0,
+    "amostras_perdidas_motivo": "",
+    "amostras_relidas": 0,
+    "vereditos_por_amostra": [
+     "pass-com-ressalvas"
+    ],
+    "itens_por_amostra": [
+     1
+    ]
+   }
+  },
+  "degraded": true,
+  "degraded_reason": "reprovado no quality-gate: fonte citada mas não injetada neste spawn: outro.md",
+  "panel_ok": 3,
+  "panel_total": 3,
+  "missing_slots": []
+ }
+}

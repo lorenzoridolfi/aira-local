@@ -1,0 +1,39 @@
+{
+  "nome": "Mapa de impactos",
+  "cabecalho": "cabecalho-da-crise",
+  "modulos": [
+    "cabecalho-da-crise",
+    "enquadramento-da-crise",
+    "deliberacao-por-especialista",
+    "leitura-transversal",
+    "mapa-de-impactos",
+    "recomendacao-estrategica",
+    "percurso-da-crise"
+  ],
+  "abas": [
+    {
+      "valor": "recomendacao",
+      "rotulo": "Recomendação",
+      "modulos": [
+        "recomendacao-estrategica"
+      ]
+    },
+    {
+      "valor": "mapa",
+      "rotulo": "Mapa de impactos",
+      "modulos": [
+        "mapa-de-impactos",
+        "leitura-transversal",
+        "deliberacao-por-especialista"
+      ]
+    },
+    {
+      "valor": "contexto",
+      "rotulo": "Processo",
+      "modulos": [
+        "enquadramento-da-crise",
+        "percurso-da-crise"
+      ]
+    }
+  ]
+}

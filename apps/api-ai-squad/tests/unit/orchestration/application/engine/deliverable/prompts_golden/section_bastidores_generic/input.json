@@ -1,0 +1,50 @@
+{
+  "legacy": "deliverable._section_prompt",
+  "config": {
+    "SYNTH_PRIOR_SECTION_MAX_CHARS": 5000,
+    "SYNTH_PRIOR_MAX_CHARS": 24000,
+    "SYNTH_MAX_TOKENS": 4000,
+    "GATE_JSON_SCHEMA": "auto",
+    "AUDIT_LOG": false
+  },
+  "template": {
+    "name": "section",
+    "vars": {
+      "challenge": "Como um banco médio pode monetizar o Open Finance com crédito para PMEs em 2027",
+      "prior": "## Enquadramento\n## Resumo\nO banco quer receita nova com dados de Open Finance.\n\n## Priorização\n## Resumo\nVencedora: limite pré-aprovado por fluxo de caixa, 90 [fonte: setor-financeiro/credito-pme.md].\n\n### Especialista Setorial (especialista-setorial)\nNOTA Especialista Setorial — Limite pré-aprovado: 5",
+      "keys": "bastidores",
+      "hint": "Em listas por participante (ex.: ideias_por_participante, posicoes_iniciais), inclua CADA participante e TUDO que ele trouxe nos registros. Em ideias_por_participante, liste APENAS as ideias concretas (descrições de solução) que cada lente GEROU na fase de divergência — NUNCA títulos de fase ou de tarefa como 'Crítica por Pares', 'Ranking de Conceitos', 'Planejar o Teste', 'Critérios-Guia' ou 'Mapeamento de…' (isso é nome de etapa, não ideia). Em critica_por_participante, inclua a crítica mais afiada de cada lente que criticou (em especial o avaliador crítico), atribuída pelo nome dela; se os registros não atribuem crítica a ninguém, deixe a lista vazia.",
+      "members_line": " Participantes (lentes) reais desta sessão, nesta ordem: Especialista Setorial, Voz do Cliente, Analista de Risco. Nos campos de nome/autor (ex.: ideias_por_participante, critica_por_participante), use EXATAMENTE estes nomes reais — NUNCA rótulos genéricos como 'Nome do participante 1'.",
+      "schema": "{\n  \"bastidores\": {\n    \"ideias_por_participante\": [\n      {\n        \"participante\": \"Nome do participante 1\",\n        \"ideias\": [\n          \"…\"\n        ]\n      }\n    ],\n    \"critica_por_participante\": [\n      {\n        \"participante\": \"Nome do participante 1\",\n        \"critica\": \"…\"\n      }\n    ]\n  }\n}"
+    }
+  },
+  "builder": "section_prompt",
+  "args": {
+    "challenge": "Como um banco médio pode monetizar o Open Finance com crédito para PMEs em 2027",
+    "fragment": {
+      "bastidores": {
+        "ideias_por_participante": [
+          {
+            "participante": "Nome do participante 1",
+            "ideias": [
+              "…"
+            ]
+          }
+        ],
+        "critica_por_participante": [
+          {
+            "participante": "Nome do participante 1",
+            "critica": "…"
+          }
+        ]
+      }
+    },
+    "prior": "## Enquadramento\n## Resumo\nO banco quer receita nova com dados de Open Finance.\n\n## Priorização\n## Resumo\nVencedora: limite pré-aprovado por fluxo de caixa, 90 [fonte: setor-financeiro/credito-pme.md].\n\n### Especialista Setorial (especialista-setorial)\nNOTA Especialista Setorial — Limite pré-aprovado: 5",
+    "members": [
+      "Especialista Setorial",
+      "Voz do Cliente",
+      "Analista de Risco"
+    ],
+    "extra": ""
+  }
+}

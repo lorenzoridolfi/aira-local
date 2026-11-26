@@ -1,0 +1,233 @@
+{
+ "nodes": [
+  {
+   "id": "c0001",
+   "type": "text",
+   "text": "**O prompt de um especialista numa fase**",
+   "x": 1020,
+   "y": 225,
+   "width": 320,
+   "height": 90,
+   "color": "4"
+  },
+  {
+   "id": "c0002",
+   "type": "file",
+   "file": "10-entidades/agente.md",
+   "x": 0,
+   "y": 0,
+   "width": 280,
+   "height": 90,
+   "color": "4"
+  },
+  {
+   "id": "c0004",
+   "type": "file",
+   "file": "10-entidades/fase.md",
+   "x": 0,
+   "y": 112,
+   "width": 280,
+   "height": 90,
+   "color": "4"
+  },
+  {
+   "id": "c0006",
+   "type": "file",
+   "file": "10-entidades/squad.md",
+   "x": 0,
+   "y": 225,
+   "width": 280,
+   "height": 90,
+   "color": "4"
+  },
+  {
+   "id": "c0008",
+   "type": "file",
+   "file": "10-entidades/anexo.md",
+   "x": 0,
+   "y": 337,
+   "width": 280,
+   "height": 90,
+   "color": "4"
+  },
+  {
+   "id": "c0010",
+   "type": "file",
+   "file": "10-entidades/artefato-de-fase.md",
+   "x": 0,
+   "y": 450,
+   "width": 280,
+   "height": 90,
+   "color": "4"
+  },
+  {
+   "id": "c0012",
+   "type": "file",
+   "file": "10-entidades/validacao-humana.md",
+   "x": 2040,
+   "y": 0,
+   "width": 280,
+   "height": 90,
+   "color": "4"
+  },
+  {
+   "id": "c0014",
+   "type": "file",
+   "file": "10-entidades/chat-da-sessao.md",
+   "x": 2040,
+   "y": 112,
+   "width": 280,
+   "height": 90,
+   "color": "4"
+  },
+  {
+   "id": "c0016",
+   "type": "file",
+   "file": "10-entidades/camada-do-cliente.md",
+   "x": 2040,
+   "y": 225,
+   "width": 280,
+   "height": 90,
+   "color": "4"
+  },
+  {
+   "id": "c0018",
+   "type": "file",
+   "file": "10-entidades/metodo.md",
+   "x": 2040,
+   "y": 337,
+   "width": 280,
+   "height": 90,
+   "color": "4"
+  },
+  {
+   "id": "c0020",
+   "type": "file",
+   "file": "10-entidades/corpus-do-cliente.md",
+   "x": 2040,
+   "y": 450,
+   "width": 280,
+   "height": 90,
+   "color": "4"
+  },
+  {
+   "id": "c0022",
+   "type": "file",
+   "file": "10-entidades/orquestrador.md",
+   "x": 1020,
+   "y": 480,
+   "width": 280,
+   "height": 90,
+   "color": "1"
+  },
+  {
+   "id": "c0023",
+   "type": "text",
+   "text": "**Só o orquestrador**\no contexto estratégico: decisão, objetivo final, resultado esperado (hoje só na convocação)",
+   "x": 1020,
+   "y": 645,
+   "width": 340,
+   "height": 120,
+   "color": "1"
+  },
+  {
+   "id": "c0025",
+   "type": "file",
+   "file": "30-chains/04-injecao.md",
+   "x": 2040,
+   "y": 645,
+   "width": 280,
+   "height": 90,
+   "color": "4"
+  }
+ ],
+ "edges": [
+  {
+   "id": "c0003",
+   "fromNode": "c0002",
+   "fromSide": "right",
+   "toNode": "c0001",
+   "toSide": "left",
+   "label": "a lente do agente"
+  },
+  {
+   "id": "c0005",
+   "fromNode": "c0004",
+   "fromSide": "right",
+   "toNode": "c0001",
+   "toSide": "left",
+   "label": "a tarefa da fase ou do assento"
+  },
+  {
+   "id": "c0007",
+   "fromNode": "c0006",
+   "fromSide": "right",
+   "toNode": "c0001",
+   "toSide": "left",
+   "label": "o contexto comum"
+  },
+  {
+   "id": "c0009",
+   "fromNode": "c0008",
+   "fromSide": "right",
+   "toNode": "c0001",
+   "toSide": "left",
+   "label": "o desafio e o resumo dos anexos"
+  },
+  {
+   "id": "c0011",
+   "fromNode": "c0010",
+   "fromSide": "right",
+   "toNode": "c0001",
+   "toSide": "left",
+   "label": "o que as fases anteriores produziram"
+  },
+  {
+   "id": "c0013",
+   "fromNode": "c0012",
+   "fromSide": "left",
+   "toNode": "c0001",
+   "toSide": "right",
+   "label": "os ajustes das validações"
+  },
+  {
+   "id": "c0015",
+   "fromNode": "c0014",
+   "fromSide": "left",
+   "toNode": "c0001",
+   "toSide": "right",
+   "label": "o contexto novo do chat 🧪"
+  },
+  {
+   "id": "c0017",
+   "fromNode": "c0016",
+   "fromSide": "left",
+   "toNode": "c0001",
+   "toSide": "right",
+   "label": "o bloco do cliente, quando o squad personaliza"
+  },
+  {
+   "id": "c0019",
+   "fromNode": "c0018",
+   "fromSide": "left",
+   "toNode": "c0001",
+   "toSide": "right",
+   "label": "os métodos, cortados pela fase"
+  },
+  {
+   "id": "c0021",
+   "fromNode": "c0020",
+   "fromSide": "left",
+   "toNode": "c0001",
+   "toSide": "right",
+   "label": "o material que ele abre ou busca"
+  },
+  {
+   "id": "c0024",
+   "fromNode": "c0022",
+   "fromSide": "bottom",
+   "toNode": "c0023",
+   "toSide": "top"
+  }
+ ]
+}

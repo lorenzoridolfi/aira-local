@@ -1,0 +1,80 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  aira-embedding-trigger — Lambda (Python 3.13) disparada por SQS para disparo do pipeline de embedding de forma assíncrona.
+  Inclui a fila de origem, a DLQ e o event source mapping com falha parcial de lote.
+
+Parameters:
+  Environment:
+    Type: String
+    Default: dev
+    AllowedValues: [dev, staging, prod]
+  BatchSize:
+    Type: Number
+    Default: 10
+    Description: Mensagens por invocação da Lambda.
+  MaxReceiveCount:
+    Type: Number
+    Default: 5
+    Description: Tentativas antes de mover a mensagem para a DLQ.
+
+Globals:
+  Function:
+    Runtime: python3.13
+    Architectures: [arm64]
+    Timeout: 30
+    MemorySize: 256
+
+Resources:
+  # ------------------------------------------------------------------
+  # Filas: origem + DLQ
+  # ------------------------------------------------------------------
+  EmbeddingTriggerDLQ:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub "aira-embedding-trigger-dlq-${Environment}"
+      MessageRetentionPeriod: 1209600 # 14 dias
+
+  EmbeddingTriggerQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub "aira-embedding-trigger-${Environment}"
+      VisibilityTimeout: 180 # >= 6x o Timeout da função (recomendação AWS)
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt EmbeddingTriggerDLQ.Arn
+        maxReceiveCount: !Ref MaxReceiveCount
+
+  # ------------------------------------------------------------------
+  # Lambda
+  # ------------------------------------------------------------------
+  EmbeddingTriggerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "aira-embedding-trigger-${Environment}"
+      CodeUri: src/
+      Handler: handler.lambda_handler
+      Environment:
+        Variables:
+          ENVIRONMENT: !Ref Environment
+      Events:
+        SqsTrigger:
+          Type: SQS
+          Properties:
+            Queue: !GetAtt EmbeddingTriggerQueue.Arn
+            BatchSize: !Ref BatchSize
+            FunctionResponseTypes:
+              - ReportBatchItemFailures
+
+Outputs:
+  QueueUrl:
+    Description: URL da fila SQS de origem
+    Value: !Ref EmbeddingTriggerQueue
+  QueueArn:
+    Description: ARN da fila SQS de origem
+    Value: !GetAtt EmbeddingTriggerQueue.Arn
+  DeadLetterQueueUrl:
+    Description: URL da DLQ
+    Value: !Ref EmbeddingTriggerDLQ
+  FunctionArn:
+    Description: ARN da função Lambda
+    Value: !GetAtt EmbeddingTriggerFunction.Arn

@@ -1,0 +1,10 @@
+{
+  "legacy": "none: v4 chat in rag mode (spec api-ai-squad-v4-chat-do-entregavel-rag, CHR-02/CHR-10), one passage",
+  "template": {
+    "name": "chat_passage",
+    "vars": {
+      "section": "Priorização › Vencedora",
+      "content": "O limite pré-aprovado vence."
+    }
+  }
+}

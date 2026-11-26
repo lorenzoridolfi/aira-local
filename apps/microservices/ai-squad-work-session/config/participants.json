@@ -1,0 +1,84 @@
+{
+  "id": "crew-participants",
+  "version": "1",
+  "participants": [
+    {
+      "id": "usage_research",
+      "version": "1",
+      "name": "Usage Research",
+      "description": "Assess evidence about user needs, behaviors, contexts, and unresolved assumptions.",
+      "role": "specialist",
+      "deployment": "gpt-5.4",
+      "memory": [],
+      "skills": [],
+      "tools": []
+    },
+    {
+      "id": "product_design",
+      "version": "1",
+      "name": "Product Design",
+      "description": "Assess experience boundaries, product scope, measurable outcomes, and the smallest coherent solution.",
+      "role": "specialist",
+      "deployment": "gpt-5.4",
+      "memory": [],
+      "skills": [
+        {
+          "id": "proposal-evaluation",
+          "version": "1",
+          "path": "config/skills/proposal-evaluation/SKILL.md"
+        }
+      ],
+      "tools": []
+    },
+    {
+      "id": "problem_discovery",
+      "version": "1",
+      "name": "Problem Discovery",
+      "description": "Separate observed evidence from hypotheses and identify the decision-relevant problem.",
+      "role": "specialist",
+      "deployment": "gpt-5.4",
+      "memory": [],
+      "skills": [],
+      "tools": []
+    },
+    {
+      "id": "experiment_design",
+      "version": "1",
+      "name": "Experiment Design",
+      "description": "Design the smallest safe experiment that tests a configured hypothesis.",
+      "role": "specialist",
+      "deployment": "gpt-5.4",
+      "memory": [],
+      "skills": [
+        {
+          "id": "innovation-experiment",
+          "version": "1",
+          "path": "config/skills/innovation-experiment/SKILL.md"
+        }
+      ],
+      "tools": []
+    },
+    {
+      "id": "feasibility",
+      "version": "1",
+      "name": "Feasibility",
+      "description": "Assess technical feasibility, dependencies, implementation risk, and delivery trade-offs.",
+      "role": "specialist",
+      "deployment": "gpt-5.4",
+      "memory": [],
+      "skills": [],
+      "tools": []
+    },
+    {
+      "id": "facilitator",
+      "version": "1",
+      "name": "Facilitator",
+      "description": "Organize discussion, identify unanswered questions, and route objections without authoring or selecting technical alternatives.",
+      "role": "facilitator",
+      "deployment": "gpt-5.4",
+      "memory": [],
+      "skills": [],
+      "tools": []
+    }
+  ]
+}

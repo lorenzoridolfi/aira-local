@@ -1,0 +1,169 @@
+EVIDÊNCIA — investigação do "erro no CodeBuild API-SQUAD"
+Levantada em 2026-08-04 na conta AIRA-DEV 546494700342 (us-east-1),
+perfil aws_aira_plataform, role AWSReservedSSO_AIRA-DEV.
+
+================================================================================
+(1) O CODEBUILD NÃO ESTÁ COM ERRO
+================================================================================
+Últimos 8 builds do projeto API-SQUAD:
+
+  98f68ee3  2026-08-04T16:06  SUCCEEDED   <- promoção develop->homolog
+  565e53e8  2026-08-03T22:44  SUCCEEDED
+  5ffb7dbd  2026-08-03T22:24  SUCCEEDED
+  9cfdb0ca  2026-08-03T19:50  SUCCEEDED
+  53c7636f  2026-08-03T13:29  SUCCEEDED
+  a52c0834  2026-07-31T20:40  SUCCEEDED
+  4cbaba81  2026-07-31T20:14  FAILED
+  c3bf1b58  2026-07-31T19:54  FAILED
+
+As duas únicas falhas são de 31/07 e já foram resolvidas naquele dia.
+
+Log do build 98f68ee3 (3.693 linhas), fase a fase:
+
+  sonar-buildspec-check ....... 33/33 OK em 3 alvos
+  pytest ...................... 59 failed, 711 passed, 193 skipped, 6 errors
+  cobertura ................... TOTAL 3927 stmts / 519 miss = 87%
+                                "Coverage XML written to file coverage.xml"
+  test-coverage.mjs ........... "a suíte falhou, mas a cobertura FOI gerada — seguindo"
+  sonar-scanner ............... ANALYSIS SUCCESSFUL
+  docker push ................. imagedefinitions.json gerado
+  POST_BUILD .................. SUCCEEDED
+  UPLOAD_ARTIFACTS ............ SUCCEEDED
+
+Varredura por erros FORA do bloco de testes (linhas <100 e >3120):
+NENHUMA ocorrência de error/fail/denied/cannot/unable/refused.
+
+CONCLUSÃO: o build é verde e publica imagem. O único "erro" no log são as
+65 falhas de teste, que NÃO derrubam o build por decisão explícita
+(buildspec.yml:102, `|| echo "...isto nao derruba o build"`, D4 do design).
+
+================================================================================
+(2) O QUE ESTÁ QUEBRADO É O DEPLOY — PORTÃO MANUAL FECHADO
+================================================================================
+get-pipeline-state API-SQUAD, stage "deploy":
+
+  inboundExecution:        83883485-...  InProgress   <- execução de HOJE
+  latestExecution:         5e0ee626-...  Succeeded    <- execução ANTERIOR
+  inboundTransitionState:
+      enabled:          false
+      lastChangedBy:    .../diogo.miranda@mjv.com.br
+      lastChangedAt:    2026-08-03T15:51:41-03:00
+      disabledReason:   "resolvação sonar"
+
+A transição de ENTRADA do stage deploy está desabilitada. Toda execução faz
+Source OK -> Build OK -> para no portão -> fica InProgress para sempre.
+
+É SISTÊMICO — os 6 pipelines estão no mesmo estado:
+
+  API-SQUAD     deploy  2026-08-03T15:51:41  "resolvação sonar"
+  API-PERSONAS  deploy  2026-08-03T15:51:49  "resolvação sonar"
+  API-APP       deploy  2026-08-03T15:51:59  "resolvação sonar"
+  API-AUTH      deploy  2026-08-03T15:52:07  "resolvação sonar"
+  API-GATEWAY   deploy  2026-08-03T15:52:14  "resolvação sonar"
+  FRONTEND      deploy  2026-08-03T14:46:30  "execucao do sonar"
+
+Execuções presas em InProgress: API-SQUAD 1, API-PERSONAS 2, FRONTEND 3.
+
+================================================================================
+(3) CONSEQUÊNCIA MEDIDA: O AMBIENTE ESTÁ DEFASADO
+================================================================================
+Nenhum serviço trocou de container desde 03/08 14:55:
+
+  AIRA-APP-SERVICE ......... deployment de 2026-07-27T18:24
+  AIRA-AUTH-SERVICE ........ deployment de 2026-07-27T18:28
+  AIRA-GATEWAY-SERVICE ..... deployment de 2026-07-28T17:15
+  AIRA-SQUAD-SERVICE ....... deployment de 2026-08-03T14:18
+  AIRA-FRONT-SERVICE ....... deployment de 2026-08-03T14:18
+  AIRA-PERSONAS-SERVICE .... deployment de 2026-08-03T14:55
+
+Prova direta no api-squad — a imagem publicada não é a que roda:
+
+  task em execução ..... iniciada 2026-08-03T14:18
+                         digest sha256:8b7c2893f91e13b822c64ce63fd636b7...
+  última imagem no ECR . push    2026-08-04T16:09
+                         digest sha256:49e6fe3debc36b1c6758d96cae36b058...
+
+  taskdef do serviço ... :14 (é também a revisão MAIS ALTA da família —
+                         nenhuma revisão nova foi registrada hoje)
+
+PROVA NO AR (o que o usuário final vê):
+
+  GET https://loadBalancer01-...elb.amazonaws.com/squad/catalog/library-squads
+  -> HTTP 200
+  -> {"squads":[{"id":"comite-de-crise-comportamento-do-consumidor", ...
+
+  `comite-de-crise-comportamento-do-consumidor` é um dos 4 squads DELETADOS
+  do corpus na MR !297. A vitrine no ar ainda serve o corpus antigo.
+
+  (Detalhe de acesso: o SG do ALB só libera 443. Requisição em http:// dá
+  timeout — HTTP 000 — e parece "fora do ar". Usar https://.)
+
+Runtime confirmado no secret dev/aira/app:
+  CREW_CORPUS_SOURCE = files   <- lê o corpus do DISCO da imagem
+  CREW_SKILL_DIR     = crew_data
+  CREW_DB_SCHEMA     = crew
+
+Como a origem é `files`, o corpus novo passa a valer assim que a imagem nova
+subir. NÃO depende de re-ingestão no banco para a vitrine ficar correta.
+
+================================================================================
+(4) PERMISSÃO PARA REABRIR — EVIDÊNCIA CONTRADITÓRIA, NÃO RESOLVIDA
+================================================================================
+simulate-principal-policy na role AWSReservedSSO_AIRA-DEV:
+
+  codepipeline:EnableStageTransition ...... implicitDeny
+  codepipeline:RetryStageExecution ........ implicitDeny
+  codepipeline:StartPipelineExecution ..... implicitDeny
+
+MAS o audit trail do próprio pipeline diz que ESSA MESMA ROLE desabilitou as
+transições em 03/08:
+
+  lastChangedBy: arn:aws:sts::546494700342:assumed-role/
+                 AWSReservedSSO_AIRA-DEV_4bfe24fde1476427/diogo.miranda@mjv.com.br
+
+As duas evidências não podem estar certas ao mesmo tempo. Hipótese mais
+provável: o simulate não enxerga as políticas inline do permission set do SSO.
+NÃO FOI TESTADO — `EnableStageTransition` não tem dry-run, e testar É a ação.
+
+A T1 trata isso: tenta, e cai para pedido à infra se a negativa for real.
+
+================================================================================
+(5) A SUÍTE DO API-AI-SQUAD, MEDIDA EM develop (7b1e2e0b)
+================================================================================
+59 failed, 711 passed, 193 skipped, 6 errors  = 65 falhas
+
+Idêntico ao medido no CI — o ambiente não introduz diferença nenhuma.
+
+Distribuição por arquivo (17 arquivos):
+
+  11  tests/test_runner_stub.py
+  10  tests/test_run_progress.py
+   7  tests/test_corpus_parse_engine.py
+   6  tests/test_trace_no_leak.py
+   6  tests/test_corpus_parse_library.py
+   5  tests/test_trace_parallel_ratio.py
+   3  tests/test_crisis_committee.py
+   3  tests/test_corpus_source_dispatch.py
+   3  tests/test_corpus_load.py
+   3  tests/test_concept_ideation_sprint.py
+   2  tests/test_nao_vaza_llm.py
+   1  tests/test_routes_profiles.py
+   1  tests/test_pg_corpus_runtime.py
+   1  tests/test_opportunity_committee.py
+   1  tests/test_corpus_files_sem_banco.py
+   1  tests/test_corpus_files.py
+   1  tests/test_catalog_profiles_icons.py
+
+Referência: develop antes da MR !297 tinha 776 passed / 0 falhas.
+
+================================================================================
+(6) DEFEITO MENOR ACHADO DE PASSAGEM
+================================================================================
+apps/api-ai-squad/scripts/test-coverage.mjs:42 e :49 afirmam:
+
+  // A suíte tem 22 falhas AMBIENTAIS pré-existentes (corpus externo ausente...
+  console.log('... confira as falhas acima contra a baseline conhecida (22).');
+
+Essa baseline de 22 falhas foi REMOVIDA em 31/07. A mensagem manda o leitor
+comparar contra um número que não existe mais — e hoje imprime "(22)" ao lado
+de 65 falhas, o que induz a concluir que está tudo normal.

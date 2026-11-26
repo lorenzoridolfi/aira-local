@@ -1,0 +1,166 @@
+{
+ "nodes": [
+  {
+   "id": "c0001",
+   "type": "text",
+   "text": "**Uma afirmação no entregável**",
+   "x": 0,
+   "y": 0,
+   "width": 280,
+   "height": 90,
+   "color": "3"
+  },
+  {
+   "id": "c0002",
+   "type": "file",
+   "file": "10-entidades/entregavel.md",
+   "x": 340,
+   "y": 0,
+   "width": 280,
+   "height": 90,
+   "color": "3"
+  },
+  {
+   "id": "c0003",
+   "type": "file",
+   "file": "10-entidades/artefato-de-fase.md",
+   "x": 680,
+   "y": 0,
+   "width": 280,
+   "height": 90,
+   "color": "1"
+  },
+  {
+   "id": "c0004",
+   "type": "file",
+   "file": "10-entidades/passo.md",
+   "x": 1020,
+   "y": 0,
+   "width": 280,
+   "height": 90,
+   "color": "1"
+  },
+  {
+   "id": "c0005",
+   "type": "text",
+   "text": "**Citações**\nos documentos e trechos que o especialista abriu",
+   "x": 1360,
+   "y": 0,
+   "width": 300,
+   "height": 90,
+   "color": "2"
+  },
+  {
+   "id": "c0006",
+   "type": "file",
+   "file": "10-entidades/recorte.md",
+   "x": 1700,
+   "y": 0,
+   "width": 280,
+   "height": 90,
+   "color": "2"
+  },
+  {
+   "id": "c0012",
+   "type": "text",
+   "text": "**Versões fixadas**\na sessão guarda a versão do squad, dos agentes, métodos e dossiês que usou",
+   "x": 680,
+   "y": 210,
+   "width": 340,
+   "height": 110,
+   "color": "1"
+  },
+  {
+   "id": "c0013",
+   "type": "file",
+   "file": "10-entidades/verificacao.md",
+   "x": 0,
+   "y": 210,
+   "width": 280,
+   "height": 90,
+   "color": "3"
+  },
+  {
+   "id": "c0014",
+   "type": "file",
+   "file": "10-entidades/consumo-de-llm.md",
+   "x": 1360,
+   "y": 210,
+   "width": 280,
+   "height": 90,
+   "color": "1"
+  },
+  {
+   "id": "c0018",
+   "type": "file",
+   "file": "30-chains/05-procedencia.md",
+   "x": 1700,
+   "y": 210,
+   "width": 280,
+   "height": 90,
+   "color": "2"
+  }
+ ],
+ "edges": [
+  {
+   "id": "c0007",
+   "fromNode": "c0001",
+   "fromSide": "right",
+   "toNode": "c0002",
+   "toSide": "left"
+  },
+  {
+   "id": "c0008",
+   "fromNode": "c0002",
+   "fromSide": "right",
+   "toNode": "c0003",
+   "toSide": "left",
+   "label": "veio da fase"
+  },
+  {
+   "id": "c0009",
+   "fromNode": "c0003",
+   "fromSide": "right",
+   "toNode": "c0004",
+   "toSide": "left",
+   "label": "e do especialista"
+  },
+  {
+   "id": "c0010",
+   "fromNode": "c0004",
+   "fromSide": "right",
+   "toNode": "c0005",
+   "toSide": "left"
+  },
+  {
+   "id": "c0011",
+   "fromNode": "c0005",
+   "fromSide": "right",
+   "toNode": "c0006",
+   "toSide": "left"
+  },
+  {
+   "id": "c0015",
+   "fromNode": "c0004",
+   "fromSide": "bottom",
+   "toNode": "c0012",
+   "toSide": "top"
+  },
+  {
+   "id": "c0016",
+   "fromNode": "c0013",
+   "fromSide": "top",
+   "toNode": "c0002",
+   "toSide": "bottom",
+   "label": "confere o lastro"
+  },
+  {
+   "id": "c0017",
+   "fromNode": "c0004",
+   "fromSide": "bottom",
+   "toNode": "c0014",
+   "toSide": "top",
+   "label": "o prompt exato de cada chamada"
+  }
+ ]
+}

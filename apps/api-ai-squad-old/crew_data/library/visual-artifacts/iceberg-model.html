@@ -1,0 +1,331 @@
+<!-- ARTEFATO: iceberg-model
+     Método dono: library/knowledge/methods/iceberg-model.md
+     Seções: cabeçalho · diagrama de iceberg (SVG) · detalhamento por camada · avaliação de alavancagem
+     Componentes usados: page-header · section-header · highlight-block
+
+     Placeholders:
+       {{NOME_DO_TIME}}        — nome do time/crew
+       {{DATA_LEGIVEL}}        — ex.: 25 jun 2026
+       {{TIMESTAMP}}           — ex.: 2026-06-25T14:00
+       {{NN-nome}}             — ex.: 03-iceberg-model
+       {{CONTEXTO}}            — tema/problema sendo analisado (1 frase)
+
+       — 4 camadas —
+       {{EVENTOS}}             — o que está acontecendo agora (fatos observáveis)
+       {{PADROES}}             — o que tem acontecido ao longo do tempo (tendências)
+       {{ESTRUTURAS}}          — o que influencia os padrões (processos, incentivos, feedbacks)
+       {{MODELOS_MENTAIS}}     — crenças e premissas que moldam o sistema
+
+       — alavancagem —
+       {{NIVEL_INTERVENCAO}}   — onde intervir: Eventos / Padrões / Estruturas / Modelos Mentais
+       {{JUSTIFICATIVA}}       — por que esse nível, dado o horizonte e profundidade desejada
+       {{PROXIMA_ACAO}}        — primeira ação concreta decorrente da análise
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iceberg Model — {{NOME_DO_TIME}}</title>
+<style>
+/* ── TOKENS ── */
+:root{
+  --bg:#f8f7fb; --surface:#ffffff; --ink:#27272a; --ink-soft:#71717a; --line:#e4e4e7; --accent:#7c3aed;
+  --tint-accent:#f5f3ff; --tint-accent-2:#ede9fe; --tint-accent-line:#c4b5fd;
+  /* camada colors — do visível (claro) ao oculto (escuro) — paleta oceânica intencional */
+  --c-eventos:   #e8f4f3; --c-eventos-b:   #0e7a6f; --c-eventos-ink:   #0a5c53;
+  --c-padroes:   #d4eceb; --c-padroes-b:   #0a5c53; --c-padroes-ink:   #083f39;
+  --c-estruturas:#1d5f78; --c-estruturas-b:#0d3a4a; --c-estruturas-ink:#ffffff;
+  --c-mentais:   #0d3a4a; --c-mentais-b:   #051e27; --c-mentais-ink:   #b8d8e3;
+  /* waterline */
+  --waterline: #1d5f78;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);
+  font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 28px 80px}
+@media print{body{background:#fff}}
+
+/* ── PAGE HEADER ── */
+header{padding:48px 0 0}
+.kicker{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.kicker .brand{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px}
+.kicker .meta{font-size:12px;letter-spacing:.05em;color:var(--ink-soft);text-transform:uppercase}
+.doc-title{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:26px 0 8px}
+footer{margin-top:50px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer code{font-size:12px;background:var(--surface);border:1px solid var(--line);padding:1px 6px;border-radius:4px}
+
+/* ── SECTION HEADER ── */
+.secnum{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin:44px 0 14px}
+
+/* ── ICEBERG DIAGRAM ── */
+.iceberg-wrap{position:relative;margin-top:8px}
+
+.iceberg-svg-wrap{width:100%;overflow:visible}
+.iceberg-svg-wrap svg{width:100%;height:auto;display:block}
+
+/* ── CAMADAS (HTML abaixo do SVG — conteúdo textual) ── */
+.layers{display:flex;flex-direction:column;gap:0;margin-top:20px;border-radius:10px;overflow:hidden;border:1.5px solid var(--line)}
+
+.layer{display:grid;grid-template-columns:220px 1fr;min-height:90px}
+.layer-meta{padding:20px 22px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.layer-depth{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.65;margin-bottom:2px}
+.layer-name{font-size:15px;font-weight:800;letter-spacing:.03em;line-height:1.2}
+.layer-question{font-size:10.5px;font-style:italic;opacity:.7;margin-top:4px;line-height:1.4}
+.layer-content{padding:20px 24px;border-left:1px solid rgba(255,255,255,.15);font-size:14.5px;line-height:1.6;display:flex;align-items:center}
+.layer-content ul{margin:0;padding:0;list-style:none}
+.layer-content ul li{position:relative;padding-left:16px;margin-bottom:7px}
+.layer-content ul li::before{content:"—";position:absolute;left:0;font-weight:700}
+.layer-content ul li:last-child{margin-bottom:0}
+
+/* ACIMA DA ÁGUA — fundo claro, tinta escura */
+.layer.l-eventos{background:var(--c-eventos);color:var(--c-eventos-ink);border-bottom:1px solid rgba(0,0,0,.08)}
+.layer.l-eventos .layer-meta{border-right:3px solid var(--c-eventos-b)}
+.layer.l-eventos ul li::before{color:var(--c-eventos-b)}
+
+.layer.l-padroes{background:var(--c-padroes);color:var(--c-padroes-ink);border-bottom:2px dashed var(--waterline)}
+.layer.l-padroes .layer-meta{border-right:3px solid var(--c-padroes-b)}
+.layer.l-padroes ul li::before{color:var(--c-padroes-b)}
+
+/* ABAIXO DA ÁGUA — fundo escuro, tinta clara */
+.layer.l-estruturas{background:var(--c-estruturas);color:var(--c-estruturas-ink);border-bottom:1px solid rgba(255,255,255,.1)}
+.layer.l-estruturas .layer-meta{border-right:3px solid rgba(255,255,255,.3)}
+.layer.l-estruturas ul li::before{color:rgba(255,255,255,.6)}
+
+.layer.l-mentais{background:var(--c-mentais);color:var(--c-mentais-ink)}
+.layer.l-mentais .layer-meta{border-right:3px solid rgba(184,216,227,.4)}
+.layer.l-mentais ul li::before{color:var(--c-mentais-ink)}
+
+/* waterline label */
+.waterline-label{display:flex;align-items:center;gap:10px;margin:0;padding:0 0 0 0}
+.waterline-label::before,.waterline-label::after{content:"";flex:1;height:1px;background:var(--waterline)}
+.waterline-text{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--waterline);white-space:nowrap;padding:6px 14px}
+
+/* visibility badges */
+.vis-badge{display:inline-flex;align-items:center;gap:5px;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-top:6px;align-self:flex-start}
+.vis-badge.visible{background:rgba(14,122,111,.15);color:var(--c-eventos-b);border:1px solid rgba(14,122,111,.3)}
+.vis-badge.hidden{background:rgba(255,255,255,.12);color:var(--c-mentais-ink);border:1px solid rgba(184,216,227,.25)}
+
+@media(max-width:640px){.layer{grid-template-columns:1fr}.layer-meta{border-right:none !important;border-bottom:1px solid rgba(0,0,0,.1)}}
+@media print{.layer{break-inside:avoid}}
+
+/* ── ALAVANCAGEM ── */
+.leverage-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px}
+.lev-block{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.lev-block .lev-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:6px}
+.lev-block p{font-size:14px;line-height:1.55;color:var(--ink)}
+.lev-block.action{border-left:5px solid var(--accent);background:var(--tint-accent)}
+.lev-block.action .lev-label{color:var(--accent)}
+@media(max-width:680px){.leverage-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- PAGE HEADER -->
+  <header>
+    <div class="kicker">
+      <span class="brand">{{NOME_DO_TIME}} · Pensamento Sistêmico</span>
+      <span class="meta">{{DATA_LEGIVEL}} · Sessão {{TIMESTAMP}}</span>
+    </div>
+    <p class="doc-title">Iceberg Model</p>
+  </header>
+
+  <!-- DIAGRAMA SVG DO ICEBERG -->
+  <span class="secnum">Diagrama</span>
+  <div class="iceberg-svg-wrap">
+    <!--
+      viewBox 1000×340
+      Linha d'água: y=140 (horizontal tracejada atravessando toda a largura)
+      Iceberg acima: trapézio estreito no topo (visível) — ponta do iceberg
+      Iceberg abaixo: trapézio largo (submerso) — maior parte
+      Gradiente azul-oceano para a parte submersa
+      As 4 faixas de camada são indicadas por linhas horizontais dentro do iceberg
+    -->
+    <svg viewBox="0 0 1000 340" xmlns="http://www.w3.org/2000/svg" aria-label="Diagrama do modelo iceberg">
+      <defs>
+        <!-- gradiente oceano (parte submersa) -->
+        <linearGradient id="ocean" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%"   stop-color="#cde8ef"/>
+          <stop offset="100%" stop-color="#0d3a4a"/>
+        </linearGradient>
+        <!-- gradiente céu (fundo acima) -->
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%"   stop-color="#f0f8fa"/>
+          <stop offset="100%" stop-color="#d6eff4"/>
+        </linearGradient>
+        <style>
+          .wl-line{stroke:#1d5f78;stroke-width:2;stroke-dasharray:8 5}
+          .layer-div{stroke:rgba(255,255,255,.25);stroke-width:1;stroke-dasharray:4 4}
+          .lbl-layer-above{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;fill:#0a5c53}
+          .lbl-layer-below{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;fill:#b8d8e3}
+          .lbl-question{font-size:9.5px;font-style:italic;fill-opacity:.75}
+          .lbl-question-above{fill:#0a5c53}
+          .lbl-question-below{fill:#cde8ef}
+          .lbl-pct{font-size:28px;font-weight:900;fill-opacity:.18;text-anchor:middle}
+          .lbl-pct-above{fill:#0e7a6f}
+          .lbl-pct-below{fill:#ffffff}
+          .wl-tag{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+          .lever-arrow{fill:none;stroke:#7c3aed;stroke-width:2;stroke-dasharray:5 3;marker-end:url(#arrowLev)}
+        </style>
+        <marker id="arrowLev" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L7,3 z" fill="#7c3aed"/>
+        </marker>
+      </defs>
+
+      <!-- fundo céu -->
+      <rect x="0" y="0" width="1000" height="145" fill="url(#sky)" rx="0"/>
+      <!-- fundo oceano -->
+      <rect x="0" y="145" width="1000" height="195" fill="url(#ocean)" rx="0"/>
+
+      <!-- ICEBERG ACIMA DA ÁGUA (ponta — trapézio estreito) -->
+      <!-- vertices: topo-centro (500,12), alarga até y=140 -->
+      <polygon points="500,12 390,140 610,140" fill="#e8f4f3" stroke="#0e7a6f" stroke-width="1.5"/>
+
+      <!-- ICEBERG ABAIXO DA ÁGUA (trapézio largo) -->
+      <polygon points="390,145 610,145 780,320 220,320" fill="url(#ocean)" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
+
+      <!-- divisor Estruturas/Modelos Mentais (y=240) -->
+      <line x1="270" y1="240" x2="730" y2="240" class="layer-div"/>
+
+      <!-- LINHA D'ÁGUA -->
+      <line x1="0" y1="142" x2="1000" y2="142" class="wl-line"/>
+      <!-- tag linha d'água -->
+      <rect x="420" y="130" width="160" height="22" rx="3" fill="#1d5f78"/>
+      <text x="500" y="145" class="wl-tag" fill="#cde8ef" text-anchor="middle">Linha d'água</text>
+
+      <!-- ── LABELS ACIMA ── -->
+      <!-- EVENTOS -->
+      <text x="500" y="90" class="lbl-layer-above" text-anchor="middle">Eventos</text>
+      <text x="500" y="106" class="lbl-question lbl-question-above" text-anchor="middle">O que está acontecendo agora?</text>
+      <!-- percentual decorativo -->
+      <text x="500" y="135" class="lbl-pct lbl-pct-above">10%</text>
+
+      <!-- PADRÕES — entre a ponta e a linha d'água (estreito — só label lateral) -->
+      <!-- (Padrões fica na faixa y=70-140 — por isso é mostrado na seção de layers HTML abaixo) -->
+
+      <!-- ── LABELS ABAIXO ── -->
+      <!-- ESTRUTURAS (y 145–240) -->
+      <text x="500" y="188" class="lbl-layer-below" text-anchor="middle">Estruturas</text>
+      <text x="500" y="204" class="lbl-question lbl-question-below" text-anchor="middle">O que influencia os padrões?</text>
+
+      <!-- MODELOS MENTAIS (y 240–320) -->
+      <text x="500" y="262" class="lbl-layer-below" text-anchor="middle">Modelos Mentais</text>
+      <text x="500" y="278" class="lbl-question lbl-question-below" text-anchor="middle">Que crenças e premissas moldam o sistema?</text>
+
+      <!-- ── SETA DE ALAVANCAGEM ── -->
+      <!-- seta direita indicando que quanto mais fundo, maior a alavancagem -->
+      <line x1="860" y1="30" x2="860" y2="310" class="lever-arrow"/>
+      <text x="874" y="60"  font-size="9" fill="#7c3aed" font-weight="700" letter-spacing=".08em">BAIXA</text>
+      <text x="874" y="175" font-size="9" fill="#7c3aed" font-weight="700" letter-spacing=".08em" opacity=".8">↓</text>
+      <text x="874" y="305" font-size="9" fill="#7c3aed" font-weight="700" letter-spacing=".08em">ALTA</text>
+      <text x="910" y="175" font-size="9" fill="#7c3aed" font-weight="700" letter-spacing=".06em" text-anchor="middle" transform="rotate(-90,910,175)">ALAVANCAGEM</text>
+
+      <!-- ── VISIBILIDADE labels laterais ── -->
+      <text x="30" y="80"  font-size="9" fill="#0a5c53" font-weight="700" letter-spacing=".1em">VISÍVEL</text>
+      <text x="30" y="230" font-size="9" fill="#b8d8e3" font-weight="700" letter-spacing=".1em">OCULTO</text>
+
+    </svg>
+  </div>
+
+  <!-- CAMADAS — conteúdo detalhado -->
+  <span class="secnum">Conteúdo por camada</span>
+
+  <!-- waterline label entre Padrões e Estruturas -->
+  <div class="layers">
+
+    <!-- EVENTOS -->
+    <div class="layer l-eventos">
+      <div class="layer-meta">
+        <span class="layer-depth">Nível 1 · visível</span>
+        <span class="layer-name">Eventos</span>
+        <span class="layer-question">O que está acontecendo agora?</span>
+        <span class="vis-badge visible">▲ Acima da linha d'água</span>
+      </div>
+      <div class="layer-content">
+        <ul><li>{{EVENTOS}}</li></ul>
+      </div>
+    </div>
+
+    <!-- PADRÕES -->
+    <div class="layer l-padroes">
+      <div class="layer-meta">
+        <span class="layer-depth">Nível 2 · visível</span>
+        <span class="layer-name">Padrões</span>
+        <span class="layer-question">O que tem acontecido ao longo do tempo?</span>
+        <span class="vis-badge visible">▲ Acima da linha d'água</span>
+      </div>
+      <div class="layer-content">
+        <ul><li>{{PADROES}}</li></ul>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- waterline separator -->
+  <div class="waterline-label">
+    <span class="waterline-text">Linha d'água — abaixo: oculto, maior alavancagem</span>
+  </div>
+
+  <div class="layers">
+
+    <!-- ESTRUTURAS -->
+    <div class="layer l-estruturas">
+      <div class="layer-meta">
+        <span class="layer-depth">Nível 3 · oculto</span>
+        <span class="layer-name">Estruturas</span>
+        <span class="layer-question">O que influencia esses padrões?</span>
+        <span class="vis-badge hidden">▼ Abaixo da linha d'água</span>
+      </div>
+      <div class="layer-content">
+        <ul><li>{{ESTRUTURAS}}</li></ul>
+      </div>
+    </div>
+
+    <!-- MODELOS MENTAIS -->
+    <div class="layer l-mentais">
+      <div class="layer-meta">
+        <span class="layer-depth">Nível 4 · oculto · maior alavancagem</span>
+        <span class="layer-name">Modelos Mentais</span>
+        <span class="layer-question">Que crenças e premissas moldam o sistema?</span>
+        <span class="vis-badge hidden">▼ Fundo do iceberg</span>
+      </div>
+      <div class="layer-content">
+        <ul><li>{{MODELOS_MENTAIS}}</li></ul>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ALAVANCAGEM -->
+  <span class="secnum">Avaliação de alavancagem</span>
+  <div class="leverage-grid">
+
+    <div class="lev-block">
+      <span class="lev-label">Nível de intervenção escolhido</span>
+      <p>{{NIVEL_INTERVENCAO}}</p>
+    </div>
+
+    <div class="lev-block">
+      <span class="lev-label">Justificativa</span>
+      <p>{{JUSTIFICATIVA}}</p>
+    </div>
+
+    <div class="lev-block action">
+      <span class="lev-label">Próxima ação concreta</span>
+      <p>{{PROXIMA_ACAO}}</p>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>Gerado por <strong>{{NOME_DO_TIME}}</strong> · {{TIMESTAMP}}</span>
+    <span>Fonte: <code>artifacts/{{NN-nome}}.md</code></span>
+  </footer>
+
+</div>
+</body>
+</html>

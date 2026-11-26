@@ -1,0 +1,93 @@
+---
+defaults:
+  - artifacts: standard
+  - tavily@gpt_researcher.tavily: standard
+  - _self_
+model:
+  provider: azure_openai
+  name: ???
+  timeout_seconds: 120
+  max_retries: 3
+  temperature: 0.0
+credentials:
+  llm:
+    vault_path: ???
+    key_path: ???
+    fields:
+      api_key: AZURE_OPENAI_API_KEY
+      endpoint: AZURE_OPENAI_ENDPOINT
+      api_version: AZURE_OPENAI_API_VERSION
+  search:
+    vault_path: ???
+    key_path: ???
+    fields:
+      tavily_api_key: TAVILY_API_KEY
+operations:
+  max_structured_output_repairs: 3
+  initial_validation_max_structured_output_repairs: 1
+  stage_delay_seconds: 0
+  stage4_input_token_limit: 100000
+  source_url_mode: repair_then_validate
+  error_body_trace_chars: 2000
+  corrections:
+    coverage_gap: Não há resposta sustentada por evidência direta.
+    missing_verdict_rationale: Não há veredito disponível para esta hipótese.
+    outside_window_scope_note: fora da janela da pergunta
+artifacts:
+  root_directory: artifacts/eval_gpt_researcher
+live_chain:
+  execution_as_of: ???
+source_urls:
+  concurrency: 10
+  timeout_seconds: 15.0
+  browser_impersonate: chrome
+  browser_timeout_seconds: 20.0
+  user_agent: >-
+    Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)
+    Chrome/130.0 Safari/537.36
+  accept_language: "pt-BR,pt;q=0.9,en;q=0.8"
+logging:
+  directory: logs
+  filename_pattern: "openai-rate-limit-{sequence:04d}.log"
+  level: DEBUG
+  format: "%(asctime)s %(levelname)s %(name)s %(message)s"
+  debug_loggers: [openai, httpx, httpcore, langchain, langgraph]
+gpt_researcher:
+  report_type: research_report
+  report_source: web
+  retriever: tavily
+  scraper: tavily_extract
+  search_timeout_seconds: 120
+  max_results: 10
+  max_searches: 10
+  country: br
+  language: pt-br
+  max_subtopics: 5
+  nlp_model: pt_core_news_md
+  negation_terms: [não, sem, nem, nunca]
+  engine:
+    max_subqueries: 3
+    chunk_size: 1000
+    chunk_overlap: 100
+    k1: 1.5
+    b: 0.75
+    compression_threshold: 8000
+    bypass_documents: 10
+    document_prefix: 50000
+    selected_chunks: 25
+    relative_threshold: 0.5
+  tavily:
+    extract_depth: basic
+    extract_format: markdown
+    query_target_length: 360
+pdf:
+  ocr_language: por
+  ocr_dpi: 300
+  min_markdown_ratio: 0.5
+  reflow:
+    repeated_line_min_occurrences: 10
+    repeated_line_max_length: 80
+    repeated_line_min_total_lines: 200
+    min_non_empty_lines: 100
+    max_median_line_length: 80
+    min_mid_sentence_break_ratio: 0.30

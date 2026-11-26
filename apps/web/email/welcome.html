@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<!--
+  ⚠️ ESTE ARQUIVO É ESPELHO, NÃO FONTE.
+
+  Quem monta os e-mails que a plataforma envia de verdade é
+  `apps/api-app/src/application/email-template/email-shell.ts` — uma função que
+  recebe os slots (saudação, título, corpo, CTA, credencial, rodapé) e devolve
+  este mesmo documento. Nada de código importa este HTML.
+
+  Ele existe para duas coisas: conferir a identidade visual no navegador sem
+  disparar e-mail, e servir de molde quando a casca precisar mudar. Se alterar
+  aqui, altere lá também — e o contrário. Divergir é fácil e ninguém percebe:
+  não há teste cruzando os dois.
+
+  A peça retratada é a de admin provisionado (com senha temporária), que é o
+  caso que exercita o ticket tracejado. O convite por link de aceite usa a mesma
+  casca com `credential: null`.
+-->
+<html lang="pt-BR" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="x-apple-disable-message-reformatting" />
+  <title>Bem-vindo à Aira</title>
+  <!--[if mso]>
+  <style type="text/css">
+    table { border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+    td, th { mso-line-height-rule: exactly; }
+  </style>
+  <![endif]-->
+  <style type="text/css">
+    /* Reset email-safe */
+    body, table, td, p, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+    table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; border-collapse: collapse; }
+    img { -ms-interpolation-mode: bicubic; border: 0; outline: none; text-decoration: none; display: block; }
+    body { margin: 0; padding: 0; width: 100% !important; }
+    a { text-decoration: none; }
+
+    /* Hero com background fixed-height pra preservar área do gradient */
+    .hero-bg { min-height: 320px; height: 320px; }
+
+    /* Mobile (<480px) */
+    @media only screen and (max-width: 480px) {
+      .container { width: 100% !important; }
+      .px-40 { padding-left: 24px !important; padding-right: 24px !important; }
+      .body-text { max-width: 100% !important; }
+      .title { font-size: 28px !important; }
+      .hero-bg { min-height: 260px !important; height: 260px !important; }
+    }
+  </style>
+</head>
+<body style="margin:0;padding:0;background-color:#F4F1EC;font-family:'DM Sans','Helvetica Neue',Helvetica,Arial,sans-serif;color:#0F0F0F;">
+  <!-- Preheader (oculto, aparece no inbox preview) -->
+  <div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">
+    Você foi convidado(a) para a Aira. Use a senha temporária e acesse sua conta.
+  </div>
+
+  <!-- Wrapper full-bleed -->
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color:#F4F1EC;">
+    <tr>
+      <td align="center" style="padding:40px 16px;">
+
+        <!-- Container 520px -->
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="520" class="container" style="background-color:#FFFFFF;border-radius:6px;box-shadow:0 8px 28px rgba(15,15,15,0.08);overflow:hidden;">
+
+          <!-- Hero com gradient como background (texto sobreposto à imagem) -->
+          <!-- Outlook: VML rect com fill type=frame; outros clients:
+               background-image inline na <td>. Fallback bgcolor=#FFFFFF
+               garante texto legível mesmo se a imagem falhar. -->
+          <tr>
+            <td valign="top" align="center" class="px-40 hero-bg" bgcolor="#FFFFFF"
+                background="https://aira.mjv.com.br/assets/welcome-header.jpg"
+                style="background-image:url('https://aira.mjv.com.br/assets/welcome-header.jpg');background-size:cover;background-position:center;background-repeat:no-repeat;padding:8px 40px 24px 40px;">
+              <!--[if gte mso 9]>
+              <v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false"
+                      style="position:absolute;width:520px;height:320px;top:0;left:0;mso-position-horizontal:left;mso-position-vertical:top;">
+                <v:fill type="frame" src="https://aira.mjv.com.br/assets/welcome-header.jpg" color="#FFFFFF" />
+                <v:textbox inset="0,0,0,0">
+              <![endif]-->
+              <div>
+                <p class="greeting" style="margin:0;font-size:14px;line-height:1.4;color:#6B6B6B;font-family:'DM Sans','Helvetica Neue',Helvetica,Arial,sans-serif;">
+                  Olá, {{nome_admin}}
+                </p>
+                <h1 class="title" style="margin:0 0 24px 0;font-size:32px;line-height:1.05;font-weight:600;letter-spacing:-0.02em;color:#0F0F0F;font-family:'DM Sans','Helvetica Neue',Helvetica,Arial,sans-serif;">
+                  Bem-vindo
+                </h1>
+                <!-- PNG, não SVG: o Gmail não renderiza SVG em e-mail. O `alt`
+                     vai estilizado de propósito — com a imagem bloqueada (padrão
+                     em boa parte dos clientes), lê-se "aira" no lugar certo. -->
+                <img src="https://aira.mjv.com.br/assets/aira-logo-email.png"
+                     alt="aira"
+                     width="120" height="45"
+                     style="display:inline-block;height:45px;width:120px;border:0;outline:none;font-family:'DM Sans','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:600;font-size:26px;color:#0F0F0F;" />
+              </div>
+              <!--[if gte mso 9]>
+                </v:textbox>
+              </v:rect>
+              <![endif]-->
+            </td>
+          </tr>
+
+          <!-- Body -->
+          <tr>
+            <td align="center" class="px-40" style="padding:8px 40px 40px 40px;">
+
+              <!-- Texto principal -->
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" class="body-text" style="max-width:480px;">
+                <tr>
+                  <td align="center" style="padding-bottom:24px;">
+                    <p style="margin:0;font-size:14px;line-height:1.6;color:#3A3A3A;font-family:'DM Sans','Helvetica Neue',Helvetica,Arial,sans-serif;">
+                      Você foi convidado(a) para administrar o espaço de <strong style="color:#0F0F0F;">{{nome_cliente}}</strong> na Aira — a plataforma de personas sintéticas e pesquisa qualitativa da MJV.
+                      <br /><br />
+                      Você poderá trocar a senha logo ao entrar. Qualquer dúvida, é só responder este e-mail.
+                    </p>
+                  </td>
+                </tr>
+
+                <!-- Credencial — ticket dashed -->
+                <tr>
+                  <td style="padding-bottom:24px;">
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color:#FAFAF7;border:1px dashed rgba(15,15,15,0.4);border-radius:6px;">
+                      <tr>
+                        <td style="padding:14px 16px;font-family:'DM Sans','Helvetica Neue',Helvetica,Arial,sans-serif;">
+                          <p style="margin:0 0 4px 0;font-size:10px;line-height:1.4;color:#6B6B6B;">
+                            Senha temporária · expira em 7d
+                          </p>
+                          <p style="margin:0;font-family:'Courier New',Courier,monospace;font-size:14px;font-weight:500;color:#0F0F0F;letter-spacing:0.04em;">
+                            {{senha_temp}}
+                          </p>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+
+                <!-- CTA bulletproof button (Outlook VML + a-tag fallback) -->
+                <tr>
+                  <td align="center" style="padding-bottom:16px;">
+                    <!--[if mso]>
+                    <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word"
+                                 href="{{link_acesso}}"
+                                 style="height:44px;v-text-anchor:middle;width:220px;"
+                                 arcsize="14%" stroke="f" fillcolor="#9665EF">
+                      <w:anchorlock/>
+                      <center style="color:#FFFFFF;font-family:Helvetica,Arial,sans-serif;font-size:14px;font-weight:500;">
+                        Acessar minha conta
+                      </center>
+                    </v:roundrect>
+                    <![endif]-->
+                    <!--[if !mso]><!-- -->
+                    <a href="{{link_acesso}}"
+                       style="background-color:#9665EF;border-radius:6px;color:#FFFFFF;display:inline-block;font-family:'DM Sans','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;font-weight:500;line-height:44px;padding:0 22px;text-decoration:none;mso-hide:all;">
+                      Acessar minha conta &nbsp;→
+                    </a>
+                    <!--<![endif]-->
+                  </td>
+                </tr>
+
+                <!-- Link fallback -->
+                <tr>
+                  <td align="center" style="padding-top:8px;">
+                    <p style="margin:0;font-size:12px;line-height:1.6;color:#6B6B6B;font-family:'DM Sans','Helvetica Neue',Helvetica,Arial,sans-serif;">
+                      Se o botão não funcionar, copie este link no navegador:<br />
+                      <span style="font-family:'Courier New',Courier,monospace;font-size:10px;color:#3A3A3A;word-break:break-all;">
+                        {{link_acesso}}
+                      </span>
+                    </p>
+                  </td>
+                </tr>
+              </table>
+
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="background-color:#FAFAF7;border-top:1px solid #E8E8E5;padding:20px 40px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+                <tr>
+                  <td align="left" style="font-family:'DM Sans','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:10px;color:#6B6B6B;">
+                    <span style="color:#0F0F0F;font-weight:500;">aira</span> · MJV Tecnologia
+                  </td>
+                  <td align="right" style="font-family:'DM Sans','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:10px;color:#6B6B6B;">
+                    {{nome_cliente}}
+                  </td>
+                </tr>
+              </table>
+              <p style="margin:8px 0 0 0;font-family:'DM Sans','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:10px;line-height:1.5;color:rgba(107,107,107,0.85);">
+                Você recebeu este e-mail porque foi convidado(a) a administrar um espaço.
+                Se não reconhece, ignore esta mensagem.
+              </p>
+            </td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

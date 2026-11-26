@@ -1,0 +1,52 @@
+defaults:
+  - researcher
+  - _self_
+hydra:
+  searchpath:
+    - file://${oc.env:WEB_SEARCH_HYDRA_DIR}
+model:
+  name: ${oc.env:WEB_SEARCH_MODEL}
+gpt_researcher:
+  tavily:
+    base_url: ${oc.env:WEB_SEARCH_TAVILY_BASE_URL}
+credentials:
+  llm:
+    vault_path: /tmp/web-search-secrets/providers.env.enc
+    key_path: /tmp/web-search-secrets/providers.key
+  search:
+    vault_path: ${credentials.llm.vault_path}
+    key_path: ${credentials.llm.key_path}
+live_chain:
+  execution_as_of: null
+artifacts:
+  root_directory: /tmp/web-search-artifacts
+logging:
+  directory: /tmp/web-search-logs
+service:
+  transports_class: ${oc.env:WEB_SEARCH_TRANSPORTS_CLASS,null}
+  timezone: America/Sao_Paulo
+  database_secret: ${oc.env:WEB_SEARCH_DATABASE_SECRET}
+  provider_secret: ${oc.env:WEB_SEARCH_PROVIDER_SECRET}
+  execution_arn: ${oc.env:WEB_SEARCH_STATE_MACHINE_ARN}
+  entry_queue_arn: ${oc.env:WEB_SEARCH_ENTRY_QUEUE_ARN}
+  research_queue_arn: ${oc.env:WEB_SEARCH_RESEARCH_QUEUE_ARN}
+  entry_dlq_arn: ${oc.env:WEB_SEARCH_ENTRY_DLQ_ARN}
+  research_dlq_arn: ${oc.env:WEB_SEARCH_RESEARCH_DLQ_ARN}
+  lease_seconds: 960
+  retry:
+    initial_seconds: 1
+    budget_seconds: 870
+    reserve_seconds: 30
+    sdk_max_retries: 0
+  usage_url: ${oc.env:WEB_SEARCH_USAGE_URL,null}
+  usage:
+    max_attempts: 3
+    attempt_timeout_seconds: 2
+    backoff_seconds: [0.25, 0.75]
+    failures_to_open: 5
+    open_seconds: 30
+    exit_reserve_seconds: 1
+  invocation_input_filename: input.json
+  invocation_artifacts:
+    bucket: ${oc.env:WEB_SEARCH_ARTIFACTS_BUCKET,null}
+    prefix: ${oc.env:WEB_SEARCH_ARTIFACTS_PREFIX,null}

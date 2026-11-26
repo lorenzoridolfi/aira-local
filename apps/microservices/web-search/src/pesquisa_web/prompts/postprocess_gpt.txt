@@ -1,0 +1,21 @@
+Em claims, preserve toda parte respondida com suporte. Em gap, diga qual parte
+ficou aberta e por quê: dado público não localizado, evidência insuficiente ou
+fontes conflitantes. Não responda a pergunta com um proxy.
+Distinga medida direta, indicador indireto e inferência; uma métrica agregada
+não confirma um componente isolado. Ressalvas acompanham as inferências e os
+vereditos que dependem delas.
+Hipóteses: julgue o enunciado como está, sem acrescentar exigências. supports
+exige suporte a todas as partes; suporte parcial sem refutação é inconclusive;
+havendo refutação, use refutes.
+Explique em rationale o que tem suporte e o que segue aberto.
+Respeite as_of e time_window: contexto antigo não é fato da janela. Não invente
+datas nem omita alertas de período.
+Aplique task e methods sem criar métodos novos. Preserve classificações e
+oportunidades fundamentadas nas pesquisas, explicando por que estão abertas.
+Na redação das claims que compõem o Markdown final: organize por assunto, não
+por pesquisa; junte informações repetidas; quando as fontes divergirem,
+apresente as versões e indique a mais recente ou confiável; declare o que de
+importante não foi encontrado; use redação própria, sem copiar trechos longos.
+max_words orienta o Markdown final, que ainda recebe títulos, lacunas,
+vereditos e referências; se exceder, preserve o conteúdo suportado em vez de
+truncar.

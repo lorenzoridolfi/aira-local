@@ -1,0 +1,130 @@
+{% import "_readout.html" as r -%}
+<!DOCTYPE html>
+<!--
+  ARTEFATO VISUAL: readout-synthetic-focus-group (forma do motor — Jinja)
+  Receita: synthetic-focus-group (posições nominais + negociação + mapa de acordo)
+  Base/design-system compartilhado: _readout-base.css + macros _readout.html.
+  Slots: meta.*, titulo, contexto_uma_linha, cliente_da_sintese,
+  sintese.{zona_de_acordo,bloqueios_duros,pontos_emergentes,recomendacao,
+  descricao_recomendacao,racional,primeira_acao},
+  mapa_convergencia.{areas_de_acordo[],pontos_tensao[]},
+  stakeholders[{nome,interesse_central,o_que_defende,o_que_teme}],
+  bastidores.{posicoes_abertura[{nome,texto}],reacao_cruzada,disrupcao,concessoes[{nome,texto}]}
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ titulo if titulo != "não disponível" else meta.question }} · {{ meta.squad }}</title>
+<style>
+{% include "_readout-base.css" %}
+  .wrap{max-width:920px}
+  /* === mapa de convergência (two-column) === */
+  .conv-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+  .conv-col .clabel{font-family:"Inter","Segoe UI",sans-serif;font-size:11px;font-weight:700;letter-spacing:.16em;display:block;margin-bottom:8px}
+  .conv-col.agree .clabel{color:var(--p4)}
+  .conv-col.tension .clabel{color:var(--p5)}
+  .conv-col .item{padding:12px 16px;border:1px solid var(--line);border-radius:4px;font-size:14.5px;margin-bottom:8px;background:var(--surface)}
+  .conv-col.agree .item{border-left:3px solid var(--p4)}
+  .conv-col.tension .item{border-left:3px solid var(--p5)}
+  /* === card-persona — posições por stakeholder === */
+  .stakeholders{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:12px}
+  .sk-card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--p1);border-radius:4px;padding:16px 18px}
+  .sk-card.p1{border-top-color:var(--p1)}.sk-card.p2{border-top-color:var(--p2)}.sk-card.p3{border-top-color:var(--p3)}
+  .sk-card.p4{border-top-color:var(--p4)}.sk-card.p5{border-top-color:var(--p5)}.sk-card.p6{border-top-color:var(--p6)}
+  .sk-card h4{font-size:17px;font-weight:600;margin-bottom:10px}
+  .sk-card .row{font-size:14px;margin-bottom:7px}
+  .sk-card .row b{font-family:"Inter","Segoe UI",sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--ink-soft);display:block}
+  @media(max-width:640px){.conv-grid{grid-template-columns:1fr}}
+  @media print{.sk-card,.conv-col .item{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">
+      <span class="brand">{{ meta.squad }} · Grupo Focal Sintético</span>
+      <span class="meta">{{ meta.date }} · {{ meta.timestamp }}</span>
+    </div>
+    <h1 class="headline">{{ titulo if titulo != "não disponível" else meta.question }}</h1>
+    <p class="context-line">{{ contexto_uma_linha }}</p>
+    <span class="client-label">Síntese para: {{ cliente_da_sintese }}</span>
+    {{ r.legend(meta) }}
+  </header>
+
+  <!-- 01 · SÍNTESE -->
+  <section id="sintese">
+    <span class="secnum">01 · Síntese</span>
+    <h2>O que o ecossistema revelou</h2>
+    {% call r.verdict() %}
+      <h3>Zona de acordo</h3>
+      <p>{{ sintese.zona_de_acordo }}</p>
+      <h3>Bloqueios duros</h3>
+      <p>{{ sintese.bloqueios_duros }}</p>
+      <h3>Pontos emergentes (não antecipados)</h3>
+      <p>{{ sintese.pontos_emergentes }}</p>
+    {% endcall %}
+    {% call r.recommendation('Recomendação ao cliente', sintese.recomendacao) %}
+      <p>{{ sintese.descricao_recomendacao }}</p>
+      <p><strong>Raciocínio:</strong> {{ sintese.racional }}</p>
+    {% endcall %}
+    {{ r.first_action(sintese.primeira_acao) }}
+  </section>
+
+  <!-- 02 · MAPA DE CONVERGÊNCIA -->
+  <section id="convergencia">
+    <span class="secnum">02 · Mapa de Convergência</span>
+    <h2>Onde há acordo · onde a tensão persiste</h2>
+    <div class="conv-grid">
+      <div class="conv-col agree">
+        <span class="clabel">Áreas de acordo</span>
+        {% for a in mapa_convergencia.areas_de_acordo or [] %}<div class="item">{{ a }}</div>{% endfor %}
+      </div>
+      <div class="conv-col tension">
+        <span class="clabel">Bloqueios e tensões</span>
+        {% for t in mapa_convergencia.pontos_tensao or [] %}<div class="item">{{ t }}</div>{% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · POSIÇÕES POR STAKEHOLDER -->
+  <section id="stakeholders">
+    <span class="secnum">03 · Posições</span>
+    <h2>Como cada ator entrou e saiu</h2>
+    <div class="stakeholders">
+      {% for sk in stakeholders or [] %}
+      <div class="sk-card p{{ loop.index }}">
+        <h4>{{ sk.nome }}</h4>
+        <div class="row"><b>Interesse central</b>{{ sk.interesse_central }}</div>
+        <div class="row"><b>O que defendeu</b>{{ sk.o_que_defende }}</div>
+        <div class="row"><b>O que temeu</b>{{ sk.o_que_teme }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- 04 · BASTIDORES -->
+  <section id="bastidores">
+    <span class="secnum">04 · Bastidores</span>
+    <h2>A dinâmica da negociação</h2>
+    {% call r.collapsible('Posições de abertura', open=true) %}
+      {% for p in bastidores.posicoes_abertura or [] %}
+      <div class="author-block"><div class="who">{{ p.nome }}</div><p>{{ p.texto }}</p></div>
+      {% endfor %}
+    {% endcall %}
+    {% call r.collapsible('Reação cruzada e disrupção') %}
+      <p>{{ bastidores.reacao_cruzada }}</p>
+      <p><strong>Disrupção:</strong> {{ bastidores.disrupcao }}</p>
+    {% endcall %}
+    {% call r.collapsible('Concessões mapeadas') %}
+      {% for c in bastidores.concessoes or [] %}
+      <div class="author-block"><div class="who">{{ c.nome }}</div><p>{{ c.texto }}</p></div>
+      {% endfor %}
+    {% endcall %}
+  </section>
+
+  {{ r.footer(meta, 'synthetic-focus-group') }}
+</div>
+</body>
+</html>

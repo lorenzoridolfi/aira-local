@@ -1,0 +1,30 @@
+{
+  "legacy": "deliverable._hint_for",
+  "config": {
+    "SYNTH_PRIOR_SECTION_MAX_CHARS": 5000,
+    "SYNTH_PRIOR_MAX_CHARS": 24000,
+    "SYNTH_MAX_TOKENS": 4000,
+    "GATE_JSON_SCHEMA": "auto",
+    "AUDIT_LOG": false
+  },
+  "builder": "hint",
+  "args": {
+    "key": "bastidores",
+    "schema": {
+      "ideias_por_participante": [
+        {
+          "participante": "Nome do participante 1",
+          "ideias": [
+            "…"
+          ]
+        }
+      ],
+      "critica_por_participante": [
+        {
+          "participante": "Nome do participante 1",
+          "critica": "…"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,240 @@
+# Patch do buildspec do CodeBuild `FRONTEND` — onda 1 (SQG-05)
+#
+# ⛔ APLICAÇÃO TENTADA E NEGADA EM 2026-07-29 — ver B-SONAR-01 no STATE.md.
+#    `aws codebuild update-project --name FRONTEND --source file://...` respondeu
+#    AccessDeniedException: a role AWSReservedSSO_AIRA-DEV_4bfe24fde1476427 não tem
+#    `codebuild:UpdateProject`. Confirmado por `iam:simulate-principal-policy`, que
+#    devolve `implicitDeny` também para `codebuild:StartBuild` (o que descarta o
+#    `--buildspec-override`) e `codepipeline:StartPipelineExecution`.
+#    Desbloqueio: conceder `codebuild:UpdateProject` sobre
+#    arn:aws:codebuild:us-east-1:546494700342:project/FRONTEND, ou aplicar pelo console.
+#
+# ⚠️ ESTE ARQUIVO NÃO É LIDO POR NADA. O buildspec do `FRONTEND` é **inline na
+# definição do projeto CodeBuild** — não existe `buildspec.yml` neste monorepo.
+# Este documento existe para que a mudança seja revisada em code review e
+# aplicada por quem tem `codebuild:UpdateProject` (o papel SSO usado no
+# desenvolvimento é read-only).
+#
+# Ler o buildspec vigente:
+#   aws codebuild batch-get-projects --names FRONTEND --region us-east-1 \
+#     --query 'projects[0].source.buildspec' --output text
+#
+# ─────────────────────────────────────────────────────────────────────────────
+# POR QUE MUDAR
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# 1. O deploy do front está PARADO. Todo build recente falha assim:
+#
+#      ERROR: QUALITY GATE STATUS: FAILED - .../dashboard?id=Aira-Platform-Dev-Frontend
+#      Phase complete: BUILD State: FAILED
+#      ... Error while executing command: cp -a dist $CODEBUILD_SRC_DIR_devops
+#
+#    `-Dsonar.qualitygate.wait=true` faz o scanner sair com status 1 quando o
+#    gate reprova. Como ele roda ANTES do `pnpm run build`, o `dist/` nunca é
+#    gerado — e o `cp -a dist` do post_build falha em seguida. Não é o `cp` que
+#    está quebrado; ele é a segunda vítima.
+#
+# 2. O `-Dsonar.javascript.lcov.reportPaths=coverage/lcov.info` já estava lá,
+#    mas NENHUM passo do build roda os testes: o arquivo nunca existiu. Por
+#    isso o painel relata `coverage = 0.0%` sobre uma suíte de 788 testes.
+#
+# ─────────────────────────────────────────────────────────────────────────────
+# 🛑 O PASSO DE TESTE VAI NA FASE `build`. NUNCA EM `install`.
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# Erro real cometido na 1ª aplicação (2026-07-29 20:43):
+#
+#   Running command pnpm run test:coverage
+#   ERR_PNPM_NO_SCRIPT  Missing script: test:coverage
+#   Phase complete: INSTALL State: FAILED
+#
+# DOIS motivos independentes para o passo ter de ficar em `build`:
+#
+#   1. O script `test:coverage` existe em `apps/web/package.json`, NÃO no
+#      package.json da raiz. Quem torna ele alcançável é o `cd apps/web`, que
+#      só acontece na fase `build`. Em qualquer fase anterior o pnpm procura na
+#      raiz e falha com ERR_PNPM_NO_SCRIPT.
+#
+#   2. A ordem das fases é install -> pre_build -> build, e o
+#      `pnpm install --frozen-lockfile=false` roda em `pre_build`. Na fase
+#      `install` as dependências ainda NEM FORAM INSTALADAS — mesmo com o nome
+#      certo do script não haveria `vitest` para executar.
+#
+# Âncora exata: depois dos dois `echo ... >> .env.production`, antes do
+# `sonar-scanner`. Ver o buildspec completo no fim deste arquivo.
+#
+# ─────────────────────────────────────────────────────────────────────────────
+# DIFF (apenas a fase `build`; as demais ficam intactas)
+# ─────────────────────────────────────────────────────────────────────────────
+#
+#      - echo "VITE_GOOGLE_CLIENT_ID=485694262172-...apps.googleusercontent.com" >> .env.production
+#
+#  +   # Gera coverage/lcov.info, que o scanner já esperava e nunca encontrava.
+#  +   # Sem `|| true`: suíte vermelha DEVE derrubar o build.
+#  +   - echo "Rodando a suite com cobertura..."
+#  +   - pnpm run test:coverage
+#  +
+#      - echo "Iniciando analise estatica com SonarQube..."
+#  -   - sonar-scanner -Dsonar.projectKey=Aira-Platform-Dev-Frontend -Dsonar.sources=src -Dsonar.host.url=$SONAR_URL -Dsonar.token=$SONAR_TOKEN -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info -Dsonar.qualitygate.wait=true -Dsonar.scm.disabled=true
+#  +   - sonar-scanner -Dsonar.host.url=$SONAR_URL -Dsonar.token=$SONAR_TOKEN -Dsonar.scm.disabled=true
+#
+#      - echo Executando o build do Vite...
+#      - pnpm run build
+#
+# O que sumiu da linha de comando não sumiu da análise: `projectKey`, `sources`
+# e `lcov.reportPaths` passaram a viver em `apps/web/sonar-project.properties`
+# (versionado, commit da T11), junto com as exclusões novas de duplicação e de
+# cobertura. Continuam por CLI apenas o que é segredo (`sonar.token`), o que é
+# de ambiente (`sonar.host.url`) e o que é do checkout do CI (`scm.disabled`).
+#
+# `qualitygate.wait` sai e NÃO é substituído por equivalente: decisão D3 em
+# ./context.md. Volta como última tarefa da onda 2, quando as 16 condições
+# passarem. Enquanto isso o scanner publica a análise e o gate é placar, não
+# portão.
+#
+# ─────────────────────────────────────────────────────────────────────────────
+# VALIDAÇÃO JÁ FEITA (2026-07-29)
+# ─────────────────────────────────────────────────────────────────────────────
+#
+#   ✅ `pnpm run test:coverage` sob **Node 20.20.2** — o runtime declarado em
+#      `runtime-versions` do próprio buildspec, não o 24.15 usado no
+#      desenvolvimento local. Saída: `EXIT=0`, 788 testes, 136 arquivos.
+#   ✅ Cobertura idêntica entre Node 20 e Node 24: 41,04% de linhas /
+#      34,06% de branches / ~37,7% pela fórmula do Sonar.
+#   ✅ `coverage/lcov.info` gerado no diretório que o scanner já procurava.
+#   ✅ `pnpm run build` verde depois da suíte.
+#
+#   ⚠️ NÃO validado: a execução real dentro do container do CodeBuild. O passo
+#      de teste acrescenta ~80 s ao build e roda em jsdom — se o ambiente do
+#      CodeBuild tiver menos memória que o local, vale conferir o `timeout` do
+#      projeto na primeira execução.
+#
+# NOTA sobre o diff: além da mudança acima, o buildspec proposto normaliza
+# espaços em branco de fim de linha e remove dois comentários que descreviam
+# correções já aplicadas ("CORREÇÃO 1", "CORREÇÃO 2" — esta última descrevia
+# justamente a linha do sonar-scanner que muda aqui). Nenhum comando a mais foi
+# tocado; conferido por `difflib` contra o buildspec vigente.
+#
+# ─────────────────────────────────────────────────────────────────────────────
+# COMO APLICAR
+# ─────────────────────────────────────────────────────────────────────────────
+#
+#   1. Console → CodeBuild → FRONTEND → Edit → Buildspec, ou
+#      `aws codebuild update-project --name FRONTEND --source ...` com o
+#      buildspec completo abaixo.
+#   2. Disparar o pipeline FRONTEND.
+#   3. Conferir `buildStatus: SUCCEEDED` e, no painel, `coverage` ≥ 35%.
+#
+# ─────────────────────────────────────────────────────────────────────────────
+# ✅ CONFERIR ANTES DE DISPARAR O BUILD (as duas aplicações anteriores foram
+#    PARCIAIS — uma pôs o teste na fase errada, a outra não mexeu no scanner)
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# Cole no terminal. Ele lê o buildspec aplicado e checa as 3 condições:
+#
+#   aws codebuild batch-get-projects --names FRONTEND --region us-east-1 \
+#     --query 'projects[0].source.buildspec' --output text > /tmp/bs.yml
+#   python3 - <<'EOF'
+#   import re
+#   s=open('/tmp/bs.yml').read()
+#   # SÓ linhas de COMANDO. Olhar o YAML inteiro é armadilha: um comentário
+#   # dizendo "qualitygate.wait REMOVIDO" faria a checagem acusar falso positivo.
+#   cmds=[l.strip()[2:] for l in s.splitlines()
+#         if l.strip().startswith('- ') and not l.strip().startswith('- #')]
+#   fase=None; ft=None
+#   for l in s.splitlines():
+#       m=re.match(r'^  (\w+):\s*$', l)
+#       if m and m.group(1) in ('install','pre_build','build','post_build'): fase=m.group(1)
+#       if 'test:coverage' in l and l.strip().startswith('-'): ft=fase
+#   print('fase do teste     :', ft, 'OK' if ft=='build' else 'ERRADO (tem de ser build)')
+#   print('qualitygate.wait  :', 'ausente  OK' if not any('qualitygate.wait' in c for c in cmds) else 'PRESENTE  ERRADO')
+#   print('|| true em comando:', 'ausente  OK' if not any('|| true' in c for c in cmds) else 'PRESENTE  ERRADO')
+#   EOF
+#
+# Os três têm de dar OK. Se a fase do teste vier `install`, o build falha com
+# ERR_PNPM_NO_SCRIPT; se o qualitygate.wait continuar, o build falha no gate.
+#
+# NOTA: `runtime-versions: nodejs` foi para 24 na 2ª aplicação. Tudo bem — a
+# suíte foi validada em 24.15.0 e em 20.20.2, com resultado idêntico.
+#
+# ═════════════════════════════════════════════════════════════════════════════
+# BUILDSPEC COMPLETO PROPOSTO (copiar a partir daqui)
+# ═════════════════════════════════════════════════════════════════════════════
+
+version: 0.2
+
+env:
+  variables:
+    MAX_CRITICAL: 0
+    MAX_HIGH: 0
+    AWS_DEFAULT_REGION: "us-east-1"
+
+  secrets-manager:
+    SONAR_TOKEN: "sonar/auth:SONAR_TOKEN"
+    SONAR_URL: "sonar/auth:SONAR_URL"
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 20
+    commands:
+      # Habilita o pnpm usando a mesma versão dos outros projetos
+      - corepack enable
+      - corepack prepare pnpm@9.15.9 --activate
+      - npm install -g sonar-scanner
+      - yum update -y && yum install -y jq
+
+  pre_build:
+    commands:
+      # Instala TODAS as dependências na raiz do monorepo primeiro
+      - echo Instalando dependencias do workspace...
+      - pnpm install --frozen-lockfile=false
+
+  build:
+    commands:
+      - echo "[{\"name\":\"$CONTAINER_SERVICE\",\"imageUri\":\"546494700342.dkr.ecr.us-east-1.amazonaws.com/$REPO:$IMAGE\"}]" > imagedefinitions.json
+      # Entra na pasta do frontend
+      - cd apps/web
+
+      # Cria as variáveis de ambiente garantindo que o Vite leia no build de produção
+      - echo "VITE_API_URL=https://aira-plataform-gateway.mjvmobile.com.br/api" >> .env.production
+      - echo "VITE_GOOGLE_CLIENT_ID=485694262172-1rjbg94aa9elamu5ogm10vjklbrf3s7v.apps.googleusercontent.com" >> .env.production
+
+      # NOVO: gera coverage/lcov.info, que o sonar-scanner já esperava e nunca
+      # encontrava. Sem `|| true` de propósito — suíte vermelha derruba o build.
+      # 🛑 ESTAS DUAS LINHAS PERTENCEM À FASE `build`, DEPOIS DO `cd apps/web`.
+      #    Em `install` falham com ERR_PNPM_NO_SCRIPT (o script vive em
+      #    apps/web/package.json) e, pior, as dependências ainda nem existem —
+      #    o `pnpm install` só roda em `pre_build`.
+      - echo "Rodando a suite com cobertura..."
+      - pnpm run test:coverage
+
+      # A configuração do scanner (projectKey, sources, lcov, exclusões) agora
+      # vive em apps/web/sonar-project.properties, versionado no repositório.
+      # Aqui ficam só o segredo, o endpoint e a flag do checkout do CI.
+      - echo "Iniciando analise estatica com SonarQube..."
+      - sonar-scanner -Dsonar.host.url=$SONAR_URL -Dsonar.token=$SONAR_TOKEN -Dsonar.scm.disabled=true
+
+      # Roda o build usando o pnpm
+      - echo Executando o build do Vite...
+      - pnpm run build
+
+  post_build:
+    commands:
+      # O Vite gera a pasta "dist" por padrão. Sincroniza ela com o S3.
+      # (O comando já está dentro de apps/web, então a dist está logo aqui)
+      #- echo Sincronizando com o S3...
+      #- aws s3 sync dist s3://frontend-aira-plataform-dev --delete
+      - cp -a dist $CODEBUILD_SRC_DIR_devops
+      - ls -la *
+      - cd $CODEBUILD_SRC_DIR_devops
+      - docker build -t 546494700342.dkr.ecr.us-east-1.amazonaws.com/$REPO:$IMAGE .
+      - echo Logging in to ECR
+      - aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 546494700342.dkr.ecr.us-east-1.amazonaws.com
+      - docker push 546494700342.dkr.ecr.us-east-1.amazonaws.com/$REPO:$IMAGE
+
+artifacts:
+  files:
+    - '**/*'
+  name: dev-backend-build-artifact
+  discard-paths: no

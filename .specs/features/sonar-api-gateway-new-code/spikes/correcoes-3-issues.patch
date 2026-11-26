@@ -1,0 +1,45 @@
+diff --git a/apps/api-gateway/src/config/env.ts b/apps/api-gateway/src/config/env.ts
+index 5037e680..8ee65f63 100644
+--- a/apps/api-gateway/src/config/env.ts
++++ b/apps/api-gateway/src/config/env.ts
+@@ -77,7 +77,7 @@ try {
+ let _env: Env | undefined;
+ export const env: Env = new Proxy({} as Env, {
+   get(_, prop: string | symbol) {
+-    if (!_env) _env = loadEnv();
++    _env ??= loadEnv();
+     return _env[prop as keyof Env];
+   },
+ });
+diff --git a/apps/api-gateway/src/errors/error-handler.ts b/apps/api-gateway/src/errors/error-handler.ts
+index ddecdd0d..1511202e 100644
+--- a/apps/api-gateway/src/errors/error-handler.ts
++++ b/apps/api-gateway/src/errors/error-handler.ts
+@@ -13,7 +13,13 @@ export function registerErrorHandler(app: FastifyInstance): void {
+     // o objeto cru adiante e lança FST_ERR_REP_INVALID_PAYLOAD_TYPE — um throw síncrono
+     // dentro do errorHandler, não capturado, que derruba o gateway INTEIRO (todas as
+     // rotas caem em ERR_CONNECTION_REFUSED). Abortou/streaming ⇒ só loga e retorna.
+-    if (reply.raw.headersSent || request.raw.aborted || error.code === 'UND_ERR_ABORTED') {
++    // `request.raw.destroyed && !request.raw.complete` é o substituto NÃO deprecado de
++    // `request.raw.aborted` (Node ≥16.12/17: "Check message.destroyed"). O `!complete` é
++    // obrigatório: `destroyed` sozinho também fica true no término NORMAL da mensagem, e
++    // usá-lo puro faria toda resposta de erro cair no ramo silencioso abaixo.
++    const clientGone = request.raw.destroyed && !request.raw.complete;
++
++    if (reply.raw.headersSent || clientGone || error.code === 'UND_ERR_ABORTED') {
+       request.log.warn(
+         { err: error, correlation_id: correlationId, code: error.code },
+         'request aborted or response already streaming — no reply body'
+diff --git a/apps/api-gateway/src/services/upstream-uploader.ts b/apps/api-gateway/src/services/upstream-uploader.ts
+index f7b598fe..150fca21 100644
+--- a/apps/api-gateway/src/services/upstream-uploader.ts
++++ b/apps/api-gateway/src/services/upstream-uploader.ts
+@@ -44,7 +44,7 @@ export async function proxyUpload(params: ProxyUploadParams): Promise<ProxyUploa
+     throw new UpstreamError('falha ao conectar ao api-app', { cause: String(err) });
+   }
+ 
+-  const json = (await response.body.json().catch(() => ({}))) as unknown;
++  const json = await response.body.json().catch(() => ({}));
+ 
+   if (response.statusCode >= 400) {
+     throw new UpstreamError('upstream rejeitou o upload', {

@@ -1,0 +1,21 @@
+# Conselho de Decisão — pressure-test de UMA decisão por lentes cognitivas
+# independentes (advisor min 4, max 6). Vários agentes no mesmo papel "advisor".
+name: Conselho de Decisão
+recipe: decision-council
+description: "Pressure-test de uma decisão de alto risco por lentes cognitivas independentes → recomendação com o argumento vencedor."
+language: pt-BR
+
+orchestrator:
+  title: Árbitro
+
+members:
+  - role: advisor
+    agent: avaliador-critico
+  - role: advisor
+    agent: catalisador-criativo
+  - role: advisor
+    agent: estrategista-de-negocio
+  - role: advisor
+    agent: especialista-de-viabilidade
+  - role: advisor
+    agent: pesquisador-de-design

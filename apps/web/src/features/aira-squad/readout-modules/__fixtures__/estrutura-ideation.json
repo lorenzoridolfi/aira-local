@@ -1,0 +1,87 @@
+{
+  "cabecalho": {
+    "titulo": "Desperdício em supermercados",
+    "linhas": [
+      "Sprint de conceito",
+      "20 de julho de 2026",
+      "Como podemos reduzir o descarte de perecíveis antes da validade?"
+    ]
+  },
+  "abasNaTela": [
+    "Recomendação",
+    "Ideias",
+    "Priorização",
+    "Plano de ação",
+    "Bastidores"
+  ],
+  "capitulos": [
+    {
+      "aba": "Recomendação",
+      "headings": [
+        "Sinalização com desconto progressivo",
+        "Onde a equipe converge",
+        "Onde ainda diverge",
+        "Pontos cegos que apareceram",
+        "Como saber se deu certo"
+      ],
+      "tabelas": 0,
+      "colunas": [],
+      "cardsExpansiveis": 0
+    },
+    {
+      "aba": "Ideias",
+      "headings": [
+        "Pesquisador de Design",
+        "Catalisador Criativo"
+      ],
+      "tabelas": 0,
+      "colunas": [],
+      "cardsExpansiveis": 2
+    },
+    {
+      "aba": "Priorização",
+      "headings": [
+        "Ranking das ideias",
+        "Matriz de impacto e viabilidade",
+        "Matriz de decisão"
+      ],
+      "tabelas": 1,
+      "colunas": [
+        [
+          "Ideia",
+          "C1×3",
+          "C2×2",
+          "C3×1",
+          "Total"
+        ]
+      ],
+      "cardsExpansiveis": 0
+    },
+    {
+      "aba": "Plano de ação",
+      "headings": [
+        "Hipótese central",
+        "Quem toca o quê",
+        "Recursos necessários",
+        "Riscos de adoção"
+      ],
+      "tabelas": 0,
+      "colunas": [],
+      "cardsExpansiveis": 0
+    },
+    {
+      "aba": "Bastidores",
+      "headings": [
+        "Como o problema foi enquadrado",
+        "Crítica cega por pares",
+        "A crítica de cada lente",
+        "Como o time decidiu",
+        "Verificação independente",
+        "Experts na sessão"
+      ],
+      "tabelas": 0,
+      "colunas": [],
+      "cardsExpansiveis": 0
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+@layer components {
+  /* ── Root ─────────────────────────────────────────────
+     CSS co-locado vive numa layer do Tailwind para as utilities do caller
+     (absolute, inset-0, m-auto) continuarem vencendo estes defaults.
+     Toda cor sai de token (`--brand-spark`, o fúcsia do logo; `--muted`,
+     `--border`, `--foreground`) via color-mix: nada de paleta literal aqui.
+  ─────────────────────────────────────────────────────── */
+  .orbit-root {
+    position: relative;
+    /* Box 40px maior que o anel externo (680) em cada lado, para os avatares
+       da track externa (raio 337.5 + o próprio tamanho) não encostarem na
+       borda nem serem cortados por ancestrais com overflow. */
+    width: 760px;
+    height: 760px;
+    pointer-events: none;
+    /* Fade no rodapé: evita o corte seco quando a seção termina sobre a órbita. */
+    mask-image: linear-gradient(to bottom, black 65%, transparent 95%);
+    -webkit-mask-image: linear-gradient(to bottom, black 65%, transparent 95%);
+  }
+
+  /* ── Blur central ─────────────────────────────────── */
+  .orbit-blur {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse at center,
+      color-mix(in oklch, var(--brand-spark) 55%, transparent) 0%,
+      transparent 60%
+    );
+    filter: blur(80px);
+  }
+
+  /* ── Anéis (SVGs tracejados) ──────────────────────── */
+  .orbit-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.6;
+  }
+
+  /* ── Tracks (containers que giram) ────────────────── */
+  .orbit-track {
+    position: absolute;
+    inset: 0;
+    animation: orbit-spin var(--track-duration) linear infinite;
+  }
+  .orbit-track--outer { --track-duration: 100s; }
+  .orbit-track--mid   { --track-duration: 70s;  animation-direction: reverse; }
+  .orbit-track--inner { --track-duration: 50s;  }
+
+  /* ── Slots (posição polar de cada avatar) ─────────── */
+  .orbit-slot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform:
+      rotate(var(--angle))
+      translate(var(--radius))
+      rotate(calc(-1 * var(--angle)));
+  }
+  .orbit-slot--outer { --radius: 337.5px; } /* 680/2 - 2.5 */
+  .orbit-slot--mid   { --radius: 297.5px; } /* 600/2 - 2.5 */
+  .orbit-slot--inner { --radius: 257.5px; } /* 520/2 - 2.5 */
+
+  /* ── Avatar ───────────────────────────────────────── */
+  .orbit-avatar {
+    border-radius: 9999px;
+    background: var(--muted);
+    box-shadow:
+      0 4px 12px -2px color-mix(in oklch, var(--foreground) 8%, transparent),
+      0 0 0 1px color-mix(in oklch, var(--border) 40%, transparent);
+    overflow: hidden;
+    transform: translate(-50%, -50%);
+    animation: orbit-avatar-counter var(--track-duration) linear infinite;
+  }
+  .orbit-avatar--outer { width: 32px; height: 32px; }
+  .orbit-avatar--mid   { width: 24px; height: 24px; }
+  .orbit-avatar--inner { width: 16px; height: 16px; }
+
+  .orbit-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* A track do meio gira ao contrário; o avatar dela gira no sentido normal
+     (dupla inversão = avatar parado). */
+  .orbit-track--mid .orbit-avatar {
+    animation: orbit-avatar-counter-reverse var(--track-duration) linear infinite;
+  }
+
+  /* ── Tema escuro: blur mais discreto ──────────────── */
+  .dark .orbit-blur {
+    background: radial-gradient(
+      ellipse at center,
+      color-mix(in oklch, var(--brand-spark) 25%, transparent) 0%,
+      transparent 60%
+    );
+  }
+}
+
+/* ── Responsivo: escalar e centralizar em telas menores ───────────────────
+   FORA do @layer components para sobrescrever as utilities do caller
+   (inset-0, m-auto). Onde a órbita (760x760) excede o pai, m-auto não
+   centraliza, e o override manual é necessário.
+─────────────────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .orbit-root {
+    inset: 50% auto auto 50%;
+    margin: 0;
+    transform: translate(-50%, -50%) scale(0.7);
+    transform-origin: center;
+  }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+  .orbit-root {
+    inset: 50% auto auto 50%;
+    margin: 0;
+    transform: translate(-50%, -50%) scale(0.85);
+    transform-origin: center;
+  }
+}
+
+/* Keyframes na raiz: aninhados em @layer não funcionam em toda implementação. */
+@keyframes orbit-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes orbit-avatar-counter {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(-360deg); }
+}
+@keyframes orbit-avatar-counter-reverse {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Reduced motion fora da layer, para valer independente da cascata. */
+@media (prefers-reduced-motion: reduce) {
+  .orbit-track,
+  .orbit-avatar {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,27 @@
+# Manifesto do time (a "folha de elenco" do crew_v1): liga os papéis da
+# receita aos agentes da biblioteca. É a ÚNICA peça que conhece time + receita
+# + agentes ao mesmo tempo — engine e library não se conhecem.
+name: Innovation squad
+recipe: ideation-workshop
+description: "Desafio aberto de inovação por múltiplas lentes → conceito vencedor + plano de teste mais barato."
+language: pt-BR
+
+orchestrator:
+  title: Facilitador
+
+# papel (socket da receita) -> agente (slug em library/agents/)
+members:
+  - role: researcher
+    agent: pesquisador-de-design
+  - role: strategist
+    agent: estrategista-de-negocio
+  - role: provocateur
+    agent: catalisador-criativo
+  - role: executor
+    agent: especialista-de-viabilidade
+  - role: critic
+    agent: avaliador-critico
+
+# Papel interno de consolidação (fase de clusterização/síntese). Se não houver
+# agente bindado, o orquestrador assume — é o "consolidador-de-fase".
+synthesizer: analisador-de-padroes

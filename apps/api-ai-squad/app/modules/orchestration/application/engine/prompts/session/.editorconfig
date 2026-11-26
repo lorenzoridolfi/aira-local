@@ -1,0 +1,6 @@
+# Session prompts are verbatim ports of the legacy v2 engine (LG-21): a trailing space can be
+# part of the prompt. Each file is the prompt plus ONE terminal newline, which the loader strips
+# (``session_prompt_repository``), so keep the final newline and never trim whitespace here.
+[*.txt]
+trim_trailing_whitespace = false
+insert_final_newline = true

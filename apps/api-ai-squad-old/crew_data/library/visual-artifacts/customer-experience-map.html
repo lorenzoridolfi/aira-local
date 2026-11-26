@@ -1,0 +1,480 @@
+<!--
+  ARTEFATO: customer-experience-map.html
+  Método dono: library/knowledge/methods/customer-experience-map.md
+  Componentes usados: page-header · section-header · SVG curva de emoção inline · cards de etapa · highlight-block
+
+  PLACEHOLDERS
+  ── Cabeçalho ──────────────────────────────────────────────────────────────
+  {{NOME_DO_TIME}}        Nome do time/crew
+  {{DATA_LEGIVEL}}        ex.: 25 jun 2026
+  {{TIMESTAMP}}           ex.: 2026-06-25T14:00
+  {{TITULO_SESSAO}}       Título da sessão / desafio
+  {{PERSONA}}             Nome da persona analisada
+  {{PRODUTO_SERVICO}}     Produto ou serviço sendo mapeado
+  {{CONTEXTO}}            Contexto da jornada em 1–2 frases
+  ── Rodapé ─────────────────────────────────────────────────────────────────
+  {{NN-nome}}             ex.: 03-customer-experience-map
+
+  ── Etapas da jornada (repetir bloco .stage-card para cada etapa) ─────────
+  {{ETAPA_N_NUM}}         Número da etapa (1, 2, 3…)
+  {{ETAPA_N_NOME}}        Nome da etapa
+  {{ETAPA_N_DESC}}        O que acontece nesta etapa (comportamento observado)
+  {{ETAPA_N_EMOCAO}}      Palavra-chave da emoção (ex.: "Frustração", "Alívio")
+  {{ETAPA_N_SCORE}}       Pontuação –5 … +5 (número inteiro)
+  {{ETAPA_N_CITACAO}}     Fala ou comportamento representativo (aspas do usuário)
+
+  ── Dores prioritárias (máx 5 — as etapas com score mais negativo) ────────
+  {{DOR_N_ETAPA}}         Etapa de origem
+  {{DOR_N_DESC}}          Descrição da dor / breakpoint
+  {{DOR_N_HMW}}           Enunciado "Como podemos…?" derivado
+
+  ── Forças a preservar (máx 3 — as etapas com score mais positivo) ────────
+  {{FORCA_N_ETAPA}}       Etapa de origem
+  {{FORCA_N_DESC}}        O que funciona bem e por quê
+
+  ── Curva SVG — preencher os pontos cy da polilinha ──────────────────────
+  cx fixos: etapa 1→130 | 2→240 | 3→350 | 4→460 | 5→570 | 6→680 | 7→790 | 8→900
+  cy por score (zero em y=230, passo de 36px):
+    +5→50 | +4→86 | +3→122 | +2→158 | +1→194 | 0→230
+    –1→266 | –2→302 | –3→338 | –4→374 | –5→410
+  cy_label = cy-14 se score≥0 (rótulo acima); cy+17 se score<0 (rótulo abaixo)
+  {{SVG_POINTS}}   Lista "cx,cy cx,cy …" — um par por etapa
+  {{CYn}}          Valor cy do ponto n
+  {{CYn_LABEL}}    Valor cy do rótulo do ponto n (cy±offset)
+  {{SCOREn}}       Score com sinal (+3, –2 etc.) do ponto n
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa de Experiência — {{PERSONA}}</title>
+<style>
+/* ── TOKENS ────────────────────────────────────────────────────────────── */
+:root{
+  --bg:#f8f7fb;--surface:#ffffff;--ink:#27272a;--ink-soft:#71717a;--line:#e4e4e7;--accent:#7c3aed;
+  --p1:#4f46e5;--p2:#f97316;--p3:#8b5cf6;--p4:#14b8a6;--p5:#3b82f6;--p6:#d946ef;
+  --h1:#f1f5f9;--h2:#ede9fe;--h3:#ddd6fe;--h4:#c4b5fd;--h5:#a78bfa;
+  --tint-accent:#f5f3ff;--tint-accent-2:#ede9fe;--tint-accent-line:#c4b5fd;
+  --tint-alert:#fef2f2;--tint-alert-line:#fca5a5;--tint-win:#f0fdf4;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);
+  font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 28px 80px}
+@media print{body{background:#fff}}
+
+/* ── PAGE HEADER (layout/page-header.html) ── */
+header{padding:48px 0 0;margin-bottom:32px}
+.kicker{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.kicker .brand{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px}
+.kicker .meta{font-size:12px;letter-spacing:.05em;color:var(--ink-soft);text-transform:uppercase}
+.doc-title{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:26px 0 4px}
+.ph-title{font-size:clamp(22px,3.4vw,32px);font-weight:600;line-height:1.22;text-wrap:balance}
+
+/* ── CONTEXT BLOCK ─────────────────────────────────────────────────────── */
+.ctx-block{background:var(--surface);border:1px solid var(--line);border-radius:10px;
+  padding:20px 24px;margin-bottom:32px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.ctx-item label{display:block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:4px}
+.ctx-item span{font-size:1rem}
+
+/* ── SECTION HEADER ────────────────────────────────────────────────────── */
+.sec{margin:36px 0 16px}
+.sec h2{font-size:1.15rem;border-bottom:1px solid var(--line);padding-bottom:8px}
+.sec-tag{display:inline-block;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;background:var(--accent);
+  color:#fff;padding:2px 7px;border-radius:6px;margin-right:8px;vertical-align:middle}
+
+/* ── EMOTION CURVE (SVG) ───────────────────────────────────────────────── */
+.curve-wrap{background:var(--surface);border:1px solid var(--line);border-radius:10px;
+  padding:16px 0 8px;margin-bottom:32px;display:block}
+.curve-svg-outer{position:relative;width:100%;padding-bottom:49%;/* 500/1020 ≈49% */}
+.curve-svg-outer svg{position:absolute;top:0;left:0;width:100%;height:100%}
+
+/* ── STAGE CARDS GRID ──────────────────────────────────────────────────── */
+.stages-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;
+  margin-bottom:32px}
+.stage-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;
+  padding:16px;display:flex;flex-direction:column;gap:8px}
+.stage-num{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.stage-name{font-size:1rem;font-weight:600;line-height:1.2}
+.stage-desc{font-size:.88rem;color:var(--ink-soft);flex:1}
+.stage-quote{font-size:.84rem;color:var(--ink-soft);font-style:italic;
+  border-left:3px solid var(--line);padding-left:10px;margin-top:4px}
+.score-bar-wrap{display:flex;align-items:center;gap:8px;margin-top:6px}
+.score-label{font-size:.65rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);white-space:nowrap}
+.score-pill{font-size:.8rem;font-weight:700;padding:2px 9px;border-radius:12px;min-width:40px;
+  text-align:center;white-space:nowrap}
+.score-pill.pos{background:var(--tint-win);color:#15803d}
+.score-pill.neg{background:var(--tint-alert);color:#dc2626}
+.score-pill.neu{background:var(--tint-neutral);color:var(--ink-soft)}
+.emocao-tag{font-size:.7rem;letter-spacing:.05em;padding:2px 8px;border-radius:10px;
+  border:1px solid var(--line);color:var(--ink-soft);width:fit-content}
+
+/* ── DORES / FORÇAS ────────────────────────────────────────────────────── */
+.pain-list{display:flex;flex-direction:column;gap:14px;margin-bottom:32px}
+.pain-item{background:var(--tint-alert);border-left:5px solid var(--p5);
+  border-radius:10px;padding:16px 20px;display:grid;grid-template-columns:auto 1fr;gap:0 16px}
+.pain-rank{font-size:1.4rem;font-weight:700;color:var(--p5);line-height:1;
+  grid-row:span 2;align-self:center;min-width:28px;text-align:center}
+.pain-origin{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--p5)}
+.pain-desc{font-size:.94rem;margin:4px 0 8px}
+.pain-hmw{font-size:.88rem;background:var(--tint-accent);border:1px solid var(--tint-accent-line);
+  border-radius:6px;padding:8px 12px;color:var(--ink);grid-column:2}
+.pain-hmw strong{color:var(--accent)}
+
+.force-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;
+  margin-bottom:32px}
+.force-item{background:var(--tint-win);border-left:5px solid var(--p4);
+  border-radius:10px;padding:16px 20px}
+.force-origin{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--p4);margin-bottom:6px}
+.force-desc{font-size:.94rem}
+
+/* ── PAGE FOOTER (layout/page-header.html) ── */
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer code{font-size:12px;background:var(--surface);border:1px solid var(--line);padding:1px 6px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- PAGE HEADER -->
+  <header>
+    <div class="kicker">
+      <span class="brand">{{NOME_DO_TIME}} · Mapa de Experiência</span>
+      <span class="meta">{{DATA_LEGIVEL}} · Sessão {{TIMESTAMP}}</span>
+    </div>
+    <p class="doc-title">Customer Experience Map</p>
+    <h1 class="ph-title">{{TITULO_SESSAO}}</h1>
+  </header>
+
+  <!-- CONTEXTO -->
+  <div class="ctx-block">
+    <div class="ctx-item">
+      <label>Persona</label>
+      <span>{{PERSONA}}</span>
+    </div>
+    <div class="ctx-item">
+      <label>Produto / Serviço</label>
+      <span>{{PRODUTO_SERVICO}}</span>
+    </div>
+    <div class="ctx-item">
+      <label>Contexto da jornada</label>
+      <span>{{CONTEXTO}}</span>
+    </div>
+  </div>
+
+  <!-- CURVA DE EMOÇÃO -->
+  <div class="sec"><h2><span class="sec-tag">1</span>Curva de Emoção</h2></div>
+  <!--
+    INSTRUÇÕES PARA POPULAR A CURVA
+    ─────────────────────────────────────────────────────────────────────────
+    Grade: zero está em y=230. Cada score ocupa 36px.
+    cx fixos por etapa (até 8 etapas; ajustar se houver mais):
+      etapa 1 → cx=130 | etapa 2 → cx=240 | etapa 3 → cx=350 | etapa 4 → cx=460
+      etapa 5 → cx=570 | etapa 6 → cx=680 | etapa 7 → cx=790 | etapa 8 → cx=900
+
+    cy por score:
+      +5 → cy=50  | +4 → cy=86  | +3 → cy=122 | +2 → cy=158 | +1 → cy=194
+       0 → cy=230
+      –1 → cy=266 | –2 → cy=302 | –3 → cy=338 | –4 → cy=374 | –5 → cy=410
+
+    Para cada ponto:
+      - Substituir cx e cy no <circle>
+      - cy_label = cy - 12 (acima) quando score ≥ 0; cy + 18 (abaixo) quando score < 0
+      - Substituir {{SCOREn}} pelo valor com sinal (+3, –2, etc.)
+
+    Para {{SVG_POINTS}}: lista de pares "cx,cy cx,cy …" na ordem das etapas
+    ─────────────────────────────────────────────────────────────────────────
+  -->
+  <div class="curve-wrap">
+   <div class="curve-svg-outer">
+    <svg viewBox="0 0 1020 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"
+         style="font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:11px">
+
+      <!-- ── FAIXAS DE FUNDO ────────────────────────────────────────────── -->
+      <!-- positivo: y=50 até y=230 (180px) -->
+      <rect x="100" y="50" width="890" height="180" fill="#f0fdf4" opacity=".65" rx="2"/>
+      <!-- negativo: y=230 até y=410 (180px) -->
+      <rect x="100" y="230" width="890" height="180" fill="#fef2f2" opacity=".50" rx="2"/>
+
+      <!-- ── LABELS DE ZONA ─────────────────────────────────────────────── -->
+      <text x="108" y="76" fill="#15803d" font-size="9.5" letter-spacing=".12em" font-weight="600">POSITIVO</text>
+      <text x="108" y="404" fill="#dc2626" font-size="9.5" letter-spacing=".12em" font-weight="600">NEGATIVO</text>
+
+      <!-- ── EIXO ZERO ──────────────────────────────────────────────────── -->
+      <line x1="100" y1="230" x2="990" y2="230" stroke="#27272a" stroke-width="1.8" stroke-dasharray="5 3"/>
+
+      <!-- ── GRADE HORIZONTAL (uma linha por score inteiro) ────────────── -->
+      <line x1="100" y1="50"  x2="990" y2="50"  stroke="#e4e4e7" stroke-width=".7"/><!-- +5 -->
+      <line x1="100" y1="86"  x2="990" y2="86"  stroke="#e4e4e7" stroke-width=".7"/><!-- +4 -->
+      <line x1="100" y1="122" x2="990" y2="122" stroke="#e4e4e7" stroke-width=".7"/><!-- +3 -->
+      <line x1="100" y1="158" x2="990" y2="158" stroke="#e4e4e7" stroke-width=".7"/><!-- +2 -->
+      <line x1="100" y1="194" x2="990" y2="194" stroke="#e4e4e7" stroke-width=".7"/><!-- +1 -->
+      <line x1="100" y1="266" x2="990" y2="266" stroke="#e4e4e7" stroke-width=".7"/><!-- -1 -->
+      <line x1="100" y1="302" x2="990" y2="302" stroke="#e4e4e7" stroke-width=".7"/><!-- -2 -->
+      <line x1="100" y1="338" x2="990" y2="338" stroke="#e4e4e7" stroke-width=".7"/><!-- -3 -->
+      <line x1="100" y1="374" x2="990" y2="374" stroke="#e4e4e7" stroke-width=".7"/><!-- -4 -->
+      <line x1="100" y1="410" x2="990" y2="410" stroke="#e4e4e7" stroke-width=".7"/><!-- -5 -->
+
+      <!-- ── RÓTULOS EIXO Y (lado esquerdo) ────────────────────────────── -->
+      <text x="92" y="54"  text-anchor="end" fill="#15803d" font-weight="700" font-size="11">+5</text>
+      <text x="92" y="90"  text-anchor="end" fill="#15803d" font-size="11">+4</text>
+      <text x="92" y="126" text-anchor="end" fill="#15803d" font-size="11">+3</text>
+      <text x="92" y="162" text-anchor="end" fill="#15803d" font-size="11">+2</text>
+      <text x="92" y="198" text-anchor="end" fill="#15803d" font-size="11">+1</text>
+      <text x="92" y="234" text-anchor="end" fill="#71717a" font-size="11"> 0</text>
+      <text x="92" y="270" text-anchor="end" fill="#dc2626" font-size="11">–1</text>
+      <text x="92" y="306" text-anchor="end" fill="#dc2626" font-size="11">–2</text>
+      <text x="92" y="342" text-anchor="end" fill="#dc2626" font-size="11">–3</text>
+      <text x="92" y="378" text-anchor="end" fill="#dc2626" font-size="11">–4</text>
+      <text x="92" y="414" text-anchor="end" fill="#dc2626" font-weight="700" font-size="11">–5</text>
+
+      <!-- ── GRADE VERTICAL (uma linha por etapa) ───────────────────────── -->
+      <line x1="130" y1="50" x2="130" y2="430" stroke="#e4e4e7" stroke-width=".8"/>
+      <line x1="240" y1="50" x2="240" y2="430" stroke="#e4e4e7" stroke-width=".8"/>
+      <line x1="350" y1="50" x2="350" y2="430" stroke="#e4e4e7" stroke-width=".8"/>
+      <line x1="460" y1="50" x2="460" y2="430" stroke="#e4e4e7" stroke-width=".8"/>
+      <line x1="570" y1="50" x2="570" y2="430" stroke="#e4e4e7" stroke-width=".8"/>
+      <line x1="680" y1="50" x2="680" y2="430" stroke="#e4e4e7" stroke-width=".8"/>
+      <line x1="790" y1="50" x2="790" y2="430" stroke="#e4e4e7" stroke-width=".8"/>
+      <line x1="900" y1="50" x2="900" y2="430" stroke="#e4e4e7" stroke-width=".8"/>
+
+      <!-- ── RÓTULOS EIXO X (numeração das etapas) ─────────────────────── -->
+      <text x="130" y="452" text-anchor="middle" fill="#27272a" font-weight="600" font-size="12">1</text>
+      <text x="240" y="452" text-anchor="middle" fill="#27272a" font-weight="600" font-size="12">2</text>
+      <text x="350" y="452" text-anchor="middle" fill="#27272a" font-weight="600" font-size="12">3</text>
+      <text x="460" y="452" text-anchor="middle" fill="#27272a" font-weight="600" font-size="12">4</text>
+      <text x="570" y="452" text-anchor="middle" fill="#27272a" font-weight="600" font-size="12">5</text>
+      <text x="680" y="452" text-anchor="middle" fill="#27272a" font-weight="600" font-size="12">6</text>
+      <text x="790" y="452" text-anchor="middle" fill="#27272a" font-weight="600" font-size="12">7</text>
+      <text x="900" y="452" text-anchor="middle" fill="#27272a" font-weight="600" font-size="12">8</text>
+      <text x="515" y="476" text-anchor="middle" fill="#71717a" font-size="10" letter-spacing=".12em">ETAPAS DA JORNADA</text>
+
+      <!-- ── CURVA — substituir {{SVG_POINTS}} ─────────────────────────── -->
+      <polyline points="{{SVG_POINTS}}"
+        fill="none" stroke="#7c3aed" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+
+      <!-- ── PONTOS — um bloco por etapa ──────────────────────────────────
+           Para cada ponto:
+             cy_label = cy - 14 se score ≥ 0 (rótulo acima do ponto)
+             cy_label = cy + 17 se score < 0  (rótulo abaixo do ponto)
+           Ajustar classe do circle: fill="#16a34a" se positivo, "#dc2626" se negativo, "#71717a" se zero
+      -->
+
+      <!-- ponto 1 -->
+      <circle cx="130" cy="{{CY1}}" r="7" fill="#7c3aed"/>
+      <text x="130" y="{{CY1_LABEL}}" text-anchor="middle" fill="#7c3aed" font-weight="700" font-size="11">{{SCORE1}}</text>
+
+      <!-- ponto 2 -->
+      <circle cx="240" cy="{{CY2}}" r="7" fill="#7c3aed"/>
+      <text x="240" y="{{CY2_LABEL}}" text-anchor="middle" fill="#7c3aed" font-weight="700" font-size="11">{{SCORE2}}</text>
+
+      <!-- ponto 3 -->
+      <circle cx="350" cy="{{CY3}}" r="7" fill="#7c3aed"/>
+      <text x="350" y="{{CY3_LABEL}}" text-anchor="middle" fill="#7c3aed" font-weight="700" font-size="11">{{SCORE3}}</text>
+
+      <!-- ponto 4 -->
+      <circle cx="460" cy="{{CY4}}" r="7" fill="#7c3aed"/>
+      <text x="460" y="{{CY4_LABEL}}" text-anchor="middle" fill="#7c3aed" font-weight="700" font-size="11">{{SCORE4}}</text>
+
+      <!-- ponto 5 -->
+      <circle cx="570" cy="{{CY5}}" r="7" fill="#7c3aed"/>
+      <text x="570" y="{{CY5_LABEL}}" text-anchor="middle" fill="#7c3aed" font-weight="700" font-size="11">{{SCORE5}}</text>
+
+      <!-- ponto 6 -->
+      <circle cx="680" cy="{{CY6}}" r="7" fill="#7c3aed"/>
+      <text x="680" y="{{CY6_LABEL}}" text-anchor="middle" fill="#7c3aed" font-weight="700" font-size="11">{{SCORE6}}</text>
+
+      <!-- ponto 7 — comentar se houver menos de 7 etapas -->
+      <circle cx="790" cy="{{CY7}}" r="7" fill="#7c3aed"/>
+      <text x="790" y="{{CY7_LABEL}}" text-anchor="middle" fill="#7c3aed" font-weight="700" font-size="11">{{SCORE7}}</text>
+
+      <!-- ponto 8 — comentar se houver menos de 8 etapas -->
+      <circle cx="900" cy="{{CY8}}" r="7" fill="#7c3aed"/>
+      <text x="900" y="{{CY8_LABEL}}" text-anchor="middle" fill="#7c3aed" font-weight="700" font-size="11">{{SCORE8}}</text>
+
+    </svg>
+   </div><!-- /curve-svg-outer -->
+  </div><!-- /curve-wrap -->
+
+  <!-- ETAPAS DA JORNADA -->
+  <div class="sec"><h2><span class="sec-tag">2</span>Etapas da Jornada</h2></div>
+  <!--
+    Copiar e colar o bloco .stage-card abaixo para cada etapa.
+    Ajustar a classe do .score-pill: "pos" (score>0), "neg" (score<0), "neu" (score=0).
+  -->
+  <div class="stages-grid">
+
+    <!-- Etapa 1 -->
+    <div class="stage-card">
+      <div class="stage-num">Etapa {{ETAPA_1_NUM}}</div>
+      <div class="stage-name">{{ETAPA_1_NOME}}</div>
+      <div class="stage-desc">{{ETAPA_1_DESC}}</div>
+      <div class="emocao-tag">{{ETAPA_1_EMOCAO}}</div>
+      <div class="score-bar-wrap">
+        <span class="score-label">Score</span>
+        <span class="score-pill pos">{{ETAPA_1_SCORE}}</span>
+      </div>
+      <div class="stage-quote">"{{ETAPA_1_CITACAO}}"</div>
+    </div>
+
+    <!-- Etapa 2 -->
+    <div class="stage-card">
+      <div class="stage-num">Etapa {{ETAPA_2_NUM}}</div>
+      <div class="stage-name">{{ETAPA_2_NOME}}</div>
+      <div class="stage-desc">{{ETAPA_2_DESC}}</div>
+      <div class="emocao-tag">{{ETAPA_2_EMOCAO}}</div>
+      <div class="score-bar-wrap">
+        <span class="score-label">Score</span>
+        <span class="score-pill neg">{{ETAPA_2_SCORE}}</span>
+      </div>
+      <div class="stage-quote">"{{ETAPA_2_CITACAO}}"</div>
+    </div>
+
+    <!-- Etapa 3 -->
+    <div class="stage-card">
+      <div class="stage-num">Etapa {{ETAPA_3_NUM}}</div>
+      <div class="stage-name">{{ETAPA_3_NOME}}</div>
+      <div class="stage-desc">{{ETAPA_3_DESC}}</div>
+      <div class="emocao-tag">{{ETAPA_3_EMOCAO}}</div>
+      <div class="score-bar-wrap">
+        <span class="score-label">Score</span>
+        <span class="score-pill pos">{{ETAPA_3_SCORE}}</span>
+      </div>
+      <div class="stage-quote">"{{ETAPA_3_CITACAO}}"</div>
+    </div>
+
+    <!-- Etapa 4 -->
+    <div class="stage-card">
+      <div class="stage-num">Etapa {{ETAPA_4_NUM}}</div>
+      <div class="stage-name">{{ETAPA_4_NOME}}</div>
+      <div class="stage-desc">{{ETAPA_4_DESC}}</div>
+      <div class="emocao-tag">{{ETAPA_4_EMOCAO}}</div>
+      <div class="score-bar-wrap">
+        <span class="score-label">Score</span>
+        <span class="score-pill neg">{{ETAPA_4_SCORE}}</span>
+      </div>
+      <div class="stage-quote">"{{ETAPA_4_CITACAO}}"</div>
+    </div>
+
+    <!-- Etapa 5 -->
+    <div class="stage-card">
+      <div class="stage-num">Etapa {{ETAPA_5_NUM}}</div>
+      <div class="stage-name">{{ETAPA_5_NOME}}</div>
+      <div class="stage-desc">{{ETAPA_5_DESC}}</div>
+      <div class="emocao-tag">{{ETAPA_5_EMOCAO}}</div>
+      <div class="score-bar-wrap">
+        <span class="score-label">Score</span>
+        <span class="score-pill neu">{{ETAPA_5_SCORE}}</span>
+      </div>
+      <div class="stage-quote">"{{ETAPA_5_CITACAO}}"</div>
+    </div>
+
+    <!-- Etapa 6 -->
+    <div class="stage-card">
+      <div class="stage-num">Etapa {{ETAPA_6_NUM}}</div>
+      <div class="stage-name">{{ETAPA_6_NOME}}</div>
+      <div class="stage-desc">{{ETAPA_6_DESC}}</div>
+      <div class="emocao-tag">{{ETAPA_6_EMOCAO}}</div>
+      <div class="score-bar-wrap">
+        <span class="score-label">Score</span>
+        <span class="score-pill neg">{{ETAPA_6_SCORE}}</span>
+      </div>
+      <div class="stage-quote">"{{ETAPA_6_CITACAO}}"</div>
+    </div>
+
+    <!-- Etapa 7 — comentar se houver menos etapas -->
+    <div class="stage-card">
+      <div class="stage-num">Etapa {{ETAPA_7_NUM}}</div>
+      <div class="stage-name">{{ETAPA_7_NOME}}</div>
+      <div class="stage-desc">{{ETAPA_7_DESC}}</div>
+      <div class="emocao-tag">{{ETAPA_7_EMOCAO}}</div>
+      <div class="score-bar-wrap">
+        <span class="score-label">Score</span>
+        <span class="score-pill pos">{{ETAPA_7_SCORE}}</span>
+      </div>
+      <div class="stage-quote">"{{ETAPA_7_CITACAO}}"</div>
+    </div>
+
+    <!-- Etapa 8 — comentar se houver menos etapas -->
+    <div class="stage-card">
+      <div class="stage-num">Etapa {{ETAPA_8_NUM}}</div>
+      <div class="stage-name">{{ETAPA_8_NOME}}</div>
+      <div class="stage-desc">{{ETAPA_8_DESC}}</div>
+      <div class="emocao-tag">{{ETAPA_8_EMOCAO}}</div>
+      <div class="score-bar-wrap">
+        <span class="score-label">Score</span>
+        <span class="score-pill neg">{{ETAPA_8_SCORE}}</span>
+      </div>
+      <div class="stage-quote">"{{ETAPA_8_CITACAO}}"</div>
+    </div>
+
+  </div><!-- /stages-grid -->
+
+  <!-- DORES PRIORITÁRIAS -->
+  <div class="sec"><h2><span class="sec-tag">3</span>Dores Prioritárias</h2></div>
+  <p style="font-size:.9rem;color:var(--ink-soft);margin-bottom:16px">
+    Etapas com os scores mais negativos — breakpoints onde a experiência quebra e onde reside maior oportunidade de inovação.
+  </p>
+  <div class="pain-list">
+
+    <div class="pain-item">
+      <div class="pain-rank">#1</div>
+      <div class="pain-origin">{{DOR_1_ETAPA}}</div>
+      <div class="pain-desc">{{DOR_1_DESC}}</div>
+      <div class="pain-hmw"><strong>Como podemos…</strong> {{DOR_1_HMW}}</div>
+    </div>
+
+    <div class="pain-item">
+      <div class="pain-rank">#2</div>
+      <div class="pain-origin">{{DOR_2_ETAPA}}</div>
+      <div class="pain-desc">{{DOR_2_DESC}}</div>
+      <div class="pain-hmw"><strong>Como podemos…</strong> {{DOR_2_HMW}}</div>
+    </div>
+
+    <div class="pain-item">
+      <div class="pain-rank">#3</div>
+      <div class="pain-origin">{{DOR_3_ETAPA}}</div>
+      <div class="pain-desc">{{DOR_3_DESC}}</div>
+      <div class="pain-hmw"><strong>Como podemos…</strong> {{DOR_3_HMW}}</div>
+    </div>
+
+    <!-- Adicionar até 5 dores — copiar o bloco acima e incrementar o número -->
+
+  </div>
+
+  <!-- FORÇAS A PRESERVAR -->
+  <div class="sec"><h2><span class="sec-tag">4</span>Forças a Preservar</h2></div>
+  <p style="font-size:.9rem;color:var(--ink-soft);margin-bottom:16px">
+    Etapas com scores mais positivos — o que funciona bem e deve ser mantido ou amplificado.
+  </p>
+  <div class="force-list">
+
+    <div class="force-item">
+      <div class="force-origin">{{FORCA_1_ETAPA}}</div>
+      <div class="force-desc">{{FORCA_1_DESC}}</div>
+    </div>
+
+    <div class="force-item">
+      <div class="force-origin">{{FORCA_2_ETAPA}}</div>
+      <div class="force-desc">{{FORCA_2_DESC}}</div>
+    </div>
+
+    <div class="force-item">
+      <div class="force-origin">{{FORCA_3_ETAPA}}</div>
+      <div class="force-desc">{{FORCA_3_DESC}}</div>
+    </div>
+
+  </div>
+
+  <!-- PAGE FOOTER -->
+  <footer>
+    <span>Gerado por <strong>{{NOME_DO_TIME}}</strong> · {{TIMESTAMP}}</span>
+    <span>Fonte: <code>artifacts/{{NN-nome}}.md</code></span>
+  </footer>
+
+</div><!-- /wrap -->
+</body>
+</html>

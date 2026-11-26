@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!--
+  ARTEFATO VISUAL: prototype-testing-plan
+  Método dono: methods/prototype-testing-plan.md (kind: technique)
+  Componentes: page-header · section-header · highlight-block · timeline-row
+  Slots: {{NOME_DO_TIME}}, {{DATA_LEGIVEL}}, {{TIMESTAMP}}, {{NOME_DO_CONCEITO}},
+         {{HIPOTESE_CENTRAL}}, {{PRIMEIRA_ACAO}},
+         {{HORIZONTE}}, {{ACAO}}, {{RESPONSAVEL}},
+         {{METRICA}}, {{BASELINE}}, {{META}}, {{NN-nome}}
+-->
+<html lang="{{pt-BR}}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{NOME_DO_CONCEITO}} — {{NOME_DO_TIME}}</title>
+<style>
+  /* === TOKENS GLOBAIS (engine/design-system/tokens.md) === */
+  :root{--bg:#f8f7fb;--surface:#ffffff;--ink:#27272a;--ink-soft:#71717a;--line:#e4e4e7;--accent:#7c3aed;--p1:#4f46e5;--p2:#f97316;--p3:#8b5cf6;--p4:#14b8a6;--p5:#3b82f6;--p6:#d946ef;--h1:#f1f5f9;--h2:#ede9fe;--h3:#ddd6fe;--h4:#c4b5fd;--h5:#a78bfa;--tint-accent:#f5f3ff;--tint-neutral:#f4f4f5;--tint-win:#f0fdf4;}
+  *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;font-size:16px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px 80px}
+  @media print{body{background:#fff}}
+
+  /* === page-header (layout/page-header.html) === */
+  header{padding:48px 0 0}
+  .kicker{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+  .kicker .brand{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px}
+  .kicker .meta{font-size:12px;letter-spacing:.05em;color:var(--ink-soft);text-transform:uppercase}
+  .doc-title{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:26px 0 4px}
+  .concept{font-size:clamp(22px,3.4vw,32px);font-weight:600;line-height:1.22;max-width:32ch;text-wrap:balance}
+  footer{margin-top:50px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer code{font-size:12px;background:var(--surface);border:1px solid var(--line);padding:1px 6px;border-radius:4px}
+
+  /* === section-header (layout/section-header.html) === */
+  .secnum{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin:42px 0 12px}
+
+  /* === highlight-block (text/highlight-block.html) — variante .green === */
+  .highlight{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:22px 26px}
+  .highlight.green{border-left-color:var(--p4)}
+  .highlight .label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:6px}
+  .highlight.green .label{color:var(--p4)}
+  .highlight p{margin-bottom:10px;font-size:17px;line-height:1.4;max-width:74ch}.highlight p:last-child{margin-bottom:0}
+
+  /* === kickoff block === */
+  .kickoff{display:flex;gap:18px;align-items:flex-start;background:var(--ink);color:var(--bg);padding:22px 26px;border-radius:10px;margin-top:14px}
+  .kickoff .n{font-size:30px;font-weight:700;line-height:1;color:var(--h5)}
+  .kickoff .klabel{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.72;display:block;margin-bottom:5px}
+  .kickoff p{margin:0;max-width:72ch}
+
+  /* === timeline-row (data/timeline-row.html) === */
+  .timeline{display:flex;flex-direction:column;gap:0}
+  .horizon{display:grid;grid-template-columns:120px 1fr;gap:0;border-bottom:1px solid var(--line)}
+  .horizon:last-child{border-bottom:none}
+  .hlabel{padding:18px 16px;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:var(--h2);border-right:1px solid var(--line);display:flex;align-items:center;writing-mode:vertical-rl;transform:rotate(180deg);justify-content:center}
+  .horizon.h2 .hlabel{background:var(--h2)}.horizon.h3 .hlabel{background:var(--h3)}
+  .horizon.h4 .hlabel{background:var(--h4)}.horizon.h5 .hlabel{background:var(--h5)}
+  .hcontent{padding:16px 20px;display:flex;flex-direction:column;gap:10px}
+  .hrow{display:flex;align-items:baseline;gap:12px}
+  .hrow .hdot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:4px}
+  .hrow .act{font-weight:600;line-height:1.4;flex:1}
+  .hrow .who{font-size:12px;font-weight:600;color:var(--ink-soft);white-space:nowrap}
+
+  /* === metrics table === */
+  .metrics{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);font-size:14.5px}
+  .metrics th{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;text-align:left;color:var(--ink-soft);border-bottom:2px solid var(--line);padding:10px 14px}
+  .metrics td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  .metrics tr:last-child td{border-bottom:none}
+  .metrics td.goal{font-weight:600;color:var(--p4)}
+
+  @media print{.horizon,.kickoff,.metrics{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">
+      <span class="brand">{{NOME_DO_TIME}} · Plano de Prototipagem</span>
+      <span class="meta">{{DATA_LEGIVEL}} · Sessão {{TIMESTAMP}}</span>
+    </div>
+    <p class="doc-title">Prototype Testing Plan</p>
+    <h1 class="concept">{{NOME_DO_CONCEITO}}</h1>
+  </header>
+
+  <span class="secnum">Hipótese central</span>
+  <div class="highlight green">
+    <span class="label">Só funciona se…</span>
+    <p>{{HIPOTESE_CENTRAL}}</p>
+  </div>
+  <div class="kickoff">
+    <span class="n">→</span>
+    <div>
+      <span class="klabel">A primeira ação · segunda de manhã</span>
+      <p>{{PRIMEIRA_ACAO}}</p>
+    </div>
+  </div>
+
+  <span class="secnum">Roadmap · do piloto à expansão</span>
+  <div class="timeline">
+    <!-- Repita .horizon por horizonte temporal; .h2..h5 para cor diferente por prazo -->
+    <div class="horizon h2">
+      <div class="hlabel">{{HORIZONTE}}</div>
+      <div class="hcontent">
+        <div class="hrow"><span class="hdot"></span><span class="act">{{ACAO}}</span><span class="who">{{RESPONSAVEL}}</span></div>
+      </div>
+    </div>
+    <div class="horizon h3">
+      <div class="hlabel">{{HORIZONTE}}</div>
+      <div class="hcontent">
+        <div class="hrow"><span class="hdot"></span><span class="act">{{ACAO}}</span><span class="who">{{RESPONSAVEL}}</span></div>
+      </div>
+    </div>
+    <div class="horizon h4">
+      <div class="hlabel">{{HORIZONTE}}</div>
+      <div class="hcontent">
+        <div class="hrow"><span class="hdot"></span><span class="act">{{ACAO}}</span><span class="who">{{RESPONSAVEL}}</span></div>
+      </div>
+    </div>
+  </div>
+
+  <span class="secnum">O que medir no piloto</span>
+  <table class="metrics">
+    <thead><tr><th>Métrica</th><th>Baseline</th><th>Meta</th></tr></thead>
+    <tbody>
+      <tr><td>{{METRICA}}</td><td>{{BASELINE}}</td><td class="goal">{{META}}</td></tr>
+    </tbody>
+  </table>
+
+  <footer>
+    <span>Gerado por <strong>{{NOME_DO_TIME}}</strong> · {{TIMESTAMP}}</span>
+    <span>Fonte: <code>artifacts/{{NN-nome}}.md</code></span>
+  </footer>
+
+</div>
+</body>
+</html>

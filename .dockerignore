@@ -1,0 +1,16 @@
+# Mantém o contexto de build enxuto (os Dockerfiles fazem pnpm install do zero).
+**/node_modules
+.git
+**/dist
+**/.turbo
+**/coverage
+**/cdk.out
+**/*.log
+**/.DS_Store
+.env
+**/.env
+.specs
+.agents
+.cursor
+.windsurf
+.vscode

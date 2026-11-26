@@ -1,0 +1,1 @@
+mapa de impactos com 3 item(ns) — o contrato exige de 5 a 8. Horizonte: imediato | curto prazo | medio-longo prazo; severidade e probabilidade: alta | media | baixa (só o enum, sem prosa); postura: Proativa | Defensiva-Preventiva | Monitoramento; de 3 a 5 ações com responsável, prazo e esforço

@@ -1,0 +1,181 @@
+<!-- ARTEFATO: sensorial-brainstorming
+     Método dono: library/knowledge/methods/sensorial-brainstorming.md
+     Seções: cabeçalho · desafio · 5 seções por sentido (visão/olfato/tato/audição/paladar, cards estilo post-it) · 5 conceitos consolidados
+     Componentes usados: page-header · section-header · sense-section (header colorido + idea-grid estilo post-it) · concept-grid (síntese)
+
+     Placeholders:
+       {{NOME_DO_TIME}}        — nome do time/crew
+       {{DATA_LEGIVEL}}        — ex.: 25 jun 2026
+       {{TIMESTAMP}}           — ex.: 2026-06-25T14:00
+       {{NN-nome}}              — ex.: 13-sensorial-brainstorming
+       {{DESAFIO}}              — o desafio de design enquadrado pelo moderador
+
+       — por sentido (repita .idea-card dentro de cada .sense-section conforme o número de post-its) —
+       {{IDEIA_VISAO}}, {{IDEIA_OLFATO}}, {{IDEIA_TATO}}, {{IDEIA_AUDICAO}}, {{IDEIA_PALADAR}}
+
+       — síntese (1 conceito por sentido) —
+       {{CONCEITO_VISAO}}, {{CONCEITO_OLFATO}}, {{CONCEITO_TATO}}, {{CONCEITO_AUDICAO}}, {{CONCEITO_PALADAR}}
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sensorial — {{NOME_DO_TIME}}</title>
+<style>
+/* ── TOKENS ── */
+:root{
+  --bg:#f8f7fb; --surface:#ffffff; --ink:#27272a; --ink-soft:#71717a; --line:#e4e4e7; --accent:#7c3aed;
+  --tint-accent:#f5f3ff; --tint-accent-line:#c4b5fd;
+  /* cor por sentido */
+  --visao-b:#4f46e5;   --visao-t:#eef2ff;
+  --olfato-b:#14b8a6;  --olfato-t:#f0fdfa;
+  --tato-b:#f97316;    --tato-t:#fff7ed;
+  --audicao-b:#3b82f6; --audicao-t:#eff6ff;
+  --paladar-b:#d946ef; --paladar-t:#fdf4ff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);
+  font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px 80px}
+@media print{body{background:#fff}}
+
+/* ── PAGE HEADER ── */
+header{padding:48px 0 0}
+.kicker{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.kicker .brand{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px}
+.kicker .meta{font-size:12px;letter-spacing:.05em;color:var(--ink-soft);text-transform:uppercase}
+.doc-title{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:26px 0 8px}
+footer{margin-top:50px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer code{font-size:12px;background:var(--surface);border:1px solid var(--line);padding:1px 6px;border-radius:4px}
+
+/* ── SECTION HEADER ── */
+.secnum{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin:44px 0 14px}
+
+/* ── DESAFIO ── */
+.challenge{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--ink);border-radius:10px;padding:18px 24px}
+.challenge .lbl{font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);display:block;margin-bottom:6px}
+.challenge p{font-size:15.5px;line-height:1.5;max-width:74ch}
+
+/* ── SENSE SECTION ── */
+.sense-section{margin-top:32px}
+.sense-header{display:flex;align-items:center;gap:10px;border-radius:10px;padding:10px 16px;margin-bottom:12px}
+.sense-header .en{font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.sense-visao   .sense-header{background:var(--visao-t)}   .sense-visao   .en{color:var(--visao-b)}
+.sense-olfato  .sense-header{background:var(--olfato-t)}  .sense-olfato  .en{color:var(--olfato-b)}
+.sense-tato    .sense-header{background:var(--tato-t)}    .sense-tato    .en{color:var(--tato-b)}
+.sense-audicao .sense-header{background:var(--audicao-t)} .sense-audicao .en{color:var(--audicao-b)}
+.sense-paladar .sense-header{background:var(--paladar-t)} .sense-paladar .en{color:var(--paladar-b)}
+
+/* ── POST-IT GRID ── */
+.postit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.postit{border-radius:4px;padding:14px 16px;font-size:13.5px;line-height:1.4;min-height:88px;box-shadow:0 1px 2px rgba(0,0,0,.06);transform:rotate(var(--tilt,0deg))}
+.postit:nth-child(3n+1){--tilt:-1.2deg}
+.postit:nth-child(3n+2){--tilt:0.8deg}
+.postit:nth-child(3n+3){--tilt:-0.4deg}
+.sense-visao   .postit{background:var(--visao-t);border:1px solid var(--visao-b)}
+.sense-olfato  .postit{background:var(--olfato-t);border:1px solid var(--olfato-b)}
+.sense-tato    .postit{background:var(--tato-t);border:1px solid var(--tato-b)}
+.sense-audicao .postit{background:var(--audicao-t);border:1px solid var(--audicao-b)}
+.sense-paladar .postit{background:var(--paladar-t);border:1px solid var(--paladar-b)}
+
+@media print{.postit{transform:none;break-inside:avoid}}
+
+/* ── CONCEITOS CONSOLIDADOS ── */
+.concept-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:16px}
+.concept-card{background:var(--tint-accent);border:1px solid var(--tint-accent-line);border-radius:10px;padding:14px 18px}
+.concept-card .lbl{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:6px}
+.concept-card p{font-size:14px;font-weight:600;line-height:1.4}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- PAGE HEADER -->
+  <header>
+    <div class="kicker">
+      <span class="brand">{{NOME_DO_TIME}} · Ideação pelos Cinco Sentidos</span>
+      <span class="meta">{{DATA_LEGIVEL}} · Sessão {{TIMESTAMP}}</span>
+    </div>
+    <p class="doc-title">Sensorial</p>
+  </header>
+
+  <!-- DESAFIO -->
+  <span class="secnum">Desafio de design</span>
+  <div class="challenge">
+    <span class="lbl">Enquadramento do moderador</span>
+    <p>{{DESAFIO}}</p>
+  </div>
+
+  <!-- VISÃO -->
+  <div class="sense-section sense-visao">
+    <div class="sense-header"><span class="en">Visão</span></div>
+    <div class="postit-grid">
+      <div class="postit">{{IDEIA_VISAO}}</div>
+      <div class="postit">{{IDEIA_VISAO}}</div>
+      <div class="postit">{{IDEIA_VISAO}}</div>
+    </div>
+  </div>
+
+  <!-- OLFATO -->
+  <div class="sense-section sense-olfato">
+    <div class="sense-header"><span class="en">Olfato</span></div>
+    <div class="postit-grid">
+      <div class="postit">{{IDEIA_OLFATO}}</div>
+      <div class="postit">{{IDEIA_OLFATO}}</div>
+      <div class="postit">{{IDEIA_OLFATO}}</div>
+    </div>
+  </div>
+
+  <!-- TATO -->
+  <div class="sense-section sense-tato">
+    <div class="sense-header"><span class="en">Tato</span></div>
+    <div class="postit-grid">
+      <div class="postit">{{IDEIA_TATO}}</div>
+      <div class="postit">{{IDEIA_TATO}}</div>
+      <div class="postit">{{IDEIA_TATO}}</div>
+    </div>
+  </div>
+
+  <!-- AUDIÇÃO -->
+  <div class="sense-section sense-audicao">
+    <div class="sense-header"><span class="en">Audição</span></div>
+    <div class="postit-grid">
+      <div class="postit">{{IDEIA_AUDICAO}}</div>
+      <div class="postit">{{IDEIA_AUDICAO}}</div>
+      <div class="postit">{{IDEIA_AUDICAO}}</div>
+    </div>
+  </div>
+
+  <!-- PALADAR -->
+  <div class="sense-section sense-paladar">
+    <div class="sense-header"><span class="en">Paladar</span></div>
+    <div class="postit-grid">
+      <div class="postit">{{IDEIA_PALADAR}}</div>
+      <div class="postit">{{IDEIA_PALADAR}}</div>
+      <div class="postit">{{IDEIA_PALADAR}}</div>
+    </div>
+    <!-- adicione ou remova .postit em cada .sense-section conforme o número de ideias geradas -->
+  </div>
+
+  <!-- CONCEITOS CONSOLIDADOS -->
+  <span class="secnum">5 conceitos consolidados — um por sentido</span>
+  <div class="concept-grid">
+    <div class="concept-card"><span class="lbl">Visão</span><p>{{CONCEITO_VISAO}}</p></div>
+    <div class="concept-card"><span class="lbl">Olfato</span><p>{{CONCEITO_OLFATO}}</p></div>
+    <div class="concept-card"><span class="lbl">Tato</span><p>{{CONCEITO_TATO}}</p></div>
+    <div class="concept-card"><span class="lbl">Audição</span><p>{{CONCEITO_AUDICAO}}</p></div>
+    <div class="concept-card"><span class="lbl">Paladar</span><p>{{CONCEITO_PALADAR}}</p></div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>Gerado por <strong>{{NOME_DO_TIME}}</strong> · {{TIMESTAMP}}</span>
+    <span>Fonte: <code>artifacts/{{NN-nome}}.md</code></span>
+  </footer>
+
+</div>
+</body>
+</html>

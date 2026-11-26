@@ -1,0 +1,36 @@
+{
+  "titulo": "Título curto e neutro do tema da negociação (4 a 8 palavras). Nomeie o assunto; não repita a pergunta literal.",
+  "contexto_uma_linha": "Uma frase de contexto: o que está em jogo entre os stakeholders e por que importa.",
+  "cliente_da_sintese": "Para quem a síntese é endereçada (o cliente da sessão).",
+  "sintese": {
+    "zona_de_acordo": "Onde os stakeholders convergem de fato.",
+    "bloqueios_duros": "Os bloqueios inegociáveis que persistiram.",
+    "pontos_emergentes": "Pontos não antecipados que a negociação revelou.",
+    "recomendacao": "A recomendação curta ao cliente.",
+    "descricao_recomendacao": "Descrição do que a recomendação envolve.",
+    "racional": "Por que esta é a recomendação, dada a dinâmica do ecossistema.",
+    "primeira_acao": "A próxima ação concreta."
+  },
+  "mapa_convergencia": {
+    "areas_de_acordo": ["Uma área onde houve acordo entre os atores."],
+    "pontos_tensao": ["Um ponto de tensão que ficou sem resolução."]
+  },
+  "stakeholders": [
+    {
+      "nome": "Nome ou papel do stakeholder",
+      "interesse_central": "O interesse central que move este ator.",
+      "o_que_defende": "O que defendeu ao longo da negociação.",
+      "o_que_teme": "O que teme perder."
+    }
+  ],
+  "bastidores": {
+    "posicoes_abertura": [
+      { "nome": "Nome do stakeholder", "texto": "Como entrou na negociação." }
+    ],
+    "reacao_cruzada": "Como os atores reagiram às posições uns dos outros.",
+    "disrupcao": "O que destravou (ou travou) a negociação.",
+    "concessoes": [
+      { "nome": "Nome do stakeholder", "texto": "A concessão que fez." }
+    ]
+  }
+}

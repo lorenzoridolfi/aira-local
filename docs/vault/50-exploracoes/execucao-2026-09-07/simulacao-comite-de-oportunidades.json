@@ -1,0 +1,2260 @@
+{
+ "desafio": "Um banco médio brasileiro quer decidir onde investir em 2027 para crescer em pequenas e médias empresas usando Open Finance e PIX, sem ferir a regulação do BCB.",
+ "session": "simulacao-comite-2026-09-07",
+ "status": "degraded",
+ "error": null,
+ "models_effective": null,
+ "estatico": {
+  "squad": {
+   "slug": "opportunity-committee",
+   "nome": "Comitê de Oportunidades",
+   "orquestrador": "Facilitador Estratégico",
+   "sintetizador": "analisador-de-padroes",
+   "template": "library/visual-artifacts/readout-opportunity-committee.html",
+   "modulos": [
+    "cabecalho-do-comite",
+    "enquadramento",
+    "cartoes-de-oportunidade",
+    "criterios-de-priorizacao",
+    "dispersao-impacto-esforco",
+    "matriz-de-priorizacao",
+    "eliminados",
+    "riscos-por-oportunidade",
+    "veredito-do-comite",
+    "ideias-descartadas",
+    "plano-de-acao",
+    "percurso-do-comite"
+   ],
+   "verificacao": {
+    "ativa": true,
+    "rubrica": "readout-workshop",
+    "juiz": "openai:gpt-5.4"
+   },
+   "elenco": [
+    {
+     "agente": "especialista-de-setor-financeiro",
+     "dossie": "setor-financeiro",
+     "ordinal": 0
+    },
+    {
+     "agente": "pesquisador-de-design",
+     "dossie": null,
+     "ordinal": 1
+    },
+    {
+     "agente": "analista-de-mercado",
+     "dossie": null,
+     "ordinal": 2
+    },
+    {
+     "agente": "especialista-em-parcerias-e-ecossistema",
+     "dossie": null,
+     "ordinal": 3
+    },
+    {
+     "agente": "avaliador-critico",
+     "dossie": null,
+     "ordinal": 4
+    },
+    {
+     "agente": "analisador-de-padroes",
+     "dossie": null,
+     "ordinal": 5
+    }
+   ]
+  },
+  "layout": {
+   "cabecalho": "cabecalho-do-comite",
+   "modulos": [
+    "cabecalho-do-comite",
+    "enquadramento",
+    "cartoes-de-oportunidade",
+    "criterios-de-priorizacao",
+    "dispersao-impacto-esforco",
+    "matriz-de-priorizacao",
+    "eliminados",
+    "riscos-por-oportunidade",
+    "veredito-do-comite",
+    "ideias-descartadas",
+    "plano-de-acao",
+    "percurso-do-comite"
+   ],
+   "abas": [
+    {
+     "valor": "recomendacao",
+     "rotulo": "Recomendação",
+     "modulos": [
+      "veredito-do-comite",
+      "plano-de-acao",
+      "riscos-por-oportunidade",
+      "ideias-descartadas"
+     ]
+    },
+    {
+     "valor": "mapa",
+     "rotulo": "Mapa de oportunidades",
+     "modulos": [
+      "criterios-de-priorizacao",
+      "matriz-de-priorizacao",
+      "cartoes-de-oportunidade",
+      "eliminados",
+      "dispersao-impacto-esforco"
+     ]
+    },
+    {
+     "valor": "contexto",
+     "rotulo": "Processo",
+     "modulos": [
+      "enquadramento",
+      "percurso-do-comite"
+     ]
+    }
+   ]
+  },
+  "modulos": {
+   "cabecalho-do-comite": {
+    "nome": "Cabeçalho do comitê",
+    "origem": "orquestrador",
+    "modes": [
+     "synthesis"
+    ],
+    "requer": [],
+    "caminhos": [
+     "titulo"
+    ],
+    "regras": [],
+    "reconcilia": [],
+    "gerado_por": []
+   },
+   "enquadramento": {
+    "nome": "Reenquadramento do desafio",
+    "origem": "metodo",
+    "modes": [
+     "opening",
+     "inquiry"
+    ],
+    "requer": [],
+    "caminhos": [
+     "brief.desafio_qualificado",
+     "brief.como_podemos",
+     "brief.contexto_de_mercado"
+    ],
+    "regras": [],
+    "reconcilia": [],
+    "gerado_por": [
+     "how-might-we",
+     "problem-definition"
+    ]
+   },
+   "cartoes-de-oportunidade": {
+    "nome": "Cards de oportunidade",
+    "origem": "metodo",
+    "modes": [
+     "synthesis",
+     "convergence"
+    ],
+    "requer": [
+     "criterios-de-priorizacao"
+    ],
+    "caminhos": [
+     "conceitos"
+    ],
+    "regras": [
+     "premissa-fecha",
+     "cifra-sem-tag"
+    ],
+    "reconcilia": [
+     "_reconcile_conceitos",
+     "_ensure_parity"
+    ],
+    "gerado_por": [
+     "concept-card"
+    ]
+   },
+   "criterios-de-priorizacao": {
+    "nome": "Critérios de priorização",
+    "origem": "metodo",
+    "modes": [
+     "inquiry",
+     "opening"
+    ],
+    "requer": [],
+    "caminhos": [
+     "decisao.criterios"
+    ],
+    "regras": [
+     "todos-ou-nenhum"
+    ],
+    "reconcilia": [],
+    "gerado_por": [
+     "guiding-criteria"
+    ]
+   },
+   "dispersao-impacto-esforco": {
+    "nome": "Mapa impacto × esforço",
+    "origem": "metodo",
+    "modes": [
+     "convergence"
+    ],
+    "requer": [
+     "matriz-de-priorizacao"
+    ],
+    "caminhos": [
+     "decisao.ranking"
+    ],
+    "regras": [
+     "numerico"
+    ],
+    "reconcilia": [
+     "_ranking_derivado"
+    ],
+    "gerado_por": [
+     "decision-matrix"
+    ]
+   },
+   "matriz-de-priorizacao": {
+    "nome": "Matriz de priorização",
+    "origem": "metodo",
+    "modes": [
+     "convergence"
+    ],
+    "requer": [
+     "criterios-de-priorizacao"
+    ],
+    "caminhos": [
+     "decisao.matriz"
+    ],
+    "regras": [
+     "linha-da-matriz"
+    ],
+    "reconcilia": [
+     "_reconcile_decisao",
+     "_ensure_decisao"
+    ],
+    "gerado_por": [
+     "decision-matrix"
+    ]
+   },
+   "eliminados": {
+    "nome": "Descartados fora do mapa",
+    "origem": "metodo",
+    "modes": [
+     "convergence"
+    ],
+    "requer": [],
+    "caminhos": [
+     "decisao.eliminados"
+    ],
+    "regras": [],
+    "reconcilia": [],
+    "gerado_por": [
+     "decision-matrix"
+    ]
+   },
+   "riscos-por-oportunidade": {
+    "nome": "Riscos por oportunidade",
+    "origem": "metodo",
+    "modes": [
+     "inquiry",
+     "critique",
+     "convergence"
+    ],
+    "requer": [
+     "cartoes-de-oportunidade"
+    ],
+    "caminhos": [
+     "riscos.por_conceito",
+     "riscos.premissas_criticas"
+    ],
+    "regras": [],
+    "reconcilia": [],
+    "gerado_por": [
+     "risk-matrix"
+    ]
+   },
+   "veredito-do-comite": {
+    "nome": "Veredito do comitê",
+    "origem": "orquestrador",
+    "modes": [
+     "synthesis"
+    ],
+    "requer": [
+     "matriz-de-priorizacao"
+    ],
+    "caminhos": [
+     "recomendacao.principal",
+     "recomendacao.racional",
+     "recomendacao.primeira_acao",
+     "recomendacao.criterio_de_sucesso",
+     "recomendacao.recomendados"
+    ],
+    "regras": [],
+    "reconcilia": [
+     "_reconcile_recomendacao"
+    ],
+    "gerado_por": []
+   },
+   "ideias-descartadas": {
+    "nome": "Ideias descartadas",
+    "origem": "orquestrador",
+    "modes": [
+     "synthesis"
+    ],
+    "requer": [],
+    "caminhos": [
+     "recomendacao.descartados"
+    ],
+    "regras": [],
+    "reconcilia": [],
+    "gerado_por": []
+   },
+   "plano-de-acao": {
+    "nome": "Plano de ação",
+    "origem": "orquestrador",
+    "modes": [
+     "synthesis"
+    ],
+    "requer": [],
+    "caminhos": [
+     "recomendacao.plano_de_acao"
+    ],
+    "regras": [],
+    "reconcilia": [],
+    "gerado_por": []
+   },
+   "percurso-do-comite": {
+    "nome": "Percurso do comitê",
+    "origem": "sistema",
+    "modes": [
+     "synthesis"
+    ],
+    "requer": [],
+    "caminhos": [
+     "bastidores.leitura_setorial",
+     "bastidores.voz_cliente",
+     "bastidores.inventario_conceitos",
+     "bastidores.pressao",
+     "bastidores.viabilidade",
+     "bastidores.parcerias"
+    ],
+    "regras": [],
+    "reconcilia": [],
+    "gerado_por": []
+   }
+  },
+  "fases": [
+   {
+    "slug": "setup-e-enquadramento",
+    "nome": "Setup & Enquadramento",
+    "primitiva": "frame-challenge",
+    "participantes": [],
+    "participacao": "gate",
+    "marco": "framing",
+    "consolidacao": "synthesize",
+    "unidades": null,
+    "unidades_de": null,
+    "rotulo": null,
+    "teto": null,
+    "leitura": {},
+    "contrato": {
+     "por_unidade": [
+      "desafio_qualificado"
+     ]
+    },
+    "tem_exemplo": false,
+    "tarefa_por": [],
+    "artefato": "00-briefing",
+    "blocos": [
+     "brief.desafio_qualificado"
+    ],
+    "blocos_para_modulos": {
+     "brief.desafio_qualificado": [
+      "enquadramento"
+     ]
+    }
+   },
+   {
+    "slug": "leitura-setorial-e-voz-do-cliente",
+    "nome": "Leitura Setorial e Voz do Cliente",
+    "primitiva": "parallel-inquiry",
+    "participantes": [
+     "especialista-de-setor-financeiro",
+     "pesquisador-de-design"
+    ],
+    "participacao": null,
+    "marco": null,
+    "consolidacao": "record",
+    "unidades": {
+     "pesquisador-de-design": 3
+    },
+    "unidades_de": null,
+    "rotulo": {
+     "pesquisador-de-design": "grupo-alvo"
+    },
+    "teto": 600,
+    "leitura": {
+     "dossie": 2
+    },
+    "contrato": {
+     "por_unidade": {
+      "especialista-de-setor-financeiro": [
+       "players_e_movimentos",
+       "ambiente_regulatorio",
+       "white_spaces",
+       "premissas"
+      ],
+      "pesquisador-de-design": [
+       "grupo_alvo",
+       "necessidades",
+       "dores",
+       "hipoteses"
+      ]
+     },
+     "nivel_da_fase": [
+      "como_podemos"
+     ],
+     "notas": {
+      "como_podemos": "uma frase 'Como podemos…' que reenquadra o desafio à luz do que as lentes revelaram, fechada o suficiente para ser acionável e aberta o suficiente para permitir ideação",
+      "grupo_alvo": "quem é este público, nomeado e delimitado: quem é, o que faz, por que este recorte e não outro",
+      "necessidades": "o que ESTE grupo precisa resolver, na linguagem dele, nunca a necessidade genérica de todos",
+      "dores": "onde dói hoje para ESTE grupo, específico e observável",
+      "hipoteses": "o que ainda é aposta sobre ESTE grupo, sem evidência no dossiê, declarada como hipótese"
+     }
+    },
+    "tem_exemplo": true,
+    "tarefa_por": [
+     "especialista-de-setor-financeiro",
+     "orchestrator",
+     "pesquisador-de-design"
+    ],
+    "artefato": "01-setor-usuario",
+    "blocos": [
+     "bastidores.leitura_setorial",
+     "bastidores.voz_cliente",
+     "brief.como_podemos"
+    ],
+    "blocos_para_modulos": {
+     "bastidores.leitura_setorial": [
+      "percurso-do-comite"
+     ],
+     "bastidores.voz_cliente": [
+      "percurso-do-comite"
+     ],
+     "brief.como_podemos": [
+      "enquadramento"
+     ]
+    }
+   },
+   {
+    "slug": "geracao-de-ideias",
+    "nome": "Geração de Ideias",
+    "primitiva": "parallel-diverge",
+    "participantes": [
+     "especialista-de-setor-financeiro",
+     "pesquisador-de-design",
+     "analista-de-mercado",
+     "especialista-em-parcerias-e-ecossistema"
+    ],
+    "participacao": null,
+    "marco": null,
+    "consolidacao": "record",
+    "unidades": 5,
+    "unidades_de": null,
+    "rotulo": null,
+    "teto": 400,
+    "leitura": {
+     "dossie": 2
+    },
+    "contrato": {
+     "por_unidade": [
+      "titulo",
+      "descricao",
+      "problema",
+      "embasamento"
+     ],
+     "notas": {
+      "titulo": "nome curto e concreto da ideia",
+      "descricao": "o mecanismo: o que exatamente se constrói e como funciona, em 1-2 frases que se entendem sem ter lido as fases anteriores",
+      "problema": "o problema que esta ideia soluciona: a dor ou JTBD específico que ela ataca, em 1 frase, nunca o mecanismo (isso já está na descrição)",
+      "embasamento": "o dado ou a intuição de onde a ideia nasceu, com [fonte: arquivo] quando vem do dossiê ou [premissa: base] quando é aposta sua, ou 'aposta livre'"
+     }
+    },
+    "tem_exemplo": false,
+    "tarefa_por": [
+     "analista-de-mercado",
+     "especialista-de-setor-financeiro",
+     "especialista-em-parcerias-e-ecossistema",
+     "pesquisador-de-design"
+    ],
+    "artefato": "02-ideias",
+    "blocos": [
+     "bastidores.inventario_conceitos"
+    ],
+    "blocos_para_modulos": {
+     "bastidores.inventario_conceitos": [
+      "percurso-do-comite"
+     ]
+    }
+   },
+   {
+    "slug": "clustering-de-ideias",
+    "nome": "Clustering de Ideias",
+    "primitiva": "converge-cluster",
+    "participantes": [
+     "sintetizador"
+    ],
+    "participacao": null,
+    "marco": null,
+    "consolidacao": "none",
+    "unidades": 5,
+    "unidades_de": null,
+    "rotulo": null,
+    "teto": null,
+    "leitura": {
+     "registro": true,
+     "anterior": [
+      "setup-e-enquadramento",
+      "geracao-de-ideias"
+     ]
+    },
+    "contrato": {
+     "por_unidade": [
+      "nome",
+      "conceito",
+      "ideias",
+      "id"
+     ],
+     "nivel_da_fase": [
+      "criterio_de_agrupamento"
+     ],
+     "notas": {
+      "criterio_de_agrupamento": "por qual eixo você separou os grupos, em 1-2 frases, lendo-o dos próprios conceitos",
+      "nome": "o nome do grupo, curto e concreto",
+      "conceito": "um parágrafo: a proposta de oportunidade em que este grupo converge, o que a organização efetivamente construiria",
+      "ideias": "as ideias que entraram neste grupo, UMA POR LINHA numa lista com hífen, começando na linha de baixo, cada linha com a lente, o título da ideia e o que ela acrescenta ao grupo. A lente é o NOME de quem escreveu a ideia, como aparece no cabeçalho do registro ('### Nome da lente (papel)') — nunca o identificador entre parênteses, que é interno do sistema",
+      "id": "o identificador curto do grupo, G1, G2, G3…"
+     }
+    },
+    "tem_exemplo": true,
+    "tarefa_por": [
+     "sintetizador"
+    ],
+    "artefato": "03-conceitos-clusterizados",
+    "blocos": [
+     "conceitos"
+    ],
+    "blocos_para_modulos": {
+     "conceitos": [
+      "cartoes-de-oportunidade"
+     ]
+    }
+   },
+   {
+    "slug": "refinamento-e-viabilidade",
+    "nome": "Refinamento e Viabilidade",
+    "primitiva": "parallel-inquiry",
+    "participantes": [
+     "especialista-de-setor-financeiro",
+     "pesquisador-de-design",
+     "analista-de-mercado",
+     "especialista-em-parcerias-e-ecossistema"
+    ],
+    "participacao": null,
+    "marco": null,
+    "consolidacao": "transpose",
+    "unidades": 5,
+    "unidades_de": "prior",
+    "rotulo": "conceito",
+    "teto": 1100,
+    "leitura": {
+     "dossie": 2,
+     "metodos": false,
+     "registro": true,
+     "anterior": [
+      "setup-e-enquadramento",
+      "clustering-de-ideias"
+     ]
+    },
+    "contrato": {
+     "por_unidade": {
+      "especialista-de-setor-financeiro": [
+       "conceito",
+       "funcionamento",
+       "riscos",
+       "mitigacao",
+       "comentarios_adicionais"
+      ],
+      "pesquisador-de-design": [
+       "conceito",
+       "funcionamento",
+       "riscos",
+       "mitigacao",
+       "comentarios_adicionais"
+      ],
+      "especialista-em-parcerias-e-ecossistema": [
+       "conceito",
+       "funcionamento",
+       "riscos",
+       "mitigacao",
+       "comentarios_adicionais"
+      ],
+      "analista-de-mercado": [
+       "conceito",
+       "funcionamento",
+       "riscos",
+       "mitigacao",
+       "comentarios_adicionais",
+       "maturidade",
+       "sizing",
+       "proximo_passo"
+      ]
+     },
+     "nivel_da_fase": [
+      "resumo_do_conceito"
+     ],
+     "notas": {
+      "conceito": "o id e o nome do conceito da fase 3, exatamente como o synthesizer os escreveu, ex.: 'G1, Conferência de endereço antes da rota'",
+      "funcionamento": "como este conceito funcionaria na prática pela SUA lente: o mecanismo concreto, não o resumo que já está no cluster",
+      "riscos": "o que pode dar errado neste conceito, pela sua lente, nomeado e específico",
+      "mitigacao": "o que fazer a respeito de cada risco acima",
+      "comentarios_adicionais": "o que mais só a sua lente enxerga neste conceito e qual oportunidade de inovação ou diferenciação ele ainda não explorou; 'não disponível' quando não houver",
+      "maturidade": "o estágio de prontidão deste conceito, exatamente um destes três valores: exploratório, validável ou pronto para piloto",
+      "sizing": "o tamanho da oportunidade com a premissa central declarada junto e a tag [fonte: …] ou [premissa: …] que a sustenta — nunca número solto",
+      "proximo_passo": "UMA ação concreta que destrava este conceito, não uma lista de frentes",
+      "resumo_do_conceito": "o conceito explicado para quem não estava na sessão: o que é, para quem, como funciona e por que importa, lendo as quatro lentes juntas. Linguagem simples, sem jargão e sem sigla; tem de bastar para entender a ideia sem abrir nenhum outro documento. Até 220 palavras. Sem as tags [fonte: …]/[premissa: …] — elas ficam no registro das lentes, logo abaixo"
+     }
+    },
+    "tem_exemplo": true,
+    "tarefa_por": [
+     "analista-de-mercado",
+     "especialista-de-setor-financeiro",
+     "especialista-em-parcerias-e-ecossistema",
+     "orchestrator",
+     "pesquisador-de-design"
+    ],
+    "artefato": "04-refinamento",
+    "blocos": [
+     "conceitos",
+     "riscos.por_conceito",
+     "bastidores.pressao"
+    ],
+    "blocos_para_modulos": {
+     "conceitos": [
+      "cartoes-de-oportunidade"
+     ],
+     "riscos.por_conceito": [
+      "riscos-por-oportunidade"
+     ],
+     "bastidores.pressao": [
+      "percurso-do-comite"
+     ]
+    }
+   },
+   {
+    "slug": "priorizacao",
+    "nome": "Priorização",
+    "primitiva": "converge-decision-matrix",
+    "participantes": [
+     "especialista-de-setor-financeiro",
+     "pesquisador-de-design",
+     "analista-de-mercado",
+     "especialista-em-parcerias-e-ecossistema",
+     "avaliador-critico"
+    ],
+    "participacao": "gate",
+    "marco": "winner",
+    "consolidacao": "synthesize",
+    "unidades": 5,
+    "unidades_de": "prior",
+    "rotulo": "conceito",
+    "teto": 500,
+    "leitura": {
+     "dossie": 0,
+     "registro": true,
+     "direto": 2,
+     "anterior": [
+      "setup-e-enquadramento",
+      "clustering-de-ideias",
+      "refinamento-e-viabilidade"
+     ],
+     "lente": [
+      "especialista-de-setor-financeiro",
+      "pesquisador-de-design",
+      "analista-de-mercado",
+      "especialista-em-parcerias-e-ecossistema"
+     ]
+    },
+    "contrato": {
+     "por_unidade": {
+      "especialista-de-setor-financeiro": [
+       "conceito",
+       "score",
+       "justificativa"
+      ],
+      "pesquisador-de-design": [
+       "conceito",
+       "score",
+       "justificativa"
+      ],
+      "especialista-em-parcerias-e-ecossistema": [
+       "conceito",
+       "score",
+       "justificativa"
+      ],
+      "avaliador-critico": [
+       "conceito",
+       "score",
+       "justificativa"
+      ],
+      "analista-de-mercado": [
+       "conceito",
+       "score_crescimento",
+       "score_viabilidade",
+       "justificativa",
+       "impacto",
+       "esforco"
+      ]
+     },
+     "nivel_da_fase": [
+      "eliminados"
+     ],
+     "notas": {
+      "conceito": "o id e o nome do conceito como vieram da fase 3, ex.: 'G1, Conferência de endereço antes da rota'",
+      "score": "SÓ o número inteiro de 1 a 5, sem barra, sem /100, sem percentual, sem tag e sem texto",
+      "score_crescimento": "SÓ o número inteiro de 1 a 5 da lente Crescimento, isolado da Viabilidade",
+      "score_viabilidade": "SÓ o número inteiro de 1 a 5 da lente Viabilidade, isolado do Crescimento",
+      "justificativa": "por que essa nota, em 1 linha específica a este conceito",
+      "impacto": "SÓ o número inteiro de 0 a 100, seguido de vírgula e a justificativa em 1 linha",
+      "esforco": "SÓ o número inteiro de 0 a 100, seguido de vírgula e a justificativa em 1 linha"
+     }
+    },
+    "tem_exemplo": true,
+    "tarefa_por": [
+     "analista-de-mercado",
+     "avaliador-critico",
+     "especialista-de-setor-financeiro",
+     "especialista-em-parcerias-e-ecossistema",
+     "orchestrator",
+     "orchestrator_auto",
+     "pesquisador-de-design"
+    ],
+    "artefato": "05-priorizacao",
+    "blocos": [
+     "decisao",
+     "conceitos[].score"
+    ],
+    "blocos_para_modulos": {
+     "decisao": [
+      "criterios-de-priorizacao",
+      "dispersao-impacto-esforco",
+      "matriz-de-priorizacao",
+      "eliminados"
+     ],
+     "conceitos[].score": [
+      "cartoes-de-oportunidade"
+     ]
+    }
+   },
+   {
+    "slug": "sintese-executiva",
+    "nome": "Síntese Executiva",
+    "primitiva": "synthesis",
+    "participantes": [],
+    "participacao": null,
+    "marco": null,
+    "consolidacao": "synthesize",
+    "unidades": null,
+    "unidades_de": null,
+    "rotulo": null,
+    "teto": null,
+    "leitura": {
+     "registro": true
+    },
+    "contrato": {
+     "por_unidade": [
+      "principal",
+      "racional",
+      "primeira_acao",
+      "criterio_de_sucesso",
+      "recomendados",
+      "descartados",
+      "plano_de_acao"
+     ]
+    },
+    "tem_exemplo": false,
+    "tarefa_por": [
+     "orchestrator"
+    ],
+    "artefato": "06-sintese",
+    "blocos": [
+     "recomendacao"
+    ],
+    "blocos_para_modulos": {
+     "recomendacao": [
+      "veredito-do-comite",
+      "ideias-descartadas",
+      "plano-de-acao"
+     ]
+    }
+   }
+  ]
+ },
+ "mapas": {
+  "medido": {
+   "decisao": [
+    "parallel-diverge",
+    "converge-cluster",
+    "converge-decision-matrix"
+   ],
+   "brief": [
+    "frame-challenge",
+    "parallel-inquiry"
+   ],
+   "conceitos": [
+    "converge-cluster",
+    "anonymous-peer-review",
+    "parallel-inquiry",
+    "converge-decision-matrix",
+    "synthesis"
+   ],
+   "riscos": [
+    "parallel-inquiry",
+    "anonymous-peer-review",
+    "converge-decision-matrix"
+   ],
+   "recomendacao": [
+    "converge-decision-matrix",
+    "synthesis"
+   ],
+   "titulo": [
+    "frame-challenge",
+    "synthesis"
+   ]
+  },
+  "declarado": {
+   "brief": [
+    "frame-challenge",
+    "parallel-inquiry"
+   ],
+   "bastidores": [
+    "parallel-inquiry",
+    "parallel-diverge"
+   ],
+   "conceitos": [
+    "converge-cluster",
+    "parallel-inquiry",
+    "converge-decision-matrix"
+   ],
+   "riscos": [
+    "parallel-inquiry"
+   ],
+   "decisao": [
+    "converge-decision-matrix"
+   ],
+   "recomendacao": [
+    "synthesis"
+   ]
+  },
+  "derivado": {
+   "conceitos": [
+    "parallel-inquiry",
+    "converge-decision-matrix"
+   ],
+   "brief": [
+    "parallel-inquiry"
+   ],
+   "bastidores": [
+    "converge-cluster"
+   ],
+   "decisao": [
+    "parallel-inquiry",
+    "converge-decision-matrix"
+   ],
+   "riscos": [
+    "converge-decision-matrix"
+   ],
+   "titulo": [
+    "synthesis"
+   ],
+   "recomendacao": [
+    "synthesis"
+   ]
+  }
+ },
+ "trilho": [
+  {
+   "phase_id": "setup-e-enquadramento",
+   "nome": "Setup & Enquadramento",
+   "primitiva": "frame-challenge",
+   "artefato": "00-briefing",
+   "contributors": [
+    "Facilitador Estratégico"
+   ],
+   "contributors_ok": 0,
+   "contributors_total": 0,
+   "phase_ok": true,
+   "closure": "",
+   "texto_chars": 260,
+   "contribuicoes": [],
+   "texto_inicio": "[STUB] Você é o Facilitador Estratégico, que conduz uma sessão de trabalho com um time de especia › Enquadre o desafio num briefing curto e específico para o time: o problema real (não a versão genérica), o resultado buscado, e 2-3 hipóteses ou tensões iniciai"
+  },
+  {
+   "phase_id": "leitura-setorial-e-voz-do-cliente",
+   "nome": "Leitura Setorial e Voz do Cliente",
+   "primitiva": "parallel-inquiry",
+   "artefato": "01-setor-usuario",
+   "contributors": [
+    "Especialista de Setor Financeiro",
+    "Pesquisador de Design"
+   ],
+   "contributors_ok": 2,
+   "contributors_total": 2,
+   "phase_ok": true,
+   "closure": "",
+   "texto_chars": 827,
+   "contribuicoes": [
+    {
+     "agente": "especialista-de-setor-financeiro",
+     "role": "especialista-de-setor-financeiro",
+     "ok": true,
+     "chars": 204
+    },
+    {
+     "agente": "pesquisador-de-design",
+     "role": "pesquisador-de-design",
+     "ok": true,
+     "chars": 193
+    }
+   ],
+   "texto_inicio": "[STUB] Você é o Facilitador Estratégico, que conduz uma sessão de trabalho com um time de especia › Desafio: \"Um banco médio brasileiro quer decidir onde investir em 2027 para crescer em pequenas e médias empresas usando Open Finance e PIX, sem ferir a regulaç ## Registro das contribuições (na ínte"
+  },
+  {
+   "phase_id": "geracao-de-ideias",
+   "nome": "Geração de Ideias",
+   "primitiva": "parallel-diverge",
+   "artefato": "02-ideias",
+   "contributors": [
+    "Especialista de Setor Financeiro",
+    "Pesquisador de Design",
+    "Analista de Mercado",
+    "Especialista em Parcerias & Ecossistema"
+   ],
+   "contributors_ok": 4,
+   "contributors_total": 4,
+   "phase_ok": true,
+   "closure": "",
+   "texto_chars": 1365,
+   "contribuicoes": [
+    {
+     "agente": "especialista-de-setor-financeiro",
+     "role": "especialista-de-setor-financeiro",
+     "ok": true,
+     "chars": 204
+    },
+    {
+     "agente": "pesquisador-de-design",
+     "role": "pesquisador-de-design",
+     "ok": true,
+     "chars": 193
+    },
+    {
+     "agente": "analista-de-mercado",
+     "role": "analista-de-mercado",
+     "ok": true,
+     "chars": 191
+    },
+    {
+     "agente": "especialista-em-parcerias-e-ecossistema",
+     "role": "especialista-em-parcerias-e-ecossistema",
+     "ok": true,
+     "chars": 211
+    }
+   ],
+   "texto_inicio": "[STUB] Você é o Facilitador Estratégico, que conduz uma sessão de trabalho com um time de especia › Desafio: \"Um banco médio brasileiro quer decidir onde investir em 2027 para crescer em pequenas e médias empresas usando Open Finance e PIX, sem ferir a regulaç ## Registro das contribuições (na ínte"
+  },
+  {
+   "phase_id": "clustering-de-ideias",
+   "nome": "Clustering de Ideias",
+   "primitiva": "converge-cluster",
+   "artefato": "03-conceitos-clusterizados",
+   "contributors": [
+    "Analisador de Padrões"
+   ],
+   "contributors_ok": 1,
+   "contributors_total": 1,
+   "phase_ok": true,
+   "closure": "",
+   "texto_chars": 234,
+   "contribuicoes": [
+    {
+     "agente": "analisador-de-padroes",
+     "role": "sintetizador",
+     "ok": true,
+     "chars": 193
+    }
+   ],
+   "texto_inicio": "### Analisador de Padrões (sintetizador) [STUB] # Analisador de Padrões › Desafio: \"Um banco médio brasileiro quer decidir onde investir em 2027 para crescer em pequenas e médias empresas usando Open Finance e PIX, sem ferir a regulaç"
+  },
+  {
+   "phase_id": "refinamento-e-viabilidade",
+   "nome": "Refinamento e Viabilidade",
+   "primitiva": "parallel-inquiry",
+   "artefato": "04-refinamento",
+   "contributors": [
+    "Especialista de Setor Financeiro",
+    "Pesquisador de Design",
+    "Analista de Mercado",
+    "Especialista em Parcerias & Ecossistema"
+   ],
+   "contributors_ok": 4,
+   "contributors_total": 4,
+   "phase_ok": true,
+   "closure": "",
+   "texto_chars": 260,
+   "contribuicoes": [
+    {
+     "agente": "especialista-de-setor-financeiro",
+     "role": "especialista-de-setor-financeiro",
+     "ok": true,
+     "chars": 204
+    },
+    {
+     "agente": "pesquisador-de-design",
+     "role": "pesquisador-de-design",
+     "ok": true,
+     "chars": 193
+    },
+    {
+     "agente": "analista-de-mercado",
+     "role": "analista-de-mercado",
+     "ok": true,
+     "chars": 191
+    },
+    {
+     "agente": "especialista-em-parcerias-e-ecossistema",
+     "role": "especialista-em-parcerias-e-ecossistema",
+     "ok": true,
+     "chars": 211
+    }
+   ],
+   "texto_inicio": "[STUB] Você é o Facilitador Estratégico, que conduz uma sessão de trabalho com um time de especia › Desafio: \"Um banco médio brasileiro quer decidir onde investir em 2027 para crescer em pequenas e médias empresas usando Open Finance e PIX, sem ferir a regulaç"
+  },
+  {
+   "phase_id": "priorizacao",
+   "nome": "Priorização",
+   "primitiva": "converge-decision-matrix",
+   "artefato": "05-priorizacao",
+   "contributors": [
+    "Especialista de Setor Financeiro",
+    "Pesquisador de Design",
+    "Analista de Mercado",
+    "Especialista em Parcerias & Ecossistema",
+    "Avaliador Crítico"
+   ],
+   "contributors_ok": 5,
+   "contributors_total": 5,
+   "phase_ok": true,
+   "closure": "",
+   "texto_chars": 260,
+   "contribuicoes": [
+    {
+     "agente": "especialista-de-setor-financeiro",
+     "role": "especialista-de-setor-financeiro",
+     "ok": true,
+     "chars": 204
+    },
+    {
+     "agente": "pesquisador-de-design",
+     "role": "pesquisador-de-design",
+     "ok": true,
+     "chars": 193
+    },
+    {
+     "agente": "analista-de-mercado",
+     "role": "analista-de-mercado",
+     "ok": true,
+     "chars": 191
+    },
+    {
+     "agente": "especialista-em-parcerias-e-ecossistema",
+     "role": "especialista-em-parcerias-e-ecossistema",
+     "ok": true,
+     "chars": 211
+    },
+    {
+     "agente": "avaliador-critico",
+     "role": "avaliador-critico",
+     "ok": true,
+     "chars": 189
+    }
+   ],
+   "texto_inicio": "[STUB] Você é o Facilitador Estratégico, que conduz uma sessão de trabalho com um time de especia › Desafio: \"Um banco médio brasileiro quer decidir onde investir em 2027 para crescer em pequenas e médias empresas usando Open Finance e PIX, sem ferir a regulaç"
+  },
+  {
+   "phase_id": "sintese-executiva",
+   "nome": "Síntese Executiva",
+   "primitiva": "synthesis",
+   "artefato": "06-sintese",
+   "contributors": [
+    "Facilitador Estratégico"
+   ],
+   "contributors_ok": 0,
+   "contributors_total": 0,
+   "phase_ok": true,
+   "closure": "",
+   "texto_chars": 260,
+   "contribuicoes": [],
+   "texto_inicio": "[STUB] Você é o Facilitador Estratégico, que conduz uma sessão de trabalho com um time de especia › Sintetize a sessão num readout final DECISIVO e concreto para o cliente: a recomendação vencedora com o racional específico, os trade-offs reais, riscos nomeado"
+  }
+ ],
+ "por_fase": {
+  "_outros": [
+   {
+    "kind": "session_start",
+    "ts": "2026-09-07T12:32:00",
+    "squad": "Comitê de Oportunidades",
+    "squad_slug": "opportunity-committee",
+    "recipe": "",
+    "challenge": "Um banco médio brasileiro quer decidir onde investir em 2027 para crescer em pequenas e médias empresas usando Open Finance e PIX, sem ferir a regulação do BCB.",
+    "interactive": false,
+    "sem_fallback": "",
+    "dossier_mode": "declared",
+    "agent_cap": 100000,
+    "file_cap": 2500,
+    "model": "StubProvider",
+    "synth_model": "StubProvider",
+    "members": [
+     {
+      "agent": "especialista-de-setor-financeiro"
+     },
+     {
+      "agent": "pesquisador-de-design"
+     },
+     {
+      "agent": "analista-de-mercado"
+     },
+     {
+      "agent": "especialista-em-parcerias-e-ecossistema"
+     },
+     {
+      "agent": "avaliador-critico"
+     },
+     {
+      "agent": "analisador-de-padroes"
+     }
+    ]
+   },
+   {
+    "kind": "synthesis",
+    "ts": "2026-09-07T12:32:00",
+    "fragmento": "conceitos",
+    "sha": "3ad20707f67d14f8",
+    "chars_in": 6905,
+    "extra_chars": 0,
+    "tentativas": 2,
+    "ok": false,
+    "codigo": "26517f34ae48",
+    "cap_secao": 5000,
+    "cap_prior": 24000,
+    "synth_max_tokens": 4000
+   },
+   {
+    "kind": "synthesis",
+    "ts": "2026-09-07T12:32:00",
+    "fragmento": "decisao",
+    "sha": "4c20d5dc1f2bbc00",
+    "chars_in": 7097,
+    "extra_chars": 0,
+    "tentativas": 2,
+    "ok": false,
+    "codigo": "26517f34ae48",
+    "cap_secao": 5000,
+    "cap_prior": 24000,
+    "synth_max_tokens": 4000
+   },
+   {
+    "kind": "synthesis",
+    "ts": "2026-09-07T12:32:00",
+    "fragmento": "brief",
+    "sha": "604140e3be408413",
+    "chars_in": 5200,
+    "extra_chars": 0,
+    "tentativas": 2,
+    "ok": false,
+    "codigo": "26517f34ae48",
+    "cap_secao": 5000,
+    "cap_prior": 24000,
+    "synth_max_tokens": 4000
+   },
+   {
+    "kind": "synthesis",
+    "ts": "2026-09-07T12:32:00",
+    "fragmento": "riscos",
+    "sha": "5f62c5d830563f42",
+    "chars_in": 5725,
+    "extra_chars": 0,
+    "tentativas": 2,
+    "ok": false,
+    "codigo": "26517f34ae48",
+    "cap_secao": 5000,
+    "cap_prior": 24000,
+    "synth_max_tokens": 4000
+   },
+   {
+    "kind": "synthesis",
+    "ts": "2026-09-07T12:32:00",
+    "fragmento": "recomendacao",
+    "sha": "b805cfa2b57883fc",
+    "chars_in": 7136,
+    "extra_chars": 0,
+    "tentativas": 2,
+    "ok": false,
+    "codigo": "26517f34ae48",
+    "cap_secao": 5000,
+    "cap_prior": 24000,
+    "synth_max_tokens": 4000
+   },
+   {
+    "kind": "synthesis",
+    "ts": "2026-09-07T12:32:00",
+    "fragmento": "bastidores",
+    "sha": "499e578530ca2a59",
+    "chars_in": 6338,
+    "extra_chars": 0,
+    "tentativas": 2,
+    "ok": false,
+    "codigo": "26517f34ae48",
+    "cap_secao": 5000,
+    "cap_prior": 24000,
+    "synth_max_tokens": 4000
+   },
+   {
+    "kind": "synthesis",
+    "ts": "2026-09-07T12:32:00",
+    "fragmento": "titulo",
+    "sha": "bb5c550a1078599b",
+    "chars_in": 2915,
+    "extra_chars": 0,
+    "tentativas": 2,
+    "ok": false,
+    "codigo": "26517f34ae48",
+    "cap_secao": 5000,
+    "cap_prior": 24000,
+    "synth_max_tokens": 4000
+   },
+   {
+    "kind": "gate_prompt",
+    "ts": "2026-09-07T12:32:00",
+    "sha": "9c054adc33d40e2c",
+    "chars_in": 13272,
+    "estruturado": false,
+    "dimensoes": 22,
+    "rubrica_chars": 9312,
+    "samples": 1
+   },
+   {
+    "kind": "quality_gate",
+    "ts": "2026-09-07T12:32:00",
+    "dur_s": 0.0,
+    "ok": false,
+    "veredito": "não disponível",
+    "veredito_llm": "",
+    "dimensoes": [],
+    "itens": [],
+    "claims": [],
+    "grounding": null,
+    "judge_model": "openai:gpt-5.4",
+    "samples": 1,
+    "mode": "full",
+    "itens_rebaixados": 0,
+    "citacoes_conferiveis": null,
+    "itens_alta": 0,
+    "itens_alta_grounding": 0,
+    "corpus_grounding_cortado": 0,
+    "claims_rebaixadas_por_corte": 0,
+    "vereditos_por_amostra": [],
+    "itens_por_amostra": [],
+    "amostras_perdidas": 1,
+    "amostras_perdidas_motivo": "ValueError: sem JSON na resposta da síntese",
+    "amostras_relidas": 0
+   },
+   {
+    "kind": "synthesis",
+    "ts": "2026-09-07T12:32:00",
+    "fragmento": "brief",
+    "sha": "310b175cf642437d",
+    "chars_in": 5537,
+    "extra_chars": 336,
+    "tentativas": 2,
+    "ok": false,
+    "codigo": "26517f34ae48",
+    "cap_secao": 5000,
+    "cap_prior": 24000,
+    "synth_max_tokens": 4000
+   },
+   {
+    "kind": "synthesis",
+    "ts": "2026-09-07T12:32:00",
+    "fragmento": "decisao",
+    "sha": "7525c608a7e17288",
+    "chars_in": 7434,
+    "extra_chars": 336,
+    "tentativas": 2,
+    "ok": false,
+    "codigo": "26517f34ae48",
+    "cap_secao": 5000,
+    "cap_prior": 24000,
+    "synth_max_tokens": 4000
+   },
+   {
+    "kind": "synthesis",
+    "ts": "2026-09-07T12:32:00",
+    "fragmento": "riscos",
+    "sha": "682219c3f6c674ea",
+    "chars_in": 6062,
+    "extra_chars": 336,
+    "tentativas": 2,
+    "ok": false,
+    "codigo": "26517f34ae48",
+    "cap_secao": 5000,
+    "cap_prior": 24000,
+    "synth_max_tokens": 4000
+   },
+   {
+    "kind": "synthesis",
+    "ts": "2026-09-07T12:32:00",
+    "fragmento": "conceitos",
+    "sha": "7b9aba4e0ad69834",
+    "chars_in": 7242,
+    "extra_chars": 336,
+    "tentativas": 2,
+    "ok": false,
+    "codigo": "26517f34ae48",
+    "cap_secao": 5000,
+    "cap_prior": 24000,
+    "synth_max_tokens": 4000
+   },
+   {
+    "kind": "synthesis",
+    "ts": "2026-09-07T12:32:00",
+    "fragmento": "recomendacao",
+    "sha": "a9d6a7ffdc49f3f0",
+    "chars_in": 7473,
+    "extra_chars": 336,
+    "tentativas": 2,
+    "ok": false,
+    "codigo": "26517f34ae48",
+    "cap_secao": 5000,
+    "cap_prior": 24000,
+    "synth_max_tokens": 4000
+   },
+   {
+    "kind": "synthesis",
+    "ts": "2026-09-07T12:32:00",
+    "fragmento": "bastidores",
+    "sha": "f438e7674661b27d",
+    "chars_in": 6675,
+    "extra_chars": 336,
+    "tentativas": 2,
+    "ok": false,
+    "codigo": "26517f34ae48",
+    "cap_secao": 5000,
+    "cap_prior": 24000,
+    "synth_max_tokens": 4000
+   },
+   {
+    "kind": "synthesis",
+    "ts": "2026-09-07T12:32:00",
+    "fragmento": "titulo",
+    "sha": "64b0f88caf59538f",
+    "chars_in": 3251,
+    "extra_chars": 336,
+    "tentativas": 2,
+    "ok": false,
+    "codigo": "26517f34ae48",
+    "cap_secao": 5000,
+    "cap_prior": 24000,
+    "synth_max_tokens": 4000
+   },
+   {
+    "kind": "gate_prompt",
+    "ts": "2026-09-07T12:32:00",
+    "sha": "9c054adc33d40e2c",
+    "chars_in": 13272,
+    "estruturado": false,
+    "dimensoes": 22,
+    "rubrica_chars": 9312,
+    "samples": 1
+   },
+   {
+    "kind": "quality_gate",
+    "ts": "2026-09-07T12:32:00",
+    "dur_s": 0.0,
+    "ok": false,
+    "veredito": "não disponível",
+    "veredito_llm": "",
+    "dimensoes": [],
+    "itens": [],
+    "claims": [],
+    "grounding": null,
+    "judge_model": "openai:gpt-5.4",
+    "samples": 1,
+    "mode": "full",
+    "itens_rebaixados": 0,
+    "citacoes_conferiveis": null,
+    "itens_alta": 0,
+    "itens_alta_grounding": 0,
+    "corpus_grounding_cortado": 0,
+    "claims_rebaixadas_por_corte": 0,
+    "vereditos_por_amostra": [],
+    "itens_por_amostra": [],
+    "amostras_perdidas": 1,
+    "amostras_perdidas_motivo": "ValueError: sem JSON na resposta da síntese",
+    "amostras_relidas": 0
+   },
+   {
+    "kind": "repair",
+    "ts": "2026-09-07T12:32:00",
+    "mode": "full",
+    "motivo": "matriz de decisão ausente (nenhuma linha estruturada): células SEMPRE de 1 a 5; total = score normalizado de 0 a 100 (round(100 × Σ células / (5 × nº de critérios))); com `peso` numérico declarado no …",
+    "dur_s": 0.09,
+    "fragmentos": [
+     "brief",
+     "conceitos",
+     "decisao",
+     "riscos",
+     "recomendacao",
+     "bastidores",
+     "titulo"
+    ],
+    "veredito_antes": "não disponível",
+    "veredito_depois": "não disponível",
+    "itens_alta_antes": 0,
+    "itens_alta_depois": 0,
+    "converteu": false
+   },
+   {
+    "kind": "deliverable",
+    "ts": "2026-09-07T12:32:00",
+    "dur_s": 0.01,
+    "fragmentos": 7,
+    "estruturados": 0,
+    "synth_model": "StubProvider",
+    "degraded": true,
+    "degraded_reason": "reprovado no quality-gate: matriz de decisão ausente (nenhuma linha estruturada)"
+   },
+   {
+    "kind": "session_end",
+    "ts": "2026-09-07T12:32:00",
+    "status": "degraded",
+    "dur_s": 0.21,
+    "degraded": true,
+    "degraded_reason": "reprovado no quality-gate: matriz de decisão ausente (nenhuma linha estruturada)",
+    "panel_ok": 16,
+    "panel_total": 16,
+    "missing_slots": [
+     "titulo",
+     "brief.desafio_qualificado",
+     "brief.como_podemos",
+     "brief.contexto_de_mercado",
+     "recomendacao.principal",
+     "recomendacao.racional",
+     "recomendacao.primeira_acao.acao",
+     "recomendacao.primeira_acao.responsavel",
+     "recomendacao.primeira_acao.recursos",
+     "recomendacao.criterio_de_sucesso.hipotese",
+     "recomendacao.criterio_de_sucesso.o_que_medir",
+     "recomendacao.criterio_de_sucesso.comparado_a",
+     "recomendacao.criterio_de_sucesso.direcao",
+     "bastidores.leitura_setorial",
+     "bastidores.voz_cliente",
+     "bastidores.inventario_conceitos",
+     "bastidores.pressao",
+     "bastidores.viabilidade",
+     "bastidores.parcerias"
+    ],
+    "phases": [
+     "setup-e-enquadramento",
+     "leitura-setorial-e-voz-do-cliente",
+     "geracao-de-ideias",
+     "clustering-de-ideias",
+     "refinamento-e-viabilidade",
+     "priorizacao",
+     "sintese-executiva"
+    ]
+   }
+  ],
+  "_abertura": {
+   "dossier": [
+    {
+     "agente": "especialista-de-setor-financeiro",
+     "modo": "declared",
+     "chars": 30137,
+     "injetados": [
+      "setor-financeiro/estrutura-e-regulacao.md",
+      "setor-financeiro/players-e-movimentos.md",
+      "setor-financeiro/tendencias-sociais-demograficas.md",
+      "setor-financeiro/tendencias-economicas.md",
+      "setor-financeiro/tendencias-ecologicas.md",
+      "setor-financeiro/tendencias-tecnologicas.md",
+      "setor-financeiro/tendencias-geopoliticas.md",
+      "setor-financeiro/tendencias-regulatorias.md",
+      "setor-financeiro/fraude-autenticacao-open-finance.md",
+      "setor-financeiro/white-spaces-e-tensoes.md",
+      "setor-financeiro/ia-generativa-banca-2026.md"
+     ],
+     "cortados": [],
+     "faltando": []
+    },
+    {
+     "agente": "pesquisador-de-design",
+     "modo": "declared",
+     "chars": 17277,
+     "injetados": [
+      "setor-financeiro/comportamento-pme.md",
+      "setor-financeiro/letramento-financeiro-do-consumidor.md",
+      "setor-financeiro/tendencias-sociais-demograficas.md",
+      "setor-financeiro/sociologia-do-consumo-financeiro.md",
+      "setor-financeiro/comportamento-consumidor-open-finance.md",
+      "setor-financeiro/cx-benchmarking-nps-prism.md"
+     ],
+     "cortados": [],
+     "faltando": []
+    },
+    {
+     "agente": "analista-de-mercado",
+     "modo": "declared",
+     "chars": 30328,
+     "injetados": [
+      "setor-financeiro/seguros-open-insurance-mercado.md",
+      "setor-financeiro/custo-e-risco-de-entrega-digital.md",
+      "setor-financeiro/comportamento-pme.md",
+      "setor-financeiro/tendencias-economicas.md",
+      "setor-financeiro/tendencias-sociais-demograficas.md",
+      "setor-financeiro/pme-mercado-2026.md",
+      "setor-financeiro/monetizacao-pos-consentimento.md",
+      "setor-financeiro/credito-consignado-open-finance.md",
+      "setor-financeiro/mei-autonomos-pejotizacao.md",
+      "setor-financeiro/credito-verde-financas-sustentaveis.md"
+     ],
+     "cortados": [],
+     "faltando": []
+    },
+    {
+     "agente": "especialista-em-parcerias-e-ecossistema",
+     "modo": "declared",
+     "chars": 23328,
+     "injetados": [
+      "setor-financeiro/seguros-open-insurance-mercado.md",
+      "setor-financeiro/players-e-movimentos.md",
+      "setor-financeiro/estrutura-e-regulacao.md",
+      "setor-financeiro/pme-mercado-2026.md",
+      "setor-financeiro/white-spaces-e-tensoes.md",
+      "setor-financeiro/bnpl-pix-parcelado.md",
+      "setor-financeiro/baas-embedded-finance-provedores.md",
+      "setor-financeiro/talento-tech-bancario-edtech-b2b.md"
+     ],
+     "cortados": [],
+     "faltando": []
+    }
+   ]
+  },
+  "setup-e-enquadramento": {
+   "spawns": [],
+   "orch": [
+    {
+     "ok": true,
+     "system_chars": 2027,
+     "user_chars": 1105,
+     "user_inicio": "Enquadre o desafio num briefing curto e específico para o time: o problema real (não a versão genérica), o resultado buscado, e 2-3 hipóteses ou tensões iniciais concretas. Orientação de condução: Mod",
+     "tem_estrategico": true,
+     "tem_postura": true
+    }
+   ]
+  },
+  "leitura-setorial-e-voz-do-cliente": {
+   "spawns": [
+    {
+     "agente": "especialista-de-setor-financeiro",
+     "role": "especialista-de-setor-financeiro",
+     "ok": true,
+     "metodos_injetados": [
+      "brainstorming",
+      "competitive-landscape",
+      "regulatory-landscape"
+     ],
+     "metodos_cortados": [
+      "actors-map",
+      "swot-analysis",
+      "concept-card"
+     ],
+     "recortes_injetados": [
+      "setor-financeiro/estrutura-e-regulacao.md",
+      "setor-financeiro/players-e-movimentos.md"
+     ],
+     "recortes_cortados": [],
+     "system": {
+      "chars_total": 5434,
+      "tem_contexto_comum": true,
+      "tem_contexto_estrategico": false,
+      "tem_dossie": true,
+      "primeira_linha": "# Especialista de Setor Financeiro"
+     },
+     "user": {
+      "chars_total": 15814,
+      "chars_registros": 319,
+      "chars_tarefa_e_contrato": 818,
+      "tarefa_inicio": "Leia o desafio pela lente setorial: o que o mercado permite, quem já se move, o que a regulação abre e fecha. Formato da saída (obrigatório). Escreva SÓ estes campos, nesta ordem, sem parágrafo de introdução e sem concl"
+     },
+     "saida_chars": 204
+    },
+    {
+     "agente": "pesquisador-de-design",
+     "role": "pesquisador-de-design",
+     "ok": true,
+     "metodos_injetados": [
+      "brainstorming",
+      "target-group",
+      "customer-experience-map",
+      "actors-map"
+     ],
+     "metodos_cortados": [
+      "wwwwwh",
+      "problem-definition",
+      "empathy-map",
+      "concept-card"
+     ],
+     "recortes_injetados": [
+      "setor-financeiro/comportamento-pme.md",
+      "setor-financeiro/letramento-financeiro-do-consumidor.md"
+     ],
+     "recortes_cortados": [],
+     "system": {
+      "chars_total": 4573,
+      "tem_contexto_comum": true,
+      "tem_contexto_estrategico": false,
+      "tem_dossie": true,
+      "primeira_linha": "# Pesquisador de Design"
+     },
+     "user": {
+      "chars_total": 16356,
+      "chars_registros": 319,
+      "chars_tarefa_e_contrato": 2532,
+      "tarefa_inicio": "Leia o desafio pela lente do cliente: quem sente a dor, o quão forte, e o que é hipótese vs. evidência. Entregue de 1 a 3 grupos-alvo, os que o material sustenta, e para CADA um, dentro do bloco dele, as necessidades, as"
+     },
+     "saida_chars": 193
+    }
+   ],
+   "orch": [
+    {
+     "ok": true,
+     "system_chars": 2027,
+     "user_chars": 3352,
+     "user_inicio": "Desafio: \"Um banco médio brasileiro quer decidir onde investir em 2027 para crescer em pequenas e médias empresas usando Open Finance e PIX, sem ferir a regulação do BCB.\". Briefing da sessão (o enqu",
+     "tem_estrategico": true,
+     "tem_postura": true
+    }
+   ]
+  },
+  "geracao-de-ideias": {
+   "spawns": [
+    {
+     "agente": "especialista-de-setor-financeiro",
+     "role": "especialista-de-setor-financeiro",
+     "ok": true,
+     "metodos_injetados": [
+      "brainstorming",
+      "competitive-landscape",
+      "regulatory-landscape"
+     ],
+     "metodos_cortados": [
+      "actors-map",
+      "swot-analysis",
+      "concept-card"
+     ],
+     "recortes_injetados": [
+      "setor-financeiro/estrutura-e-regulacao.md",
+      "setor-financeiro/players-e-movimentos.md"
+     ],
+     "recortes_cortados": [],
+     "system": {
+      "chars_total": 5434,
+      "tem_contexto_comum": true,
+      "tem_contexto_estrategico": false,
+      "tem_dossie": true,
+      "primeira_linha": "# Especialista de Setor Financeiro"
+     },
+     "user": {
+      "chars_total": 16818,
+      "chars_registros": 618,
+      "chars_tarefa_e_contrato": 1523,
+      "tarefa_inicio": "Gere ideias a partir de assimetrias do setor e habilitadores regulatórios subutilizados. Formato da saída (obrigatório). NÃO existe número-alvo de blocos neste formato: quantos são é conclusão sua, tirada do material —"
+     },
+     "saida_chars": 204
+    },
+    {
+     "agente": "especialista-em-parcerias-e-ecossistema",
+     "role": "especialista-em-parcerias-e-ecossistema",
+     "ok": true,
+     "metodos_injetados": [
+      "actors-map",
+      "stakeholders-map",
+      "business-model-canvas"
+     ],
+     "metodos_cortados": [
+      "guiding-criteria",
+      "decision-matrix",
+      "concept-card"
+     ],
+     "recortes_injetados": [
+      "setor-financeiro/seguros-open-insurance-mercado.md",
+      "setor-financeiro/players-e-movimentos.md"
+     ],
+     "recortes_cortados": [],
+     "system": {
+      "chars_total": 5513,
+      "tem_contexto_comum": true,
+      "tem_contexto_estrategico": false,
+      "tem_dossie": true,
+      "primeira_linha": "# Especialista em Parcerias & Ecossistema"
+     },
+     "user": {
+      "chars_total": 16383,
+      "chars_registros": 618,
+      "chars_tarefa_e_contrato": 1493,
+      "tarefa_inicio": "Gere ideias a partir de modelos de parceria e ecossistema. Formato da saída (obrigatório). NÃO existe número-alvo de blocos neste formato: quantos são é conclusão sua, tirada do material — a não ser que a tarefa desta f"
+     },
+     "saida_chars": 211
+    },
+    {
+     "agente": "pesquisador-de-design",
+     "role": "pesquisador-de-design",
+     "ok": true,
+     "metodos_injetados": [
+      "brainstorming",
+      "target-group",
+      "customer-experience-map",
+      "actors-map"
+     ],
+     "metodos_cortados": [
+      "wwwwwh",
+      "problem-definition",
+      "empathy-map",
+      "concept-card"
+     ],
+     "recortes_injetados": [
+      "setor-financeiro/comportamento-pme.md",
+      "setor-financeiro/letramento-financeiro-do-consumidor.md"
+     ],
+     "recortes_cortados": [],
+     "system": {
+      "chars_total": 4573,
+      "tem_contexto_comum": true,
+      "tem_contexto_estrategico": false,
+      "tem_dossie": true,
+      "primeira_linha": "# Pesquisador de Design"
+     },
+     "user": {
+      "chars_total": 15624,
+      "chars_registros": 618,
+      "chars_tarefa_e_contrato": 1501,
+      "tarefa_inicio": "Gere ideias a partir de dores não atendidas da jornada do usuário. Formato da saída (obrigatório). NÃO existe número-alvo de blocos neste formato: quantos são é conclusão sua, tirada do material — a não ser que a tarefa"
+     },
+     "saida_chars": 193
+    },
+    {
+     "agente": "analista-de-mercado",
+     "role": "analista-de-mercado",
+     "ok": true,
+     "metodos_injetados": [
+      "brainstorming",
+      "market-sizing",
+      "business-model-canvas"
+     ],
+     "metodos_cortados": [
+      "guiding-criteria",
+      "decision-matrix",
+      "swot-analysis",
+      "steep-pestel",
+      "concept-card"
+     ],
+     "recortes_injetados": [
+      "setor-financeiro/seguros-open-insurance-mercado.md",
+      "setor-financeiro/custo-e-risco-de-entrega-digital.md"
+     ],
+     "recortes_cortados": [],
+     "system": {
+      "chars_total": 5310,
+      "tem_contexto_comum": true,
+      "tem_contexto_estrategico": false,
+      "tem_dossie": true,
+      "primeira_linha": "# Analista de Mercado"
+     },
+     "user": {
+      "chars_total": 16696,
+      "chars_registros": 618,
+      "chars_tarefa_e_contrato": 1497,
+      "tarefa_inicio": "Gere ideias como variações de modelo de negócio e monetização. Formato da saída (obrigatório). NÃO existe número-alvo de blocos neste formato: quantos são é conclusão sua, tirada do material — a não ser que a tarefa des"
+     },
+     "saida_chars": 191
+    }
+   ],
+   "orch": [
+    {
+     "ok": true,
+     "system_chars": 2027,
+     "user_chars": 2985,
+     "user_inicio": "Desafio: \"Um banco médio brasileiro quer decidir onde investir em 2027 para crescer em pequenas e médias empresas usando Open Finance e PIX, sem ferir a regulação do BCB.\". Briefing da sessão (o enqu",
+     "tem_estrategico": true,
+     "tem_postura": true
+    }
+   ]
+  },
+  "clustering-de-ideias": {
+   "spawns": [
+    {
+     "agente": "analisador-de-padroes",
+     "role": "sintetizador",
+     "ok": true,
+     "metodos_injetados": [
+      "affinity-diagram",
+      "people-connections-map"
+     ],
+     "metodos_cortados": [],
+     "recortes_injetados": [],
+     "recortes_cortados": [],
+     "system": {
+      "chars_total": 4361,
+      "tem_contexto_comum": true,
+      "tem_contexto_estrategico": false,
+      "tem_dossie": true,
+      "primeira_linha": "# Analisador de Padrões"
+     },
+     "user": {
+      "chars_total": 10721,
+      "chars_registros": 1401,
+      "chars_tarefa_e_contrato": 3636,
+      "tarefa_inicio": "Agrupe as ideias por tema, usando o que está em jogo (do briefing) como bússola leve para nomear — sem filtrar nem descartar. Clustering organiza, não julga: não ranqueie, não descarte e não indique qual grupo é mais pro"
+     },
+     "saida_chars": 193
+    }
+   ],
+   "orch": []
+  },
+  "refinamento-e-viabilidade": {
+   "spawns": [
+    {
+     "agente": "especialista-de-setor-financeiro",
+     "role": "especialista-de-setor-financeiro",
+     "ok": true,
+     "metodos_injetados": [],
+     "metodos_cortados": [],
+     "recortes_injetados": [
+      "setor-financeiro/estrutura-e-regulacao.md",
+      "setor-financeiro/players-e-movimentos.md"
+     ],
+     "recortes_cortados": [],
+     "system": {
+      "chars_total": 5435,
+      "tem_contexto_comum": true,
+      "tem_contexto_estrategico": false,
+      "tem_dossie": true,
+      "primeira_linha": "# Especialista de Setor Financeiro"
+     },
+     "user": {
+      "chars_total": 9380,
+      "chars_registros": 579,
+      "chars_tarefa_e_contrato": 2974,
+      "tarefa_inicio": "Para CADA UM dos conceitos sintetizados na fase 3, um por vez e sem pular nenhum, explique como ele funcionaria na prática pela lente setorial — mecanismo em termos de regulação e dinâmica de mercado, não o resumo já exi"
+     },
+     "saida_chars": 204
+    },
+    {
+     "agente": "pesquisador-de-design",
+     "role": "pesquisador-de-design",
+     "ok": true,
+     "metodos_injetados": [],
+     "metodos_cortados": [],
+     "recortes_injetados": [
+      "setor-financeiro/comportamento-pme.md",
+      "setor-financeiro/letramento-financeiro-do-consumidor.md"
+     ],
+     "recortes_cortados": [],
+     "system": {
+      "chars_total": 4574,
+      "tem_contexto_comum": true,
+      "tem_contexto_estrategico": false,
+      "tem_dossie": true,
+      "primeira_linha": "# Pesquisador de Design"
+     },
+     "user": {
+      "chars_total": 9442,
+      "chars_registros": 579,
+      "chars_tarefa_e_contrato": 2945,
+      "tarefa_inicio": "Para CADA UM dos conceitos sintetizados na fase 3, um por vez e sem pular nenhum, explique como ele funcionaria na prática pela lente do cliente — a mecânica da jornada, qual dor resolve, maior barreira de adoção. Regist"
+     },
+     "saida_chars": 193
+    },
+    {
+     "agente": "especialista-em-parcerias-e-ecossistema",
+     "role": "especialista-em-parcerias-e-ecossistema",
+     "ok": true,
+     "metodos_injetados": [],
+     "metodos_cortados": [],
+     "recortes_injetados": [
+      "setor-financeiro/seguros-open-insurance-mercado.md",
+      "setor-financeiro/players-e-movimentos.md"
+     ],
+     "recortes_cortados": [],
+     "system": {
+      "chars_total": 5514,
+      "tem_contexto_comum": true,
+      "tem_contexto_estrategico": false,
+      "tem_dossie": true,
+      "primeira_linha": "# Especialista em Parcerias & Ecossistema"
+     },
+     "user": {
+      "chars_total": 9989,
+      "chars_registros": 579,
+      "chars_tarefa_e_contrato": 3305,
+      "tarefa_inicio": "Para CADA UM dos conceitos sintetizados na fase 3, um por vez e sem pular nenhum, explique como ele funcionaria na prática pela lente de ecossistema — arquitetura de parceria, se precisa de parceiro e qual, e o que a par"
+     },
+     "saida_chars": 211
+    },
+    {
+     "agente": "analista-de-mercado",
+     "role": "analista-de-mercado",
+     "ok": true,
+     "metodos_injetados": [],
+     "metodos_cortados": [],
+     "recortes_injetados": [
+      "setor-financeiro/seguros-open-insurance-mercado.md",
+      "setor-financeiro/custo-e-risco-de-entrega-digital.md"
+     ],
+     "recortes_cortados": [],
+     "system": {
+      "chars_total": 5311,
+      "tem_contexto_comum": true,
+      "tem_contexto_estrategico": false,
+      "tem_dossie": true,
+      "primeira_linha": "# Analista de Mercado"
+     },
+     "user": {
+      "chars_total": 11337,
+      "chars_registros": 579,
+      "chars_tarefa_e_contrato": 3858,
+      "tarefa_inicio": "Para CADA UM dos conceitos sintetizados na fase 3, um por vez e sem pular nenhum, explique como ele funcionaria na prática pela lente de negócio — mecânica de monetização e unit economics. Registre riscos de execução/mon"
+     },
+     "saida_chars": 191
+    }
+   ],
+   "orch": [
+    {
+     "ok": true,
+     "system_chars": 2027,
+     "user_chars": 4425,
+     "user_inicio": "Desafio: \"Um banco médio brasileiro quer decidir onde investir em 2027 para crescer em pequenas e médias empresas usando Open Finance e PIX, sem ferir a regulação do BCB.\". Briefing da sessão (o enqu",
+     "tem_estrategico": true,
+     "tem_postura": true
+    }
+   ]
+  },
+  "priorizacao": {
+   "spawns": [
+    {
+     "agente": "especialista-de-setor-financeiro",
+     "role": "especialista-de-setor-financeiro",
+     "ok": true,
+     "metodos_injetados": [
+      "brainstorming",
+      "competitive-landscape",
+      "regulatory-landscape"
+     ],
+     "metodos_cortados": [
+      "actors-map",
+      "swot-analysis",
+      "concept-card"
+     ],
+     "recortes_injetados": [],
+     "recortes_cortados": [],
+     "system": {
+      "chars_total": 5434,
+      "tem_contexto_comum": true,
+      "tem_contexto_estrategico": false,
+      "tem_dossie": true,
+      "primeira_linha": "# Especialista de Setor Financeiro"
+     },
+     "user": {
+      "chars_total": 11825,
+      "chars_registros": 870,
+      "chars_tarefa_e_contrato": 1931,
+      "tarefa_inicio": "Pontue cada conceito de 1 a 5 pela lente Setorial: ajuste e timing de mercado. Justificativa de 1 linha por nota. Termine com uma linha por conceito no formato EXATO: 'NOTA Setorial — <nome do conceito>: <número inteiro"
+     },
+     "saida_chars": 204
+    },
+    {
+     "agente": "especialista-em-parcerias-e-ecossistema",
+     "role": "especialista-em-parcerias-e-ecossistema",
+     "ok": true,
+     "metodos_injetados": [
+      "actors-map",
+      "stakeholders-map",
+      "business-model-canvas"
+     ],
+     "metodos_cortados": [
+      "guiding-criteria",
+      "decision-matrix",
+      "concept-card"
+     ],
+     "recortes_injetados": [],
+     "recortes_cortados": [],
+     "system": {
+      "chars_total": 5513,
+      "tem_contexto_comum": true,
+      "tem_contexto_estrategico": false,
+      "tem_dossie": true,
+      "primeira_linha": "# Especialista em Parcerias & Ecossistema"
+     },
+     "user": {
+      "chars_total": 11175,
+      "chars_registros": 870,
+      "chars_tarefa_e_contrato": 1964,
+      "tarefa_inicio": "Pontue cada conceito de 1 a 5 pela lente Parceria: dependência ou benefício de parceiro externo. Justificativa de 1 linha por nota. Termine com uma linha por conceito no formato EXATO: 'NOTA Parceria — <nome do conceito>"
+     },
+     "saida_chars": 211
+    },
+    {
+     "agente": "pesquisador-de-design",
+     "role": "pesquisador-de-design",
+     "ok": true,
+     "metodos_injetados": [
+      "brainstorming",
+      "target-group",
+      "customer-experience-map",
+      "actors-map"
+     ],
+     "metodos_cortados": [
+      "wwwwwh",
+      "problem-definition",
+      "empathy-map",
+      "concept-card"
+     ],
+     "recortes_injetados": [],
+     "recortes_cortados": [],
+     "system": {
+      "chars_total": 4573,
+      "tem_contexto_comum": true,
+      "tem_contexto_estrategico": false,
+      "tem_dossie": true,
+      "primeira_linha": "# Pesquisador de Design"
+     },
+     "user": {
+      "chars_total": 10560,
+      "chars_registros": 870,
+      "chars_tarefa_e_contrato": 1929,
+      "tarefa_inicio": "Pontue cada conceito de 1 a 5 pela lente Cliente: aderência ao JTBD e fricção de adoção. Justificativa de 1 linha por nota. Termine com uma linha por conceito no formato EXATO: 'NOTA Cliente — <nome do conceito>: <número"
+     },
+     "saida_chars": 193
+    },
+    {
+     "agente": "analista-de-mercado",
+     "role": "analista-de-mercado",
+     "ok": true,
+     "metodos_injetados": [
+      "brainstorming",
+      "market-sizing",
+      "business-model-canvas"
+     ],
+     "metodos_cortados": [
+      "guiding-criteria",
+      "decision-matrix",
+      "swot-analysis",
+      "steep-pestel",
+      "concept-card"
+     ],
+     "recortes_injetados": [],
+     "recortes_cortados": [],
+     "system": {
+      "chars_total": 5310,
+      "tem_contexto_comum": true,
+      "tem_contexto_estrategico": false,
+      "tem_dossie": true,
+      "primeira_linha": "# Analista de Mercado"
+     },
+     "user": {
+      "chars_total": 11504,
+      "chars_registros": 870,
+      "chars_tarefa_e_contrato": 2779,
+      "tarefa_inicio": "Pontue cada conceito de 1 a 5 em duas lentes distintas: Crescimento (sizing, velocidade de captura) e Viabilidade (robustez de execução) — nunca colapsadas em uma. Justificativa de 1 linha por nota. Estime também, de for"
+     },
+     "saida_chars": 191
+    },
+    {
+     "agente": "avaliador-critico",
+     "role": "avaliador-critico",
+     "ok": true,
+     "metodos_injetados": [
+      "causes-diagram",
+      "iceberg-model",
+      "fishbone-diagram"
+     ],
+     "metodos_cortados": [
+      "regulatory-landscape",
+      "issue-tree",
+      "risk-matrix"
+     ],
+     "recortes_injetados": [],
+     "recortes_cortados": [],
+     "system": {
+      "chars_total": 4654,
+      "tem_contexto_comum": true,
+      "tem_contexto_estrategico": false,
+      "tem_dossie": true,
+      "primeira_linha": "# Avaliador Crítico"
+     },
+     "user": {
+      "chars_total": 11614,
+      "chars_registros": 870,
+      "chars_tarefa_e_contrato": 2250,
+      "tarefa_inicio": "Primeiro, aplique o critério eliminatório: marque todo conceito com violação regulatória crítica sem mitigação — esse conceito sai da matriz e não recebe nota de nenhuma lente. Nos conceitos restantes, pontue cada um de"
+     },
+     "saida_chars": 189
+    }
+   ],
+   "orch": [
+    {
+     "ok": true,
+     "system_chars": 2027,
+     "user_chars": 5830,
+     "user_inicio": "Desafio: \"Um banco médio brasileiro quer decidir onde investir em 2027 para crescer em pequenas e médias empresas usando Open Finance e PIX, sem ferir a regulação do BCB.\". Briefing da sessão (o enqu",
+     "tem_estrategico": true,
+     "tem_postura": true
+    }
+   ]
+  },
+  "sintese-executiva": {
+   "spawns": [],
+   "orch": [
+    {
+     "ok": true,
+     "system_chars": 2027,
+     "user_chars": 4436,
+     "user_inicio": "Sintetize a sessão num readout final DECISIVO e concreto para o cliente: a recomendação vencedora com o racional específico, os trade-offs reais, riscos nomeados e próximos passos acionáveis (quem faz",
+     "tem_estrategico": true,
+     "tem_postura": true
+    }
+   ]
+  }
+ },
+ "entregavel": {
+  "format": "html",
+  "html_chars": 31213,
+  "degraded": true,
+  "degraded_reason": "reprovado no quality-gate: matriz de decisão ausente (nenhuma linha estruturada)",
+  "missing_slots": [
+   "titulo",
+   "brief.desafio_qualificado",
+   "brief.como_podemos",
+   "brief.contexto_de_mercado",
+   "recomendacao.principal",
+   "recomendacao.racional",
+   "recomendacao.primeira_acao.acao",
+   "recomendacao.primeira_acao.responsavel",
+   "recomendacao.primeira_acao.recursos",
+   "recomendacao.criterio_de_sucesso.hipotese",
+   "recomendacao.criterio_de_sucesso.o_que_medir",
+   "recomendacao.criterio_de_sucesso.comparado_a",
+   "recomendacao.criterio_de_sucesso.direcao",
+   "bastidores.leitura_setorial",
+   "bastidores.voz_cliente",
+   "bastidores.inventario_conceitos",
+   "bastidores.pressao",
+   "bastidores.viabilidade",
+   "bastidores.parcerias"
+  ],
+  "panel_ok": 16,
+  "panel_total": 16,
+  "data_keys": [
+   "_opcionais",
+   "_regras",
+   "bastidores",
+   "brief",
+   "conceitos",
+   "decisao",
+   "degradacao",
+   "fontes",
+   "meta",
+   "recomendacao",
+   "riscos",
+   "titulo",
+   "verificacao"
+  ],
+  "meta": {
+   "squad": "Comitê de Oportunidades",
+   "recipe": "",
+   "question": "Um banco médio brasileiro quer decidir onde investir em 2027 para crescer em pequenas e médias empresas usando Open Finance e PIX, sem ferir a regulação do BCB.",
+   "orchestrator": "Facilitador Estratégico",
+   "date": "7 de setembro de 2026",
+   "timestamp": "2026-09-07 15:32 UTC",
+   "members": [
+    {
+     "name": "Especialista de Setor Financeiro",
+     "lens": "p1"
+    },
+    {
+     "name": "Pesquisador de Design",
+     "lens": "p2"
+    },
+    {
+     "name": "Analista de Mercado",
+     "lens": "p3"
+    },
+    {
+     "name": "Especialista em Parcerias & Ecossistema",
+     "lens": "p4"
+    },
+    {
+     "name": "Avaliador Crítico",
+     "lens": "p5"
+    },
+    {
+     "name": "Analisador de Padrões",
+     "lens": "p6"
+    }
+   ]
+  },
+  "verificacao": {
+   "veredito": "não disponível",
+   "dimensoes": [],
+   "itens": [],
+   "ok": false,
+   "veredito_llm": "",
+   "claims": [],
+   "grounding_ok": null,
+   "itens_rebaixados": 0,
+   "citacoes_conferiveis": null,
+   "itens_alta": 0,
+   "itens_alta_grounding": 0,
+   "corpus_grounding_cortado": 0,
+   "claims_rebaixadas_por_corte": 0,
+   "amostras_perdidas": 1,
+   "amostras_perdidas_motivo": "ValueError: sem JSON na resposta da síntese",
+   "amostras_relidas": 0,
+   "vereditos_por_amostra": [],
+   "itens_por_amostra": []
+  }
+ },
+ "n_eventos": 48,
+ "kinds": [
+  "deliverable",
+  "dossier",
+  "gate_prompt",
+  "orch",
+  "quality_gate",
+  "repair",
+  "session_end",
+  "session_start",
+  "spawn",
+  "synthesis"
+ ]
+}

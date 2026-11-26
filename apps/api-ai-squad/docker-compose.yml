@@ -1,0 +1,83 @@
+# Ambiente local da api-ai-squad: Postgres 18 + pgvector já com o schema ai_crew,
+# Redis e a API em APP_MODE=all com LLM e busca falsos (sem custo, sem segredos).
+#
+#   docker compose up -d --build     # sobe banco, Redis, migra e inicia a API
+#   docker compose run --rm seed     # carrega o squad de exemplo (ENV=local)
+#   curl localhost:5804/health/ready
+#
+# Portas de host fora das usadas pelo stack principal (aira-postgres 5432, aira-redis 6379).
+
+x-app-env: &app-env
+  ENV: local
+  APP_MODE: all
+  LOG_LEVEL: INFO
+  AUTH_ENABLED: "false"
+  DATABASE_URL: postgresql://aira:aira@postgres:5432/aira
+  REDIS_URL: redis://redis:6379/0
+  REDIS_TLS: "false"
+  REDIS_CLUSTER_MODE: "false"
+  LLM_PROVIDER: fake
+  SEARCH_PROVIDER: fake
+  EMBEDDING_DIMENSIONS: "1024"
+  WORKER_POLL_INTERVAL_SECONDS: "1"
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg18
+    environment:
+      POSTGRES_USER: aira
+      POSTGRES_PASSWORD: aira
+      POSTGRES_DB: aira
+    ports:
+      - "55432:5432"
+    volumes:
+      - ./tests/fixtures/ai_crew_schema.sql:/docker-entrypoint-initdb.d/010_ai_crew_schema.sql:ro
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aira -d aira"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    image: redis:7
+    ports:
+      - "56379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  migrate:
+    build: .
+    image: api-ai-squad:local
+    command: ["alembic", "upgrade", "head"]
+    environment: *app-env
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    image: api-ai-squad:local
+    environment: *app-env
+    ports:
+      - "5804:5804"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    stop_grace_period: 75s
+
+  seed:
+    image: api-ai-squad:local
+    command: ["python", "-m", "scripts.seed_catalog"]
+    environment: *app-env
+    profiles: ["tools"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  pgdata:

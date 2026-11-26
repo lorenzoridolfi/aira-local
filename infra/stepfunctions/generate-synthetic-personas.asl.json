@@ -1,0 +1,37 @@
+{
+  "Comment": "GenerateSyntheticPersonas: fan-out para AI SQS, aguarda todas, dedupe, persiste. Placeholder.",
+  "StartAt": "LoadAudience",
+  "States": {
+    "LoadAudience": {
+      "Type": "Pass",
+      "Next": "FanOutToAiSqs"
+    },
+    "FanOutToAiSqs": {
+      "Type": "Map",
+      "ItemsPath": "$.personaRequests",
+      "MaxConcurrency": 5,
+      "Iterator": {
+        "StartAt": "EnqueueOne",
+        "States": {
+          "EnqueueOne": {
+            "Type": "Pass",
+            "End": true
+          }
+        }
+      },
+      "Next": "DeduplicateBatch"
+    },
+    "DeduplicateBatch": {
+      "Type": "Pass",
+      "Next": "PersistPersonas"
+    },
+    "PersistPersonas": {
+      "Type": "Pass",
+      "Next": "EmitEvent"
+    },
+    "EmitEvent": {
+      "Type": "Pass",
+      "End": true
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "territorios": [
+    {
+      "nome": "Nome do território de solução (cluster temático).",
+      "descricao": "O que agrupa as ideias deste território, em uma frase.",
+      "ideias": [
+        "Uma ideia concreta que pertence a este território."
+      ]
+    }
+  ]
+}

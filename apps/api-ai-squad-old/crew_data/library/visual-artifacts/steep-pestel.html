@@ -1,0 +1,197 @@
+<!-- ARTEFATO: steep-pestel
+     Método dono: library/knowledge/methods/steep-pestel.md
+     Seções: cabeçalho · grade 6 dimensões (S/T/E/A/P/L) com forças · priorização
+     Componentes usados: page-header · section-header · dimension-grid · force-row (badge impacto + badge direção) · highlight-block
+
+     Placeholders:
+       {{NOME_DO_TIME}}        — nome do time/crew
+       {{DATA_LEGIVEL}}        — ex.: 25 jun 2026
+       {{TIMESTAMP}}           — ex.: 2026-06-25T14:00
+       {{NN-nome}}             — ex.: 02-steep-pestel
+       {{FOCO}}                — desafio/questão que o scanning está apoiando
+
+       — por dimensão (repita .force-row conforme o número de forças levantadas) —
+       {{FORCA_S}}, {{IMPACTO_S}} (alto|médio|baixo), {{DIRECAO_S}} (oportunidade|ameaça|ambígua)
+       {{FORCA_T}}, {{IMPACTO_T}}, {{DIRECAO_T}}
+       {{FORCA_E_ECON}}, {{IMPACTO_E_ECON}}, {{DIRECAO_E_ECON}}
+       {{FORCA_A}}, {{IMPACTO_A}}, {{DIRECAO_A}}
+       {{FORCA_P}}, {{IMPACTO_P}}, {{DIRECAO_P}}
+       {{FORCA_L}}, {{IMPACTO_L}}, {{DIRECAO_L}}
+
+       — síntese —
+       {{PRIORIZACAO}}         — forças de maior impacto + maior incerteza → input para scenario-planning
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STEEP-PESTEL — {{NOME_DO_TIME}}</title>
+<style>
+/* ── TOKENS ── */
+:root{
+  --bg:#f8f7fb; --surface:#ffffff; --ink:#27272a; --ink-soft:#71717a; --line:#e4e4e7; --accent:#7c3aed;
+  --p1:#4f46e5; --p2:#f97316; --p3:#8b5cf6; --p4:#14b8a6; --p5:#3b82f6; --p6:#d946ef;
+  --tint-accent:#f5f3ff; --tint-accent-line:#c4b5fd;
+  --tint-win:#f0fdf4; --tint-win-line:#86efac;
+  --tint-alert:#fef2f2; --tint-alert-line:#fca5a5;
+  --tint-neutral:#f4f4f5;
+  --score1:#dc2626; --score5:#15803d;
+  /* dimensão colors */
+  --s-b:#4f46e5; --s-t:#eef2ff;
+  --t-b:#3b82f6; --t-t:#eff6ff;
+  --ec-b:#f97316; --ec-t:#fff7ed;
+  --a-b:#14b8a6; --a-t:#f0fdfa;
+  --po-b:#8b5cf6; --po-t:#f5f3ff;
+  --l-b:#d946ef; --l-t:#fdf4ff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);
+  font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 28px 80px}
+@media print{body{background:#fff}}
+
+/* ── PAGE HEADER ── */
+header{padding:48px 0 0}
+.kicker{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.kicker .brand{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px}
+.kicker .meta{font-size:12px;letter-spacing:.05em;color:var(--ink-soft);text-transform:uppercase}
+.doc-title{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:26px 0 8px}
+footer{margin-top:50px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer code{font-size:12px;background:var(--surface);border:1px solid var(--line);padding:1px 6px;border-radius:4px}
+
+/* ── SECTION HEADER ── */
+.secnum{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin:44px 0 14px}
+
+/* ── FOCO ── */
+.focus{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--ink);border-radius:10px;padding:18px 24px}
+.focus .lbl{font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);display:block;margin-bottom:6px}
+.focus p{font-size:15.5px;line-height:1.5;max-width:74ch}
+
+/* ── DIMENSION GRID ── */
+.dim-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px}
+.dim-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.dim-header{padding:12px 16px;display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line)}
+.dim-letter{font-size:30px;font-weight:900;line-height:1}
+.dim-word{display:flex;flex-direction:column;gap:1px}
+.dim-word .en{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.dim-body{padding:12px 16px 16px;flex:1;display:flex;flex-direction:column;gap:8px}
+
+.dim-s   .dim-header{background:var(--s-t)}  .dim-s   .dim-letter,.dim-s   .en{color:var(--s-b)}
+.dim-t   .dim-header{background:var(--t-t)}  .dim-t   .dim-letter,.dim-t   .en{color:var(--t-b)}
+.dim-ec  .dim-header{background:var(--ec-t)} .dim-ec  .dim-letter,.dim-ec  .en{color:var(--ec-b)}
+.dim-a   .dim-header{background:var(--a-t)}  .dim-a   .dim-letter,.dim-a   .en{color:var(--a-b)}
+.dim-po  .dim-header{background:var(--po-t)} .dim-po  .dim-letter,.dim-po  .en{color:var(--po-b)}
+.dim-l   .dim-header{background:var(--l-t)}  .dim-l   .dim-letter,.dim-l   .en{color:var(--l-b)}
+
+/* ── FORCE ROW ── */
+.force-row{display:flex;align-items:baseline;gap:8px;font-size:13px;line-height:1.4;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.force-row:last-child{border-bottom:none;padding-bottom:0}
+.force-row .txt{flex:1}
+.force-row .impact{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);white-space:nowrap}
+.tag{font-size:9.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap}
+.tag.opp{background:var(--tint-win);color:var(--score5);border:1px solid var(--tint-win-line)}
+.tag.threat{background:var(--tint-alert);color:var(--score1);border:1px solid var(--tint-alert-line)}
+.tag.ambig{background:var(--tint-neutral);color:var(--ink-soft);border:1px solid var(--line)}
+
+@media(max-width:780px){.dim-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:500px){.dim-grid{grid-template-columns:1fr}}
+@media print{.dim-card{break-inside:avoid}}
+
+/* ── PRIORIZAÇÃO ── */
+.priority{background:var(--tint-accent);border:1px solid var(--tint-accent-line);border-left:5px solid var(--accent);border-radius:10px;padding:22px 28px;margin-top:16px}
+.priority .lbl{font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:10px}
+.priority p{font-size:16px;font-weight:600;line-height:1.55;max-width:72ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- PAGE HEADER -->
+  <header>
+    <div class="kicker">
+      <span class="brand">{{NOME_DO_TIME}} · Scanning de Macroambiente</span>
+      <span class="meta">{{DATA_LEGIVEL}} · Sessão {{TIMESTAMP}}</span>
+    </div>
+    <p class="doc-title">STEEP-PESTEL</p>
+  </header>
+
+  <!-- FOCO -->
+  <span class="secnum">Foco do scanning</span>
+  <div class="focus">
+    <span class="lbl">Desafio / questão sob análise</span>
+    <p>{{FOCO}}</p>
+  </div>
+
+  <!-- 6 DIMENSÕES -->
+  <span class="secnum">Forças por dimensão</span>
+  <div class="dim-grid">
+
+    <!-- SOCIAL -->
+    <div class="dim-card dim-s">
+      <div class="dim-header"><span class="dim-letter">S</span><div class="dim-word"><span class="en">Social</span></div></div>
+      <div class="dim-body">
+        <div class="force-row"><span class="txt">{{FORCA_S}}</span><span class="impact">{{IMPACTO_S}}</span><span class="tag opp">{{DIRECAO_S}}</span></div>
+      </div>
+    </div>
+
+    <!-- TECNOLÓGICO -->
+    <div class="dim-card dim-t">
+      <div class="dim-header"><span class="dim-letter">T</span><div class="dim-word"><span class="en">Tecnológico</span></div></div>
+      <div class="dim-body">
+        <div class="force-row"><span class="txt">{{FORCA_T}}</span><span class="impact">{{IMPACTO_T}}</span><span class="tag opp">{{DIRECAO_T}}</span></div>
+      </div>
+    </div>
+
+    <!-- ECONÔMICO -->
+    <div class="dim-card dim-ec">
+      <div class="dim-header"><span class="dim-letter">E</span><div class="dim-word"><span class="en">Econômico</span></div></div>
+      <div class="dim-body">
+        <div class="force-row"><span class="txt">{{FORCA_E_ECON}}</span><span class="impact">{{IMPACTO_E_ECON}}</span><span class="tag threat">{{DIRECAO_E_ECON}}</span></div>
+      </div>
+    </div>
+
+    <!-- AMBIENTAL -->
+    <div class="dim-card dim-a">
+      <div class="dim-header"><span class="dim-letter">A</span><div class="dim-word"><span class="en">Ambiental</span></div></div>
+      <div class="dim-body">
+        <div class="force-row"><span class="txt">{{FORCA_A}}</span><span class="impact">{{IMPACTO_A}}</span><span class="tag ambig">{{DIRECAO_A}}</span></div>
+      </div>
+    </div>
+
+    <!-- POLÍTICO -->
+    <div class="dim-card dim-po">
+      <div class="dim-header"><span class="dim-letter">P</span><div class="dim-word"><span class="en">Político</span></div></div>
+      <div class="dim-body">
+        <div class="force-row"><span class="txt">{{FORCA_P}}</span><span class="impact">{{IMPACTO_P}}</span><span class="tag threat">{{DIRECAO_P}}</span></div>
+      </div>
+    </div>
+
+    <!-- LEGAL -->
+    <div class="dim-card dim-l">
+      <div class="dim-header"><span class="dim-letter">L</span><div class="dim-word"><span class="en">Legal</span></div></div>
+      <div class="dim-body">
+        <div class="force-row"><span class="txt">{{FORCA_L}}</span><span class="impact">{{IMPACTO_L}}</span><span class="tag opp">{{DIRECAO_L}}</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PRIORIZAÇÃO -->
+  <span class="secnum">Priorização — maior impacto × maior incerteza</span>
+  <div class="priority">
+    <span class="lbl">Forças que viram insumo de decisão</span>
+    <p>{{PRIORIZACAO}}</p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>Gerado por <strong>{{NOME_DO_TIME}}</strong> · {{TIMESTAMP}}</span>
+    <span>Fonte: <code>artifacts/{{NN-nome}}.md</code></span>
+  </footer>
+
+</div>
+</body>
+</html>

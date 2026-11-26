@@ -1,0 +1,13 @@
+{
+  "legacy": "deliverable._SECTION_HINTS, _HINT_BASTIDORES_COMITE (+ the _hint_for marker), _REGRA_DE_ESCRITA, _NAO_REPITA",
+  "config": {
+    "SYNTH_PRIOR_SECTION_MAX_CHARS": 5000,
+    "SYNTH_PRIOR_MAX_CHARS": 24000,
+    "SYNTH_MAX_TOKENS": 4000,
+    "GATE_JSON_SCHEMA": "auto",
+    "AUDIT_LOG": false
+  },
+  "data": {
+    "file": "section_hints"
+  }
+}

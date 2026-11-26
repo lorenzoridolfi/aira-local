@@ -1,0 +1,17 @@
+[
+  {
+    "cidade": "Curitiba",
+    "estado": "PR",
+    "nome_completo": "Ana"
+  },
+  {
+    "cidade": "Sao Paulo",
+    "estado": "SP",
+    "nome_completo": "Bruno"
+  },
+  {
+    "cidade": "Curitiba",
+    "estado": "PR",
+    "nome_completo": "Carla"
+  }
+]

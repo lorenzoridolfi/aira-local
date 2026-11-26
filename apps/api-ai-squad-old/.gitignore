@@ -1,0 +1,26 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.env
+smoke_result.json
+*.db
+crew.db.*
+*.log
+
+# Relatório de cobertura consumido pelo Sonar local (pnpm run test:coverage).
+# O `coverage/` do .gitignore da raiz ignora a PASTA, não este arquivo.
+# `.scannerwork/` (diretório de trabalho do sonar-scanner) já está ignorado na raiz,
+# em qualquer nível — não repetir aqui.
+coverage.xml
+# Base de dados intermediária do coverage.py (não casa com o `*.db` acima).
+.coverage
+
+# Captura de auditoria do motor v2 (engine/audit.py grava aqui quando
+# CREW_AUDIT_LOG está ligado). É saída de RUNTIME: uma sessão real deixa o
+# JSONL e o logs.md da sessão, e um `git add .` distraído os commitaria.
+# ⚠ Já aconteceu: cinco `s-*.jsonl` de teste apareceram como untracked porque a
+# fixture apontava para a raiz errada — ver tests/test_v2_audit_e_cancel.py.
+crew_data/logs/

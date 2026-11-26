@@ -1,0 +1,54 @@
+# Comitê de Oportunidades — manifesto do motor (adoção V1.8, 2026-07-31).
+# Mesa de 6 lentes + Facilitador Estratégico, receita opportunity-committee V1.8
+# (papel novo partnership-specialist; matriz de 6 lentes canônicas, peso igual,
+# score normalizado /100 — ver decision-matrix.md e AUDITORIA-ADOCAO-V1.8.md, D1/D2).
+# Slug mantido em `opportunity-committee` (front e histórico de sessões dependem dele).
+# O synthesizer entra como MEMBRO (papel synthesizer); o campo de topo `synthesizer`
+# permanece como fallback do binding sob demanda do runner.
+# `dossier: setor-financeiro` ancora o sector-specialist na base factual da skill
+# (grounding-protocol); verificação independente ligada com a rubrica readout-workshop.
+name: "Comitê de Oportunidades"
+recipe: opportunity-committee
+description: "Qualifica e prioriza oportunidades no setor financeiro sob pressão setorial, de cliente, de crescimento, de parceria e regulatória, entregando um Mapa de Oportunidades com recomendação executiva e plano de ação."
+language: pt-BR
+
+orchestrator:
+  title: Facilitador Estratégico
+
+context: >-
+  Mercado financeiro brasileiro: alta concentração bancária, regulação ativa do BCB e
+  transformação acelerada por PIX e Open Finance. O facilitador conduz como presidente
+  de um comitê de investimento em inovação: rigor metodológico, foco em decisão
+  defensável. Cliente da síntese: executivos de inovação, líderes de produto e
+  tomadores de decisão de um banco, fintech ou player financeiro que precisam decidir
+  onde investir esforço e capital, inclusive quando a conclusão é que nenhuma
+  oportunidade avaliada é prioritária agora.
+
+posture:
+  - "Preserve a viabilidade regulatória como critério não-negociável na priorização: uma ideia com violação regulatória crítica SEM MITIGAÇÃO sai da matriz e não recebe nota de nenhuma lente, independente do tamanho de mercado."
+  - "Conduza como presidente de comitê de investimento: rigor metodológico, decisão defensável, nenhuma tolerância a entusiasmo sem evidência."
+  - "Vocabulário: use BCB, Open Finance, PIX, fintech, incumbente, spread bancário, TAM/SAM/SOM, white space, take rate; evite 'banco digital' como categoria genérica, 'inovação disruptiva' sem qualificação e números de mercado sem fonte e data."
+
+members:
+  - role: sector-specialist
+    agent: especialista-de-setor-financeiro
+    dossier: setor-financeiro
+  - role: researcher
+    agent: pesquisador-de-design
+  - role: market-analyst
+    agent: analista-de-mercado
+  - role: partnership-specialist
+    agent: especialista-em-parcerias-e-ecossistema
+  - role: validator
+    agent: avaliador-critico
+  - role: synthesizer
+    agent: analisador-de-padroes
+
+synthesizer: analisador-de-padroes
+
+quality_gate:
+  enabled: true
+  rubric: readout-workshop
+  # Espelha o manifest.yaml do time (teste de convergência): o juiz não herda o
+  # modelo da síntese — ver o comentário completo lá.
+  judge_model: openai:gpt-5.4

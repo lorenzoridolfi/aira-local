@@ -1,0 +1,14 @@
+# Build outputs
+dist/
+.astro/
+
+# Dev artifacts
+dev.log
+build.log
+
+# Node
+node_modules/
+
+# Misc
+.DS_Store
+*.log

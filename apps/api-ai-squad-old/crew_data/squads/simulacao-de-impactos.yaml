@@ -1,0 +1,53 @@
+# Simulação de Impactos — manifesto do motor (adoção V1.8, 2026-07-31).
+# Time novo do briefing Febraban 2026 (squad 2): simula impactos de uma decisão ou
+# mudança de cenário por 6 lentes, sobre a receita crisis-committee V1.8 (síntese com
+# mapa de impactos priorizado horizonte × severidade + recomendação estratégica).
+# Gate ligado em 2026-08-03 (fase 2 da decisão D3): rubrica própria de comitê de
+# crise (readout-crisis) criada no skill vivo; o readout renderiza `verificacao`.
+name: "Simulação de Impactos"
+recipe: crisis-committee
+description: "Simula os impactos de uma decisão ou mudança de cenário regulatória, competitiva ou macroeconômica por 6 lentes complementares, entregando Mapa de Impactos + Recomendação Estratégica acionável."
+language: pt-BR
+
+orchestrator:
+  title: Coordenador da Simulação
+
+context: >-
+  Comitê que simula, no setor financeiro, os impactos de uma decisão ou mudança de
+  cenário (regulatória, competitiva ou macroeconômica) a partir de seis lentes
+  complementares: estratégia, risco, regulatório, produto, competitivo e cliente.
+  Cliente da síntese: comitê executivo que precisa decidir postura e próximos passos
+  antes que o cenário se materialize.
+
+posture:
+  - "Na deliberação, cada especialista entrega Impacto / Efeito / Recomendação como listas de no máximo 4 itens curtos, sem parágrafos; o Mapa de Impactos é a matriz consolidada dessas 6 leituras lado a lado."
+  - "A síntese não escolhe vencedor nem funde as lentes na matriz de impacto: preserva a autoria de cada especialista lado a lado. Só a Recomendação Estratégica consolida uma direção única, e ela deve ser rastreável aos impactos que a motivaram."
+  - "Vocabulário de domínio ajustável por sessão conforme a natureza do cenário: se o cenário pressiona sobretudo compliance/exposição, priorize o dicionário Regulatório & Risco; se pressiona a base de clientes, o dicionário Voz do Cliente; se pressiona margem/capital, o dicionário Financeiro & Capital. A estrutura do Mapa de Impactos e da Recomendação Estratégica não muda entre esses casos, só o dicionário injetado."
+
+members:
+  - role: panelist
+    agent: estrategista-de-negocio
+  - role: panelist
+    agent: gestora-de-risco-e-compliance
+  - role: panelist
+    agent: regulador-compliance
+  - role: panelist
+    agent: analista-de-mercado
+  - role: panelist
+    agent: especialista-de-setor-financeiro
+    dossier: setor-financeiro
+  - role: panelist
+    agent: pesquisador-de-design
+
+quality_gate:
+  enabled: true
+  rubric: readout-crisis
+  #
+  # O juiz é CRAVADO porque o default do motor é herdar o provider da SÍNTESE
+  # (`runner._judge_provider`). Sem esta linha foi o que aconteceu: as 18 sessões
+  # de 2026-08-03 saíram com `judge_model: synth:qwen3.5:9b` — o mesmo 9B local
+  # que as escreveu julgando a si mesmo, e errando a aritmética da própria
+  # rubrica (reprovou "7 itens" contra um contrato que pede de 5 a 8). O P5 do
+  # ENDURECIMENTO-SIMULACAO-2026-08-03 registrou o defeito e deixou a correção
+  # bloqueada por falta de crédito; o bloqueio acabou.
+  judge_model: openai:gpt-5.4

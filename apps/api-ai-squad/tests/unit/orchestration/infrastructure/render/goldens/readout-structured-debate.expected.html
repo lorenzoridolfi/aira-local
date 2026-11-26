@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<!--
+  ARTEFATO VISUAL: readout-structured-debate (forma do motor — Jinja)
+  Receita: structured-debate (proponente × oponente × mediador, turnos adversariais)
+  Base/design-system compartilhado: _readout-base.css + macros _readout.html.
+  Slots: meta.*, titulo, contexto_uma_linha, papeis.{proponente,oponente,mediador},
+  veredito.{concordancias,divergencias,pontos_cegos,primeira_acao},
+  tese.{resultado,argumento_decisivo}, argumentos.{sobreviveram[],cairam[],ressalvas},
+  debate.{defesa,contestacao,replica,mediacao}
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Título curto e neutro do tema da sessão (4 a 8 palavras). Nomeie o assunto; não repita a pergunta literal. · </title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+/* ============================================================================
+   Crew Engine readout — base / design-system compartilhado.
+   Incluído por todos os readout-*.html no topo do <style> via include do Jinja
+   (o @import de fontes precisa vir primeiro). As regras ESPECÍFICAS de cada
+   receita ficam no mesmo <style>, depois deste include.
+   Tokens: engine/design-system/tokens.md. Componentes: page-header, author-legend,
+   section, highlight-block (verdict/winner/dissent/first-action), collapsible,
+   author-block, two-column.
+   ============================================================================ */
+:root{--bg:#faf8f4;--surface:#ffffff;--ink:#1c1a17;--ink-soft:#5c564d;--line:#e4ded3;--accent:#9a6b2f;--p1:#0e7a6f;--p2:#c2611a;--p3:#34518c;--p4:#3f7d33;--p5:#9c2f3e;--p6:#6b4ea0;--h1:#eef1f4;--h2:#e7e6da;--h3:#f0e3c8;--h4:#f1d29e;--h5:#e8b465;}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Inter","Segoe UI",system-ui,sans-serif;line-height:1.65;font-size:17px;background-image:radial-gradient(rgba(28,26,23,.035) 1px,transparent 1px);background-size:22px 22px}
+.wrap{max-width:880px;margin:0 auto;padding:0 28px 90px}
+@media print{body{background:#fff;font-size:12.5pt}}
+
+/* === page-header === */
+header{padding:56px 0 0}
+.kicker{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:3px solid var(--ink);padding-bottom:10px}
+.kicker .brand{font-family:"Inter","Segoe UI",sans-serif;font-weight:700;letter-spacing:.18em;font-size:13px}
+.kicker .meta{font-family:"Inter","Segoe UI",sans-serif;font-size:12.5px;letter-spacing:.06em;color:var(--ink-soft)}
+.headline{font-size:clamp(28px,4.6vw,44px);line-height:1.2;font-weight:600;letter-spacing:-.012em;padding:32px 0 6px;text-wrap:balance}
+.q-sub{font-family:"Inter","Segoe UI",sans-serif;font-size:13.5px;color:var(--ink-soft);margin:4px 0 16px}
+.context-line{color:var(--ink-soft);font-size:16px;max-width:62ch;margin-bottom:24px}
+.hmw-label,.client-label{font-family:"Inter","Segoe UI",sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--accent);display:block;margin-bottom:6px}
+.hmw-statement{font-size:17px;font-style:italic;color:var(--ink-soft);max-width:62ch;margin-bottom:24px;line-height:1.5}
+footer{margin-top:80px;border-top:3px solid var(--ink);padding-top:18px;font-family:"Inter","Segoe UI",sans-serif;font-size:13px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer code{font-size:12px;background:var(--surface);border:1px solid var(--line);padding:1px 6px}
+
+/* === author-legend === */
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:0 0 4px}
+.dot{display:inline-flex;align-items:center;gap:7px;font-family:"Inter","Segoe UI",sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.02em;padding:5px 12px 5px 9px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.dot::before{content:"";display:block;width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.dot.p1::before{background:var(--p1)}.dot.p2::before{background:var(--p2)}.dot.p3::before{background:var(--p3)}
+.dot.p4::before{background:var(--p4)}.dot.p5::before{background:var(--p5)}.dot.p6::before{background:var(--p6)}
+.dot.orq::before{background:var(--ink)}
+
+/* === section structure === */
+section{margin-top:60px}
+.secnum{font-family:"Inter","Segoe UI",sans-serif;font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--accent);display:block;margin-bottom:6px}
+h2{font-size:26px;font-weight:600;letter-spacing:-.01em;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px}
+h3{font-size:18px;font-weight:600;margin:22px 0 8px}
+p{margin-bottom:14px;max-width:72ch}
+.lead{color:var(--ink-soft);font-size:15px;margin-bottom:18px}
+
+/* === highlight-block: verdict / winner / recommendation / dissent / first-action === */
+.verdict{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);padding:28px 32px;margin:12px 0 6px;box-shadow:0 1px 0 rgba(28,26,23,.04)}
+.verdict h3:first-child{margin-top:0}
+.winner,.recommendation{background:linear-gradient(180deg,#fdf6ea,#fbf1de);border:1px solid #ecd9b4;padding:24px 30px;margin:20px 0}
+.winner .wlabel,.recommendation .rlabel{font-family:"Inter","Segoe UI",sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.18em;color:var(--accent)}
+.winner h3,.recommendation h3{margin-top:6px;font-size:22px}
+.dissent{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--p5);padding:20px 24px;margin-top:16px;font-size:15px}
+.dissent .dlabel{font-family:"Inter","Segoe UI",sans-serif;font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--p5);display:block;margin-bottom:6px}
+.first-action{display:flex;gap:16px;align-items:flex-start;background:var(--ink);color:var(--bg);padding:22px 26px;margin-top:20px}
+.first-action .n{font-family:"Inter","Segoe UI",sans-serif;font-size:34px;font-weight:700;line-height:1;color:var(--accent)}
+.first-action p{margin:0;color:var(--bg)}
+.first-action .falabel{font-family:"Inter","Segoe UI",sans-serif;font-size:11px;font-weight:700;letter-spacing:.18em;opacity:.7;display:block;margin-bottom:4px}
+
+/* === collapsible + author-block === */
+details.col{background:var(--surface);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-bottom:10px}
+details.col summary{background:var(--h1);padding:14px 18px;font-family:"Inter","Segoe UI",sans-serif;font-weight:600;font-size:14.5px;cursor:pointer;display:flex;align-items:center;gap:10px;list-style:none;user-select:none}
+details.col summary::before{content:"▶";font-size:10px;color:var(--accent);transition:transform .2s;flex-shrink:0}
+details.col[open] summary::before{transform:rotate(90deg)}
+details.col summary::-webkit-details-marker{display:none}
+details.col .body{padding:18px 22px 22px;border-top:1px solid var(--line)}
+.author-block{border-left:4px solid var(--line);padding:4px 0 4px 16px;margin:16px 0}
+.author-block.p1{border-color:var(--p1)}.author-block.p2{border-color:var(--p2)}.author-block.p3{border-color:var(--p3)}
+.author-block.p4{border-color:var(--p4)}.author-block.p5{border-color:var(--p5)}.author-block.p6{border-color:var(--p6)}
+.author-block .who{font-family:"Inter","Segoe UI",sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.02em;margin-bottom:6px}
+
+/* === fontes consultadas (lista de referências no fim do documento) ===
+   Superfície IMPRESSA: aqui a fonte é bibliografia, não link — o chip clicável
+   é a versão de tela. O caminho fica visível de propósito: é o que permite
+   alguém achar a slice sem o app na mão. */
+.sources{margin-top:56px;border-top:1px solid var(--line);padding-top:20px}
+.sources h2{font-size:15px;letter-spacing:.02em;margin-bottom:12px}
+.sources ol{margin:0;padding-left:22px;font-family:"Inter","Segoe UI",sans-serif;font-size:14px}
+.sources li{margin-bottom:7px;line-height:1.5}
+.sources .src-label{color:var(--ink)}
+.sources .src-ref{display:block;font-size:12px;color:var(--ink-soft);word-break:break-word}
+@media print{.sources{break-inside:avoid}}
+
+/* === two-column (plano, convergência, sobreviveu/caiu) === */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;margin-top:6px}
+ul.plain{margin:0 0 12px 20px}ul.plain li{margin-bottom:6px}
+
+@media(max-width:680px){.two{grid-template-columns:1fr}}
+@media print{details.col,.first-action{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* Títulos e subtítulos em Space Mono (fallback monospace p/ offline/print) */
+h1,h2,h3{font-family:"Space Mono",ui-monospace,"Courier New",monospace}
+  /* === papéis do debate (author-legend variante) === */
+  .roles{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+  .role-chip{font-family:"Inter","Segoe UI",sans-serif;font-size:12.5px;font-weight:600;padding:5px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);display:flex;align-items:center;gap:8px}
+  .role-chip .rlabel{font-size:10px;letter-spacing:.12em;color:var(--ink-soft)}
+  .role-chip.pro{border-color:var(--p4);background:#eef5ee}
+  .role-chip.con{border-color:var(--p5);background:#fdf0f1}
+  .role-chip.med{border-color:var(--p3);background:#eef1f9}
+  .role-chip.orq{border-color:var(--ink);background:var(--h1)}
+  /* === tese score (highlight-block por resultado) === */
+  .tese-score{display:flex;gap:14px;align-items:flex-start;padding:24px 28px;border:1px solid var(--line);border-radius:4px;margin:20px 0}
+  .tese-score .result{font-family:"Inter","Segoe UI",sans-serif;font-size:32px;font-weight:700;line-height:1;flex-shrink:0}
+  .tese-score.sustentada{border-left:6px solid var(--p4);background:#eef5ee}
+  .tese-score.sustentada .result{color:var(--p4)}
+  .tese-score.refutada{border-left:6px solid var(--p5);background:#fdf0f1}
+  .tese-score.refutada .result{color:var(--p5)}
+  .tese-score.parcial{border-left:6px solid var(--accent);background:linear-gradient(180deg,#fdf6ea,#fbf1de)}
+  .tese-score.parcial .result{color:var(--accent)}
+  .tese-score .content h3{margin:0 0 6px;font-size:18px}
+  .tese-score .content p{margin:0;font-size:15px;color:var(--ink-soft)}
+  /* === sobreviveu/caiu (two-column) === */
+  .score-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+  .score-col .col-label{font-family:"Inter","Segoe UI",sans-serif;font-size:11px;font-weight:700;letter-spacing:.2em;display:block;margin-bottom:8px}
+  .score-col.survived .col-label{color:var(--p4)}
+  .score-col.fell .col-label{color:var(--p5)}
+  .score-col .item{padding:10px 14px;border:1px solid var(--line);border-radius:4px;font-size:14.5px;margin-bottom:6px;background:var(--surface)}
+  .score-col.survived .item{border-left:3px solid var(--p4)}
+  .score-col.fell .item{border-left:3px solid var(--p5);color:var(--ink-soft);text-decoration:line-through;text-decoration-color:var(--p5)}
+  @media(max-width:600px){.score-grid{grid-template-columns:1fr}}
+  @media print{.tese-score{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  
+
+  <header>
+    <div class="kicker">
+      <span class="brand">Debate Estruturado</span>
+      <span class="meta"></span>
+    </div>
+    <h1 class="headline">Título curto e neutro do tema da sessão (4 a 8 palavras). Nomeie o assunto; não repita a pergunta literal.</h1>
+    <p class="q-sub">Tese em debate: ""</p>
+    <p class="context-line">Uma frase de contexto: o que a tese afirma e por que importa.</p>
+    <div class="roles">
+      <span class="role-chip orq"><span class="rlabel">Condutor</span></span>
+      <span class="role-chip pro"><span class="rlabel">Proponente</span>Nome de quem defendeu a tese</span>
+      <span class="role-chip con"><span class="rlabel">Oponente</span>Nome de quem contestou</span>
+      <span class="role-chip med"><span class="rlabel">Mediador</span>Nome de quem julgou o mérito</span>
+    </div>
+  </header>
+
+  <!-- 01 · VEREDITO -->
+  <section id="veredito">
+    <span class="secnum">01 · Veredito</span>
+    <h2>O que o debate revelou</h2>
+    <div class="verdict">
+      <h3>Onde há convergência</h3>
+      <p>Onde proponente e oponente convergem.</p>
+      <h3>Onde persiste o conflito</h3>
+      <p>Onde o conflito persiste.</p>
+      <h3>Pontos cegos emergidos</h3>
+      <p>Pontos cegos que o debate revelou.</p>
+    </div>
+    <div class="tese-score sustentada | refutada | parcial">
+      <span class="result">sustentada | refutada | parcial</span>
+      <div class="content">
+        <h3>Argumento decisivo</h3>
+        <p>O argumento que decidiu o veredito.</p>
+      </div>
+    </div>
+    <div class="first-action">
+  <span class="n">→</span>
+  <div><span class="falabel">A próxima ação concreta</span><p>A próxima ação concreta.</p></div>
+</div>
+  </section>
+
+  <!-- 02 · ARGUMENTOS -->
+  <section id="argumentos">
+    <span class="secnum">02 · Argumentos</span>
+    <h2>O que sobreviveu ao ataque · o que caiu</h2>
+    <div class="score-grid">
+      <div class="score-col survived">
+        <span class="col-label">Sobreviveu</span>
+        <div class="item">Argumento que resistiu à contestação.</div>
+      </div>
+      <div class="score-col fell">
+        <span class="col-label">Caiu</span>
+        <div class="item">Argumento que foi refutado.</div>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:16px">Ressalvas ou condições do veredito.</p>
+  </section>
+
+  <!-- 03 · REGISTRO DO DEBATE -->
+  <section id="debate">
+    <span class="secnum">03 · Registro</span>
+    <h2>Os turnos do debate</h2>
+    <details class="col" open>
+  <summary>Turno 1 · Defesa</summary>
+  <div class="body">
+      <div class="author-block p4"><div class="who">Nome de quem defendeu a tese</div><p>Resumo fiel da defesa (turno 1).</p></div>
+    </div>
+</details>
+    <details class="col">
+  <summary>Turno 2 · Contestação</summary>
+  <div class="body">
+      <div class="author-block p5"><div class="who">Nome de quem contestou</div><p>Resumo fiel da contestação (turno 2).</p></div>
+    </div>
+</details>
+    <details class="col">
+  <summary>Turno 3 · Réplica</summary>
+  <div class="body">
+      <div class="author-block p4"><div class="who">Nome de quem defendeu a tese</div><p>Resumo fiel da réplica (turno 3); null se não houve.</p></div>
+    </div>
+</details>
+    <details class="col">
+  <summary>Turno 4 · Mediação</summary>
+  <div class="body">
+      <div class="author-block p3"><div class="who">Nome de quem julgou o mérito</div><p>Resumo fiel da mediação (turno 4).</p></div>
+    </div>
+</details>
+  </section>
+
+  <footer>
+  <span>Gerado por <strong></strong> em </span>
+  <span>Crew Engine · structured-debate</span>
+</footer>
+</div>
+</body>
+</html>

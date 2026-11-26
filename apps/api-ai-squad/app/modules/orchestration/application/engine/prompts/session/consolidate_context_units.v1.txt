@@ -1,0 +1,4 @@
+Unidades da fase anterior (o objeto desta fase; as lentes abaixo as detalham e as citam por id, nunca as repetem na íntegra):
+$units
+
+

@@ -1,0 +1,30 @@
+{
+  "comp": [
+    {
+      "id": "cargo",
+      "nome": "Cargo",
+      "tags": [
+        "Gerente"
+      ]
+    },
+    {
+      "id": "certificacoes",
+      "nome": "Certificações",
+      "tags": [
+        "ISO 9001"
+      ]
+    }
+  ],
+  "demo": {
+    "maturidade_digital": [
+      "Alta",
+      "Baixa"
+    ],
+    "porte_empresa": [
+      "Média"
+    ],
+    "setor_atividade": [
+      "Indústria"
+    ]
+  }
+}

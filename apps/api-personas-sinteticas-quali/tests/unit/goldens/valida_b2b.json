@@ -1,0 +1,98 @@
+[
+  {
+    "atributos_comportamentais": [
+      {
+        "id": "cargo",
+        "nome": "Cargo",
+        "valor": "Gerente"
+      },
+      {
+        "id": "certificacoes",
+        "nome": "Certificações",
+        "valor": "ISO 9001"
+      }
+    ],
+    "atributos_demograficos": [
+      {
+        "id": "maturidade_digital",
+        "nome": "Maturidade",
+        "valor": "Alta"
+      }
+    ],
+    "atributos_firmograficos": [
+      {
+        "id": "certificacoes",
+        "nome": "Certificações",
+        "valor": "ISO 9001"
+      }
+    ],
+    "classe_social": "A",
+    "genero": "Masculino",
+    "idade": 60,
+    "nome_completo": "Ana"
+  },
+  {
+    "atributos_comportamentais": [
+      {
+        "id": "cargo",
+        "nome": "Cargo",
+        "valor": "Gerente"
+      },
+      {
+        "id": "certificacoes",
+        "nome": "Certificações",
+        "valor": "ISO 9001"
+      }
+    ],
+    "atributos_demograficos": [
+      {
+        "id": "maturidade_digital",
+        "nome": "Maturidade",
+        "valor": "Baixa"
+      }
+    ],
+    "atributos_firmograficos": [
+      {
+        "id": "certificacoes",
+        "nome": "Certificações",
+        "valor": "ISO 9001"
+      }
+    ],
+    "classe_social": "B2",
+    "genero": "Feminino",
+    "idade": 30,
+    "nome_completo": "Bruno"
+  },
+  {
+    "atributos_comportamentais": [
+      {
+        "id": "cargo",
+        "nome": "Cargo",
+        "valor": "Gerente"
+      },
+      {
+        "id": "certificacoes",
+        "nome": "Certificações",
+        "valor": "ISO 9001"
+      }
+    ],
+    "atributos_demograficos": [
+      {
+        "id": "maturidade_digital",
+        "nome": "Maturidade",
+        "valor": "Alta"
+      }
+    ],
+    "atributos_firmograficos": [
+      {
+        "id": "certificacoes",
+        "nome": "Certificações",
+        "valor": "ISO 9001"
+      }
+    ],
+    "classe_social": "",
+    "genero": "Nao-binario",
+    "idade": "sem idade",
+    "nome_completo": "Carla"
+  }
+]

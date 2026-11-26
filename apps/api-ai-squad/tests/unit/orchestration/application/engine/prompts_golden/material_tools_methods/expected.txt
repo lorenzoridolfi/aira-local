@@ -1,0 +1,4 @@
+Seu repertório de métodos (até 2 aberturas). Abra pela ferramenta `abrir_metodo` o que melhor servir à tarefa e EXECUTE-O de fato, não o descreva:
+- `jobs-to-be-done` — Entender o trabalho que a PME contrata
+- `pre-mortem` — Antecipar como a ideia falha
+Ao final do output, numa linha isolada: 'método-usado: <slug>' (ou 'método-usado: nenhum' se nenhum ajudou).

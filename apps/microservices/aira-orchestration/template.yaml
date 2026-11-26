@@ -1,0 +1,94 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  aira-orchestration — Lambda (Python 3.13) disparada por SQS para orquestração assíncrona.
+  Inclui a fila de origem, a DLQ e o event source mapping com falha parcial de lote.
+
+Parameters:
+  Environment:
+    Type: String
+    Default: dev
+    AllowedValues: [dev, staging, prod]
+  BatchSize:
+    Type: Number
+    Default: 10
+    Description: Mensagens por invocação da Lambda.
+  MaxReceiveCount:
+    Type: Number
+    Default: 5
+    Description: Tentativas antes de mover a mensagem para a DLQ.
+  OrchestrationConfigSecretArn:
+    Type: String
+    Description: >
+      ARN do secret no Secrets Manager que contém a chave JSON
+      "PERSONA_ORCHESTRATION_FUNCTION_NAME". Reaproveita o secret
+      consolidado da aplicação (dev/aira/app em dev — mesmo secret que as
+      task defs ECS usam via AWS_SECRET_NAME), não um secret dedicado.
+      Passar via --parameter-overrides no deploy de cada ambiente.
+
+Globals:
+  Function:
+    Runtime: python3.13
+    Architectures: [arm64]
+    Timeout: 30
+    MemorySize: 256
+
+Resources:
+  # ------------------------------------------------------------------
+  # Filas: origem + DLQ
+  # ------------------------------------------------------------------
+  OrchestrationDLQ:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub "aira-orchestration-dlq-${Environment}"
+      MessageRetentionPeriod: 1209600 # 14 dias
+
+  OrchestrationQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub "aira-orchestration-${Environment}"
+      VisibilityTimeout: 180 # >= 6x o Timeout da função (recomendação AWS)
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt OrchestrationDLQ.Arn
+        maxReceiveCount: !Ref MaxReceiveCount
+
+  # ------------------------------------------------------------------
+  # Lambda
+  # ------------------------------------------------------------------
+  OrchestrationFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "aira-orchestration-${Environment}"
+      CodeUri: src/
+      Handler: handler.lambda_handler
+      Environment:
+        Variables:
+          ENVIRONMENT: !Ref Environment
+          ORCHESTRATION_CONFIG_SECRET_ARN: !Ref OrchestrationConfigSecretArn
+      Policies:
+        - LambdaInvokePolicy:
+            FunctionName: !Sub "aira-persona-orchestration-${Environment}"
+        - AWSSecretsManagerGetSecretValuePolicy:
+            SecretArn: !Ref OrchestrationConfigSecretArn
+      Events:
+        SqsTrigger:
+          Type: SQS
+          Properties:
+            Queue: !GetAtt OrchestrationQueue.Arn
+            BatchSize: !Ref BatchSize
+            FunctionResponseTypes:
+              - ReportBatchItemFailures
+
+Outputs:
+  QueueUrl:
+    Description: URL da fila SQS de origem
+    Value: !Ref OrchestrationQueue
+  QueueArn:
+    Description: ARN da fila SQS de origem
+    Value: !GetAtt OrchestrationQueue.Arn
+  DeadLetterQueueUrl:
+    Description: URL da DLQ
+    Value: !Ref OrchestrationDLQ
+  FunctionArn:
+    Description: ARN da função Lambda
+    Value: !GetAtt OrchestrationFunction.Arn

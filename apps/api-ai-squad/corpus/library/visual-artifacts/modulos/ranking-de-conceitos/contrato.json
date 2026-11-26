@@ -1,0 +1,22 @@
+{
+  "_regras": [
+    {
+      "regra": "numerico",
+      "dente": "matriz",
+      "caminho": "decisao.ranking[].score",
+      "nome": "ideia",
+      "mensagem": "ranking de «{nome}» sem score numérico"
+    }
+  ],
+  "decisao": {
+    "ranking": [
+      {
+        "ideia": "Nome do conceito",
+        "score": 0,
+        "vencedora": false,
+        "impacto": 50,
+        "viabilidade": 50
+      }
+    ]
+  }
+}

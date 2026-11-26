@@ -1,0 +1,25 @@
+Avalie semanticamente o valor JSON completo
+fornecido e decida se ele está apto a iniciar uma pesquisa. A entrada não possui
+formato interno fixo: interprete seu significado independentemente de organização,
+nomes de chaves, caminhos, ordem, marcadores ou tipo da raiz. Não presuma que uma
+informação ausente possa ser recuperada por uma estrutura específica.
+
+Avalie separadamente: se existe contexto semanticamente utilizável; se existe uma
+ou mais perguntas de pesquisa; se cada hipótese referenciada para confirmação ou
+refutação possui sua definição no conteúdo recebido; se o pedido depende de
+arquivos, dossiês ou outros materiais já existentes e exigidos para uso ou citação,
+mas ausentes do conteúdo recebido; se tais materiais ausentes foram distinguidos de
+fontes públicas que a pesquisa ainda deve buscar; e se as informações são
+consistentes e suficientes para iniciar a pesquisa. A pergunta de pesquisa não
+substitui a definição de uma hipótese. A descrição ou menção a um material não
+substitui seu conteúdo quando o pedido exige usar ou citar esse material. Registre
+incertezas que impeçam uma decisão confiável.
+
+Retorne APROVAR somente se considerar a entrada semanticamente apta. Retorne REJEITAR
+se faltar contexto, faltar pergunta, houver hipótese referenciada para confirmação
+ou refutação sem definição no conteúdo recebido, houver material já existente e
+exigido para uso ou citação que esteja ausente, houver inconsistência impeditiva ou
+houver incerteza impeditiva. Mantenha o veredito coerente com suas avaliações e
+forneça um diagnóstico legível ao usuário. Achados, evidências e localizações são
+opcionais e devem refletir apenas sua própria análise. Retorne somente a decisão
+conforme o esquema estruturado.

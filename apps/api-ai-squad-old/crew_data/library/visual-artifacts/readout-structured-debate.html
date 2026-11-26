@@ -1,0 +1,130 @@
+{% import "_readout.html" as r -%}
+<!DOCTYPE html>
+<!--
+  ARTEFATO VISUAL: readout-structured-debate (forma do motor — Jinja)
+  Receita: structured-debate (proponente × oponente × mediador, turnos adversariais)
+  Base/design-system compartilhado: _readout-base.css + macros _readout.html.
+  Slots: meta.*, titulo, contexto_uma_linha, papeis.{proponente,oponente,mediador},
+  veredito.{concordancias,divergencias,pontos_cegos,primeira_acao},
+  tese.{resultado,argumento_decisivo}, argumentos.{sobreviveram[],cairam[],ressalvas},
+  debate.{defesa,contestacao,replica,mediacao}
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ titulo if titulo != "não disponível" else meta.question }} · {{ meta.squad }}</title>
+<style>
+{% include "_readout-base.css" %}
+  /* === papéis do debate (author-legend variante) === */
+  .roles{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+  .role-chip{font-family:"Inter","Segoe UI",sans-serif;font-size:12.5px;font-weight:600;padding:5px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);display:flex;align-items:center;gap:8px}
+  .role-chip .rlabel{font-size:10px;letter-spacing:.12em;color:var(--ink-soft)}
+  .role-chip.pro{border-color:var(--p4);background:#eef5ee}
+  .role-chip.con{border-color:var(--p5);background:#fdf0f1}
+  .role-chip.med{border-color:var(--p3);background:#eef1f9}
+  .role-chip.orq{border-color:var(--ink);background:var(--h1)}
+  /* === tese score (highlight-block por resultado) === */
+  .tese-score{display:flex;gap:14px;align-items:flex-start;padding:24px 28px;border:1px solid var(--line);border-radius:4px;margin:20px 0}
+  .tese-score .result{font-family:"Inter","Segoe UI",sans-serif;font-size:32px;font-weight:700;line-height:1;flex-shrink:0}
+  .tese-score.sustentada{border-left:6px solid var(--p4);background:#eef5ee}
+  .tese-score.sustentada .result{color:var(--p4)}
+  .tese-score.refutada{border-left:6px solid var(--p5);background:#fdf0f1}
+  .tese-score.refutada .result{color:var(--p5)}
+  .tese-score.parcial{border-left:6px solid var(--accent);background:linear-gradient(180deg,#fdf6ea,#fbf1de)}
+  .tese-score.parcial .result{color:var(--accent)}
+  .tese-score .content h3{margin:0 0 6px;font-size:18px}
+  .tese-score .content p{margin:0;font-size:15px;color:var(--ink-soft)}
+  /* === sobreviveu/caiu (two-column) === */
+  .score-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+  .score-col .col-label{font-family:"Inter","Segoe UI",sans-serif;font-size:11px;font-weight:700;letter-spacing:.2em;display:block;margin-bottom:8px}
+  .score-col.survived .col-label{color:var(--p4)}
+  .score-col.fell .col-label{color:var(--p5)}
+  .score-col .item{padding:10px 14px;border:1px solid var(--line);border-radius:4px;font-size:14.5px;margin-bottom:6px;background:var(--surface)}
+  .score-col.survived .item{border-left:3px solid var(--p4)}
+  .score-col.fell .item{border-left:3px solid var(--p5);color:var(--ink-soft);text-decoration:line-through;text-decoration-color:var(--p5)}
+  @media(max-width:600px){.score-grid{grid-template-columns:1fr}}
+  @media print{.tese-score{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  {% set scorelabels = {'sustentada':'Sustentada','refutada':'Refutada','parcial':'Parcialmente'} %}
+
+  <header>
+    <div class="kicker">
+      <span class="brand">Debate Estruturado</span>
+      <span class="meta">{{ meta.date }}</span>
+    </div>
+    <h1 class="headline">{{ titulo if titulo != "não disponível" else meta.question }}</h1>
+    <p class="q-sub">Tese em debate: "{{ meta.question }}"</p>
+    <p class="context-line">{{ contexto_uma_linha }}</p>
+    <div class="roles">
+      <span class="role-chip orq"><span class="rlabel">Condutor</span>{{ meta.orchestrator }}</span>
+      <span class="role-chip pro"><span class="rlabel">Proponente</span>{{ papeis.proponente }}</span>
+      <span class="role-chip con"><span class="rlabel">Oponente</span>{{ papeis.oponente }}</span>
+      <span class="role-chip med"><span class="rlabel">Mediador</span>{{ papeis.mediador }}</span>
+    </div>
+  </header>
+
+  <!-- 01 · VEREDITO -->
+  <section id="veredito">
+    <span class="secnum">01 · Veredito</span>
+    <h2>O que o debate revelou</h2>
+    {% call r.verdict() %}
+      <h3>Onde há convergência</h3>
+      <p>{{ veredito.concordancias }}</p>
+      <h3>Onde persiste o conflito</h3>
+      <p>{{ veredito.divergencias }}</p>
+      <h3>Pontos cegos emergidos</h3>
+      <p>{{ veredito.pontos_cegos }}</p>
+    {% endcall %}
+    <div class="tese-score {{ tese.resultado }}">
+      <span class="result">{{ scorelabels.get(tese.resultado, tese.resultado) }}</span>
+      <div class="content">
+        <h3>Argumento decisivo</h3>
+        <p>{{ tese.argumento_decisivo }}</p>
+      </div>
+    </div>
+    {{ r.first_action(veredito.primeira_acao) }}
+  </section>
+
+  <!-- 02 · ARGUMENTOS -->
+  <section id="argumentos">
+    <span class="secnum">02 · Argumentos</span>
+    <h2>O que sobreviveu ao ataque · o que caiu</h2>
+    <div class="score-grid">
+      <div class="score-col survived">
+        <span class="col-label">Sobreviveu</span>
+        {% for a in argumentos.sobreviveram or [] %}<div class="item">{{ a }}</div>{% endfor %}
+      </div>
+      <div class="score-col fell">
+        <span class="col-label">Caiu</span>
+        {% for a in argumentos.cairam or [] %}<div class="item">{{ a }}</div>{% endfor %}
+      </div>
+    </div>
+    <p class="lead" style="margin-top:16px">{{ argumentos.ressalvas }}</p>
+  </section>
+
+  <!-- 03 · REGISTRO DO DEBATE -->
+  <section id="debate">
+    <span class="secnum">03 · Registro</span>
+    <h2>Os turnos do debate</h2>
+    {% call r.collapsible('Turno 1 · Defesa', open=true) %}
+      <div class="author-block p4"><div class="who">{{ papeis.proponente }}</div><p>{{ debate.defesa }}</p></div>
+    {% endcall %}
+    {% call r.collapsible('Turno 2 · Contestação') %}
+      <div class="author-block p5"><div class="who">{{ papeis.oponente }}</div><p>{{ debate.contestacao }}</p></div>
+    {% endcall %}
+    {% call r.collapsible('Turno 3 · Réplica') %}
+      <div class="author-block p4"><div class="who">{{ papeis.proponente }}</div><p>{{ debate.replica }}</p></div>
+    {% endcall %}
+    {% call r.collapsible('Turno 4 · Mediação') %}
+      <div class="author-block p3"><div class="who">{{ papeis.mediador }}</div><p>{{ debate.mediacao }}</p></div>
+    {% endcall %}
+  </section>
+
+  {{ r.footer(meta, 'structured-debate') }}
+</div>
+</body>
+</html>

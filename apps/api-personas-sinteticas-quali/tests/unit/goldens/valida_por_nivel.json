@@ -1,0 +1,12 @@
+[
+  {
+    "escolaridade": "Superior Completo",
+    "estado_civil": "Casado",
+    "nome_completo": "Ana"
+  },
+  {
+    "escolaridade": "Pós-graduação",
+    "estado_civil": "Solteiro",
+    "nome_completo": "Bruno"
+  }
+]

@@ -1,0 +1,390 @@
+<!-- ARTEFATO: fishbone-diagram
+     Método dono: library/knowledge/methods/fishbone-diagram.md
+     Seções: cabeçalho · diagrama SVG espinha de peixe · tabela de causas por categoria · interpretação
+     Componentes usados: page-header · section-header · highlight-block
+
+     Estrutura do diagrama (4Ms + 2 categorias extras opcionais):
+       Espinhas superiores (esq→dir): Cat-A, Cat-B, Cat-C
+       Espinhas inferiores (esq→dir): Cat-D, Cat-E, Cat-F (E e F opcionais)
+       Cabeça (direita): o problema
+
+     Placeholders:
+       {{NOME_DO_TIME}}        — nome do time/crew
+       {{DATA_LEGIVEL}}        — ex.: 25 jun 2026
+       {{TIMESTAMP}}           — ex.: 2026-06-25T14:00
+       {{NN-nome}}             — ex.: 02-fishbone
+       {{PROBLEMA_L1}}         — primeira linha do problema (≤18 chars) — cabeça do peixe
+       {{PROBLEMA_L2}}         — segunda linha do problema (≤18 chars) — deixar vazio se couber em uma
+
+       — categorias (4Ms obrigatórios + 2 opcionais) —
+       {{CAT_A_NOME}}          — ex.: Machine / Equipamento
+       {{CAT_B_NOME}}          — ex.: Man / Pessoas
+       {{CAT_C_NOME}}          — ex.: Methods / Métodos
+       {{CAT_D_NOME}}          — ex.: Materials / Materiais
+       {{CAT_E_NOME}}          — categoria extra 1 (ex.: Meio Ambiente) — descomentar se usar
+       {{CAT_F_NOME}}          — categoria extra 2 (ex.: Medição)        — descomentar se usar
+
+       — causas maiores por categoria (até 4 por espinha) —
+       {{A1}}..{{A4}}          — causas da Cat-A
+       {{B1}}..{{B4}}          — causas da Cat-B
+       {{C1}}..{{C4}}          — causas da Cat-C
+       {{D1}}..{{D4}}          — causas da Cat-D
+       {{E1}}..{{E4}}          — causas da Cat-E (se usar)
+       {{F1}}..{{F4}}          — causas da Cat-F (se usar)
+
+       — interpretação —
+       {{CATEGORIA_DENSA}}     — categoria com maior concentração de causas
+       {{CAUSAS_CRUZADAS}}     — causas que aparecem em múltiplos ramos
+       {{FOCO_INVESTIGACAO}}   — candidatos prioritários de intervenção
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fishbone Diagram — {{NOME_DO_TIME}}</title>
+<style>
+/* ── TOKENS ── */
+:root{
+  --bg:#f8f7fb; --surface:#ffffff; --ink:#27272a; --ink-soft:#71717a; --line:#e4e4e7; --accent:#7c3aed;
+  --p1:#4f46e5; --p2:#f97316; --p3:#8b5cf6; --p4:#14b8a6; --p5:#3b82f6; --p6:#d946ef;
+  --h1:#f1f5f9; --h2:#ede9fe; --h3:#ddd6fe; --h4:#c4b5fd; --h5:#a78bfa;
+  --tint-accent:#f5f3ff; --tint-accent-2:#ede9fe; --tint-accent-line:#c4b5fd;
+  --tint-alert:#fef2f2; --tint-alert-line:#fca5a5;
+  /* categoria colors — mapeadas para o novo p1-p6 */
+  --ca:#4f46e5; --cb:#f97316; --cc:#8b5cf6; --cd:#14b8a6; --ce:#3b82f6; --cf:#d946ef;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);
+  font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 28px 80px}
+@media print{body{background:#fff}}
+
+/* ── PAGE HEADER ── */
+header{padding:48px 0 0}
+.kicker{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.kicker .brand{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px}
+.kicker .meta{font-size:12px;letter-spacing:.05em;color:var(--ink-soft);text-transform:uppercase}
+.doc-title{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:26px 0 8px}
+footer{margin-top:50px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer code{font-size:12px;background:var(--surface);border:1px solid var(--line);padding:1px 6px;border-radius:4px}
+
+/* ── SECTION HEADER ── */
+.secnum{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin:44px 0 14px}
+
+/* ── DIAGRAM WRAP ── */
+.diagram-wrap{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px 20px;margin-top:8px;overflow-x:auto}
+.diagram-wrap svg{width:100%;height:auto;display:block;min-width:700px}
+
+/* ── CAUSES TABLE ── */
+.causes-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.cat-block{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cat-block .cat-head{padding:10px 14px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#fff}
+.cat-block.ca .cat-head{background:var(--ca)}
+.cat-block.cb .cat-head{background:var(--cb)}
+.cat-block.cc .cat-head{background:var(--cc)}
+.cat-block.cd .cat-head{background:var(--cd)}
+.cat-block.ce .cat-head{background:var(--ce)}
+.cat-block.cf .cat-head{background:var(--cf)}
+.cat-block ul{margin:0;padding:12px 14px 14px;list-style:none}
+.cat-block ul li{position:relative;padding-left:14px;margin-bottom:6px;font-size:13.5px;line-height:1.5}
+.cat-block ul li::before{content:"—";position:absolute;left:0;font-weight:700}
+.cat-block.ca ul li::before{color:var(--ca)}
+.cat-block.cb ul li::before{color:var(--cb)}
+.cat-block.cc ul li::before{color:var(--cc)}
+.cat-block.cd ul li::before{color:var(--cd)}
+.cat-block.ce ul li::before{color:var(--ce)}
+.cat-block.cf ul li::before{color:var(--cf)}
+.cat-block ul li:last-child{margin-bottom:0}
+@media(max-width:780px){.causes-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.causes-grid{grid-template-columns:1fr}}
+@media print{.cat-block{break-inside:avoid}}
+
+/* ── INTERPRETAÇÃO ── */
+.interp-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px}
+.interp-block{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.interp-block .i-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:6px}
+.interp-block p{font-size:14px;line-height:1.55;color:var(--ink)}
+.interp-block.alert{border-left:4px solid var(--p5)}
+.interp-block.alert .i-label{color:var(--p5)}
+@media(max-width:680px){.interp-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- PAGE HEADER -->
+  <header>
+    <div class="kicker">
+      <span class="brand">{{NOME_DO_TIME}} · Análise de Causas</span>
+      <span class="meta">{{DATA_LEGIVEL}} · Sessão {{TIMESTAMP}}</span>
+    </div>
+    <p class="doc-title">Fishbone Diagram — Ishikawa</p>
+  </header>
+
+  <!-- DIAGRAMA SVG -->
+  <span class="secnum">Diagrama de espinha de peixe</span>
+  <div class="diagram-wrap">
+    <!--
+      viewBox 1100×520 — dorsal y=260, x=20→880
+      Junções na dorsal (x): 200 · 460 · 720
+      Espinha superior: (xJ,260)→(xJ-130,70)   — diagonal ~55° para cima
+      Espinha inferior: (xJ,260)→(xJ-130,450)  — diagonal ~55° para baixo
+      Causas: linhas horizontais de 38px saindo do ponto na espinha + texto à esquerda
+        Posições ao longo da espinha (t=0.25,0.50,0.75 do comprimento):
+          Superior t=0.25 → Δx=-32, Δy=-47   ponto de saída da causa na espinha
+          Superior t=0.50 → Δx=-65, Δy=-95
+          Superior t=0.75 → Δx=-97, Δy=-142
+          Inferior t=0.25 → Δx=-32, Δy=+47
+          Inferior t=0.50 → Δx=-65, Δy=+95
+          Inferior t=0.75 → Δx=-97, Δy=+142
+      Cabeça: retângulo à direita com texto normal (sem rotação)
+    -->
+    <svg viewBox="0 0 1100 520" xmlns="http://www.w3.org/2000/svg" aria-label="Diagrama fishbone">
+      <defs>
+        <style>
+          .spine {stroke:#27272a;stroke-width:3.5;stroke-linecap:round;fill:none}
+          .bone  {stroke-width:2.5;stroke-linecap:round;fill:none}
+          .bone-a{stroke:#4f46e5}.bone-b{stroke:#f97316}.bone-c{stroke:#8b5cf6}
+          .bone-d{stroke:#14b8a6}.bone-e{stroke:#3b82f6}.bone-f{stroke:#d946ef}
+          .sub   {stroke-width:1.5;stroke-linecap:round;fill:none}
+          .sub-a {stroke:#4f46e5}.sub-b{stroke:#f97316}.sub-c{stroke:#8b5cf6}
+          .sub-d {stroke:#14b8a6}.sub-e{stroke:#3b82f6}.sub-f{stroke:#d946ef}
+          .lbl-cat{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+          .lbl-a{fill:#4f46e5}.lbl-b{fill:#f97316}.lbl-c{fill:#8b5cf6}
+          .lbl-d{fill:#14b8a6}.lbl-e{fill:#3b82f6}.lbl-f{fill:#d946ef}
+          .lbl-cause{font-size:10.5px;fill:#27272a}
+          .head-box{fill:#27272a}
+          .head-lbl{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;fill:#a78bfa;text-anchor:middle}
+          .head-txt{font-size:12px;font-weight:700;fill:#f8f7fb;text-anchor:middle}
+        </style>
+        <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L9,3 z" fill="#27272a"/>
+        </marker>
+      </defs>
+
+      <!-- ── DORSAL ── -->
+      <line x1="20" y1="260" x2="882" y2="260" class="spine" marker-end="url(#arr)"/>
+
+      <!-- ── CABEÇA (retângulo) ── -->
+      <rect x="888" y="200" width="200" height="120" rx="6" class="head-box"/>
+      <text x="988" y="246" class="head-lbl">Problema</text>
+      <text x="988" y="266" class="head-txt">{{PROBLEMA_L1}}</text>
+      <text x="988" y="282" class="head-txt">{{PROBLEMA_L2}}</text>
+      <!-- {{PROBLEMA_L1}} e {{PROBLEMA_L2}}: quebre o texto do problema em 2 linhas de ~18 chars -->
+
+      <!-- ════════════════════════════════════════
+           ESPINHA SUPERIOR A  junção x=200
+           (200,260)→(70,70)
+           ════════════════════════════════════════ -->
+      <line x1="200" y1="260" x2="70" y2="70" class="bone bone-a"/>
+      <text x="58" y="58" class="lbl-cat lbl-a" text-anchor="end">{{CAT_A_NOME}}</text>
+      <!-- A1 — t≈0.25: ponto (168,213), causa parte para esquerda -->
+      <line x1="168" y1="213" x2="130" y2="213" class="sub sub-a"/>
+      <text x="126" y="217" class="lbl-cause" text-anchor="end">{{A1}}</text>
+      <!-- A2 — t≈0.50: ponto (135,165) -->
+      <line x1="135" y1="165" x2="97" y2="165" class="sub sub-a"/>
+      <text x="93" y="169" class="lbl-cause" text-anchor="end">{{A2}}</text>
+      <!-- A3 — t≈0.75: ponto (103,118) -->
+      <line x1="103" y1="118" x2="65" y2="118" class="sub sub-a"/>
+      <text x="61" y="122" class="lbl-cause" text-anchor="end">{{A3}}</text>
+      <!-- A4 — descomentar se necessário (t≈0.88: ponto ~87,95)
+      <line x1="87" y1="95" x2="49" y2="95" class="sub sub-a"/>
+      <text x="45" y="99" class="lbl-cause" text-anchor="end">{{A4}}</text>
+      -->
+
+      <!-- ════════════════════════════════════════
+           ESPINHA SUPERIOR B  junção x=460
+           (460,260)→(330,70)
+           ════════════════════════════════════════ -->
+      <line x1="460" y1="260" x2="330" y2="70" class="bone bone-b"/>
+      <text x="318" y="58" class="lbl-cat lbl-b" text-anchor="end">{{CAT_B_NOME}}</text>
+      <!-- B1 — t≈0.25: ponto (428,213) -->
+      <line x1="428" y1="213" x2="390" y2="213" class="sub sub-b"/>
+      <text x="386" y="217" class="lbl-cause" text-anchor="end">{{B1}}</text>
+      <!-- B2 — t≈0.50: ponto (395,165) -->
+      <line x1="395" y1="165" x2="357" y2="165" class="sub sub-b"/>
+      <text x="353" y="169" class="lbl-cause" text-anchor="end">{{B2}}</text>
+      <!-- B3 — t≈0.75: ponto (363,118) -->
+      <line x1="363" y1="118" x2="325" y2="118" class="sub sub-b"/>
+      <text x="321" y="122" class="lbl-cause" text-anchor="end">{{B3}}</text>
+      <!--
+      <line x1="347" y1="95" x2="309" y2="95" class="sub sub-b"/>
+      <text x="305" y="99" class="lbl-cause" text-anchor="end">{{B4}}</text>
+      -->
+
+      <!-- ════════════════════════════════════════
+           ESPINHA SUPERIOR C  junção x=720
+           (720,260)→(590,70)
+           ════════════════════════════════════════ -->
+      <line x1="720" y1="260" x2="590" y2="70" class="bone bone-c"/>
+      <text x="578" y="58" class="lbl-cat lbl-c" text-anchor="end">{{CAT_C_NOME}}</text>
+      <!-- C1 — t≈0.25: ponto (688,213) -->
+      <line x1="688" y1="213" x2="650" y2="213" class="sub sub-c"/>
+      <text x="646" y="217" class="lbl-cause" text-anchor="end">{{C1}}</text>
+      <!-- C2 — t≈0.50: ponto (655,165) -->
+      <line x1="655" y1="165" x2="617" y2="165" class="sub sub-c"/>
+      <text x="613" y="169" class="lbl-cause" text-anchor="end">{{C2}}</text>
+      <!-- C3 — t≈0.75: ponto (623,118) -->
+      <line x1="623" y1="118" x2="585" y2="118" class="sub sub-c"/>
+      <text x="581" y="122" class="lbl-cause" text-anchor="end">{{C3}}</text>
+      <!--
+      <line x1="607" y1="95" x2="569" y2="95" class="sub sub-c"/>
+      <text x="565" y="99" class="lbl-cause" text-anchor="end">{{C4}}</text>
+      -->
+
+      <!-- ════════════════════════════════════════
+           ESPINHA INFERIOR D  junção x=200
+           (200,260)→(70,450)
+           ════════════════════════════════════════ -->
+      <line x1="200" y1="260" x2="70" y2="450" class="bone bone-d"/>
+      <text x="58" y="464" class="lbl-cat lbl-d" text-anchor="end">{{CAT_D_NOME}}</text>
+      <!-- D1 — t≈0.25: ponto (168,307) -->
+      <line x1="168" y1="307" x2="130" y2="307" class="sub sub-d"/>
+      <text x="126" y="311" class="lbl-cause" text-anchor="end">{{D1}}</text>
+      <!-- D2 — t≈0.50: ponto (135,355) -->
+      <line x1="135" y1="355" x2="97" y2="355" class="sub sub-d"/>
+      <text x="93" y="359" class="lbl-cause" text-anchor="end">{{D2}}</text>
+      <!-- D3 — t≈0.75: ponto (103,402) -->
+      <line x1="103" y1="402" x2="65" y2="402" class="sub sub-d"/>
+      <text x="61" y="406" class="lbl-cause" text-anchor="end">{{D3}}</text>
+      <!--
+      <line x1="87" y1="425" x2="49" y2="425" class="sub sub-d"/>
+      <text x="45" y="429" class="lbl-cause" text-anchor="end">{{D4}}</text>
+      -->
+
+      <!-- ════════════════════════════════════════
+           ESPINHA INFERIOR E  junção x=460
+           (460,260)→(330,450)
+           — CATEGORIA EXTRA 1 — descomentar se usar
+           ════════════════════════════════════════ -->
+      <!--
+      <line x1="460" y1="260" x2="330" y2="450" class="bone bone-e"/>
+      <text x="318" y="464" class="lbl-cat lbl-e" text-anchor="end">{{CAT_E_NOME}}</text>
+      <line x1="428" y1="307" x2="390" y2="307" class="sub sub-e"/>
+      <text x="386" y="311" class="lbl-cause" text-anchor="end">{{E1}}</text>
+      <line x1="395" y1="355" x2="357" y2="355" class="sub sub-e"/>
+      <text x="353" y="359" class="lbl-cause" text-anchor="end">{{E2}}</text>
+      <line x1="363" y1="402" x2="325" y2="402" class="sub sub-e"/>
+      <text x="321" y="406" class="lbl-cause" text-anchor="end">{{E3}}</text>
+      -->
+
+      <!-- ════════════════════════════════════════
+           ESPINHA INFERIOR F  junção x=720
+           (720,260)→(590,450)
+           — CATEGORIA EXTRA 2 — descomentar se usar
+           ════════════════════════════════════════ -->
+      <!--
+      <line x1="720" y1="260" x2="590" y2="450" class="bone bone-f"/>
+      <text x="578" y="464" class="lbl-cat lbl-f" text-anchor="end">{{CAT_F_NOME}}</text>
+      <line x1="688" y1="307" x2="650" y2="307" class="sub sub-f"/>
+      <text x="646" y="311" class="lbl-cause" text-anchor="end">{{F1}}</text>
+      <line x1="655" y1="355" x2="617" y2="355" class="sub sub-f"/>
+      <text x="613" y="359" class="lbl-cause" text-anchor="end">{{F2}}</text>
+      <line x1="623" y1="402" x2="585" y2="402" class="sub sub-f"/>
+      <text x="581" y="406" class="lbl-cause" text-anchor="end">{{F3}}</text>
+      -->
+
+    </svg>
+  </div>
+
+  <!-- CAUSAS POR CATEGORIA (tabela de referência) -->
+  <span class="secnum">Causas por categoria</span>
+  <div class="causes-grid">
+
+    <div class="cat-block ca">
+      <div class="cat-head">{{CAT_A_NOME}}</div>
+      <ul>
+        <li>{{A1}}</li>
+        <li>{{A2}}</li>
+        <li>{{A3}}</li>
+        <!-- <li>{{A4}}</li> -->
+      </ul>
+    </div>
+
+    <div class="cat-block cb">
+      <div class="cat-head">{{CAT_B_NOME}}</div>
+      <ul>
+        <li>{{B1}}</li>
+        <li>{{B2}}</li>
+        <li>{{B3}}</li>
+        <!-- <li>{{B4}}</li> -->
+      </ul>
+    </div>
+
+    <div class="cat-block cc">
+      <div class="cat-head">{{CAT_C_NOME}}</div>
+      <ul>
+        <li>{{C1}}</li>
+        <li>{{C2}}</li>
+        <li>{{C3}}</li>
+        <!-- <li>{{C4}}</li> -->
+      </ul>
+    </div>
+
+    <div class="cat-block cd">
+      <div class="cat-head">{{CAT_D_NOME}}</div>
+      <ul>
+        <li>{{D1}}</li>
+        <li>{{D2}}</li>
+        <li>{{D3}}</li>
+        <!-- <li>{{D4}}</li> -->
+      </ul>
+    </div>
+
+    <!-- Cat E — descomentar se usar
+    <div class="cat-block ce">
+      <div class="cat-head">{{CAT_E_NOME}}</div>
+      <ul>
+        <li>{{E1}}</li>
+        <li>{{E2}}</li>
+        <li>{{E3}}</li>
+      </ul>
+    </div>
+    -->
+
+    <!-- Cat F — descomentar se usar
+    <div class="cat-block cf">
+      <div class="cat-head">{{CAT_F_NOME}}</div>
+      <ul>
+        <li>{{F1}}</li>
+        <li>{{F2}}</li>
+        <li>{{F3}}</li>
+      </ul>
+    </div>
+    -->
+
+  </div>
+
+  <!-- INTERPRETAÇÃO -->
+  <span class="secnum">Interpretação</span>
+  <div class="interp-grid">
+
+    <div class="interp-block">
+      <span class="i-label">Categoria mais densa</span>
+      <p>{{CATEGORIA_DENSA}}</p>
+    </div>
+
+    <div class="interp-block">
+      <span class="i-label">Causas cruzadas</span>
+      <p>{{CAUSAS_CRUZADAS}}</p>
+    </div>
+
+    <div class="interp-block alert">
+      <span class="i-label">Foco de investigação</span>
+      <p>{{FOCO_INVESTIGACAO}}</p>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>Gerado por <strong>{{NOME_DO_TIME}}</strong> · {{TIMESTAMP}}</span>
+    <span>Fonte: <code>artifacts/{{NN-nome}}.md</code></span>
+  </footer>
+
+</div>
+</body>
+</html>

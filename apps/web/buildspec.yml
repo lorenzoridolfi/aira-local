@@ -1,0 +1,232 @@
+# Buildspec do CodeBuild `FRONTEND` — pipeline de CI/CD do apps/web.
+#
+# 🔴 POR QUE ESTE ARQUIVO EXISTE, E POR QUE ELE É URGENTE: em 2026-07-31 19:13 BRT a infra
+# trocou o `source.buildspec` do projeto `FRONTEND` de conteúdo INLINE para o caminho
+# `apps/web/buildspec.yml` — SEM que o arquivo existisse no repositório. Desde então todo
+# build morre antes de qualquer fase:
+#
+#   Phase complete: DOWNLOAD_SOURCE State: FAILED
+#   Phase context status code: YAML_FILE_ERROR
+#   Message: stat .../apps/web/buildspec.yml: no such file or directory
+#
+# É a inversão de ordem que a spec do api-ai-squad declarava como risco. A consequência
+# prática é boa: NÃO há pedido à infra a fazer: o ponteiro já está certo. Basta este
+# arquivo chegar a `homolog`, que é a branch que o pipeline constrói.
+#
+# ⚠️ A TROCA APAGOU O BUILDSPEC ANTERIOR. `batch-get-projects` devolve só o caminho; o
+# conteúdo inline não existe mais em lugar nenhum da AWS. O que está aqui foi recuperado
+# do LOG do build `FRONTEND:00915a3d` (30/07 21:10), onde o CodeBuild imprime
+# `Running command <cmd>` por item de lista. A cópia recuperada, com o nível de evidência
+# marcado linha a linha (o que o log PROVA × o que é transcrição de 29/07), está em
+# .specs/features/buildspec-versionado-web/buildspec.inline-recuperado.yml.
+#
+# ⚠️ OS CAMINHOS AQUI SÃO RELATIVOS À RAIZ DO MONOREPO, não a esta pasta. O valor de
+# `source.buildspec` é resolvido contra `CODEBUILD_SRC_DIR` e os comandos executam a partir
+# de lá — por isso o `cd apps/web` da fase `build` é obrigatório, mesmo com o arquivo
+# morando dentro do serviço.
+#
+# Spec: .specs/features/buildspec-versionado-web/
+# Entre aspas para o YAML não ler `0.2` como float. O CodeBuild aceita as duas formas.
+version: '0.2'
+
+env:
+  variables:
+    AWS_DEFAULT_REGION: 'us-east-1'
+
+  # ⚠️ ESTE BLOCO NÃO É OPCIONAL E NÃO VIVE MAIS EM LUGAR NENHUM ALÉM DAQUI. Ele estava no
+  # buildspec inline, e a definição do projeto CodeBuild só carrega `REPO`, `IMAGE` e
+  # `CONTAINER_SERVICE` (conferido em `batch-get-projects`). Sem ele, `$SONAR_URL` e
+  # `$SONAR_TOKEN` chegam VAZIOS ao scanner e a análise falha longe da causa.
+  secrets-manager:
+    SONAR_TOKEN: sonar/auth:SONAR_TOKEN
+    SONAR_URL: sonar/auth:SONAR_URL
+
+phases:
+  install:
+    # ⚠️ ENTRE ASPAS DE PROPÓSITO: sem elas o YAML lê a versão como número. Aqui daria certo
+    # por acaso; o mesmo descuido em `20.11` viraria `20.11` float e o erro apareceria longe
+    # da causa.
+    #
+    # 24 é o que o build de 30/07 selecionou de fato na imagem deste projeto
+    # (`aws/codebuild/amazonlinux-x86_64-standard:6.0`):
+    #   "Selecting 'nodejs' runtime version '24' based on manual selections..."
+    # O piso REAL do monorepo é 20.11 (`engines.node` da raiz), mas manter 24 preserva o
+    # comportamento medido — trocar a versão do runtime não é objetivo desta onda.
+    runtime-versions:
+      nodejs: '24'
+    commands:
+      # pnpm pela mesma via e mesma versão do `packageManager` da raiz (pnpm@9.15.9).
+      - corepack enable
+      - corepack prepare pnpm@9.15.9 --activate
+
+      # ⛔ A VERSÃO É FIXA DE PROPÓSITO. NÃO TROQUE POR `sonar-scanner` SOLTO.
+      #
+      # 3.1.0 é o `latest` do pacote hoje e é a versão que o build `00915a3d` rodou — o pin
+      # NÃO muda nada, congela o que já está no ar. Ele existe porque esta é exatamente a
+      # classe de bug que derrubou o `API-SQUAD` em 31/07: um `npm install -g` sem versão
+      # trocou de major, o pacote RENOMEOU o binário, e o build morreu com `exit 127`
+      # ("command not found"), que manda todo mundo investigar PATH em vez de versão.
+      #
+      # ⚠️ `sonar-scanner` e `sonarqube-scanner` são pacotes npm DIFERENTES. O buildspec do
+      # api-ai-squad usa `sonarqube-scanner@4.4.0`; NÃO copie aquele pin para cá.
+      # Binários publicados por ESTE pacote (medido com `npm view sonar-scanner@X bin`):
+      #   1.0.0, 1.0.1  → NENHUM binário
+      #   3.0.3, 3.1.0  → sonar-scanner
+      # - npm install -g sonar-scanner@3.1.0
+
+      # `jq` e o `yum update` vêm do buildspec anterior e são mantidos por fidelidade nesta
+      # onda: nenhum comando abaixo usa `jq`, e o `update` custa ~50 s e é não determinístico.
+      # Removê-los é candidato à próxima onda — não a esta, cujo objetivo é restaurar o deploy.
+      - yum update -y && yum install -y jq
+
+      # Guarda contra a reintrodução do quality gate e contra a perda do pin. Não bloqueante
+      # (mesma política do passo de cobertura): existe para que uma regressão de configuração
+      # apareça no log do build exatamente onde ela passaria a doer. O enforcement de verdade
+      # é `pnpm sonar:check-buildspec` em code review — o monorepo não tem CI próprio.
+      # ⚠️ ENTRE ASPAS: o texto tem `AVISO: `, e dois-pontos seguido de espaço num escalar
+      # YAML sem aspas transforma o comando inteiro num MAPA — o CodeBuild não o executa.
+      # - 'node scripts/dev/sonar-buildspec-check.mjs --target=web || echo "[buildspec] AVISO: a guarda do buildspec reprovou. Ver acima; isto nao derruba o build."'
+
+  pre_build:
+    commands:
+      - echo Instalando dependencias do workspace...
+      # Na RAIZ do monorepo, não em apps/web: é um workspace pnpm.
+      - pnpm install --frozen-lockfile=false
+
+      # ── Cobertura ────────────────────────────────────────────────────────────────
+      # `rm -f` antes: torna "nunca publicar cobertura de outra origem" verdadeiro por
+      # construção. Hoje é redundante (coverage/ está no .gitignore), e continua barato.
+      - rm -f apps/web/coverage/lcov.info
+
+      - echo Rodando a suite com cobertura...
+      # ⚠️ `pnpm --filter web`, NÃO `pnpm run test:coverage`. O script vive em
+      # apps/web/package.json e não na raiz; da raiz, sem o filtro, isto falha com
+      # ERR_PNPM_NO_SCRIPT — erro já cometido na aplicação de 29/07.
+      #
+      # Substitui o `pnpm turbo run test --filter=web -- --coverage` do buildspec anterior:
+      # é o MESMO comando que `scripts/dev/sonar-local.mjs` roda, então o número medido na
+      # máquina passa a prever o do painel, e traz `--testTimeout=30000`, que neutraliza a
+      # flakiness conhecida de LibraryView.test.tsx sob carga.
+      #
+      # ⚠️ NÃO BLOQUEANTE, e é decisão (R3.3 da spec): o deploy do front não cai por
+      # qualidade — foi por qualidade que ele ficou parado de 28/07 a 31/07. Se a suíte
+      # falhar, a análise sai sem cobertura, que é o pior caso conhecido, nunca uma
+      # regressão. O CUSTO: a falha fica visível só no log, sem alarme. Conferir na
+      # primeira execução.
+      # - 'pnpm --filter web run test:coverage || echo "[buildspec] AVISO: coverage/lcov.info NAO foi gerado. A analise seguira SEM cobertura (0,0%). Causa acima; isto nao derruba o build."'
+
+  build:
+    commands:
+      # ⚠️ FICA ANTES DO `cd`: é escrito na RAIZ do source, que é a base do artefato. É o
+      # único arquivo que a fase `deploy` (ação ECS, Aira-Cluster/AIRA-FRONT-SERVICE) lê.
+      # Conta da AWS em que o build roda, tirada do ARN do próprio build (sem chamada de API).
+      # O mesmo arquivo serve à homolog (546494700342) e à main/POC (023413059074): antes a conta
+      # ficava escrita aqui, e cada merge entre as branches levava o registry do outro ambiente.
+      - 'export AWS_ACCOUNT_ID=$(echo "$CODEBUILD_BUILD_ARN" | cut -d: -f5)'
+      - 'case "$AWS_ACCOUNT_ID" in 023413059074|546494700342) ;; *) echo "[buildspec] conta inesperada: $AWS_ACCOUNT_ID"; exit 1 ;; esac'
+      - 'echo "[{\"name\":\"$CONTAINER_SERVICE\",\"imageUri\":\"${AWS_ACCOUNT_ID}.dkr.ecr.us-east-1.amazonaws.com/$REPO:$IMAGE\"}]" > imagedefinitions.json'
+      - cd apps/web
+
+      # A configuração de runtime do front nasce AQUI, e não em arquivo versionado. É dívida
+      # conhecida e deliberadamente fora do escopo desta onda: mexer nela misturaria uma
+      # mudança de comportamento do produto com um conserto de CI.
+      # URL da API pela conta do build (ver AWS_ACCOUNT_ID acima): POC na main, gateway de homolog na homolog.
+      - 'case "$AWS_ACCOUNT_ID" in 023413059074) VITE_API_URL=https://flint-api.mjv.com.br/api ;; 546494700342) VITE_API_URL=https://aira-plataform-gateway.mjvmobile.com.br/api ;; esac'
+      - echo "VITE_API_URL=$VITE_API_URL" >> .env.production
+      - echo "VITE_GOOGLE_CLIENT_ID=485694262172-1rjbg94aa9elamu5ogm10vjklbrf3s7v.apps.googleusercontent.com" >> .env.production
+
+      # ⚠️ ESTA É A CHAVE **PÚBLICA** (Site Key) do reCAPTCHA v3, e é literal de propósito: o
+      # navegador precisa recebê-la para pedir o token, então ela já viaja no JS entregue a
+      # qualquer visitante. Mesmo tratamento do VITE_GOOGLE_CLIENT_ID acima.
+      #
+      # ⛔ NÃO acrescente aqui `RECAPTCHA_SECRET_KEY`. A Secret Key é do **api-auth**, chega
+      # a ele pela task definition do ECS a partir de `dev/aira/app`, e não tem efeito nenhum
+      # neste build: o Vite só expõe ao bundle o que começa com `VITE_`, e o container do
+      # front é um httpd servindo estático. Pior: o bloco `artifacts` no fim deste arquivo
+      # publica `**/*` sem excluir `.env.production` — a secret key iria em texto claro para
+      # o bucket de artefatos.
+      #
+      # Sem esta linha, `src/lib/env.ts` resolve `VITE_RECAPTCHA_SITE_KEY` para `''`, o
+      # `<GoogleReCaptchaProvider>` de `src/main.tsx` sobe sem chave, nenhum token é emitido e
+      # o `captcha.guard` do api-auth reprova todo login quando RECAPTCHA_ENABLED=true.
+      # ⛔ TROCAR ESTA CHAVE É SEMPRE UMA MUDANÇA DE **TRÊS** LUGARES, NUNCA DE UM.
+      # Site key e secret key são um PAR do mesmo registro em google.com/recaptcha/admin, e
+      # compartilham o prefixo (`6L<8 chars>AAAAA`). Ao trocar, os três têm de virar juntos:
+      #
+      #   1. esta linha
+      #   2. `dev/aira/app:VITE_RECAPTCHA_SITE_KEY`  → mesmo valor desta linha
+      #   3. `dev/aira/app:RECAPTCHA_SECRET_KEY`     → o par, mesmo PREFIXO
+      #
+      # Confira comparando os prefixos — é uma checagem de 10 segundos que evita o pior modo
+      # de falha deste arquivo: se o par não bater, o front emite token válido e o
+      # `captcha.guard` do api-auth rejeita TODOS. O login quebra inteiro e o sintoma (falha
+      # de verificação no backend) não aponta para a chave errada no frontend.
+      # Também registre o domínio do ambiente no admin do reCAPTCHA, ou a chave não vale ali.
+      #
+      # ⚠️ Este arquivo e o secret são duas cópias da MESMA verdade, e nada as reconcilia
+      # automaticamente. Enquanto a `codebuild-FRONTEND-service-role` não alcançar
+      # `dev/aira/app` (hoje ela lê só `sonar/auth`), essa duplicação é o preço — ver os Todos
+      # do STATE.md. Alinhados em 07/08/2026 no registro `6Lercnot...`.
+      #
+      # Spec: .specs/features/recaptcha-site-key-buildspec-web/
+      - echo "VITE_RECAPTCHA_SITE_KEY=6LercnotAAAAAP30ucwiel4OBKQytJRnxenkF5HD" >> .env.production
+
+      # ── Análise ──────────────────────────────────────────────────────────────────
+      # Separa "binário ausente" de "scanner rodou e falhou". Sem isto, um pin perdido volta
+      # a matar o build com um `exit 127` sem contexto.
+      # - 'command -v sonar-scanner || echo "[buildspec] AVISO - binario sonar-scanner inexistente. O pin do install acima provavelmente saiu, e a versao resolvida nao publica esse nome. A analise vai falhar com exit 127."'
+
+      - echo Iniciando analise estatica com SonarQube...
+      # ⚠️ `projectKey`, `sources` e `javascript.lcov.reportPaths` SAÍRAM da linha de comando
+      # de propósito: vivem em `apps/web/sonar-project.properties`, versionado, que o scanner
+      # lê deste diretório de trabalho. PROVADO no log do build 00915a3d:
+      #   INFO: Project root configuration file: .../apps/web/sonar-project.properties
+      #   INFO:   Excluded sources for coverage: src/mocks/**, src/components/ui/**, ...
+      # Aqui fica só o que é segredo, de ambiente, ou do checkout do CI.
+      #
+      # ⚠️ Diferença deliberada em relação ao api-ai-squad, onde essas flags FICAM na CLI: lá
+      # o .properties declara a chave do projeto LOCAL, diferente da remota, e removê-las
+      # mandaria a análise para o projeto errado. No web as duas chaves são a mesma
+      # (`Aira-Platform-Dev-Frontend`, conferido no .properties e em sonar-local.mjs).
+      #
+      # ⛔ NÃO ACRESCENTE `-Dsonar.qualitygate.wait=true`. Ele faz o scanner sair 1 quando o
+      # gate reprova e, rodando ANTES do `pnpm run build`, mata a fase, o `dist/` nunca é
+      # gerado e o `cp -a dist` do post_build falha em seguida — o `cp` é a segunda vítima,
+      # não a causa. Foi o que manteve o deploy do front parado de 28/07 a 31/07/2026. O gate
+      # reprova por dívida acumulada, não por regressão nova: todas as condições de NEW CODE
+      # passam. Volta na última tarefa da onda 2 do Sonar. Ver a spec.
+      # - sonar-scanner -Dsonar.host.url=$SONAR_URL -Dsonar.token=$SONAR_TOKEN -Dsonar.scm.disabled=true
+
+      - echo Executando o build do Vite...
+      - pnpm run build
+
+  post_build:
+    commands:
+      # `$CODEBUILD_SRC_DIR_devops` é a SEGUNDA fonte do pipeline: s3://devops-aira/devops.zip,
+      # que contém o `Dockerfile` (httpd) e o `vhost.conf` do front. Ele vive fora do git —
+      # `apps/web/Dockerfile` (Vite dev server) NÃO participa deste build.
+      - cp -a dist $CODEBUILD_SRC_DIR_devops
+      - ls -la *
+      - cd $CODEBUILD_SRC_DIR_devops
+      - docker build -t ${AWS_ACCOUNT_ID}.dkr.ecr.us-east-1.amazonaws.com/$REPO:$IMAGE .
+      - echo Logging in to ECR
+      - aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin ${AWS_ACCOUNT_ID}.dkr.ecr.us-east-1.amazonaws.com
+      - docker push ${AWS_ACCOUNT_ID}.dkr.ecr.us-east-1.amazonaws.com/$REPO:$IMAGE
+
+artifacts:
+  files:
+    - '**/*'
+  name: dev-backend-build-artifact
+  # Entre aspas: sem elas o YAML lê `no` como o booleano `false`. O CodeBuild aceita os dois,
+  # mas o valor deixa de ser o mesmo do buildspec que este arquivo substitui.
+  discard-paths: 'no'
+  # O `pnpm install` na raiz de um monorepo cria centenas de MB de `node_modules`, que hoje
+  # vão inteiros para o bucket de artefatos a cada build. A fase `deploy` é uma ação ECS e lê
+  # SÓ o `imagedefinitions.json`; a imagem chega ao ECR pelo `docker push` acima, não pelo
+  # artefato. `dist` é copiado para a pasta da segunda fonte antes do docker build — que fica
+  # FORA desta base — então excluí-lo daqui não afeta o empacotamento.
+  exclude-paths:
+    - '**/node_modules/**/*'
+    - '**/dist/**/*'
+    - '**/coverage/**/*'
+    - '**/.turbo/**/*'

@@ -1,0 +1,9 @@
+Desafio: "$challenge".
+
+Contexto das fases anteriores:
+$prior
+
+Debate até agora nesta fase:
+$transcript
+
+Rodada «$round» — sua vez. $task Responda à luz do que já foi dito, seja específico e mantenha sua posição (não mude de lado sem argumento novo).

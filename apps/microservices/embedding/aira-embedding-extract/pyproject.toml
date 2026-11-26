@@ -1,0 +1,10 @@
+[project]
+name = "aira-embedding-extract"
+version = "0.1.0"
+description = "Lambda de extração de conteúdo para embedding da Aira, disparada por SQS."
+requires-python = ">=3.13"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"

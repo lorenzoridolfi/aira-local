@@ -1,0 +1,32 @@
+# Baseline — 2026-07-31 12:38, load average 4.19 (normal)
+#
+# api-ai-squad: .venv/bin/pytest -q  ->  22 failed, 719 passed, 190 skipped
+# Os 22 IDs abaixo sao as falhas AMBIENTAIS pre-existentes (corpus do skill ausente nesta maquina).
+# Gate = diff DESTE conjunto, nunca contagem.
+
+FAILED tests/test_concept_ideation_sprint.py::test_pipeline_concept_ideation_sprint
+FAILED tests/test_concept_ideation_sprint.py::test_readout_template_and_context_exist[/Users/user/Projetos/Aira/Plataform/docs/_Testes_V1.7_Times_Agentes_Claude_Code]
+FAILED tests/test_concept_ideation_sprint.py::test_recipe_and_agents_resolve[docs_skill]
+FAILED tests/test_concept_ideation_sprint.py::test_sprint_template_renders_with_own_example
+FAILED tests/test_crisis_committee.py::test_auto_mode_frames_without_interview
+FAILED tests/test_crisis_committee.py::test_crisis_template_renders_with_own_example
+FAILED tests/test_crisis_committee.py::test_manual_mode_keeps_two_turn_script
+FAILED tests/test_crisis_committee.py::test_phase0_declares_auto_variant[docs_skill]
+FAILED tests/test_crisis_committee.py::test_pipeline_crisis_committee[comite-de-crise-comportamento-do-consumidor-agents0]
+FAILED tests/test_crisis_committee.py::test_pipeline_crisis_committee[comite-de-crise-pensadores-agents2]
+FAILED tests/test_crisis_committee.py::test_pipeline_crisis_committee[comite-de-crise-risco-agents1]
+FAILED tests/test_crisis_committee.py::test_readout_template_and_context_exist[/Users/user/Projetos/Aira/Plataform/docs/_Testes_V1.7_Times_Agentes_Claude_Code]
+FAILED tests/test_crisis_committee.py::test_recipe_and_agents_resolve[docs_skill]
+FAILED tests/test_opportunity_committee.py::test_context_and_posture_reach_prompts
+FAILED tests/test_opportunity_committee.py::test_dossier_injected_only_into_owner_spawns
+FAILED tests/test_opportunity_committee.py::test_frame_challenge_receives_orchestrator_task
+FAILED tests/test_opportunity_committee.py::test_load_dossier_reads_slices
+FAILED tests/test_opportunity_committee.py::test_opportunity_template_renders_with_own_example
+FAILED tests/test_opportunity_committee.py::test_pipeline_opportunity_committee
+FAILED tests/test_opportunity_committee.py::test_quality_gate_runs_before_render_for_committee
+FAILED tests/test_opportunity_committee.py::test_verification_absent_keeps_template_clean
+FAILED tests/test_opportunity_committee.py::test_verification_rendered_in_template_and_data
+
+# web: pnpm test  ->  1 failed | 1414 passed (1415), 179 arquivos
+FAILED src/features/workspaces/components/CreateWorkspaceModal.test.tsx > secoes colapsaveis > com o picker de icone aberto, a escolha do usuario vence o sorteio
+# (falha pre-existente, fora do escopo desta feature; 5079ms sugere flake de timeout)

@@ -1,0 +1,53 @@
+{
+  "nome": "Conceitos 360",
+  "cabecalho": "cabecalho-do-sprint",
+  "modulos": [
+    "cabecalho-do-sprint",
+    "territorios",
+    "cartoes-de-conceito",
+    "criterios-360",
+    "ranking-de-conceitos",
+    "matriz-360",
+    "veredito-do-sprint",
+    "percurso-do-sprint",
+    "dispersao-de-conceitos",
+    "experts-da-sessao"
+  ],
+  "abas": [
+    {
+      "valor": "recomendacao",
+      "rotulo": "Recomendação",
+      "modulos": [
+        "veredito-do-sprint",
+        "ranking-de-conceitos"
+      ]
+    },
+    {
+      "valor": "conceitos",
+      "rotulo": "Conceitos priorizados",
+      "modulos": [
+        [
+          "dispersao-de-conceitos",
+          "matriz-360",
+          "criterios-360"
+        ],
+        "cartoes-de-conceito"
+      ]
+    },
+    {
+      "valor": "territorios",
+      "rotulo": "Territórios",
+      "modulos": [
+        "territorios"
+      ]
+    },
+    {
+      "valor": "bastidores",
+      "rotulo": "Bastidores",
+      "modulos": [
+        "percurso-do-sprint",
+        "experts-da-sessao"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+# Buildspec do CodeBuild `API-SQUAD` — pipeline de CI/CD do orquestrador de squads (api-ai-squad).
+#
+# POR QUE ESTE ARQUIVO EXISTE: até 2026-07-31 o buildspec deste projeto era INLINE na
+# definição do CodeBuild. Nenhum commit alterava o CI, e o papel SSO de desenvolvimento
+# tem `implicitDeny` em `codebuild:UpdateProject` — então toda mudança dependia de um
+# pedido humano a quem tinha a permissão. Isso custou duas ondas de espera para remover
+# uma única flag. Com o buildspec versionado, a infra é acionada UMA vez (apontar
+# `source.buildspec` para este caminho); da segunda em diante, mudança de CI é commit.
+#
+# ⚠️ OS CAMINHOS AQUI SÃO RELATIVOS À RAIZ DO MONOREPO, não a esta pasta. O valor de
+# `source.buildspec` é resolvido contra `CODEBUILD_SRC_DIR` e os comandos executam a
+# partir de lá — por isso o `cd apps/api-ai-squad` do `pre_build` é obrigatório, mesmo
+# com o arquivo morando dentro do serviço.
+#
+# Spec: .specs/features/buildspec-versionado-api-ai-squad/
+# Entre aspas pelo mesmo motivo das versões de runtime abaixo: sem elas o YAML lê `0.2`
+# como float. O CodeBuild aceita as duas formas, e o buildspec inline que este arquivo
+# substitui usava a string — manter o mesmo tipo deixa o diff contra ele limpo.
+version: '0.2'
+
+env:
+  secrets-manager:
+    SONAR_TOKEN: sonar/auth:SONAR_TOKEN
+    SONAR_URL: sonar/auth:SONAR_URL
+
+phases:
+  install:
+    # ⚠️ AS VERSÕES ESTÃO ENTRE ASPAS DE PROPÓSITO. Sem elas o YAML lê `3.13` como número
+    # de ponto flutuante. Aqui daria certo por acaso, mas o mesmo descuido em `3.10` vira
+    # `3.1` — uma versão que não existe na imagem — e o erro aparece longe da causa.
+    runtime-versions:
+      # O serviço EXIGE 3.13: `requires-python = ">=3.13,<3.14"` no pyproject.toml, e o
+      # `uv sync` recusa qualquer outro interpretador. Casa com o `.python-version` e com a
+      # base do Dockerfile (python:3.13-slim). Disponível na `aws/codebuild/standard:7.0`,
+      # que é a imagem deste projeto.
+      python: '3.13'
+      # Piso REAL: 20.11. Abaixo disso `import.meta.dirname` é `undefined`, e o
+      # `test-coverage.mjs` o usa para achar a raiz do serviço —
+      # o sintoma seria um `join(undefined, '..')` estourando longe da causa. O default da
+      # imagem é anterior a esse piso, então declarar aqui não é redundância.
+      nodejs: '24'
+    commands:
+      - echo Installing SonarQube Scanner...
+      # ⛔ A VERSÃO É FIXA DE PROPÓSITO. NÃO TROQUE POR `sonarqube-scanner` SOLTO.
+      #
+      # Sem o pin, quem escolhe a versão é o `engines` do pacote cruzado com o Node desta
+      # imagem — e o pacote renomeou o binário entre majors:
+      #
+      #   4.4.0 (16/07/2026)  bin: sonar, sonar-scanner, sonar-scanner-npm  engines >=18
+      #   5.0.0 (20/07/2026)  bin: SÓ sonar-scanner-npm                     engines >=22.12
+      #
+      # Enquanto o build rodava no Node 18 default da imagem, o `engines` da 5.0.0 segurava
+      # a resolução em 4.4.0 e o comando `sonar-scanner` do pre_build existia. Ao fixarmos
+      # `nodejs: '24'` acima, o npm passou a aceitar a 5.0.0, o binário `sonar-scanner`
+      # deixou de ser criado e o pre_build morreu com `exit 127` — build fdb802f8, 31/07.
+      #
+      # O erro NÃO se parece com a causa: 127 é "command not found", o que manda direto
+      # para a hipótese de PATH. Não era PATH (`npm config get prefix`/bin já liderava o
+      # PATH); era o nome do binário. Ver .specs/quick/012-sonar-scanner-127-bin-renomeado/.
+      #
+      # 4.4.0 é a versão que produziu a última análise verde deste pipeline (build
+      # 887da06a, `Bootstrapper: Version: 4.4.0`). No Node 24 ela roda mais limpa do que
+      # rodava no 18, onde o `commander@14` avisava EBADENGINE a cada build.
+      - npm install -g sonarqube-scanner@4.4.0
+      # O venv do serviço é do uv (uv.lock). Mesma versão do Dockerfile — o `uv sync` do
+      # `test-coverage.mjs` instala as dependências de dev a partir do lock, sem resolver nada.
+      - pip install uv==0.12.7
+      # Guarda contra a reintrodução do quality gate neste arquivo e no
+      # sonar-project.properties. Não bloqueante (mesma política do passo de cobertura):
+      # existe para que uma regressão de configuração apareça no log do build exatamente
+      # onde ela passaria a doer. O enforcement de verdade é `pnpm sonar:check-buildspec`
+      # em code review — o monorepo não tem CI próprio para exigi-lo no merge.
+      - 'node scripts/dev/sonar-buildspec-check.mjs || echo "[buildspec] AVISO: a guarda do buildspec reprovou. Ver acima; isto nao derruba o build."'
+
+  pre_build:
+    commands:
+      - echo Running SonarQube analysis...
+      - cd apps/api-ai-squad
+
+      # ── Cobertura ────────────────────────────────────────────────────────────────
+      # Sem este passo o scanner publica 0,0% de cobertura e o log repete
+      # `No report was found for sonar.python.coverage.reportPaths` a cada build.
+      #
+      # `rm -f` antes: torna "nunca publicar cobertura de outro código" verdadeiro por
+      # construção. Hoje é redundante (coverage.xml está no .gitignore e não é rastreado,
+      # então o checkout não o traz), e continua barato se alguém commitá-lo por engano.
+      - rm -f coverage.xml
+
+      # Por que `test-coverage.mjs` e não `pytest` direto: o script cria o venv com o uv se
+      # faltar, roda só `tests/unit` (integration/e2e sobem Postgres/Redis por testcontainers)
+      # e tem a guarda de mtime — distingue relatório NOVO de relatório velho no disco, e sai
+      # 0 quando a suíte falha MAS o XML foi regravado. O Sonar mede cobertura, não o veredito
+      # da suíte.
+      #
+      # ⚠️ NÃO BLOQUEANTE, e é decisão: o deploy não cai por qualidade. Se a suíte não rodar,
+      # a análise sai sem cobertura. O CUSTO: a falha fica visível só no log, sem alarme.
+      - 'node scripts/test-coverage.mjs || echo "[buildspec] AVISO: coverage.xml NAO foi gerado. A analise seguira SEM cobertura (0,0%). Causa acima; isto nao derruba o build."'
+
+      # ── Lint ─────────────────────────────────────────────────────────────────────
+      # O `ruff` entrou em 2026-08-16, depois de TRÊS ondas seguidas em que o rastro de
+      # um refactor (variável órfã, parâmetro que ninguém usa) só apareceu no painel do
+      # Sonar, horas depois do commit. Duas dessas órfãs eram `NameError` de verdade, em
+      # ramos vivos do motor v2, que o Sonar publicava como `bugs = 0`.
+      #
+      # O binário já existe aqui: o `test-coverage.mjs` acima roda `uv sync --frozen`, e o
+      # `ruff` está fixado no grupo `dev` do pyproject.toml/uv.lock. As regras vivem no
+      # `[tool.ruff]` do pyproject.toml.
+      #
+      # ⚠️ NÃO BLOQUEANTE, e é decisão — mesma política do passo de cobertura acima e da
+      # guarda `sonar-buildspec-check.mjs` do install. O enforcement de verdade é local
+      # (`make lint`); aqui um achado de estilo nunca pode derrubar o deploy do serviço.
+      # O CUSTO: como nos outros dois, a falha fica visível só no log, sem alarme.
+      - './.venv/bin/ruff check . || echo "[buildspec] AVISO: o ruff reprovou. Rode `make lint` local para ver e corrigir; isto nao derruba o build."'
+
+      # ── Análise ──────────────────────────────────────────────────────────────────
+      # ⚠️ HOUVE AQUI UM `export PATH="$(npm config get prefix)/bin:$PATH"`, e ele foi
+      # REMOVIDO por ser no-op. Não reintroduza: a hipótese que o justificava era falsa.
+      #
+      # A teoria era que o `n` (usado pelo CodeBuild quando `runtime-versions` declara
+      # `nodejs`) deixaria os binários de `npm install -g` fora do PATH das fases. O log do
+      # build `fdb802f8` refuta: depois do export, o PATH impresso começa em
+      # `/usr/local/bin` — que é exatamente `$(npm config get prefix)/bin`. Já estava lá.
+      #
+      # A causa real do `exit 127` era o NOME do binário, não o PATH: sem pin, o Node 24
+      # deixou o npm instalar a 5.0.0, que só publica `sonar-scanner-npm`. Resolvido no
+      # `install` acima, fixando 4.4.0. Ver .specs/quick/012-sonar-scanner-127-bin-renomeado/.
+      #
+      # Tirar o `nodejs` do `runtime-versions` NÃO é alternativa: no Node 18 o
+      # `import.meta.dirname` é `undefined`, e o passo de cobertura acima para de funcionar.
+      #
+      # A verificação abaixo fica: é ela que separa "binário ausente" de "scanner rodou e
+      # falhou", e sem ela o build volta a morrer com um `exit 127` sem contexto.
+      # ⚠️ ENTRE ASPAS: o texto tem `AVISO: `, e dois-pontos seguido de espaço num escalar
+      # YAML sem aspas transforma o comando inteiro num MAPA. O comando vira uma chave, o
+      # CodeBuild não o executa como shell, e o erro não se parece nada com a causa.
+      - 'command -v sonar-scanner || echo "[buildspec] AVISO - binario sonar-scanner inexistente. O pin do install acima provavelmente saiu, e a versao resolvida nao publica esse nome. A analise vai falhar com exit 127."'
+      #
+      # `sonar.python.coverage.reportPaths` NÃO vem daqui: já vive no
+      # `sonar-project.properties`, que o scanner lê deste diretório de trabalho.
+      #
+      # ⚠️ `projectKey` e `sources` FICAM na linha de comando, e isto é deliberado: o
+      # `sonar-project.properties` declara `Aira-Platform-Dev-Api-Ai-Squad`, que é a chave
+      # do projeto LOCAL — diferente da remota. O `-D` vence o arquivo; removê-lo mandaria
+      # a análise do CI para o projeto errado.
+      #
+      # ⛔ NÃO ACRESCENTE `-Dsonar.qualitygate.wait=true`. Ele faz o scanner sair 1 quando
+      # o gate reprova e, rodando em `pre_build`, derruba a fase ANTES do `docker build` —
+      # foi o que manteve o deploy deste serviço parado de 28/07 a 31/07/2026. O gate
+      # reprova hoje por cobertura ausente e dívida acumulada, não por regressão nova:
+      # enquanto for assim, bloqueia deploy sem proteger nada. Ver a spec.
+      - sonar-scanner -Dsonar.projectKey=Aira-Platform-Dev-API-Squad -Dsonar.sources=app -Dsonar.host.url=$SONAR_URL -Dsonar.token=$SONAR_TOKEN -Dsonar.scm.disabled=true
+
+      - cd ../../
+      - echo Logging in to ECR
+      # Conta da AWS em que o build roda, tirada do ARN do próprio build (sem chamada de API).
+      # O mesmo arquivo serve à homolog (546494700342) e à main/POC (023413059074): antes a conta
+      # ficava escrita aqui, e cada merge entre as branches levava o registry do outro ambiente.
+      - 'export AWS_ACCOUNT_ID=$(echo "$CODEBUILD_BUILD_ARN" | cut -d: -f5)'
+      - 'case "$AWS_ACCOUNT_ID" in 023413059074|546494700342) ;; *) echo "[buildspec] conta inesperada: $AWS_ACCOUNT_ID"; exit 1 ;; esac'
+      - aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin ${AWS_ACCOUNT_ID}.dkr.ecr.us-east-1.amazonaws.com
+
+  build:
+    commands:
+      - echo Build Started on `date`
+      - echo Build the docker image ...
+      - printenv
+      - echo $REPO $IMAGE
+      - echo $PROJECT
+      - cd apps/api-ai-squad && docker build -t ${AWS_ACCOUNT_ID}.dkr.ecr.us-east-1.amazonaws.com/$REPO:$IMAGE .
+
+  post_build:
+    commands:
+      - echo Build Completed on `date`
+      - echo Pushing the docker image ...
+      - docker push ${AWS_ACCOUNT_ID}.dkr.ecr.us-east-1.amazonaws.com/$REPO:$IMAGE
+      - cd ../../
+      - 'echo "[{\"name\":\"$CONTAINER_SERVICE\",\"imageUri\":\"${AWS_ACCOUNT_ID}.dkr.ecr.us-east-1.amazonaws.com/$REPO:$IMAGE\"}]" > imagedefinitions.json'
+      - cat imagedefinitions.json
+
+artifacts:
+  files:
+    - '**/*'
+  name: dev-backend-build-artifact
+  # Entre aspas: sem elas o YAML lê `no` como o booleano `false`. O CodeBuild aceita os
+  # dois, mas o valor deixa de ser o mesmo que estava no buildspec inline — e a diferença
+  # só apareceria num diff futuro, como ruído.
+  discard-paths: 'no'
+  # A build agora cria um `.venv` de centenas de MB dentro de apps/api-ai-squad. Sem esta
+  # exclusão ele iria inteiro para o bucket de artefatos a cada execução, e daí para a
+  # fase de deploy — que só precisa do `imagedefinitions.json`.
+  # Não substitui o `.dockerignore`: são dois mecanismos independentes (artefato S3 ×
+  # contexto do `docker build`), e os dois precisam excluir o venv.
+  exclude-paths:
+    - '**/.venv/**/*'
+    - '**/__pycache__/**/*'

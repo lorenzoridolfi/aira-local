@@ -1,0 +1,37 @@
+{
+  "ancoras_contexto": {},
+  "cidade_inferida": null,
+  "hierarquia_midia": {},
+  "mapa_ignorancia": {},
+  "perfil_voz": {
+    "abstracao": {
+      "descricao": "Responde com histórias concretas e episódicas. Generaliza no final a partir do exemplo.",
+      "estilo": "episodico",
+      "exemplo": "Lembro que uma vez... aí foi tudo diferente. Entendeu? Então pra mim sempre foi assim.",
+      "perfis": [
+        "meia_idade_M_medio",
+        "adulto_M_medio",
+        "senior_M_medio"
+      ]
+    },
+    "classe_social": "",
+    "escolaridade_norm": "superior",
+    "faixa_etaria": "jovem",
+    "fillers": [
+      "né",
+      "assim",
+      "então",
+      "acho que",
+      "sei lá"
+    ],
+    "genero_norm": "NB",
+    "hedgers": [
+      "talvez",
+      "acho que",
+      "meio que",
+      "de certa forma",
+      "pode ser que",
+      "aparentemente"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+-r requirements.txt
+pytest>=8.0
+# boto3 é fornecido pelo runtime gerenciado da Lambda em produção (ver
+# requirements.txt); precisa estar instalado aqui só para rodar os testes
+# unitários localmente (mockado via unittest.mock.patch nos testes).
+boto3

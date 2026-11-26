@@ -1,0 +1,16 @@
+{
+  "legacy": "deliverable._linha_da_matriz extra, lens order piece (sliced)",
+  "config": {
+    "SYNTH_PRIOR_SECTION_MAX_CHARS": 5000,
+    "SYNTH_PRIOR_MAX_CHARS": 24000,
+    "SYNTH_MAX_TOKENS": 4000,
+    "GATE_JSON_SCHEMA": "auto",
+    "AUDIT_LOG": false
+  },
+  "template": {
+    "name": "extra_matrix_line_lens_order",
+    "vars": {
+      "lenses": "Especialista Setorial, Voz do Cliente"
+    }
+  }
+}

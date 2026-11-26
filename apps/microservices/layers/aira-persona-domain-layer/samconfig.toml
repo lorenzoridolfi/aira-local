@@ -1,0 +1,30 @@
+# samconfig do aira-persona-domain-layer (ROLL-01).
+#
+# ORDEM DE DEPLOY: segundo, junto com o aira-deps-layer e ANTES das funções de
+# persona — elas importam `aira-persona-domain-layer-arn-${Environment}` via
+# `!ImportValue`.
+#
+# Sem `use_container`: este layer é código-fonte próprio, sem requirements.txt
+# de produção (as dependências de terceiros vêm do aira-deps-layer).
+version = 0.1
+
+[dev.deploy.parameters]
+stack_name = "aira-persona-domain-layer-dev"
+resolve_s3 = true
+confirm_changeset = false
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = 'Environment="dev"'
+
+[staging.deploy.parameters]
+stack_name = "aira-persona-domain-layer-staging"
+resolve_s3 = true
+confirm_changeset = false
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = 'Environment="staging"'
+
+[prod.deploy.parameters]
+stack_name = "aira-persona-domain-layer-prod"
+resolve_s3 = true
+confirm_changeset = false
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = 'Environment="prod"'

@@ -1,0 +1,6 @@
+---
+defaults:
+  - crew_services
+  -
+    cli: default
+  - _self_

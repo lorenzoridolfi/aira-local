@@ -1,0 +1,3 @@
+# Dependências de runtime da Lambda aira-interview-orchestration.
+# boto3 já é fornecido pelo runtime gerenciado da AWS Lambda (Python 3.13),
+# portanto não é fixado aqui. Adicione dependências de produção abaixo.

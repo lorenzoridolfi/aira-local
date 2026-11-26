@@ -1,0 +1,16 @@
+{
+  "legacy": "verification._build_user closing, text path (sliced)",
+  "config": {
+    "SYNTH_PRIOR_SECTION_MAX_CHARS": 5000,
+    "SYNTH_PRIOR_MAX_CHARS": 24000,
+    "SYNTH_MAX_TOKENS": 4000,
+    "GATE_JSON_SCHEMA": "auto",
+    "AUDIT_LOG": false
+  },
+  "template": {
+    "name": "judge_closing_text",
+    "vars": {
+      "schema": "{\n  \"veredito\": \"pass | pass-com-ressalvas | fail\",\n  \"dimensoes\": [\n    {\n      \"dimensao\": \"<nome da dimensão>\",\n      \"status\": \"ok | ressalva | falha\",\n      \"observacao\": \"<1-2 linhas>\"\n    }\n  ],\n  \"itens\": [\n    {\n      \"severidade\": \"alta | media | baixa\",\n      \"item\": \"<o que corrigir>\",\n      \"citacao\": \"<trecho LITERAL do entregável que sustenta isto>\"\n    }\n  ]\n}"
+    }
+  }
+}

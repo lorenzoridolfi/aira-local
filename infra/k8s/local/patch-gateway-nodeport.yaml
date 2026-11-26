@@ -1,0 +1,14 @@
+# Expõe o api-gateway via NodePort 30080 (mapeado para localhost:8088 pelo
+# kind-cluster.yaml). Substitui o Service ClusterIP do manifesto base — local
+# não há ALB/Ingress.
+apiVersion: v1
+kind: Service
+metadata:
+  name: api-gateway
+  namespace: aira
+spec:
+  type: NodePort
+  ports:
+    - port: 80
+      targetPort: 3000
+      nodePort: 30080

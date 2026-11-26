@@ -1,0 +1,179 @@
+<!-- ARTEFATO: technology-impact-assessment
+     Método dono: library/knowledge/methods/technology-impact-assessment.md
+     Seções: cabeçalho · escopo · grupos afetados · impactos por dimensão (social/econômico/ético/ambiental) · síntese e recomendação
+     Componentes usados: page-header · section-header · highlight-block (escopo) · affected-grid (grupos afetados) · dimension-grid (4 dimensões, pretendido/não-pretendido) · highlight-block (síntese)
+
+     Placeholders:
+       {{NOME_DO_TIME}}        — nome do time/crew
+       {{DATA_LEGIVEL}}        — ex.: 25 jun 2026
+       {{TIMESTAMP}}           — ex.: 2026-06-25T14:00
+       {{NN-nome}}              — ex.: 08-technology-impact-assessment
+       {{TECNOLOGIA}}           — a tecnologia avaliada
+       {{CONTEXTO_USO}}         — contexto/horizonte de uso
+       {{HORIZONTE}}            — curto | médio | longo prazo
+
+       — grupos afetados (repita .affected-card) —
+       {{GRUPO_NOME}}, {{GRUPO_RELACAO}} (usa diretamente | afetado indiretamente | decide sobre adoção)
+
+       — por dimensão (Social / Econômico / Ético / Ambiental) —
+       {{IMPACTO_PRETENDIDO_*}}     — efeito pretendido nessa dimensão
+       {{IMPACTO_NAO_PRETENDIDO_*}} — efeito não-pretendido nessa dimensão
+
+       — síntese —
+       {{SINTESE_RECOMENDACAO}}     — 2-3 impactos de maior magnitude + recomendação de mitigação/redesenho
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Technology Impact Assessment — {{NOME_DO_TIME}}</title>
+<style>
+/* ── TOKENS ── */
+:root{
+  --bg:#f8f7fb; --surface:#ffffff; --ink:#27272a; --ink-soft:#71717a; --line:#e4e4e7; --accent:#7c3aed;
+  --p1:#4f46e5; --p2:#f97316; --p3:#8b5cf6; --p4:#14b8a6;
+  --p1-t:#eef2ff; --p2-t:#fff7ed; --p3-t:#f5f3ff; --p4-t:#f0fdfa;
+  --tint-accent:#f5f3ff; --tint-accent-line:#c4b5fd;
+  --tint-win:#f0fdf4; --tint-win-line:#86efac;
+  --tint-alert:#fef2f2; --tint-alert-line:#fca5a5;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);
+  font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.6;font-size:16px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 28px 80px}
+@media print{body{background:#fff}}
+
+/* ── PAGE HEADER ── */
+header{padding:48px 0 0}
+.kicker{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.kicker .brand{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px}
+.kicker .meta{font-size:12px;letter-spacing:.05em;color:var(--ink-soft);text-transform:uppercase}
+.doc-title{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:26px 0 8px}
+footer{margin-top:50px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer code{font-size:12px;background:var(--surface);border:1px solid var(--line);padding:1px 6px;border-radius:4px}
+
+/* ── SECTION HEADER ── */
+.secnum{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin:44px 0 14px}
+
+/* ── ESCOPO ── */
+.scope{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--ink);border-radius:10px;padding:20px 26px;display:flex;flex-direction:column;gap:6px}
+.scope .lbl{font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+.scope p{font-size:15px;line-height:1.5;max-width:74ch}
+.scope .tech-name{font-size:19px;font-weight:700}
+
+/* ── GRUPOS AFETADOS ── */
+.affected-grid{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.affected-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 18px;min-width:180px;flex:1}
+.affected-card .name{font-weight:700;font-size:14.5px;margin-bottom:4px}
+.affected-card .relation{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+
+/* ── DIMENSION GRID (4 dimensões) ── */
+.dim-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.dim-card{border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.dim-header{padding:12px 18px;font-size:13.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.dim-body{background:var(--surface);padding:14px 18px 18px;display:flex;flex-direction:column;gap:12px}
+.impact-row .lbl{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:4px}
+.impact-row p{font-size:13.5px;line-height:1.5}
+.impact-row.unintended{padding-top:10px;border-top:1px dashed var(--line)}
+
+.dim-social  .dim-header{background:var(--p1-t);color:var(--p1)}
+.dim-econ    .dim-header{background:var(--p2-t);color:var(--p2)}
+.dim-etica   .dim-header{background:var(--p3-t);color:var(--p3)}
+.dim-ambient .dim-header{background:var(--p4-t);color:var(--p4)}
+
+@media(max-width:680px){.dim-grid{grid-template-columns:1fr}}
+@media print{.dim-card,.affected-card{break-inside:avoid}}
+
+/* ── SÍNTESE ── */
+.synthesis{background:var(--tint-accent);border:1px solid var(--tint-accent-line);border-left:5px solid var(--accent);border-radius:10px;padding:22px 28px;margin-top:16px}
+.synthesis .lbl{font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:10px}
+.synthesis p{font-size:16px;font-weight:600;line-height:1.55;max-width:72ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- PAGE HEADER -->
+  <header>
+    <div class="kicker">
+      <span class="brand">{{NOME_DO_TIME}} · Consequências de uma Tecnologia</span>
+      <span class="meta">{{DATA_LEGIVEL}} · Sessão {{TIMESTAMP}}</span>
+    </div>
+    <p class="doc-title">Technology Impact Assessment</p>
+  </header>
+
+  <!-- ESCOPO -->
+  <span class="secnum">Escopo</span>
+  <div class="scope">
+    <span class="lbl">Tecnologia avaliada</span>
+    <p class="tech-name">{{TECNOLOGIA}}</p>
+    <p><strong>Contexto de uso:</strong> {{CONTEXTO_USO}}</p>
+    <p><strong>Horizonte:</strong> {{HORIZONTE}}</p>
+  </div>
+
+  <!-- GRUPOS AFETADOS -->
+  <span class="secnum">Grupos afetados</span>
+  <div class="affected-grid">
+    <div class="affected-card"><div class="name">{{GRUPO_NOME}}</div><div class="relation">{{GRUPO_RELACAO}}</div></div>
+    <div class="affected-card"><div class="name">{{GRUPO_NOME}}</div><div class="relation">{{GRUPO_RELACAO}}</div></div>
+    <div class="affected-card"><div class="name">{{GRUPO_NOME}}</div><div class="relation">{{GRUPO_RELACAO}}</div></div>
+    <!-- adicione ou remova .affected-card conforme necessário -->
+  </div>
+
+  <!-- IMPACTOS POR DIMENSÃO -->
+  <span class="secnum">Impactos por dimensão</span>
+  <div class="dim-grid">
+
+    <div class="dim-card dim-social">
+      <div class="dim-header">Social</div>
+      <div class="dim-body">
+        <div class="impact-row"><span class="lbl">Pretendido</span><p>{{IMPACTO_PRETENDIDO_SOCIAL}}</p></div>
+        <div class="impact-row unintended"><span class="lbl">Não-pretendido</span><p>{{IMPACTO_NAO_PRETENDIDO_SOCIAL}}</p></div>
+      </div>
+    </div>
+
+    <div class="dim-card dim-econ">
+      <div class="dim-header">Econômico</div>
+      <div class="dim-body">
+        <div class="impact-row"><span class="lbl">Pretendido</span><p>{{IMPACTO_PRETENDIDO_ECON}}</p></div>
+        <div class="impact-row unintended"><span class="lbl">Não-pretendido</span><p>{{IMPACTO_NAO_PRETENDIDO_ECON}}</p></div>
+      </div>
+    </div>
+
+    <div class="dim-card dim-etica">
+      <div class="dim-header">Ético</div>
+      <div class="dim-body">
+        <div class="impact-row"><span class="lbl">Pretendido</span><p>{{IMPACTO_PRETENDIDO_ETICO}}</p></div>
+        <div class="impact-row unintended"><span class="lbl">Não-pretendido</span><p>{{IMPACTO_NAO_PRETENDIDO_ETICO}}</p></div>
+      </div>
+    </div>
+
+    <div class="dim-card dim-ambient">
+      <div class="dim-header">Ambiental</div>
+      <div class="dim-body">
+        <div class="impact-row"><span class="lbl">Pretendido</span><p>{{IMPACTO_PRETENDIDO_AMBIENTAL}}</p></div>
+        <div class="impact-row unintended"><span class="lbl">Não-pretendido</span><p>{{IMPACTO_NAO_PRETENDIDO_AMBIENTAL}}</p></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SÍNTESE -->
+  <span class="secnum">Síntese e recomendação</span>
+  <div class="synthesis">
+    <span class="lbl">Maiores impactos e o que fazer com eles</span>
+    <p>{{SINTESE_RECOMENDACAO}}</p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>Gerado por <strong>{{NOME_DO_TIME}}</strong> · {{TIMESTAMP}}</span>
+    <span>Fonte: <code>artifacts/{{NN-nome}}.md</code></span>
+  </footer>
+
+</div>
+</body>
+</html>

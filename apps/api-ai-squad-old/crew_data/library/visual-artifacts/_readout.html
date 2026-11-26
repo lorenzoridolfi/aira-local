@@ -1,0 +1,92 @@
+{#- Macros compartilhados dos readouts do Crew Engine.
+    Importe no topo do template: {% import "_readout.html" as r %}
+    Os de bloco usam {% call r.nome() %}...conteúdo...{% endcall %}.
+    Guard "não disponível": o motor normaliza campos sem fonte para essa string;
+    os blocos opcionais (dissent) checam isso para não imprimir placeholder. -#}
+
+{%- macro legend(meta) -%}
+<div class="legend">
+  <span class="dot orq">{{ meta.orchestrator }}</span>
+  {% for m in meta.members or [] %}<span class="dot {{ m.lens }}">{{ m.name }}</span>{% endfor %}
+</div>
+{%- endmacro -%}
+
+{%- macro verdict() -%}
+<div class="verdict">{{ caller() }}</div>
+{%- endmacro -%}
+
+{%- macro recommendation(label, title) -%}
+<div class="winner">
+  <span class="wlabel">{{ label }}</span>
+  <h3>{{ title }}</h3>
+  {{ caller() }}
+</div>
+{%- endmacro -%}
+
+{%- macro first_action(text, label='A próxima ação concreta') -%}
+<div class="first-action">
+  <span class="n">→</span>
+  <div><span class="falabel">{{ label }}</span><p>{{ text }}</p></div>
+</div>
+{%- endmacro -%}
+
+{%- macro dissent(text, label='Dissent registrado') -%}
+{%- if text and text != "não disponível" -%}
+<div class="dissent">
+  <span class="dlabel">{{ label }}</span>
+  <p>{{ text }}</p>
+</div>
+{%- endif -%}
+{%- endmacro -%}
+
+{%- macro collapsible(summary, open=false) -%}
+<details class="col"{% if open %} open{% endif %}>
+  <summary>{{ summary }}</summary>
+  <div class="body">{{ caller() }}</div>
+</details>
+{%- endmacro -%}
+
+{#- Fontes citadas, como LISTA DE REFERÊNCIAS no fim do documento.
+
+    Esta é a superfície impressa (HTML de export e PDF), e por isso a forma é
+    outra: na tela o mesmo `fontes` vira chip clicável que abre a slice; no
+    papel um link não leva a lugar nenhum, então o que serve é a lista com o
+    caminho legível — a convenção de bibliografia, que o leitor já sabe ler.
+
+    Por que existe: a tag `[fonte: …]` é removida da prosa no render (é caminho
+    interno, tem cara de debug). Entre 06/08 e 10/08 ela saiu do texto e nada
+    ocupou o lugar, então o documento impresso não dizia mais em que o time se
+    apoiou. A trilha existia em `deliverable_data.fontes` e não era publicada
+    em superfície nenhuma.
+
+    Só `tipo == 'dossie'`: registro de sessão não é documento que o leitor
+    possa consultar, e listá-lo prometeria uma referência que não existe.
+    Bloco inteiro some quando não há fonte — nada de seção vazia.
+
+    NÃO declare `fontes` no `.context.json` companheiro, por mais que a
+    simetria peça. O context.json não é exemplo de dado: ele é o CONTRATO de
+    onde o motor deriva os fragmentos, e chave nova ali vira uma chamada de LLM
+    a mais por sessão, que recebe o prior inteiro e entra na projeção do
+    quality-gate (medido; ver P0c do backlog da revisão de prompts). `fontes` é
+    derivado pelo motor no render (`_inventario_de_fontes`) e injetado no
+    contexto — nunca pedido ao modelo. -#}
+{%- macro sources(fontes, title='Fontes consultadas') -%}
+{%- set docs = (fontes or []) | selectattr('tipo', 'equalto', 'dossie') | list -%}
+{%- if docs -%}
+<section class="sources">
+  <h2>{{ title }}</h2>
+  <ol>
+    {% for f in docs %}
+    <li><span class="src-label">{{ f.rotulo }}</span><span class="src-ref">{{ f.ref }}</span></li>
+    {% endfor %}
+  </ol>
+</section>
+{%- endif -%}
+{%- endmacro -%}
+
+{%- macro footer(meta, recipe) -%}
+<footer>
+  <span>Gerado por <strong>{{ meta.squad }}</strong> em {{ meta.timestamp }}</span>
+  <span>Crew Engine · {{ recipe }}</span>
+</footer>
+{%- endmacro -%}

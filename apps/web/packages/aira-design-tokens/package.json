@@ -1,0 +1,20 @@
+{
+  "name": "@aira/design-tokens",
+  "version": "2.2.0",
+  "description": "Design tokens for Aira 2.0 — colors (OKLCH), typography, spacing, radius, animations",
+  "main": "tokens.json",
+  "files": [
+    "tokens.json",
+    "css/variables.css",
+    "css/base.css",
+    "css/components.css",
+    "assets/",
+    "tailwind-preset.css"
+  ],
+  "scripts": {
+    "gen:docs": "node scripts/gen-docs.mjs",
+    "gen:tokens-changelog": "node scripts/gen-tokens-changelog.mjs"
+  },
+  "keywords": ["design-tokens", "aira", "tailwind", "oklch"],
+  "license": "UNLICENSED"
+}

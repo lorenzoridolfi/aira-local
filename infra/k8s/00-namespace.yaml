@@ -1,0 +1,18 @@
+# Namespace + service account dos pods da plataforma.
+# O service account `api-app` é anotado com a role IRSA criada pela AiraEksStack
+# (output ApiAppIrsaRoleArn) — os pods que usarem esse SA assumem a role e acessam
+# S3 documents / SQS / Secrets sem chaves estáticas.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: aira
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: api-app
+  namespace: aira
+  annotations:
+    # ARN vem do output `ApiAppIrsaRoleArn` da AiraEksStaging.
+    # Reconfira se a stack EKS for recriada (o nome da role é auto-gerado).
+    eks.amazonaws.com/role-arn: arn:aws:iam::465004565677:role/AiraEksStaging-ApiAppIrsaRoleA7450F09-HDjddZA8qFhn

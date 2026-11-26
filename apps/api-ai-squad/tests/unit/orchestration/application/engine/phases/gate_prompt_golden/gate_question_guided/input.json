@@ -1,0 +1,13 @@
+{
+  "legacy": "runner._GATE_QUESTION_USER.format (fork of the v2 engine, _pergunta_do_gate)",
+  "template": {
+    "name": "gate_question",
+    "vars": {
+      "conducao": "Condução desta fase: Proponha o enquadramento e pergunte ao usuário.\n",
+      "challenge": "Como crescer no Nordeste sem abrir agências?",
+      "fase": "Enquadramento",
+      "marco": "framing",
+      "artefato": "## Resumo\n\nO problema é reter PMEs que já usam o app.\n\n## Critérios\n\n- Custo de aquisição\n- Tempo até a primeira transação"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "total": 3,
+  "attributes": [
+    {
+      "id": "sexo",
+      "label": "Gênero",
+      "value": "",
+      "type": "freetext",
+      "category": "demographic",
+      "source": "schema"
+    },
+    {
+      "id": "idade",
+      "label": "Faixa etária",
+      "value": "",
+      "type": "freetext",
+      "category": "demographic",
+      "source": "schema"
+    },
+    {
+      "id": "escolaridade",
+      "label": "Escolaridade",
+      "value": "",
+      "type": "freetext",
+      "category": "demographic",
+      "source": "schema"
+    },
+    {
+      "id": "compra",
+      "label": "Hábito de compra",
+      "value": "Sempre (67%), Nunca (33%)",
+      "type": "list",
+      "category": "behavioral",
+      "source": "ai"
+    },
+    {
+      "id": "momento",
+      "label": "Momento de vida",
+      "value": "Carreira (67%), Família (33%)",
+      "type": "list",
+      "category": "contextual",
+      "source": "ai"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "lambda-websocket-disconnect",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "index.mjs",
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.650.0"
+  }
+}

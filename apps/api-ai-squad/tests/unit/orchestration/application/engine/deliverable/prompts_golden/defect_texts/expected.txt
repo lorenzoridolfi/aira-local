@@ -1,0 +1,17 @@
+{
+  "matrix_missing": "matriz de decisão ausente (nenhuma linha estruturada)",
+  "weights_partial": "pesos dos critérios parcialmente numéricos",
+  "row_not_numeric": "linha «Antecipação via Pix» sem células/total numéricos",
+  "row_out_of_scale": "linha «Antecipação via Pix» com célula fora da escala 1-5",
+  "ranking_without_score": "ranking de «Score compartilhado» sem score numérico",
+  "matrix_incomplete": "matriz de decisão incompleta ou não numérica (ranking de «Score compartilhado» sem score numérico)",
+  "impact_map_count": "mapa de impactos com 2 item(ns) — o contrato exige de 5 a 8",
+  "impact_map_enums": "impacto(s) sem horizonte/severidade/probabilidade classificáveis nos enums da grade: Crédito, item 2",
+  "posture_out_of_enum": "postura «Agressiva» fora do enum (Proativa / Defensiva-Preventiva / Monitoramento)",
+  "actions_count": "1 ação(ões) prioritárias — o contrato exige de 3 a 5",
+  "actions_incomplete": "1 ação(ões) sem ação/responsável/prazo/esforço preenchidos",
+  "impact_matrix_authorship": "matriz de impacto sem a autoria de 2 lente(s) do painel (Especialista Setorial, Analista de Risco): a matriz deve ter UMA linha por especialista, com o nome real do membro — nunca lentes fundidas nem inferidas",
+  "concepts_parity": "seção de conceitos incompleta: 1 card(s) para 2 conceito(s) avaliados na decisão; gere UM card por conceito, na ordem do ranking (rank 1 = vencedor), cada um com os dados DAQUELE conceito",
+  "source_not_injected": "fonte citada mas não injetada neste spawn: nao-lido.md",
+  "source_missing": "fonte inexistente no dossiê: inventado.md"
+}

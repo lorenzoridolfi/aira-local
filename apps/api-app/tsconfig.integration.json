@@ -1,0 +1,9 @@
+{
+  "extends": "@aira/tsconfig/nest.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": ".",
+    "baseUrl": "."
+  },
+  "include": ["src/**/*", "test/integration/**/*", "prisma/seed.ts"]
+}

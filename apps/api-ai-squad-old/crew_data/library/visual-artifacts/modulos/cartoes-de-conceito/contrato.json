@@ -1,0 +1,12 @@
+{
+  "conceitos": [
+    {
+      "nome": "Nome do concept card (um por cluster detalhado).",
+      "territorio": "O território de origem do conceito.",
+      "proposta_de_valor": "Para quem e qual atrito real o conceito elimina ou qual novo comportamento habilita.",
+      "tecnologia_habilitadora": "A tecnologia ou dado que viabiliza o conceito (o mecanismo, não só o rótulo).",
+      "logica_financeira": "Como o conceito reduz OPEX/CAPEX ou abre nova receita, com o modelo em uma frase.",
+      "primeiro_passo": "O primeiro passo concreto para testar o conceito."
+    }
+  ]
+}

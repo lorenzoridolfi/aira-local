@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "8f4d83a0-0c1a-4cb4-8a74-22b341c48df4",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/user/Projetos/Aira/Plataform/.archify/architecture-aira-plataform-20261002-144814/candidate.json",
+  "output": "/Users/user/Projetos/Aira/Plataform/.archify/architecture-aira-plataform-20261002-144814/aira-plataform.html",
+  "specification": {
+    "sha256": "900bb73b1cfab845e608aae0d4adb84b858a3a674b7f3cfa8f5a432f6566c001",
+    "bytes": 9411
+  },
+  "artifact": {
+    "sha256": "3a92b123e096344853109c0a3d27f968654e179915dbded6d840a69efaf034fb",
+    "bytes": 771278
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "legacy": "runner._consolida_sem_membros",
+  "config": {
+    "SPAWN_WORD_CAP": 0,
+    "ORCH_SECTION_MAX_CHARS": 2800,
+    "ORCH_CONTEXT_MAX_CHARS": 12000,
+    "PRIOR_DIRECT_MAX_CHARS": 8000,
+    "PRIOR_SUMMARY_MAX_CHARS": 3500,
+    "DOSSIER_FILE_MAX_CHARS": 45000,
+    "DOSSIER_AGENT_MAX_CHARS": 100000,
+    "METHOD_FILE_MAX_CHARS": 6500,
+    "METHOD_AGENT_MAX_CHARS": 9000,
+    "DOSSIER_MODE": "declared",
+    "METHODS_MODE": "declared",
+    "SPAWN_TOOLS": "auto",
+    "PHASE_JSON_SCHEMA": "off",
+    "AUDIT_LOG": false,
+    "PHASE_EFFORT": {},
+    "MAX_WORKERS": 1
+  },
+  "template": {
+    "name": "phase_without_members",
+    "vars": {
+      "instruction": "Organize as ideias dos registros anteriores em clusters temáticos nomeados, sem julgar o mérito ainda.",
+      "variant_hint": " Modo desta fase: afinidade.",
+      "prior": "## Enquadramento\n## Resumo\nO banco quer receita nova com dados de Open Finance sem canibalizar a carteira atual de capital de giro. A tensão central é risco de crédito versus velocidade de aprovação.\n\n## Briefing\nProblema real: 62% das PMEs da base usam outro banco como principal [premissa: base do CRM].\n\n## Leitura setorial\n## Resumo\nCrédito PME cresce 9% ao ano; Open Finance reduz custo de análise.\n\n### Especialista Setorial (especialista-setorial)\nCarteira de R$ 1,1 tri [fonte: setor-financeiro/credito-pme.md].\n\n## Ideação\n## Resumo\nTrês ideias: limite pré-aprovado por fluxo de caixa, antecipação de recebíveis via Pix e score compartilhado com cooperativas."
+    }
+  },
+  "builder": "phase_without_members",
+  "args": {
+    "phase_name": "Clusterização",
+    "primitive": "converge-cluster",
+    "tasks": {},
+    "variant": "afinidade",
+    "gate": null,
+    "prior": "## Enquadramento\n## Resumo\nO banco quer receita nova com dados de Open Finance sem canibalizar a carteira atual de capital de giro. A tensão central é risco de crédito versus velocidade de aprovação.\n\n## Briefing\nProblema real: 62% das PMEs da base usam outro banco como principal [premissa: base do CRM].\n\n## Leitura setorial\n## Resumo\nCrédito PME cresce 9% ao ano; Open Finance reduz custo de análise.\n\n### Especialista Setorial (especialista-setorial)\nCarteira de R$ 1,1 tri [fonte: setor-financeiro/credito-pme.md].\n\n## Ideação\n## Resumo\nTrês ideias: limite pré-aprovado por fluxo de caixa, antecipação de recebíveis via Pix e score compartilhado com cooperativas."
+  }
+}

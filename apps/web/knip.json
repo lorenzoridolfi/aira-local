@@ -1,0 +1,30 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "index.html",
+    "src/main.tsx"
+  ],
+  "project": [
+    "src/**/*.{ts,tsx}"
+  ],
+  "ignore": [
+    "src/mocks/**",
+    "src/components/ui/**",
+    "docs/**",
+    "backend/**",
+    "dist/**",
+    "node_modules/**",
+    "packages/aira-ui/**",
+    "packages/aira-design-tokens/**"
+  ],
+  "ignoreDependencies": [
+    "@aira/ui",
+    "@aira/design-tokens",
+    "motion",
+    "lucide-react",
+    "@radix-ui/react-slot",
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ]
+}

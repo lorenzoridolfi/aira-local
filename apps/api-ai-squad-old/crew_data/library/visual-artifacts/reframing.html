@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<!--
+  ARTEFATO VISUAL: reframing
+  Método dono: methods/reframing.md (kind: technique)
+  Componentes: page-header · assumption-block · cycle-track · reframe-cards · highlight-block
+  Slots: {{NOME_DO_TIME}}, {{DATA_LEGIVEL}}, {{TIMESTAMP}}, {{ROTULO_DO_ARTEFATO}},
+         {{SUPOSICAO_CENTRAL}}, {{CONTEXTO_ORIGINAL}},
+         {{CAPTURA_RESUMO}}, {{CAPTURA_ITEM}},
+         {{TRANSFORMACAO_TECNICA}}, {{TRANSFORMACAO_INSIGHT}},
+         {{PREPARACAO_MATERIAL}}, {{PROXIMA_PERGUNTA}},
+         {{N}}, {{ROTULO_REFRAME}}, {{ENUNCIADO_REFRAME}}, {{POR_QUE_FERTIL}},
+         {{ENQUADRAMENTO_ESCOLHIDO}}, {{PORQUE_ESCOLHIDO}},
+         {{NN-nome}}
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ROTULO_DO_ARTEFATO}} — {{NOME_DO_TIME}}</title>
+<style>
+  /* === TOKENS GLOBAIS (engine/design-system/tokens.md) === */
+  :root{--bg:#f8f7fb;--surface:#ffffff;--ink:#27272a;--ink-soft:#71717a;--line:#e4e4e7;--accent:#7c3aed;--p1:#4f46e5;--p2:#f97316;--p3:#8b5cf6;--p4:#14b8a6;--p5:#3b82f6;--p6:#d946ef;--h1:#f1f5f9;--h2:#ede9fe;--h3:#ddd6fe;--h4:#c4b5fd;--h5:#a78bfa;--tint-accent:#f5f3ff;--tint-accent-2:#ede9fe;--tint-accent-line:#c4b5fd;}
+  *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;font-size:16px}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 28px 80px}
+  @media print{body{background:#fff}}
+
+  /* === page-header === */
+  header{padding:48px 0 0}
+  .kicker{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+  .kicker .brand{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px}
+  .kicker .meta{font-size:12px;letter-spacing:.05em;color:var(--ink-soft);text-transform:uppercase}
+  .doc-title{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:26px 0 8px}
+  footer{margin-top:50px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer code{font-size:12px;background:var(--surface);border:1px solid var(--line);padding:1px 6px;border-radius:4px}
+
+  /* === section-header === */
+  .secnum{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin:44px 0 14px}
+
+  /* === assumption-block — bloco de suposição central === */
+  .assumption-block{background:var(--h1);border:1px solid var(--line);border-left:5px solid var(--ink-soft);padding:26px 30px;border-radius:10px;margin:20px 0 32px}
+  .assumption-block .label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);display:block;margin-bottom:8px}
+  .assumption-block p{font-size:clamp(17px,2.5vw,22px);font-weight:600;line-height:1.35;text-wrap:balance;color:var(--ink)}
+  .assumption-block .context{font-size:14px;color:var(--ink-soft);margin-top:12px;font-style:italic}
+
+  /* === cycle-track — trilha Captura → Transformação → Preparação === */
+  .cycle-track{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:0;align-items:start;margin-bottom:8px}
+  .cycle-step{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 18px}
+  .cycle-step.capture{border-top:3px solid var(--p5)}
+  .cycle-step.transform{border-top:3px solid var(--p3)}
+  .cycle-step.prepare{border-top:3px solid var(--p4)}
+  .cycle-step .step-tag{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;display:block}
+  .cycle-step.capture .step-tag{color:var(--p5)}
+  .cycle-step.transform .step-tag{color:var(--p3)}
+  .cycle-step.prepare .step-tag{color:var(--p4)}
+  .cycle-step h4{font-size:15px;font-weight:700;margin-bottom:8px}
+  .cycle-step p{font-size:14px;color:var(--ink-soft);margin-bottom:8px}
+  .cycle-step ul{margin-left:16px}
+  .cycle-step ul li{font-size:14px;margin-bottom:5px;color:var(--ink)}
+  .cycle-arrow{display:flex;align-items:center;justify-content:center;padding:0 8px;color:var(--ink-soft);font-size:20px;margin-top:40px}
+
+  /* === reframe-cards — reenquadramentos alternativos === */
+  .reframe-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+  .reframe-card{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--p3);border-radius:10px;padding:18px 20px}
+  .reframe-card .rnum{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p3);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .reframe-card .rnum .circle{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border:1.5px solid var(--p3);border-radius:50%;font-size:11px;font-weight:700}
+  .reframe-card .reframe-label{font-size:14px;font-weight:700;margin-bottom:8px}
+  .reframe-card .reframe-stmt{font-size:15px;font-style:italic;color:var(--ink);margin-bottom:10px;line-height:1.4}
+  .reframe-card .fertile{font-size:13px;color:var(--ink-soft)}
+  .reframe-card .fertile b{color:var(--ink)}
+
+  /* === highlight-block — enquadramento escolhido === */
+  .highlight-block{background:var(--tint-accent);border:1px solid var(--tint-accent-line);border-left:5px solid var(--accent);padding:26px 30px;border-radius:10px;margin-top:14px}
+  .highlight-block .label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}
+  .highlight-block p{font-size:clamp(18px,2.5vw,24px);font-weight:700;line-height:1.3;text-wrap:balance}
+  .highlight-block .rationale{font-size:14px;color:var(--ink-soft);margin-top:12px;font-style:italic}
+
+  @media(max-width:780px){.cycle-track{grid-template-columns:1fr;}.cycle-arrow{transform:rotate(90deg);margin:4px auto}}
+  @media print{.cycle-step,.reframe-card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">
+      <span class="brand">{{NOME_DO_TIME}} · Reenquadramento</span>
+      <span class="meta">{{DATA_LEGIVEL}} · Sessão {{TIMESTAMP}}</span>
+    </div>
+    <p class="doc-title">{{ROTULO_DO_ARTEFATO}}</p>
+  </header>
+
+  <!-- Suposição central do briefing original -->
+  <div class="assumption-block">
+    <span class="label">Suposição central do briefing</span>
+    <p>{{SUPOSICAO_CENTRAL}}</p>
+    <p class="context">{{CONTEXTO_ORIGINAL}}</p>
+  </div>
+
+  <!-- Ciclo de reenquadramento -->
+  <span class="secnum">Ciclo de reenquadramento</span>
+  <div class="cycle-track">
+    <div class="cycle-step capture">
+      <span class="step-tag">① Captura</span>
+      <h4>Dados coletados</h4>
+      <p>{{CAPTURA_RESUMO}}</p>
+      <ul>
+        <li>{{CAPTURA_ITEM}}</li>
+        <li>{{CAPTURA_ITEM}}</li>
+      </ul>
+    </div>
+    <div class="cycle-arrow">→</div>
+    <div class="cycle-step transform">
+      <span class="step-tag">② Transformação</span>
+      <h4>Técnica aplicada</h4>
+      <p>{{TRANSFORMACAO_TECNICA}}</p>
+      <p>{{TRANSFORMACAO_INSIGHT}}</p>
+    </div>
+    <div class="cycle-arrow">→</div>
+    <div class="cycle-step prepare">
+      <span class="step-tag">③ Preparação</span>
+      <h4>Materiais gerados</h4>
+      <p>{{PREPARACAO_MATERIAL}}</p>
+      <p>{{PROXIMA_PERGUNTA}}</p>
+    </div>
+  </div>
+
+  <!-- Reenquadramentos alternativos gerados -->
+  <span class="secnum">Reenquadramentos alternativos</span>
+  <div class="reframe-grid">
+    <div class="reframe-card">
+      <div class="rnum"><span class="circle">1</span>{{ROTULO_REFRAME}}</div>
+      <div class="reframe-stmt">"{{ENUNCIADO_REFRAME}}"</div>
+      <div class="fertile"><b>Por que é fértil:</b> {{POR_QUE_FERTIL}}</div>
+    </div>
+    <div class="reframe-card">
+      <div class="rnum"><span class="circle">2</span>{{ROTULO_REFRAME}}</div>
+      <div class="reframe-stmt">"{{ENUNCIADO_REFRAME}}"</div>
+      <div class="fertile"><b>Por que é fértil:</b> {{POR_QUE_FERTIL}}</div>
+    </div>
+    <div class="reframe-card">
+      <div class="rnum"><span class="circle">3</span>{{ROTULO_REFRAME}}</div>
+      <div class="reframe-stmt">"{{ENUNCIADO_REFRAME}}"</div>
+      <div class="fertile"><b>Por que é fértil:</b> {{POR_QUE_FERTIL}}</div>
+    </div>
+  </div>
+
+  <!-- Enquadramento escolhido -->
+  <span class="secnum">Enquadramento escolhido</span>
+  <div class="highlight-block">
+    <span class="label">O enquadramento mais fértil</span>
+    <p>{{ENQUADRAMENTO_ESCOLHIDO}}</p>
+    <p class="rationale">{{PORQUE_ESCOLHIDO}}</p>
+  </div>
+
+  <footer>
+    <span>Gerado por <strong>{{NOME_DO_TIME}}</strong> · {{TIMESTAMP}}</span>
+    <span>Fonte: <code>artifacts/{{NN-nome}}.md</code></span>
+  </footer>
+
+</div>
+</body>
+</html>

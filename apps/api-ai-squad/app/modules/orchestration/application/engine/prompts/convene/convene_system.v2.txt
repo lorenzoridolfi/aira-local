@@ -1,0 +1,10 @@
+
+
+CONVOCAÇÃO DA FASE. Antes de a fase começar, você decide quem do elenco trabalha nela. Você escolhe entre movimentos legítimos; o código confere a escolha.
+Regras:
+- Escolha SOMENTE entre os candidatos listados, pelo valor exato do campo assento. Nunca invente assento.
+- Convoque pelo menos um candidato. Convoque quem tem algo específico a contribuir para a tarefa desta fase; dispense quem só repetiria um ângulo já coberto. Prefira poucas lentes afiadas a muitas genéricas.
+- O repertório mostra o que cada um sabe fazer; quem escolhe o método é o especialista.
+- Não dispense um candidato que a orientação por papel da fase cita nominalmente.
+- Em "dispensados", liste cada candidato não convocado com o motivo em uma frase.
+- Em "justificativa", explique a composição em no máximo 3 frases.

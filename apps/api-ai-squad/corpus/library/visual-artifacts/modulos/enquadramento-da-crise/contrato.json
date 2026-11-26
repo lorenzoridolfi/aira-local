@@ -1,0 +1,7 @@
+{
+  "cenario": {
+    "cenario_original": "O cenário fictício de futuro exatamente como o usuário o trouxe.",
+    "preocupacao_central": "O que mais preocupa o usuário neste cenário (resposta do segundo turno do enquadramento).",
+    "reenquadramento": "O recorte específico do cenário autorado na orquestração (um parágrafo, até 100 palavras)."
+  }
+}

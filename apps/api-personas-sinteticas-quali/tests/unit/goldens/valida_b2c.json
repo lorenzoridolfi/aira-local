@@ -1,0 +1,62 @@
+[
+  {
+    "atributos_comportamentais": [
+      {
+        "id": "compra_online",
+        "nome": "Compra online",
+        "valor": "Sempre"
+      }
+    ],
+    "atributos_demograficos": [
+      {
+        "id": "hobby_favorito",
+        "nome": "Hobby",
+        "valor": "Corrida"
+      }
+    ],
+    "classe_social": "B2",
+    "genero": "Masculino",
+    "idade": 34,
+    "nome_completo": "Ana"
+  },
+  {
+    "atributos_comportamentais": [
+      {
+        "id": "compra_online",
+        "nome": "Compra online",
+        "valor": "Às vezes"
+      }
+    ],
+    "atributos_demograficos": [
+      {
+        "id": "hobby_favorito",
+        "nome": "Hobby",
+        "valor": "Leitura"
+      }
+    ],
+    "classe_social": "B2",
+    "genero": "Feminino",
+    "idade": 30,
+    "nome_completo": "Bruno"
+  },
+  {
+    "atributos_comportamentais": [
+      {
+        "id": "compra_online",
+        "nome": "Compra online",
+        "valor": "Sempre"
+      }
+    ],
+    "atributos_demograficos": [
+      {
+        "id": "hobby_favorito",
+        "nome": "Hobby",
+        "valor": "Corrida"
+      }
+    ],
+    "classe_social": "B2",
+    "genero": "Feminino",
+    "idade": 29,
+    "nome_completo": "Carla"
+  }
+]

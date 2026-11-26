@@ -1,0 +1,51 @@
+# samconfig do aira-persona-orchestration (ROLL-01/03).
+#
+# ORDEM DE DEPLOY: depois dos layers e do aira-persona-generate (ver o samconfig
+# daquele) e ANTES do aira-orchestration, que descobre o nome DESTA função pelo
+# secret `PERSONA_ORCHESTRATION_FUNCTION_NAME` em runtime — outra dependência
+# invisível para o CloudFormation.
+#
+# ⚠️ `<<PEDIR-INFRA>>` = placeholder que FALHA o deploy de propósito (ROLL-03).
+version = 0.1
+
+[dev.deploy.parameters]
+stack_name = "aira-persona-orchestration-dev"
+resolve_s3 = true
+confirm_changeset = false
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = """
+Environment="dev" \
+VpcSubnetIds="subnet-0d460c6b6a2e2a3b5,subnet-0f5d54dd7c3216183" \
+VpcSecurityGroupIds="sg-005a8ad4ceea30bae" \
+RedisHost="aira-redis-dev.jbbop0.0001.use1.cache.amazonaws.com" \
+RedisPort="6379" \
+LlmSecretArn="arn:aws:secretsmanager:us-east-1:546494700342:secret:dev/aira/app-CyRVet"
+"""
+
+[staging.deploy.parameters]
+stack_name = "aira-persona-orchestration-staging"
+resolve_s3 = true
+confirm_changeset = false
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = """
+Environment="staging" \
+VpcSubnetIds="<<PEDIR-INFRA>>" \
+VpcSecurityGroupIds="<<PEDIR-INFRA>>" \
+RedisHost="<<PEDIR-INFRA>>" \
+RedisPort="6379" \
+LlmSecretArn="<<PEDIR-INFRA>>"
+"""
+
+[prod.deploy.parameters]
+stack_name = "aira-persona-orchestration-prod"
+resolve_s3 = true
+confirm_changeset = false
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = """
+Environment="prod" \
+VpcSubnetIds="<<PEDIR-INFRA>>" \
+VpcSecurityGroupIds="<<PEDIR-INFRA>>" \
+RedisHost="<<PEDIR-INFRA>>" \
+RedisPort="6379" \
+LlmSecretArn="<<PEDIR-INFRA>>"
+"""

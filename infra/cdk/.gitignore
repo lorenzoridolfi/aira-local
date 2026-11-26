@@ -1,0 +1,11 @@
+cdk.out/
+*.js
+*.d.ts
+!jest.config.js
+
+# Variáveis de ambiente locais (carregadas via dotenv em bin/aira.ts)
+.env
+.env.local
+.env.*.local
+.env.*
+!.env.example

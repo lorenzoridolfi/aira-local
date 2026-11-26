@@ -1,0 +1,4 @@
+Responda à pergunta-pai usando respostas atuais dos filhos e evidências diretas.
+Não concatene respostas, não trate resposta intermediária como fonte e não use
+versões desatualizadas. Preserve lacunas, conflitos, unidades, períodos e
+denominadores. Retorne somente Evaluation para a pergunta-pai.

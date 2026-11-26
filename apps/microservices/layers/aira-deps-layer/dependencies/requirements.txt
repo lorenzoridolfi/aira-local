@@ -1,0 +1,32 @@
+# =============================================================================
+# aira-deps-layer — dependências compartilhadas das Lambdas de personas/embeddings
+# =============================================================================
+# Construído como AWS::Serverless::LayerVersion (BuildMethod python3.13, arm64).
+# Versões alinhadas com apps/api-personas-sinteticas-quali/requirements.txt
+# para evitar divergência de comportamento entre a API (ECS) e as Lambdas.
+#
+# IMPORTANTE: boto3/botocore JÁ são fornecidos pelo runtime gerenciado do
+# Lambda (python3.13). NÃO empacote aqui — apenas aumentaria o tamanho do
+# layer (limite de 250 MB descompactado somando todos os layers + função).
+# Se precisar travar uma versão específica de boto3, descomente abaixo.
+# boto3>=1.28.0
+
+# --- Banco de dados / ORM ---
+sqlalchemy>=2.0.0
+psycopg2-binary>=2.9.0
+pgvector>=0.3.0          # tipos Vector p/ SQLAlchemy + acesso ao pgvector
+
+# --- LLM ---
+openai==1.58.1
+
+# --- Cache / job store (orquestração assíncrona) ---
+redis>=5.0.0
+
+# --- Validação / modelos ---
+pydantic==2.10.4
+
+# --- Extração de conteúdo (PDF / DOCX / XLSX) ---
+pypdf==6.7.2             # leitura de PDF
+python-docx==1.1.2       # leitura/escrita de .docx
+openpyxl==3.1.5          # leitura/escrita de .xlsx
+# CSV é coberto pela stdlib (módulo `csv`) — não requer pacote.

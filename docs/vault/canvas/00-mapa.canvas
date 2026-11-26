@@ -1,0 +1,547 @@
+{
+ "nodes": [
+  {
+   "id": "c0001",
+   "type": "text",
+   "text": "**AI Squads, a v4**\nas peças por área. Abra uma nota para o detalhe; [[arquitetura]] costura tudo.",
+   "x": 0,
+   "y": -180,
+   "width": 620,
+   "height": 80
+  },
+  {
+   "id": "c0002",
+   "type": "group",
+   "label": "Composição (o que se monta)",
+   "x": -30,
+   "y": -60,
+   "width": 1040,
+   "height": 340,
+   "color": "6"
+  },
+  {
+   "id": "c0003",
+   "type": "file",
+   "file": "10-entidades/squad.md",
+   "x": 0,
+   "y": 0,
+   "width": 280,
+   "height": 90,
+   "color": "6"
+  },
+  {
+   "id": "c0004",
+   "type": "file",
+   "file": "10-entidades/fase.md",
+   "x": 340,
+   "y": 0,
+   "width": 280,
+   "height": 90,
+   "color": "5"
+  },
+  {
+   "id": "c0005",
+   "type": "file",
+   "file": "10-entidades/assento.md",
+   "x": 680,
+   "y": 0,
+   "width": 280,
+   "height": 90,
+   "color": "6"
+  },
+  {
+   "id": "c0006",
+   "type": "file",
+   "file": "10-entidades/squad-studio.md",
+   "x": 0,
+   "y": 150,
+   "width": 280,
+   "height": 90,
+   "color": "6"
+  },
+  {
+   "id": "c0007",
+   "type": "file",
+   "file": "10-entidades/compositor.md",
+   "x": 340,
+   "y": 150,
+   "width": 280,
+   "height": 90,
+   "color": "6"
+  },
+  {
+   "id": "c0008",
+   "type": "file",
+   "file": "10-entidades/forma-de-interacao.md",
+   "x": 680,
+   "y": 150,
+   "width": 280,
+   "height": 90,
+   "color": "5"
+  },
+  {
+   "id": "c0009",
+   "type": "group",
+   "label": "Repertório (o acervo)",
+   "x": 1330,
+   "y": -60,
+   "width": 1040,
+   "height": 340,
+   "color": "4"
+  },
+  {
+   "id": "c0010",
+   "type": "file",
+   "file": "10-entidades/agente.md",
+   "x": 1360,
+   "y": 0,
+   "width": 280,
+   "height": 90,
+   "color": "4"
+  },
+  {
+   "id": "c0011",
+   "type": "file",
+   "file": "10-entidades/metodo.md",
+   "x": 1700,
+   "y": 0,
+   "width": 280,
+   "height": 90,
+   "color": "3"
+  },
+  {
+   "id": "c0012",
+   "type": "file",
+   "file": "10-entidades/dossie.md",
+   "x": 2040,
+   "y": 0,
+   "width": 280,
+   "height": 90,
+   "color": "2"
+  },
+  {
+   "id": "c0013",
+   "type": "file",
+   "file": "10-entidades/acervo.md",
+   "x": 1360,
+   "y": 150,
+   "width": 280,
+   "height": 90,
+   "color": "4"
+  },
+  {
+   "id": "c0014",
+   "type": "file",
+   "file": "10-entidades/recorte.md",
+   "x": 2040,
+   "y": 150,
+   "width": 280,
+   "height": 90,
+   "color": "2"
+  },
+  {
+   "id": "c0015",
+   "type": "file",
+   "file": "10-entidades/participantes.md",
+   "x": 1700,
+   "y": 150,
+   "width": 280,
+   "height": 90,
+   "color": "4"
+  },
+  {
+   "id": "c0016",
+   "type": "group",
+   "label": "Entregável",
+   "x": -30,
+   "y": 390,
+   "width": 1040,
+   "height": 190,
+   "color": "3"
+  },
+  {
+   "id": "c0017",
+   "type": "file",
+   "file": "10-entidades/entregavel.md",
+   "x": 0,
+   "y": 450,
+   "width": 280,
+   "height": 90,
+   "color": "3"
+  },
+  {
+   "id": "c0018",
+   "type": "file",
+   "file": "10-entidades/modulo.md",
+   "x": 340,
+   "y": 450,
+   "width": 280,
+   "height": 90,
+   "color": "3"
+  },
+  {
+   "id": "c0019",
+   "type": "file",
+   "file": "10-entidades/verificacao.md",
+   "x": 680,
+   "y": 450,
+   "width": 280,
+   "height": 90,
+   "color": "3"
+  },
+  {
+   "id": "c0020",
+   "type": "group",
+   "label": "Execução (o que roda)",
+   "x": 1330,
+   "y": 390,
+   "width": 1040,
+   "height": 340,
+   "color": "1"
+  },
+  {
+   "id": "c0021",
+   "type": "file",
+   "file": "10-entidades/sessao.md",
+   "x": 1360,
+   "y": 450,
+   "width": 280,
+   "height": 90,
+   "color": "1"
+  },
+  {
+   "id": "c0022",
+   "type": "file",
+   "file": "10-entidades/motor.md",
+   "x": 1700,
+   "y": 450,
+   "width": 280,
+   "height": 90,
+   "color": "1"
+  },
+  {
+   "id": "c0023",
+   "type": "file",
+   "file": "10-entidades/orquestrador.md",
+   "x": 2040,
+   "y": 450,
+   "width": 280,
+   "height": 90,
+   "color": "1"
+  },
+  {
+   "id": "c0024",
+   "type": "file",
+   "file": "10-entidades/executor.md",
+   "x": 1360,
+   "y": 600,
+   "width": 280,
+   "height": 90,
+   "color": "1"
+  },
+  {
+   "id": "c0025",
+   "type": "file",
+   "file": "10-entidades/passo.md",
+   "x": 1700,
+   "y": 600,
+   "width": 280,
+   "height": 90,
+   "color": "1"
+  },
+  {
+   "id": "c0026",
+   "type": "file",
+   "file": "10-entidades/artefato-de-fase.md",
+   "x": 2040,
+   "y": 600,
+   "width": 280,
+   "height": 90,
+   "color": "1"
+  },
+  {
+   "id": "c0027",
+   "type": "group",
+   "label": "A pessoa na sessão",
+   "x": -30,
+   "y": 765,
+   "width": 1040,
+   "height": 190,
+   "color": "5"
+  },
+  {
+   "id": "c0028",
+   "type": "file",
+   "file": "10-entidades/validacao-humana.md",
+   "x": 0,
+   "y": 825,
+   "width": 280,
+   "height": 90,
+   "color": "5"
+  },
+  {
+   "id": "c0029",
+   "type": "file",
+   "file": "10-entidades/chat-da-sessao.md",
+   "x": 340,
+   "y": 825,
+   "width": 280,
+   "height": 90,
+   "color": "5"
+  },
+  {
+   "id": "c0030",
+   "type": "file",
+   "file": "10-entidades/linhagem.md",
+   "x": 680,
+   "y": 825,
+   "width": 280,
+   "height": 90,
+   "color": "5"
+  },
+  {
+   "id": "c0031",
+   "type": "group",
+   "label": "O cliente",
+   "x": 1330,
+   "y": 765,
+   "width": 1040,
+   "height": 340,
+   "color": "2"
+  },
+  {
+   "id": "c0032",
+   "type": "file",
+   "file": "10-entidades/camada-do-cliente.md",
+   "x": 1360,
+   "y": 825,
+   "width": 280,
+   "height": 90,
+   "color": "2"
+  },
+  {
+   "id": "c0033",
+   "type": "file",
+   "file": "10-entidades/audiencia.md",
+   "x": 1700,
+   "y": 825,
+   "width": 280,
+   "height": 90,
+   "color": "2"
+  },
+  {
+   "id": "c0034",
+   "type": "file",
+   "file": "10-entidades/corpus-do-cliente.md",
+   "x": 2040,
+   "y": 825,
+   "width": 280,
+   "height": 90,
+   "color": "2"
+  },
+  {
+   "id": "c0035",
+   "type": "file",
+   "file": "10-entidades/anexo.md",
+   "x": 1700,
+   "y": 975,
+   "width": 280,
+   "height": 90,
+   "color": "2"
+  },
+  {
+   "id": "c0036",
+   "type": "file",
+   "file": "10-entidades/triagem.md",
+   "x": 1360,
+   "y": 975,
+   "width": 280,
+   "height": 90,
+   "color": "2"
+  }
+ ],
+ "edges": [
+  {
+   "id": "c0037",
+   "fromNode": "c0003",
+   "fromSide": "right",
+   "toNode": "c0004",
+   "toSide": "left",
+   "label": "contém"
+  },
+  {
+   "id": "c0038",
+   "fromNode": "c0004",
+   "fromSide": "right",
+   "toNode": "c0005",
+   "toSide": "left",
+   "label": "convoca"
+  },
+  {
+   "id": "c0039",
+   "fromNode": "c0005",
+   "fromSide": "right",
+   "toNode": "c0010",
+   "toSide": "left",
+   "label": "aponta"
+  },
+  {
+   "id": "c0040",
+   "fromNode": "c0010",
+   "fromSide": "right",
+   "toNode": "c0011",
+   "toSide": "left",
+   "label": "repertório"
+  },
+  {
+   "id": "c0041",
+   "fromNode": "c0011",
+   "fromSide": "right",
+   "toNode": "c0012",
+   "toSide": "left"
+  },
+  {
+   "id": "c0042",
+   "fromNode": "c0012",
+   "fromSide": "bottom",
+   "toNode": "c0014",
+   "toSide": "top",
+   "label": "contém"
+  },
+  {
+   "id": "c0043",
+   "fromNode": "c0004",
+   "fromSide": "bottom",
+   "toNode": "c0008",
+   "toSide": "top",
+   "label": "usa"
+  },
+  {
+   "id": "c0044",
+   "fromNode": "c0006",
+   "fromSide": "top",
+   "toNode": "c0003",
+   "toSide": "bottom",
+   "label": "edita"
+  },
+  {
+   "id": "c0045",
+   "fromNode": "c0007",
+   "fromSide": "left",
+   "toNode": "c0006",
+   "toSide": "right",
+   "label": "propõe"
+  },
+  {
+   "id": "c0046",
+   "fromNode": "c0003",
+   "fromSide": "bottom",
+   "toNode": "c0017",
+   "toSide": "top",
+   "label": "declara a forma"
+  },
+  {
+   "id": "c0047",
+   "fromNode": "c0017",
+   "fromSide": "right",
+   "toNode": "c0018",
+   "toSide": "left",
+   "label": "componentes"
+  },
+  {
+   "id": "c0048",
+   "fromNode": "c0017",
+   "fromSide": "right",
+   "toNode": "c0019",
+   "toSide": "left",
+   "label": "é conferido"
+  },
+  {
+   "id": "c0049",
+   "fromNode": "c0013",
+   "fromSide": "top",
+   "toNode": "c0010",
+   "toSide": "bottom",
+   "label": "guarda"
+  },
+  {
+   "id": "c0050",
+   "fromNode": "c0021",
+   "fromSide": "right",
+   "toNode": "c0022",
+   "toSide": "left",
+   "label": "roda no"
+  },
+  {
+   "id": "c0051",
+   "fromNode": "c0022",
+   "fromSide": "right",
+   "toNode": "c0023",
+   "toSide": "left",
+   "label": "conduz"
+  },
+  {
+   "id": "c0052",
+   "fromNode": "c0003",
+   "fromSide": "right",
+   "toNode": "c0021",
+   "toSide": "left",
+   "label": "a versão ativa roda"
+  },
+  {
+   "id": "c0053",
+   "fromNode": "c0021",
+   "fromSide": "bottom",
+   "toNode": "c0028",
+   "toSide": "top",
+   "label": "para na fase"
+  },
+  {
+   "id": "c0054",
+   "fromNode": "c0028",
+   "fromSide": "right",
+   "toNode": "c0029",
+   "toSide": "left"
+  },
+  {
+   "id": "c0055",
+   "fromNode": "c0029",
+   "fromSide": "right",
+   "toNode": "c0030",
+   "toSide": "left",
+   "label": "refazer"
+  },
+  {
+   "id": "c0056",
+   "fromNode": "c0033",
+   "fromSide": "top",
+   "toNode": "c0003",
+   "toSide": "bottom",
+   "label": "quem vê"
+  },
+  {
+   "id": "c0057",
+   "fromNode": "c0032",
+   "fromSide": "top",
+   "toNode": "c0021",
+   "toSide": "bottom",
+   "label": "entra no prompt"
+  },
+  {
+   "id": "c0058",
+   "fromNode": "c0035",
+   "fromSide": "right",
+   "toNode": "c0034",
+   "toSide": "bottom",
+   "label": "indexado"
+  },
+  {
+   "id": "c0059",
+   "fromNode": "c0036",
+   "fromSide": "top",
+   "toNode": "c0021",
+   "toSide": "left",
+   "label": "sugere o squad"
+  }
+ ]
+}

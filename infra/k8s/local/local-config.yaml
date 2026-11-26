@@ -1,0 +1,75 @@
+# ConfigMap + Secrets LOCAIS (substituem os de staging no overlay kind).
+# Todos os endpoints apontam para o docker-compose/ministack via host.docker.internal,
+# que no Docker Desktop (Mac) resolve para o host a partir dos nós do kind.
+#
+# NÃO contém segredos reais — apenas valores de desenvolvimento (mesmos defaults
+# `change-me-in-dev` do docker-compose). Seguro versionar.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: aira-config
+  namespace: aira
+data:
+  NODE_ENV: production
+  LOG_LEVEL: info
+
+  # --- Banco (Postgres do compose) ---
+  DATABASE_URL: postgresql://aira:aira@host.docker.internal:5432/aira
+  RDS_HOST: host.docker.internal
+  RDS_PORT: "5432"
+  RDS_DB: aira
+
+  # --- AWS local (ministack) ---
+  AWS_REGION: us-east-1
+  AWS_ACCESS_KEY_ID: test
+  AWS_SECRET_ACCESS_KEY: test
+  AWS_ENDPOINT_URL: http://host.docker.internal:4566
+  # Secret consolidado semeado na ministack (RS256 + issuer/audience + tokens).
+  # O secret-loader carrega estas chaves no boot (o gateway exige AUTH_JWT_PUBLIC_KEY).
+  AWS_SECRET_NAME: local/aira/app
+
+  # --- S3 ---
+  S3_DOCUMENTS_BUCKET: aira-documents-local
+  S3_ASSETS_BUCKET: aira-assets-local
+  S3_EXPORTS_BUCKET: aira-exports-local
+
+  # --- SQS (ministack) ---
+  SQS_EVENTS_URL: http://host.docker.internal:4566/000000000000/sqs-events-local
+  SQS_AI_URL: http://host.docker.internal:4566/000000000000/sqs-ai-local
+  SQS_WEBSOCKET_DISPATCH_URL: http://host.docker.internal:4566/000000000000/sqs-websocket-dispatch-local
+
+  # --- Redis / e-mail ---
+  REDIS_URL: redis://host.docker.internal:6379
+  SMTP_HOST: host.docker.internal
+  SMTP_PORT: "1025"
+
+  GOOGLE_CLIENT_ID: 485694262172-jgr4547a4ivvkanqui94os717o5o6bum.apps.googleusercontent.com
+  ANTHROPIC_API_KEY: ""
+---
+# Secret esperado pelos manifestos (api-app, migrate job). Valores de dev.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: aira-db
+  namespace: aira
+type: Opaque
+stringData:
+  DATABASE_URL: postgresql://aira:aira@host.docker.internal:5432/aira
+  DB_USERNAME: aira
+  DB_PASSWORD: aira
+---
+# Secret esperado pelo api-auth (SES + Google). Valores de dev.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: aira-kc
+  namespace: aira
+type: Opaque
+stringData:
+  # GOOGLE_CLIENT_ID é público (não é segredo). O secret real NÃO vai versionado.
+  GOOGLE_CLIENT_ID: 485694262172-1rjbg94aa9elamu5ogm10vjklbrf3s7v.apps.googleusercontent.com
+  GOOGLE_CLIENT_SECRET: change-me
+  # E-mail local cai no Mailhog (host.docker.internal:1025), sem auth real.
+  SES_SMTP_HOST: host.docker.internal
+  SES_SMTP_USER: test
+  SES_SMTP_PASS: test

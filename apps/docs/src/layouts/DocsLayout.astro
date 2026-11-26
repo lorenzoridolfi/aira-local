@@ -1,0 +1,26 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import Sidebar from "../components/Sidebar.astro";
+import Header from "../components/Header.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="flex min-h-screen">
+    <aside class="hidden lg:flex w-64 shrink-0 border-r border-border">
+      <Sidebar currentPath={Astro.url.pathname} />
+    </aside>
+    <div class="flex-1 flex flex-col min-w-0">
+      <Header />
+      <main class="flex-1 w-full max-w-4xl mx-auto px-6 py-10 md:px-10 lg:px-16">
+        <slot />
+      </main>
+    </div>
+  </div>
+</BaseLayout>

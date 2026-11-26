@@ -1,0 +1,3 @@
+Seu repertório de métodos${mode_scope} (até $limit aberturas). Abra pela ferramenta `abrir_metodo` o que melhor servir à tarefa e EXECUTE-O de fato, não o descreva:
+$lines
+Ao final do output, numa linha isolada: 'método-usado: <slug>' (ou 'método-usado: nenhum' se nenhum ajudou).

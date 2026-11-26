@@ -1,0 +1,153 @@
+{
+  "_opcionais": [
+    "recomendacao.recomendados.condicao",
+    "recomendacao.plano_de_acao.parceiro"
+  ],
+  "titulo": "Título curto e neutro do tema da sessão (4 a 8 palavras). Nomeie o assunto ou a tendência de origem; não repita a pergunta literal.",
+  "brief": {
+    "desafio_qualificado": "O desafio estratégico reescrito com precisão após a leitura setorial — o que se decide e por quê.",
+    "como_podemos": "Uma frase 'Como podemos…' que reenquadra o desafio a partir do que as lentes revelaram: curta, fechada o suficiente para ser acionável e aberta o suficiente para permitir ideação.",
+    "contexto_de_mercado": "Síntese do ambiente: players, movimentos competitivos recentes e o contexto regulatório de referência (BCB, PIX, Open Finance)."
+  },
+  "conceitos": [
+    {
+      "nome": "Nome curto do conceito.",
+      "conceito": "A síntese unificada da oportunidade (herdada e aprofundada desde o clustering, fase 3) em 2 a 4 frases — o que a organização efetivamente construiria, não uma lista de mecanismos do cluster.",
+      "justificativa": "Por que este conceito tem mérito — ou por que lidera/perde posição.",
+      "maturidade": "Estágio: exploratório, validável ou pronto para piloto.",
+      "sizing": "Tamanho de oportunidade estimado (TAM-SAM-SOM ou bottom-up) com a premissa central.",
+      "proximo_passo": "A próxima ação concreta para avançar este conceito.",
+      "score": 42,
+      "rank": 1,
+      "impacto": 80,
+      "esforco": 35,
+      "lentes": {
+        "setorial": 4,
+        "cliente": 4,
+        "crescimento": 5,
+        "viabilidade": 3,
+        "parceria": 4,
+        "regulatoria": 2
+      },
+      "parceiro_sugerido": "Nome do parceiro e modelo de parceria, ou 'nenhum parceiro necessário' quando a lente de Parceria concluir que o conceito não depende de parceria."
+    }
+  ],
+  "decisao": {
+    "criterios": [
+      {
+        "nome": "Setorial"
+      },
+      {
+        "nome": "Cliente"
+      },
+      {
+        "nome": "Crescimento"
+      },
+      {
+        "nome": "Viabilidade"
+      },
+      {
+        "nome": "Parceria"
+      },
+      {
+        "nome": "Regulatória"
+      }
+    ],
+    "ranking": [
+      {
+        "ideia": "Nome do conceito",
+        "score": 42,
+        "vencedora": true,
+        "impacto": 80,
+        "esforco": 35
+      }
+    ],
+    "matriz": [
+      {
+        "ideia": "Nome do conceito",
+        "vencedora": true,
+        "celulas": [
+          4,
+          4,
+          5,
+          3,
+          2,
+          4
+        ],
+        "justificativas": [
+          "Racional de 1 linha da lente Setorial para este conceito.",
+          "Racional de 1 linha da lente Cliente para este conceito.",
+          "Racional de 1 linha da lente Crescimento para este conceito.",
+          "Racional de 1 linha da lente Viabilidade para este conceito.",
+          "Racional de 1 linha da lente Parceria para este conceito.",
+          "Racional de 1 linha da lente Regulatória para este conceito."
+        ],
+        "total": 76
+      }
+    ],
+    "eliminados": [
+      {
+        "conceito": "Nome do conceito eliminado antes da matriz.",
+        "motivo": "Violação regulatória crítica sem mitigação, apontada pela lente Regulatória."
+      }
+    ]
+  },
+  "riscos": {
+    "por_conceito": [
+      {
+        "conceito": "Nome do conceito avaliado.",
+        "regulatorio": "Risco regulatório concreto (restrição que bloqueia, obrigação que exige redesenho) — herdado da lente Regulatória do analista de risco.",
+        "mercado": "Risco de mercado/competitivo (incumbente que copia, adoção fraca).",
+        "tecnico": "Risco técnico/operacional que pesa no custo de entrega — herdado da lente de Viabilidade (o Analista de Mercado, que registra risco de execução e monetização no refinamento).",
+        "nivel": "alto",
+        "mitigacao": "Mitigação sugerida — 'isso seria mitigado se…'."
+      }
+    ],
+    "premissas_criticas": [
+      "Premissa declarada por um agente em substituição a dado de dossier ausente."
+    ]
+  },
+  "recomendacao": {
+    "principal": "A oportunidade escolhida, o que ela é na prática e por que começar por ela agora.",
+    "racional": "O argumento que sustenta a escolha: mecanismo, vantagem que decidiu e riscos que carrega.",
+    "primeira_acao": {
+      "acao": "A única ação concreta que destrava o conceito vencedor agora.",
+      "responsavel": "Papel ou área responsável (ex.: 'Diretoria de Produtos Digitais'), nunca pessoa inventada.",
+      "recursos": "Recursos que a organização JÁ tem e que essa ação usa; nunca orçamento novo, prazo ou investimento."
+    },
+    "criterio_de_sucesso": {
+      "hipotese": "A hipótese central que a primeira ação coloca à prova.",
+      "o_que_medir": "A métrica observável que decide a hipótese (ex.: conversão sobre elegíveis acionados).",
+      "comparado_a": "A referência contra a qual medir (ex.: o CRM atual da organização no mesmo público).",
+      "direcao": "Para que lado o resultado prova a tese, sem número, meta ou prazo."
+    },
+    "recomendados": [
+      {
+        "conceito": "Conceito a avançar.",
+        "condicao": "Condição/contingência de investimento, se houver."
+      }
+    ],
+    "descartados": [
+      {
+        "conceito": "Conceito descartado.",
+        "motivo": "Motivo sucinto do descarte."
+      }
+    ],
+    "plano_de_acao": [
+      {
+        "oportunidade": "Nome do conceito.",
+        "acao": "Ação concreta de próximo passo.",
+        "responsavel": "Responsável sugerido: papel ou área (ex.: 'Diretoria de Produtos Digitais'), nunca pessoa inventada.",
+        "parceiro": "Parceiro envolvido, se houver, ou 'não aplicável'."
+      }
+    ]
+  },
+  "bastidores": {
+    "leitura_setorial": "Resumo da leitura setorial e do contexto competitivo.",
+    "voz_cliente": "Resumo dos grupos-alvo e dores identificados.",
+    "inventario_conceitos": "Resumo do inventário de conceitos gerados, por participante.",
+    "pressao": "Resumo do desenvolvimento e pressão por lente sobre os conceitos, com nível de risco e mitigação por conceito.",
+    "viabilidade": "Resumo da análise de viabilidade (sizing e modelos).",
+    "parcerias": "Resumo do mapeamento de parceiros potenciais e modelos de parceria avaliados."
+  }
+}

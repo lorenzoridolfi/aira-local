@@ -1,0 +1,121 @@
+BASELINE DA SUÍTE — apps/api-ai-squad
+Medido em 2026-08-04, Python 3.13.12, gate default (sem -m pg).
+Comando: AWS_SECRET_ARN= .venv/bin/python -m pytest -q -p no:cacheprovider
+
+================================================================================
+(A) develop LIMPO — worktree Plataform-sonar-personas-overall @ c8e93150
+================================================================================
+776 passed, 193 skipped, 13 warnings in 27.80s
+FALHAS: 0
+
+Confirma o baseline conhecido do serviço: gate default = zero falhas desde 31/07.
+
+================================================================================
+(B) COM O CORPUS NOVO, como veio da working tree — @ d3ede496
+================================================================================
+690 passed, 73 failed, 193 skipped, 13 warnings, 13 errors in 29.28s
+FALHAS: 86 (73 failed + 13 errors)
+
+Causa-raiz do primeiro erro — o corpus NÃO PARSEIA:
+
+  src/corpus/parser.py:267 in parse_agent
+  corpus.entities.CorpusError:
+    library/agents/especialista-em-parcerias-e-ecossistema.md:
+    tabela '## Seus dossiês': linha com 7 células, esperado 3
+    ('slug', 'files', 'purpose')
+    — | `setor-financeiro` | `baas-embedded-finance-provedores.md`
+
+Defeito real: duas linhas da tabela coladas numa só (falta \n).
+Linha 62 termina com "...embarcada. || `setor-financeiro` | ..." — o "||" é a junção.
+
+================================================================================
+(C) SONDAGEM — mesmos arquivos + reparo D1 (descolar) e D3 (tensions telecom)
+    Aplicada, medida e REVERTIDA. Nada disso está commitado.
+================================================================================
+711 passed, 59 failed, 193 skipped, 13 warnings, 6 errors in 72.99s
+FALHAS: 65 (59 failed + 6 errors)
+
+Ou seja: o reparo do parser sozinho resolve 21 das 86. Sobram 65 — essas são
+incoerência real entre a suíte e a nova forma do corpus, não cascata.
+
+RESÍDUO POR ARQUIVO (17 arquivos):
+
+  11  tests/test_runner_stub.py
+  10  tests/test_run_progress.py
+   7  tests/test_corpus_parse_engine.py
+   6  tests/test_trace_no_leak.py
+   6  tests/test_corpus_parse_library.py
+   5  tests/test_trace_parallel_ratio.py
+   3  tests/test_crisis_committee.py
+   3  tests/test_corpus_source_dispatch.py
+   3  tests/test_corpus_load.py
+   3  tests/test_concept_ideation_sprint.py
+   2  tests/test_nao_vaza_llm.py
+   1  tests/test_routes_profiles.py
+   1  tests/test_pg_corpus_runtime.py
+   1  tests/test_opportunity_committee.py
+   1  tests/test_corpus_files_sem_banco.py
+   1  tests/test_corpus_files.py
+   1  tests/test_catalog_profiles_icons.py
+
+NATUREZA DAS ASSERÇÕES QUE FALHAM (amostra literal):
+
+  assert 2 == 6    -> squads: 2 agora, teste espera 6
+  assert 7 == 9    -> receitas: 7 agora, teste espera 9
+  assert 39 == 40  -> artefatos visuais
+  assert 43 == 42  -> métodos
+  assert 9 == 8    -> fontes/dossiês
+  isfile(.../readout-concept-ideation-sprint.html) == False  -> artefato deletado
+
+São contadores e fixtures presos à forma antiga do corpus.
+
+================================================================================
+NÃO AFETADO — verificado explicitamente
+================================================================================
+tests/test_catalog_squads.py e tests/test_store_catalog.py NÃO aparecem no
+resíduo (C). Eles comparam `store` × `alembic/catalog_seed.py` — o catálogo
+LEGADO (48 experts do seed), que é uma superfície separada do corpus e não é
+tocada por esta entrega. O grep inicial deu falso positivo neles porque os
+squads antigos existiam nas duas fontes.
+
+Conclusão: alembic/catalog_seed.py NÃO deve ser alterado — e, por D-4, nem
+poderia: é código.
+
+================================================================================
+(D) RESULTADO FINAL — após T1, T2, T3 e T4
+================================================================================
+711 passed, 59 failed, 193 skipped, 13 warnings, 6 errors in 21.51s
+FALHAS: 65
+
+Bate EXATAMENTE com o previsto pela sondagem (C), que só tinha T1+T3
+aplicadas. T2 (dossiê copiado) e T4 (texto residual) não mudaram nenhum
+resultado de teste — esperado, já que são conteúdo, não estrutura.
+
+O corpus agora CARREGA E VALIDA LIMPO:
+  tests/test_corpus_load.py::test_corpus_real_valida_limpo ................ PASS
+  tests/test_corpus_load.py::test_nenhum_arquivo_..._descartado_em_silencio  PASS
+  tests/test_corpus_load.py::test_source_path_e_relativo_..._existente ..... PASS
+
+As 3 falhas restantes DENTRO de test_corpus_load.py são contadores, e são
+código — fora de escopo por D-4:
+  test_contagem_das_raizes ........ assert {'agents': 22, ...} == {...}
+  test_contagem_das_arestas ....... assert {'agent_metho...': 24} == {...34}
+  test_indice_de_metodos_carregado  assert 43 == 42
+
+VARREDURA DE INTEGRIDADE (T5) — os 5 eixos, após os reparos:
+
+  EIXO A  linhas de tabela coladas ............................... 0
+  EIXO B  dossiês citados que não existem ........................ 0
+  EIXO C  tensions -> agente inexistente ......................... 0
+  EIXO D  membros de squad -> agente inexistente ................. 0
+  EIXO E  slugs do SKILLS-MAP -> agente inexistente .............. 0
+                                                    TOTAL:  0 violações
+
+VERIFICAÇÃO DA FRONTEIRA (T6) — git diff origin/develop...HEAD:
+
+   62 apps/api-ai-squad/crew_data/
+  139 apps/api-ai-squad/crew_data-legacy/
+    4 .specs/features/squad-corpus-setor-financeiro/
+
+  src/ tests/ alembic/ scripts/ ......................... 0 arquivos
+  qualquer .py .ts .tsx .js .mjs ........................ 0 arquivos

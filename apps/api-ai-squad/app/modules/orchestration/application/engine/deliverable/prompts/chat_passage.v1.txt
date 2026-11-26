@@ -1,0 +1,2 @@
+[seção: ${section}]
+${content}

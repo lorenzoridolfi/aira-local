@@ -1,0 +1,232 @@
+/**
+ * Aira 2.0 — Standalone CSS Variables
+ *
+ * Usage (non-Tailwind projects or Tailwind v3):
+ *   @import "@aira/design-tokens/css/variables.css";
+ *
+ * All colors in OKLCH format for perceptual uniformity.
+ * Matches 1:1 with tailwind-preset.css token values.
+ */
+
+:root {
+  /* ── Brand ─────────────────────────────────────────── */
+  --aira-pink: #ED6BFF;
+
+  /* ── Base ──────────────────────────────────────────── */
+  --background: oklch(98.5% 0.006 264.5);
+  --foreground: oklch(34.0% 0.013 264.4);
+  /* `--card` carrega 30% alpha por design — cards no produto têm
+   *  presença suave sobre o background. Anteriormente surfaces faziam
+   *  isso ad-hoc via `bg-card/30`; agora o token expressa essa intenção.
+   *  Popover/dialog continuam opacos (`--popover`). */
+  --card: oklch(100% 0 0 / 0.3);
+  --card-foreground: oklch(34.0% 0.013 264.4);
+  --popover: oklch(100% 0 0);
+  --popover-foreground: oklch(34.0% 0.013 264.4);
+
+  /* ── Primary: Violet-500 ───────────────────────────── */
+  --primary: oklch(62.35% 0.200 296.5);
+  --primary-foreground: oklch(100% 0 0);
+  --primary-hover: oklch(56% 0.205 296.5); /* Violet-600 — darker hover */
+
+  /* ── Secondary: Indigo-500 ─────────────────────────── */
+  --secondary: oklch(61.8% 0.208 268.3);
+  --secondary-foreground: oklch(42.0% 0.020 264.0);
+
+  /* ── Muted: Neutral (achromatic) ───────────────────── */
+  --muted: oklch(92.2% 0 0 / 0.8);              /* neutral-200/80 */
+  --muted-foreground: oklch(55.6% 0 0);         /* neutral-500 */
+
+  /* ── Accent: Indigo-500 ────────────────────────────── */
+  --accent: oklch(61.8% 0.208 268.3);
+  --accent-foreground: oklch(30.5% 0.105 268.3);
+
+  /* ── Destructive: Red-600 ──────────────────────────── */
+  --destructive: oklch(52.8% 0.211 27.3);
+  --destructive-foreground: oklch(100% 0 0);
+
+  /* ── UI Elements ───────────────────────────────────── */
+  --border: oklch(89.5% 0.025 264.0);
+  --input: oklch(90.5% 0.010 264.0);
+  /* Usa o branco bruto (não `var(--card)`) pra não compor com o alpha
+   *  do token. --card carrega 0.3 alpha; um color-mix com 50% disso
+   *  produziria 15% — transparente demais pra input. */
+  --input-background: color-mix(in oklab, oklch(100% 0 0) 50%, transparent);
+  --ring: oklch(61.8% 0.208 268.3);
+
+  /* ── Radius Scale ──────────────────────────────────── */
+  --radius: 0.375rem;
+  --radius-xl: 1.5rem;
+  --radius-lg: 1rem;
+  --radius-md: 0.75rem;
+  --radius-button-md: 0.5rem;
+  --radius-button-sm: 0.375rem;
+  --radius-button-xs: 0.25rem;
+  --radius-xs: 0.25rem;
+  --radius-xxs: 0.125rem;
+  --radius-full: 9999px;
+  --radius-nested: calc(var(--radius-lg) - 4px);
+
+  /* ── Shimmer ───────────────────────────────────────── */
+  --shimmer-highlight: oklch(100% 0 0 / 0.7);
+
+  /* ── Status ────────────────────────────────────────── */
+  --success: oklch(51.8% 0.155 155.0);
+  --success-foreground: oklch(100% 0 0);
+  --warning: oklch(76.5% 0.170 70.0);
+  --warning-foreground: oklch(55.5% 0.144 66.5); /* Amber-700 (Tailwind v4) */
+  --info: oklch(61.8% 0.208 268.3);
+  --info-foreground: oklch(100% 0 0);
+
+  /* ── Source Colors ─────────────────────────────────── */
+  --source-news: oklch(52.8% 0.211 27.3);
+  --source-social: oklch(55.0% 0.180 250.0);
+  --source-research: oklch(61.8% 0.208 268.3);
+  --source-tech: oklch(51.8% 0.155 155.0);
+  --source-analytics: oklch(62.5% 0.200 290.0);
+
+  /* ── Charts ────────────────────────────────────────── */
+  --chart-1: oklch(65.0% 0.180 42.0);
+  --chart-2: oklch(58.0% 0.120 175.0);
+  --chart-3: oklch(40.0% 0.070 203.0);
+  --chart-4: oklch(75.0% 0.130 80.0);
+  --chart-5: oklch(72.0% 0.165 55.0);
+
+  /* ── Sidebar ───────────────────────────────────────── */
+  --sidebar: oklch(98.5% 0.006 264.5);
+  --sidebar-foreground: oklch(34.0% 0.013 264.4);
+  --sidebar-primary: oklch(62.35% 0.200 296.5);
+  --sidebar-primary-foreground: oklch(100% 0 0);
+  --sidebar-accent: oklch(61.8% 0.208 268.3 / 0.1);
+  --sidebar-accent-foreground: oklch(34.0% 0.013 264.4);
+  --sidebar-border: oklch(94.8% 0.030 264.0);
+  --sidebar-ring: oklch(62.35% 0.200 296.5);
+
+  /* ── Typography Scale ──────────────────────────────── */
+  --text-h1: 48px;
+  --text-h2: 30px;
+  --text-h3: 24px;
+  --text-h4: 20px;
+  --text-h5: 18px;
+  --text-h6: 14px;
+  --text-body: 16px;
+  --text-small: 14px;
+  --text-caption: 12px;
+  --text-tiny: 10px;
+
+  /* ── Fonts ─────────────────────────────────────────── */
+  --font-dm-sans: 'DM Sans', sans-serif;
+  --font-inter: 'Inter', sans-serif;
+  /*
+   * --font-mono: stack de monospace do sistema (sem custom font load).
+   * Resolve por SO, do primeiro disponível pro último:
+   *   - ui-monospace      → metafonte do SO (mac/iOS = SF Mono)
+   *   - SFMono-Regular    → SF Mono em macOS legacy
+   *   - Menlo             → macOS pré-SF Mono
+   *   - Monaco            → macOS clássico
+   *   - Consolas          → Windows (Vista+) — slab-serif sutil em i/l/1/t
+   *   - "Liberation Mono" → Linux distros majoritárias
+   *   - "Courier New"     → fallback universal Microsoft
+   *   - monospace         → fallback genérico do user agent
+   *
+   * Aplicações no produto AIRA:
+   *   • <code> inline e blocos de código (.aira-inline-code)
+   *   • Placeholders de variável `{{nome}}` em editores de e-mail
+   *   • Atalhos de teclado (.aira-kbd)
+   *   • IDs/hashes em painéis admin (ex: scenario IDs, tenant IDs)
+   *   • Senha temporária no preview de convite (ticket dashed)
+   *   • Tabular nums em colunas alinhadas (ou usar `tabular-nums` direto)
+   */
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+}
+
+.dark {
+  /* ── Base ──────────────────────────────────────────── */
+  --background: oklch(13.0% 0.010 264.4);
+  --foreground: oklch(98.5% 0 0);
+  /* Ver nota em :root — alpha 30% intencional. */
+  --card: oklch(21% 0.006 285.885 / 0.3);
+  --card-foreground: oklch(98.5% 0 0);
+  --popover: oklch(13.0% 0.010 264.4);
+  --popover-foreground: oklch(98.5% 0 0);
+
+  /* ── Primary ───────────────────────────────────────── */
+  /* `--primary` é violet-500 em ambos os modes (mesma identidade de
+   * marca), portanto `--primary-foreground` também é branco em ambos
+   * — texto escuro em violet-500 não tem contraste suficiente e
+   * destoa do esperado pra "Botão primário" (sempre call-to-action). */
+  --primary: oklch(62.35% 0.200 296.5);
+  --primary-foreground: oklch(100% 0 0);
+  --primary-hover: oklch(70% 0.180 296.5); /* Violet-400 — lighter hover on dark */
+
+  /* ── Secondary ─────────────────────────────────────── */
+  /* Dark fix: valor default 22.8% era quase invisível em bg-secondary/10
+     (chips no dark mode ficavam sem background visível). Super-saturado
+     em 100% L + chroma alto pra que /10 produza cor perceptível. */
+  --secondary: oklch(100% 0.18 264.4);
+  /* L=82% — sutilizado em relação a --foreground (98.5%) pra preservar
+     a hierarquia "texto principal vs texto secundário" também em dark.
+     Antes era 98.5% (idêntico a foreground), colapsando a hierarquia
+     prevista no light (foreground 34% / secondary 42%). */
+  --secondary-foreground: oklch(82% 0.012 264.4);
+
+  /* ── Muted ─────────────────────────────────────────── */
+  /* Neutral (achromatic) — sem tinge azul. */
+  --muted: oklch(26.9% 0 0 / 0.6);              /* neutral-800/60 */
+  --muted-foreground: oklch(70.8% 0 0);         /* neutral-400 */
+
+  /* ── Accent ────────────────────────────────────────── */
+  /* Dark fix: light e dark usavam o mesmo 61.8%. Bump pra 75% aumenta
+     o contraste de bg-accent/10 e /20 em estados hover/active no dark. */
+  --accent: oklch(75% 0.22 268.3);
+  --accent-foreground: oklch(98.5% 0.010 264.4);
+
+  /* ── Destructive ───────────────────────────────────── */
+  --destructive: oklch(68.2% 0.211 27.3);
+  --destructive-foreground: oklch(98.5% 0 0);
+
+  /* ── UI Elements ───────────────────────────────────── */
+  --border: oklch(27% 0.006 264.4);
+  /* Dark fix: 22.8% era quase preto — bordas de input e dark:bg-input/30
+     desapareciam contra --background (13%). 42% garante visibilidade. */
+  --input: oklch(42% 0.012 264.4);
+  /* Ver nota em :root — usa o color literal dark direto pra evitar
+   *  composição com o alpha 0.3 do --card. */
+  --input-background: color-mix(in oklab, oklch(21% 0.006 285.885) 50%, transparent);
+  --ring: oklch(61.8% 0.208 268.3);
+
+  /* ── Shimmer ───────────────────────────────────────── */
+  --shimmer-highlight: oklch(100% 0 0 / 0.08);
+
+  /* ── Status ────────────────────────────────────────── */
+  --success: oklch(64.5% 0.155 155.0);
+  --success-foreground: oklch(13.0% 0.010 264.4);
+  --warning: oklch(81.0% 0.160 90.0);
+  --warning-foreground: oklch(22.0% 0.050 70.0);
+  --info: oklch(65.0% 0.208 268.3);
+  --info-foreground: oklch(13.0% 0.010 264.4);
+
+  /* ── Source Colors ─────────────────────────────────── */
+  --source-news: oklch(68.2% 0.211 27.3);
+  --source-social: oklch(62.0% 0.170 250.0);
+  --source-research: oklch(65.0% 0.208 268.3);
+  --source-tech: oklch(64.5% 0.155 155.0);
+  --source-analytics: oklch(66.0% 0.200 290.0);
+
+  /* ── Charts ────────────────────────────────────────── */
+  --chart-1: oklch(57.0% 0.170 250.0);
+  --chart-2: oklch(62.0% 0.120 162.0);
+  --chart-3: oklch(68.0% 0.160 55.0);
+  --chart-4: oklch(65.0% 0.150 295.0);
+  --chart-5: oklch(60.0% 0.175 350.0);
+
+  /* ── Sidebar ───────────────────────────────────────── */
+  --sidebar: oklch(13.0% 0.010 264.4);
+  --sidebar-foreground: oklch(98.5% 0 0);
+  --sidebar-primary: oklch(62.35% 0.200 296.5);
+  --sidebar-primary-foreground: oklch(98.5% 0 0);
+  --sidebar-accent: oklch(61.8% 0.208 268.3 / 0.1);
+  --sidebar-accent-foreground: oklch(98.5% 0 0);
+  --sidebar-border: oklch(22.8% 0.006 264.4);
+  --sidebar-ring: oklch(62.35% 0.200 296.5);
+}

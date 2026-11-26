@@ -1,0 +1,84 @@
+
+== comite-de-crise-comportamento-do-consumidor  (library/visual-artifacts/readout-crisis-committee.html)
+seção                  medido                                               declarado                                derivado
+≠cenario               —                                                    frame-challenge                          frame-challenge
+≠contexto_uma_linha    frame-challenge, synthesis                           —                                        synthesis
+≠leitura_transversal   —                                                    —                                        synthesis
+≠mapa_impactos         —                                                    —                                        synthesis
+≠matriz_impacto        —                                                    parallel-inquiry                         parallel-inquiry
+ processo              —                                                    —                                        —
+≠recomendacao_estrategica —                                                    —                                        synthesis
+≠titulo                frame-challenge, synthesis                           —                                        synthesis
+   derivado ≠ medido: cenario, contexto_uma_linha, leitura_transversal, mapa_impactos, matriz_impacto, recomendacao_estrategica, titulo
+   sem fonte em mapa nenhum: processo
+
+== comite-de-crise-pensadores  (library/visual-artifacts/readout-crisis-committee.html)
+seção                  medido                                               declarado                                derivado
+≠cenario               —                                                    frame-challenge                          frame-challenge
+≠contexto_uma_linha    frame-challenge, synthesis                           —                                        synthesis
+≠leitura_transversal   —                                                    —                                        synthesis
+≠mapa_impactos         —                                                    —                                        synthesis
+≠matriz_impacto        —                                                    parallel-inquiry                         parallel-inquiry
+ processo              —                                                    —                                        —
+≠recomendacao_estrategica —                                                    —                                        synthesis
+≠titulo                frame-challenge, synthesis                           —                                        synthesis
+   derivado ≠ medido: cenario, contexto_uma_linha, leitura_transversal, mapa_impactos, matriz_impacto, recomendacao_estrategica, titulo
+   sem fonte em mapa nenhum: processo
+
+== comite-de-crise-risco  (library/visual-artifacts/readout-crisis-committee.html)
+seção                  medido                                               declarado                                derivado
+≠cenario               —                                                    frame-challenge                          frame-challenge
+≠contexto_uma_linha    frame-challenge, synthesis                           —                                        synthesis
+≠leitura_transversal   —                                                    —                                        synthesis
+≠mapa_impactos         —                                                    —                                        synthesis
+≠matriz_impacto        —                                                    parallel-inquiry                         parallel-inquiry
+ processo              —                                                    —                                        —
+≠recomendacao_estrategica —                                                    —                                        synthesis
+≠titulo                frame-challenge, synthesis                           —                                        synthesis
+   derivado ≠ medido: cenario, contexto_uma_linha, leitura_transversal, mapa_impactos, matriz_impacto, recomendacao_estrategica, titulo
+   sem fonte em mapa nenhum: processo
+
+== innovation-crew-v3  (library/visual-artifacts/readout-ideation-workshop.html)
+seção                  medido                                               declarado                                derivado
+≠bastidores            —                                                    parallel-inquiry, parallel-diverge, anonymous-peer-review, converge-decision-matrix parallel-inquiry, parallel-diverge, anonymous-peer-review
+≠decisao               parallel-diverge, converge-cluster, converge-decision-matrix converge-cluster, converge-decision-matrix parallel-inquiry, converge-decision-matrix
+≠plano                 —                                                    parallel-inquiry                         parallel-inquiry
+≠problem_statement_hmw —                                                    parallel-inquiry                         synthesis
+≠sintese               —                                                    synthesis                                synthesis
+≠titulo                frame-challenge, synthesis                           —                                        synthesis
+   derivado ≠ medido: bastidores, decisao, plano, problem_statement_hmw, sintese, titulo
+
+== opportunity-committee  (library/visual-artifacts/readout-opportunity-committee.html)
+seção                  medido                                               declarado                                derivado
+≠bastidores            —                                                    parallel-inquiry, parallel-diverge       converge-cluster
+≠brief                 frame-challenge, parallel-inquiry                    frame-challenge, parallel-inquiry        parallel-inquiry
+≠conceitos             converge-cluster, anonymous-peer-review, parallel-inquiry, converge-decision-matrix, synthesis converge-cluster, parallel-inquiry, converge-decision-matrix parallel-inquiry, converge-decision-matrix
+≠decisao               parallel-diverge, converge-cluster, converge-decision-matrix converge-decision-matrix                 parallel-inquiry, converge-decision-matrix
+≠recomendacao          converge-decision-matrix, synthesis                  synthesis                                synthesis
+≠riscos                parallel-inquiry, anonymous-peer-review, converge-decision-matrix parallel-inquiry                         converge-decision-matrix
+≠titulo                frame-challenge, synthesis                           —                                        synthesis
+   derivado ≠ medido: bastidores, brief, conceitos, decisao, recomendacao, riscos, titulo
+
+== simulacao-de-impactos  (library/visual-artifacts/readout-crisis-committee.html)
+seção                  medido                                               declarado                                derivado
+≠cenario               —                                                    frame-challenge                          frame-challenge
+≠contexto_uma_linha    frame-challenge, synthesis                           —                                        synthesis
+≠leitura_transversal   —                                                    —                                        synthesis
+≠mapa_impactos         —                                                    —                                        synthesis
+≠matriz_impacto        —                                                    parallel-inquiry                         parallel-inquiry
+ processo              —                                                    —                                        —
+≠recomendacao_estrategica —                                                    —                                        synthesis
+≠titulo                frame-challenge, synthesis                           —                                        synthesis
+   derivado ≠ medido: cenario, contexto_uma_linha, leitura_transversal, mapa_impactos, matriz_impacto, recomendacao_estrategica, titulo
+   sem fonte em mapa nenhum: processo
+
+== squad-inteligencia-estrategica-claro  (library/visual-artifacts/readout-concept-ideation-sprint.html)
+seção                  medido                                               declarado                                derivado
+≠conceitos             converge-cluster, anonymous-peer-review, parallel-inquiry, converge-decision-matrix, synthesis parallel-inquiry                         parallel-inquiry, converge-decision-matrix
+≠decisao               parallel-diverge, converge-cluster, converge-decision-matrix converge-decision-matrix                 converge-decision-matrix
+≠pergunta_de_abertura  —                                                    parallel-inquiry                         synthesis
+≠processo              —                                                    parallel-inquiry, parallel-diverge, converge-cluster converge-cluster
+≠recomendacao          converge-decision-matrix, synthesis                  synthesis                                synthesis
+≠territorios           —                                                    converge-cluster                         converge-cluster
+≠titulo                frame-challenge, synthesis                           —                                        synthesis
+   derivado ≠ medido: conceitos, decisao, pergunta_de_abertura, processo, recomendacao, territorios, titulo

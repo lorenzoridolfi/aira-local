@@ -1,0 +1,224 @@
+{
+ "nodes": [
+  {
+   "id": "c0001",
+   "type": "text",
+   "text": "**A pessoa escreve na sala**",
+   "x": 0,
+   "y": 150,
+   "width": 280,
+   "height": 90,
+   "color": "5"
+  },
+  {
+   "id": "c0002",
+   "type": "file",
+   "file": "10-entidades/chat-da-sessao.md",
+   "x": 340,
+   "y": 150,
+   "width": 280,
+   "height": 90,
+   "color": "5"
+  },
+  {
+   "id": "c0003",
+   "type": "text",
+   "text": "**Classificador** 🧪\no destino da mensagem, conforme o momento: rodando, em validação ou entregue",
+   "x": 680,
+   "y": 150,
+   "width": 340,
+   "height": 110,
+   "color": "5"
+  },
+  {
+   "id": "c0006",
+   "type": "text",
+   "text": "**Pergunta**\nresposta pelo material da sessão",
+   "x": 1360,
+   "y": -90,
+   "width": 340,
+   "height": 100,
+   "color": "5"
+  },
+  {
+   "id": "c0008",
+   "type": "text",
+   "text": "**Contexto novo** 🧪\nentra na próxima fase que ainda não começou",
+   "x": 1360,
+   "y": 37,
+   "width": 340,
+   "height": 100,
+   "color": "5"
+  },
+  {
+   "id": "c0010",
+   "type": "text",
+   "text": "**Ajuste na validação**\nvira o ajuste da fase pausada",
+   "x": 1360,
+   "y": 165,
+   "width": 340,
+   "height": 100,
+   "color": "5"
+  },
+  {
+   "id": "c0012",
+   "type": "file",
+   "file": "10-entidades/validacao-humana.md",
+   "x": 1768,
+   "y": 165,
+   "width": 280,
+   "height": 90,
+   "color": "5"
+  },
+  {
+   "id": "c0014",
+   "type": "text",
+   "text": "**Pedido de mudança depois da entrega** 🧪\nvira proposta de refazer",
+   "x": 1360,
+   "y": 292,
+   "width": 340,
+   "height": 100,
+   "color": "5"
+  },
+  {
+   "id": "c0016",
+   "type": "file",
+   "file": "10-entidades/linhagem.md",
+   "x": 1768,
+   "y": 292,
+   "width": 280,
+   "height": 90,
+   "color": "5"
+  },
+  {
+   "id": "c0018",
+   "type": "text",
+   "text": "**Fora do escopo**\no chat diz o que não faz",
+   "x": 1360,
+   "y": 420,
+   "width": 340,
+   "height": 100,
+   "color": "5"
+  },
+  {
+   "id": "c0020",
+   "type": "file",
+   "file": "10-entidades/roteiro-de-chat.md",
+   "x": 340,
+   "y": 390,
+   "width": 280,
+   "height": 90,
+   "color": "5"
+  },
+  {
+   "id": "c0021",
+   "type": "text",
+   "text": "**O roteiro de chat** 🧪\na régua: mensagens de teste e o que se espera de cada resposta, ensaiadas no Studio",
+   "x": 0,
+   "y": 540,
+   "width": 360,
+   "height": 110,
+   "color": "5"
+  },
+  {
+   "id": "c0024",
+   "type": "file",
+   "file": "30-chains/06-conversa.md",
+   "x": 680,
+   "y": 660,
+   "width": 280,
+   "height": 90,
+   "color": "5"
+  },
+  {
+   "id": "c0025",
+   "type": "file",
+   "file": "60-jornadas/validar-e-conversar.md",
+   "x": 1020,
+   "y": 660,
+   "width": 280,
+   "height": 90,
+   "color": "5"
+  }
+ ],
+ "edges": [
+  {
+   "id": "c0004",
+   "fromNode": "c0001",
+   "fromSide": "right",
+   "toNode": "c0002",
+   "toSide": "left"
+  },
+  {
+   "id": "c0005",
+   "fromNode": "c0002",
+   "fromSide": "right",
+   "toNode": "c0003",
+   "toSide": "left"
+  },
+  {
+   "id": "c0007",
+   "fromNode": "c0003",
+   "fromSide": "right",
+   "toNode": "c0006",
+   "toSide": "left"
+  },
+  {
+   "id": "c0009",
+   "fromNode": "c0003",
+   "fromSide": "right",
+   "toNode": "c0008",
+   "toSide": "left"
+  },
+  {
+   "id": "c0011",
+   "fromNode": "c0003",
+   "fromSide": "right",
+   "toNode": "c0010",
+   "toSide": "left"
+  },
+  {
+   "id": "c0013",
+   "fromNode": "c0010",
+   "fromSide": "right",
+   "toNode": "c0012",
+   "toSide": "left"
+  },
+  {
+   "id": "c0015",
+   "fromNode": "c0003",
+   "fromSide": "right",
+   "toNode": "c0014",
+   "toSide": "left"
+  },
+  {
+   "id": "c0017",
+   "fromNode": "c0014",
+   "fromSide": "right",
+   "toNode": "c0016",
+   "toSide": "left"
+  },
+  {
+   "id": "c0019",
+   "fromNode": "c0003",
+   "fromSide": "right",
+   "toNode": "c0018",
+   "toSide": "left"
+  },
+  {
+   "id": "c0022",
+   "fromNode": "c0021",
+   "fromSide": "top",
+   "toNode": "c0020",
+   "toSide": "left"
+  },
+  {
+   "id": "c0023",
+   "fromNode": "c0020",
+   "fromSide": "top",
+   "toNode": "c0002",
+   "toSide": "bottom",
+   "label": "mede"
+  }
+ ]
+}

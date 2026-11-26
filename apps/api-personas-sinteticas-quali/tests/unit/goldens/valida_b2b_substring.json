@@ -1,0 +1,26 @@
+[
+  {
+    "atributos_demograficos": [
+      {
+        "id": "cargo",
+        "nome": "Cargo",
+        "valor": "Gerente"
+      }
+    ],
+    "cargo": "Gerente",
+    "nome_completo": "Ana",
+    "setor_atividade": "Indústria pesada"
+  },
+  {
+    "atributos_demograficos": [
+      {
+        "id": "cargo",
+        "nome": "Cargo",
+        "valor": "Diretor"
+      }
+    ],
+    "cargo": "Diretor comercial",
+    "nome_completo": "Bruno",
+    "setor_atividade": "Varejo"
+  }
+]
