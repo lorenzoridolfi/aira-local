@@ -6,6 +6,7 @@ import logging
 import os
 import re
 import traceback
+from collections.abc import Awaitable, Callable
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
@@ -36,7 +37,7 @@ from pesquisa_web.validacao_inicial import FalhaValidacao
 from utils.dotenv_vault import DotenvVault
 
 from .bootstrap import Motor, profile, secret
-from .publisher import PUBLISHER
+from .publisher import PUBLISHER, Publisher
 from .repository import ContractError, DefinitiveError, Repository, RetryableError
 
 LOGGER = logging.getLogger(__name__)
@@ -644,8 +645,27 @@ class Handler:
 
 async def invoke(
     event: dict[str, Any], context: Any, configuration: DictConfig, motor: Motor,
+    *, read_secret: Callable[[str], dict[str, str]] = secret,
+    connect: Callable[[str], Awaitable[asyncpg.Connection]] = asyncpg.connect,
+    states: Any = None,
+    s3: Any = None, publisher: Publisher = PUBLISHER,
 ) -> dict[str, Any]:
-    """Compõe as fronteiras reais de banco e orquestração para o evento."""
+    """Compõe as fronteiras de banco, orquestração e publicação para o evento.
+
+    Args:
+        event: Evento recebido pela Lambda.
+        context: Identidade e orçamento da invocação.
+        configuration: Perfil efetivo da Lambda.
+        motor: Motor da invocação.
+        read_secret: Fronteira de leitura do segredo do banco.
+        connect: Fronteira de conexão ao banco.
+        states: Cliente de orquestração, injetável nos testes.
+        s3: Cliente de artefatos, injetável nos testes.
+        publisher: Publisher com circuito compartilhado entre invocações.
+
+    Returns:
+        Resultado original do despacho.
+    """
     started = datetime.now(UTC)
     sensitive_values: tuple[str, ...] = ()
     connection = None
@@ -653,19 +673,19 @@ async def invoke(
     result = None
     errors: dict[str | None, BaseException] = {}
     try:
-        credentials = secret(configuration.service.database_secret)
+        credentials = read_secret(configuration.service.database_secret)
         dsn = credentials["dsn"]
         password = urlsplit(dsn).password
         sensitive_values = (*credentials.values(), unquote(password) if password else "")
         try:
-            connection = await asyncpg.connect(dsn)
+            connection = await connect(dsn)
         except (ConnectionError, TimeoutError) as error:
             errors[None] = error
             classified = classify_error(error, configuration, sensitive_values)
             raise RetryableError(str(classified)) from None
         service = Handler(
             configuration, Repository(connection), motor,
-            boto3.client("stepfunctions"), context.aws_request_id,
+            boto3.client("stepfunctions") if states is None else states, context.aws_request_id,
             sensitive_values,
         )
         result = await service.dispatch(event)
@@ -683,7 +703,7 @@ async def invoke(
                         errors.update(service.invocation_errors)
                     publish_invocation_artifacts(
                         motor, configuration, event, context.aws_request_id,
-                        started, datetime.now(UTC), result, errors, sensitive_values,
+                        started, datetime.now(UTC), result, errors, sensitive_values, s3=s3,
                     )
                 finally:
                     if connection is not None:
@@ -701,7 +721,7 @@ async def invoke(
                         [json.loads(record["body"])["request_id"] for record in event["Records"]]
                         if "Records" in event else [event["request_id"]]
                     )
-                    await PUBLISHER.publish(
+                    await publisher.publish(
                         motor.usage.events, settings.usage_url, settings.usage,
                         budget, context.aws_request_id, request_ids,
                     )

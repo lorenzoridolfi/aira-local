@@ -12,10 +12,9 @@ import asyncpg
 import httpx
 import jwt
 import pytest
-from fastapi.testclient import TestClient
-
 from app.bootstrap.settings import Settings
 from app.main import create_app
+from fastapi.testclient import TestClient
 
 ROUTE = "/squad/v1/web-search"
 
@@ -90,6 +89,11 @@ def test_route_contract_and_tenant_isolation(
             {**valid, "perguntas": {"B1": 1}},
             {**valid, "contexto": {"unknown": "value"}},
             {**valid, "busca_web": {"unknown": True}},
+            {**valid, "busca_web": {"dominios": "accenture.com"}},
+            {**valid, "busca_web": {"dominios": [1]}},
+            {**valid, "busca_web": {
+                "dominios": ["accenture.com"], "buscar_apenas_nos_sites_listados": 1,
+            }},
         ]
         for body in invalid:
             assert client.post(ROUTE, json=body, headers=customer["headers"]).status_code == 422
@@ -137,6 +141,32 @@ def test_route_contract_and_tenant_isolation(
     assert row["idempotency_key"] == request_id
     assert row["original"] == fixture_text
     assert row["status"] == "FAILED"
+
+
+def test_source_policy_preserves_input_and_rejects_missing_flag_asynchronously(
+    identities: dict[str, Any], fixture_text: str, settings: Settings,
+) -> None:
+    """Accept the structural contract and leave semantic rejection to preparation."""
+    original = json.dumps({
+        **json.loads(fixture_text),
+        "busca_web": {"dominios": ["Gov.BR"]},
+    })
+    headers = {**identities["customer"]["headers"], "Content-Type": "application/json"}
+    with TestClient(create_app(settings)) as client:
+        response = client.post(ROUTE, content=original, headers=headers)
+        assert response.status_code == 202
+        request_id = response.json()["request_id"]
+        deadline = monotonic() + float(os.environ["WEB_SEARCH_TEST_WAIT_SECONDS"])
+        while True:
+            status = client.get(response.headers["Location"], headers=headers).json()
+            if status["status"] in {"FAILED", "COMPLETED"}:
+                break
+            assert monotonic() < deadline
+            sleep(float(os.environ["WEB_SEARCH_TEST_POLL_SECONDS"]))
+        assert status["status"] == "FAILED"
+        assert status["error"]["code"] == "ContractError"
+        assert "buscar_apenas_nos_sites_listados" in status["error"]["message"]
+    assert asyncio.run(persisted(request_id))["original"] == original
 
 
 @pytest.mark.asyncio

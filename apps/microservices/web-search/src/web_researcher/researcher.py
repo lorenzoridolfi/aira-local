@@ -2,6 +2,7 @@
 
 from collections.abc import Callable
 from dataclasses import replace
+from datetime import date
 from typing import Any, Self
 
 from .acquisition import acquire
@@ -54,6 +55,10 @@ class Web_Researcher:
         mcp_max_iterations: int | None = None,
         mcp_strategy: str | None = None,
         research_observer: ResearchObserver | Callable[..., Any] | None = None,
+        *,
+        query_domains_mode: str | None = None,
+        start_date: date | None = None,
+        end_date: date | None = None,
         **kwargs,
     ):
         """Valida a superfície compatível e compõe os recursos privados.
@@ -88,6 +93,9 @@ class Web_Researcher:
             mcp_max_iterations: Capacidade excluída; aceita somente None.
             mcp_strategy: Capacidade excluída; aceita somente None.
             research_observer: Capacidade excluída; aceita somente None.
+            query_domains_mode: Modo restritivo ou preferencial dos domínios.
+            start_date: Limite inicial absoluto para Search.
+            end_date: Limite final absoluto para Search.
             **kwargs: Não há extensões públicas adicionais.
 
         Raises:
@@ -125,6 +133,8 @@ class Web_Researcher:
             complement_source_urls=complement_source_urls,
             query_domains=query_domains, role=role, config_path=config_path,
             max_subtopics=max_subtopics,
+            query_domains_mode=query_domains_mode,
+            start_date=start_date, end_date=end_date,
         )
 
     @classmethod
@@ -134,6 +144,9 @@ class Web_Researcher:
         complement_source_urls: bool = False,
         query_domains: list[str] | None = None,
         role: str | None = None,
+        query_domains_mode: str | None = None,
+        start_date: date | None = None,
+        end_date: date | None = None,
     ) -> Self:
         """Converge a entrada privada para o inicializador da fachada."""
         instance = cls.__new__(cls)
@@ -141,6 +154,8 @@ class Web_Researcher:
             inputs, query=query, source_urls=source_urls,
             complement_source_urls=complement_source_urls,
             query_domains=query_domains, role=role, config_path=None,
+            query_domains_mode=query_domains_mode,
+            start_date=start_date, end_date=end_date,
         )
         return instance
 
@@ -149,6 +164,9 @@ class Web_Researcher:
         source_urls: list[str] | None, complement_source_urls: bool,
         query_domains: list[str] | None, role: str | None, config_path: object,
         max_subtopics: int | None = None,
+        query_domains_mode: str | None = None,
+        start_date: date | None = None,
+        end_date: date | None = None,
     ) -> None:
         """Admite entradas e retém somente recursos e estado da pesquisa."""
         if not isinstance(query, str) or not query.strip():
@@ -162,6 +180,15 @@ class Web_Researcher:
         self._role = role
         self._complement = complement_source_urls
         self._domains = tuple(query_domains or ())
+        if query_domains_mode not in (None, "restrict", "prefer"):
+            raise ValueError("Modo de domínios desconhecido.")
+        if not self._domains and query_domains_mode is not None:
+            raise ValueError("Modo de domínios exige uma lista de domínios.")
+        self._domains_mode = query_domains_mode or (
+            "restrict" if self._domains else None
+        )
+        self._start_date = start_date
+        self._end_date = end_date
         self._resources = compose_resources(
             inputs, config_path=config_path, max_subtopics=max_subtopics
         )
@@ -220,6 +247,9 @@ class Web_Researcher:
             outcome = await search_group(
                 group, provider=self._resources.provider, budget=self._budget,
                 max_results=self._resources.max_results, query_domains=self._domains,
+                query_domains_mode=self._domains_mode,
+                start_date=self._start_date, end_date=self._end_date,
+                domain_extractor=self._resources.domain_extractor,
                 trace=self._resources.trace,
             )
             if outcome.error is not None and fatal:

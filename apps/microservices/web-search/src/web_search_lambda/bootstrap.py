@@ -328,13 +328,15 @@ class Motor:
             input_path = artifacts.directory / self.configuration.service.invocation_input_filename
             input_path.write_text(raw, encoding=artifacts.serialization.encoding)
             source_url_issues: list[Issue] = []
-            original_sites_supplied = bool(app.declared_source_urls(case))
-            normalized = await app.normalize_evaluation_input(
-                case, self.configuration,
-                resolver=ports.source_dns(), transport=ports.source_http(),
-                browser_get=ports.source_browser(),
-                issues=source_url_issues,
-            )
+            try:
+                normalized = await app.normalize_evaluation_input(
+                    case, self.configuration,
+                    resolver=ports.source_dns(), transport=ports.source_http(),
+                    browser_get=ports.source_browser(),
+                    issues=source_url_issues,
+                )
+            except ValueError as error:
+                raise ContractError(str(error)) from error
             result = await app.prepare_evaluation(
                 input_path, case=normalized, request_id=request_id,
                 configuration=self.configuration,
@@ -351,7 +353,6 @@ class Motor:
                 artifacts=artifacts, trace=trace, execution_as_of=ports.prepare_date(as_of),
                 _phase_complete=ports.phase_complete,
                 source_url_issues=source_url_issues,
-                original_sites_supplied=original_sites_supplied,
             )
             if not isinstance(result, Stage2Output) or not result.questions:
                 raise ContractError("NoQuestions")
@@ -367,6 +368,8 @@ class Motor:
             def engine(
                 application: _ApplicationInputs, *, query: str,
                 source_urls: list[str], complement_source_urls: bool, role: str,
+                query_domains: list[str], query_domains_mode: str | None,
+                start_date: date | None, end_date: date | None,
             ) -> Web_Researcher:
                 """Compõe o motor nativo com os transportes escolhidos."""
                 config = application.configuration
@@ -383,6 +386,8 @@ class Motor:
                 return Web_Researcher._from_inputs(
                     resources, query=query, role=role, source_urls=source_urls,
                     complement_source_urls=complement_source_urls,
+                    query_domains=query_domains, query_domains_mode=query_domains_mode,
+                    start_date=start_date, end_date=end_date,
                 )
 
             try:

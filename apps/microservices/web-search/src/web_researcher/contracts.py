@@ -10,6 +10,7 @@ import httpx
 from langchain_core.language_models import BaseChatModel
 from langchain_core.runnables import RunnableConfig
 from omegaconf import DictConfig
+from tldextract import TLDExtract
 
 from pesquisa_web.search_provider import SearchProvider, TraceSink
 
@@ -69,5 +70,6 @@ class ExecutionResources:
     max_structured_output_repairs: int
     local: DictConfig
     tavily: DictConfig
+    domain_extractor: TLDExtract = field(repr=False)
     runnable_config: RunnableConfig | None = field(default=None, repr=False)
     trace: TraceSink | None = field(default=None, repr=False)

@@ -38,11 +38,18 @@ class SearchRequest:
     skip_invalid_results: bool = False
     prefer_description: bool = True
     http_error_as_transport: bool = False
+    include_domains_mode: str | None = None
 
     def __post_init__(self) -> None:
-        """Rejeita somente limites negativos; zero desativa o teto local."""
+        """Valida os limites e a política de domínios da requisição."""
         if self.max_results < 0:
             raise ValueError("max_results não pode ser negativo.")
+        if self.include_domains_mode not in (None, "restrict", "prefer"):
+            raise ValueError("Modo de domínios desconhecido.")
+        if not self.include_domains and self.include_domains_mode is not None:
+            raise ValueError("Modo de domínios exige uma lista de domínios.")
+        if self.include_domains and self.include_domains_mode is None:
+            object.__setattr__(self, "include_domains_mode", "restrict")
 
 
 @dataclass(frozen=True)
@@ -312,6 +319,8 @@ def _request_id() -> str:
 
 def _query_text(request: SearchRequest) -> str:
     """Compõe a consulta sem descartar domínios ou datas."""
+    if request.include_domains_mode == "prefer":
+        raise ValueError("Modo prefer não é suportado por este provedor.")
     parts = [request.query]
     if request.include_domains:
         included = " OR ".join(
@@ -750,9 +759,13 @@ class TavilySearchProvider(_BaseSearchProvider):
             self._trace.emit(
                 "tavily_request",
                 request_id=request_id,
+                boundary="provider",
                 query=query,
                 query_length=len(query),
                 query_domains=list(request.include_domains),
+                include_domains_mode=request.include_domains_mode,
+                start_date=request.start_date.isoformat() if request.start_date else None,
+                end_date=request.end_date.isoformat() if request.end_date else None,
                 max_results=request.max_results,
             )
         if len(query) > options.max_query_length:
@@ -779,6 +792,14 @@ class TavilySearchProvider(_BaseSearchProvider):
             "include_domains": list(request.include_domains),
             "exclude_domains": list(request.exclude_domains),
         }
+        if request.include_domains_mode is not None:
+            body["include_domains_mode"] = request.include_domains_mode
+        if request.start_date is not None:
+            body["start_date"] = request.start_date.isoformat()
+        if request.end_date is not None:
+            body["end_date"] = request.end_date.isoformat()
+        if request.start_date is not None or request.end_date is not None:
+            body["include_published_date"] = options.include_published_date
         response = self._post(
             url=f"{options.base_url.rstrip('/')}/search",
             body=json.dumps(body).encode("utf-8"),

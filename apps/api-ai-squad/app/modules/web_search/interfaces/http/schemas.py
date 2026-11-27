@@ -22,6 +22,7 @@ class SearchPolicy(BaseModel):
 
     model_config = ConfigDict(extra="forbid", strict=True)
     sites: list[str] | None = None
+    dominios: list[str] | None = None
     buscar_apenas_nos_sites_listados: bool | None = None
 
 

@@ -6,3 +6,5 @@ include_answer: false
 include_raw_content: false
 include_images: false
 max_query_length: 400
+send_time_window: false
+include_published_date: true

@@ -10,6 +10,7 @@ import ssl
 from collections.abc import Awaitable, Callable, Sequence
 from datetime import date
 from functools import partial
+from ipaddress import ip_address
 from time import perf_counter
 from typing import Any, Protocol
 from urllib.parse import urlsplit, urlunsplit
@@ -93,7 +94,7 @@ def _normalize_source_url(value: object) -> str:
         value: Valor bruto declarado na lista de sites.
 
     Returns:
-        URL absoluta sem query, fragmento ou barra final no caminho.
+        URL absoluta com query preservada, sem fragmento ou barra final no caminho.
 
     Raises:
         ValueError: Se o valor não for texto ou não definir uma URL HTTP(S)
@@ -146,7 +147,7 @@ def _normalize_source_url(value: object) -> str:
     port_suffix = f":{port}" if port is not None else ""
     netloc = f"{userinfo}{host}{port_suffix}"
     return urlunsplit(
-        (scheme, netloc, parsed.path.rstrip("/"), "", "")
+        (scheme, netloc, parsed.path.rstrip("/"), parsed.query, "")
     )
 
 
@@ -195,7 +196,8 @@ def _source_url_warning(
     """
     try:
         admit_url(value, provided=True)
-        url = _normalize_source_url(value)
+        parsed = urlsplit(_normalize_source_url(value))
+        url = urlunsplit((parsed.scheme, parsed.netloc, parsed.path, "", ""))
     except ValueError:
         url = None
     issue = Issue(
@@ -212,25 +214,27 @@ def _source_url_warning(
 def filter_source_urls(
     values: Sequence[object], issues: list[Issue] | None = None,
 ) -> list[str]:
-    """Conserva os literais admitidos, registrando os itens inválidos.
+    """Normaliza e deduplica URLs admitidas, registrando os itens inválidos.
 
     Args:
         values: Lista de URLs fornecidas ou adaptadas.
         issues: Coletor de avisos, quando disponível.
 
     Returns:
-        Literais aceitos na ordem original.
+        URLs canônicas aceitas na ordem da primeira ocorrência.
     """
     accepted: list[str] = []
+    seen: set[str] = set()
     for index, value in enumerate(values):
         try:
             admit_url(value, provided=True)
-            _normalize_source_url(value)
+            normalized = _normalize_source_url(value)
         except ValueError as error:
             _source_url_warning(index, value, str(error), issues)
         else:
-            if isinstance(value, str):
-                accepted.append(value)
+            if normalized not in seen:
+                seen.add(normalized)
+                accepted.append(normalized)
     return accepted
 
 
@@ -250,6 +254,101 @@ def declared_source_urls(case: object) -> list[object] | None:
             if isinstance(sites, list):
                 return sites
     return None
+
+
+def declared_source_domains(case: object) -> list[object] | None:
+    """Obtém a lista explícita de domínios.
+
+    Args:
+        case: Entrada JSON da pesquisa.
+
+    Returns:
+        Lista declarada ou None quando ausente.
+    """
+    if isinstance(case, dict):
+        web_search = case.get("busca_web")
+        if isinstance(web_search, dict):
+            domains = web_search.get("dominios")
+            if isinstance(domains, list):
+                return domains
+    return None
+
+
+def _normalize_source_domain(value: object) -> str:
+    """Valida um nome DNS sem consultar a rede.
+
+    Args:
+        value: Item bruto da lista de domínios.
+
+    Returns:
+        Host ASCII canônico.
+
+    Raises:
+        ValueError: Se não representar um nome DNS de host.
+    """
+    if not isinstance(value, str):
+        raise ValueError("o domínio deve ser uma string")
+    if not value or any(character.isspace() for character in value):
+        raise ValueError("domínio vazio ou com espaços")
+    try:
+        host = value.encode("idna").decode("ascii").lower()
+    except UnicodeError:
+        raise ValueError("representação IDNA inválida") from None
+    try:
+        ip_address(host)
+    except ValueError:
+        pass
+    else:
+        raise ValueError("endereços IP não são domínios")
+    if "." not in host or validators.domain(host) is not True:
+        raise ValueError("nome DNS de host inválido")
+    return host
+
+
+def normalize_source_domains(
+    values: Sequence[object],
+    configuration: DictConfig,
+    issues: list[Issue] | None = None,
+) -> list[str]:
+    """Normaliza domínios, aproveitando os itens válidos na ordem declarada.
+
+    Args:
+        values: Itens declarados na política.
+        configuration: Nó de configuração de domínios.
+        issues: Coletor de avisos, quando disponível.
+
+    Returns:
+        Domínios canônicos distintos.
+
+    Raises:
+        ValueError: Se o limite de domínios distintos for excedido.
+    """
+    accepted: list[str] = []
+    seen: set[str] = set()
+    failures: list[str] = []
+    for index, value in enumerate(values):
+        try:
+            host = _normalize_source_domain(value)
+        except ValueError as error:
+            failures.append(f"índice {index}: {error}")
+            continue
+        if host not in seen:
+            seen.add(host)
+            accepted.append(host)
+    if failures:
+        issue = Issue(
+            severity="warning", code="SOURCE_DOMAINS_DROPPED",
+            path="busca_web.dominios", message="; ".join(failures),
+        )
+        if issues is None:
+            LOGGER.warning("%s: %s", issue.code, issue.message)
+        else:
+            issues.append(issue)
+    if len(accepted) > configuration.max_items:
+        raise ValueError(
+            f"busca_web.dominios excede o limite de {configuration.max_items} domínios."
+        )
+    return accepted
 
 
 def _classify_source_url_status(status: int) -> str:
@@ -759,6 +858,9 @@ class GPTResearcherAdapter:
             raise NotImplementedError("UNSUPPORTED_REPORT_SOURCE")
         mode = report_type or settings.report_type
         provided_evidence = self._provided_evidence(stage2)
+        window = question.time_window if settings.tavily.send_time_window else None
+        start_date = window.start if window else None
+        end_date = window.end if window else None
         researcher = self._researcher_factory(
             _ApplicationInputs(
                 self._configuration,
@@ -774,6 +876,10 @@ class GPTResearcherAdapter:
             query=query,
             source_urls=stage2.source_urls,
             complement_source_urls=stage2.complement_source_urls,
+            query_domains=stage2.source_domains,
+            query_domains_mode=stage2.source_domains_mode,
+            start_date=start_date,
+            end_date=end_date,
             role=INTEGRATED_RESEARCH_ROLE,
         )
         await researcher.conduct_research()
@@ -795,6 +901,22 @@ class GPTResearcherAdapter:
                 message="Pesquisa sem evidência utilizável.",
                 question_id=question_id,
             ))
+        search_calls = researcher.usage()
+        params = {
+            "report_type": mode,
+            "report_source": settings.report_source,
+            "retriever": settings.retriever,
+            "max_results": settings.max_results,
+            "max_searches": settings.max_searches,
+        }
+        if search_calls:
+            if stage2.source_domains:
+                params["include_domains"] = stage2.source_domains
+                params["include_domains_mode"] = stage2.source_domains_mode
+            if start_date is not None:
+                params["start_date"] = start_date.isoformat()
+            if end_date is not None:
+                params["end_date"] = end_date.isoformat()
         run = ResearchRun(
             id=run_id,
             question_ids=[question_id],
@@ -802,17 +924,11 @@ class GPTResearcherAdapter:
             instructions=INTEGRATED_RESEARCH_ROLE,
             config=ResearchConfig(
                 engine="web-researcher",
-                params={
-                    "report_type": mode,
-                    "report_source": settings.report_source,
-                    "retriever": settings.retriever,
-                    "max_results": settings.max_results,
-                    "max_searches": settings.max_searches,
-                },
+                params=params,
             ),
             research_context=research_context,
             evidence_ids=evidence_ids,
-            search_calls=researcher.usage(),
+            search_calls=search_calls,
             quality_issues=issues,
         )
         duration_ms = (perf_counter() - started_at) * 1000

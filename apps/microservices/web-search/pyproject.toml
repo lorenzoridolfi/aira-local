@@ -23,6 +23,7 @@ dependencies = [
   "tavily-python>=0.8.5",
   "truststore>=0.10.0",
   "validators>=0.35.0",
+  "tldextract==5.4.0",
 ]
 
 [dependency-groups]

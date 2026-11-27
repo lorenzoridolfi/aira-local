@@ -193,11 +193,31 @@ class Stage2Output(Strict):
     task: str | None = None
     source_urls: list[str] = Field(default_factory=list)
     complement_source_urls: bool = False
+    source_domains: list[str] = Field(
+        default_factory=list, exclude_if=lambda value: not value
+    )
+    source_domains_mode: Literal["restrict", "prefer"] | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
     questions: list[Question] = Field(min_length=1)
     hypotheses: list[Hypothesis] = Field(default_factory=list)
     quality_issues: list[Issue] = Field(
         default_factory=list, exclude_if=lambda value: not value
     )
+
+    @model_validator(mode="after")
+    def _validate_source_domains_mode(self) -> Self:
+        """Exige modo exatamente quando há domínios.
+
+        Returns:
+            A saída validada.
+
+        Raises:
+            ValueError: Se a lista e o modo estiverem inconsistentes.
+        """
+        if bool(self.source_domains) != (self.source_domains_mode is not None):
+            raise ValueError("source_domains_mode exige source_domains e vice-versa.")
+        return self
 
 
 def _json_text_values(value: JsonValue) -> list[str]:
@@ -225,7 +245,7 @@ class ResearchConfig(Strict):
     """Configuração efetivamente usada pelo mecanismo de pesquisa."""
 
     engine: NonBlankStr
-    params: dict[str, str | int | float | bool | None]
+    params: dict[str, str | int | float | bool | list[str] | None]
 
 
 class ResearchRun(Strict):

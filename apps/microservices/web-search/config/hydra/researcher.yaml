@@ -46,6 +46,13 @@ source_urls:
     Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)
     Chrome/130.0 Safari/537.36
   accept_language: "pt-BR,pt;q=0.9,en;q=0.8"
+source_domains:
+  max_items: 300
+  tldextract:
+    suffix_list_urls: []
+    fallback_to_snapshot: true
+    include_psl_private_domains: false
+    cache_dir: null
 logging:
   directory: logs
   filename_pattern: "openai-rate-limit-{sequence:04d}.log"

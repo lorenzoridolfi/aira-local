@@ -13,6 +13,7 @@ from langchain_core.language_models import BaseChatModel
 from omegaconf import DictConfig
 from pydantic import SecretStr
 from spacy.language import Language
+from tldextract import TLDExtract
 
 from pesquisa_web.cli import RESEARCHER_PROFILE, load_configuration
 from pesquisa_web.credentials import resolve_tavily_credential
@@ -118,6 +119,13 @@ def _compose_execution_resources(
     """
     configuration = application.configuration
     settings = configuration.gpt_researcher
+    psl = configuration.source_domains.tldextract
+    domain_extractor = TLDExtract(
+        suffix_list_urls=list(psl.suffix_list_urls),
+        fallback_to_snapshot=psl.fallback_to_snapshot,
+        include_psl_private_domains=psl.include_psl_private_domains,
+        cache_dir=psl.cache_dir,
+    )
     provider = create_search_provider(
         "tavily",
         settings=SearchProviderSettings(
@@ -166,6 +174,7 @@ def _compose_execution_resources(
         ),
         local=settings.engine,
         tavily=settings.tavily,
+        domain_extractor=domain_extractor,
         runnable_config={"callbacks": list(application.callbacks)},
         trace=application.trace,
     )

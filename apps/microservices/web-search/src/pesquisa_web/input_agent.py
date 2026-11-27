@@ -45,13 +45,26 @@ class Stage2Draft(Strict):
     materials: list[ProvidedMaterial] = Field(default_factory=list)
     material_gaps: list[str] = Field(default_factory=list)
     task: str | None = None
-    source_urls: list[str] = Field(default_factory=list)
-    complement_source_urls: bool = False
     questions: list[Question] = Field(min_length=1)
     hypotheses: list[Hypothesis] = Field(default_factory=list)
 
+
+def semantic_input(case: object) -> object:
+    """Project the request for semantic interpretation, excluding search policy.
+
+    Args:
+        case: Original JSON request.
+
+    Returns:
+        The semantic contents without the deterministic web search options.
+    """
+    if isinstance(case, dict) and "busca_web" in case:
+        return {key: value for key, value in case.items() if key != "busca_web"}
+    return case
+
+
 class Stage2InputAdapter:
-    """Agente LLM que interpreta o input integral e monta o Stage2Output."""
+    """Interpreta o conteúdo semântico e preserva o input no Stage2Output."""
 
     def __init__(
         self,
@@ -87,7 +100,7 @@ class Stage2InputAdapter:
     async def interpret(
         self, case: object, request_id: str, as_of: date
     ) -> Stage2Output:
-        """Interpreta o input integral pela LLM e monta o Stage2Output.
+        """Interpreta o conteúdo semântico pela LLM e monta o Stage2Output.
 
         Args:
             case: Valor JSON integral da solicitação.
@@ -100,13 +113,14 @@ class Stage2InputAdapter:
         Raises:
             InputInterpretationError: Se a resposta estruturada for inutilizável.
         """
+        semantic_case = semantic_input(case)
         try:
             draft = await invoke_structured(
                 self._agent,
                 model=self._model,
                 payload={
                     "as_of": as_of.isoformat(),
-                    "case": case,
+                    "case": semantic_case,
                 },
                 schema=Stage2Draft,
                 max_structured_output_repairs=self._max_structured_output_repairs,
@@ -234,7 +248,7 @@ class Stage2InputAdapter:
                     hid: Hypothesis(id=hid, statement=statement)
                     for hid, statement in original_hypotheses.items()
                 }
-            textual_values = _json_text_values(cast(JsonValue, case))
+            textual_values = _json_text_values(cast(JsonValue, semantic_case))
             corrected: list[Question] = []
             for qid, question in questions.items():
                 raw_text = (
@@ -335,8 +349,6 @@ class Stage2InputAdapter:
                 materials=draft.materials,
                 material_gaps=draft.material_gaps,
                 task=draft.task,
-                source_urls=draft.source_urls,
-                complement_source_urls=draft.complement_source_urls,
                 questions=corrected,
                 hypotheses=list(hypotheses.values()),
                 quality_issues=issues,
@@ -350,4 +362,5 @@ __all__ = [
     "InputInterpretationError",
     "Stage2Draft",
     "Stage2InputAdapter",
+    "semantic_input",
 ]

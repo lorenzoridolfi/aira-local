@@ -32,12 +32,7 @@ CONTRATO DE SAÍDA
   palavras declarado explicitamente para a entrega final; sem esse teto, null.
   Não converta quantidade de buscas, tokens ou outros números em max_words.
 
-CONFIGURAÇÃO DO GPT RESEARCHER
-- source_urls: os sites listados, copiados literalmente e na ordem.
-- complement_source_urls: o inverso da exclusividade; buscar apenas nos sites
-  listados = false vira true, e = true vira false.
-- Sem configuração de busca web, use lista vazia e false.
-- Não extraia nem encaminhe budget de buscas.
+Não extraia nem encaminhe budget de buscas.
 
 PERGUNTAS (ao menos uma; não descarte nenhuma e não altere IDs)
 Para cada pergunta:
@@ -60,6 +55,5 @@ Para cada pergunta:
   pergunta ou o contexto nomeiam (empresas, pessoas, produtos), citadas
   literalmente pelo nome, nunca trocadas por setor ou categoria; (3) o restante
   do contexto relevante, resumido, se couber. Se faltar espaço, encurte o
-  contexto, nunca os nomes. Sites e exclusividade de fontes ficam em
-  source_urls e complement_source_urls, não na query; hipóteses e outros
+   contexto, nunca os nomes. Hipóteses e outros
   metadados só entram quando forem essenciais à pergunta.

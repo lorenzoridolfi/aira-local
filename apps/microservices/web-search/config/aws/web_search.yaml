@@ -9,6 +9,7 @@ model:
 gpt_researcher:
   tavily:
     base_url: ${oc.env:WEB_SEARCH_TAVILY_BASE_URL}
+    send_time_window: ${oc.decode:${oc.env:WEB_SEARCH_SEND_TIME_WINDOW,false}}
 credentials:
   llm:
     vault_path: /tmp/web-search-secrets/providers.env.enc

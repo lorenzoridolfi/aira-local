@@ -12,7 +12,7 @@ from importlib.metadata import version
 from pathlib import Path
 from string import Formatter
 from time import perf_counter
-from typing import Any, Literal, Protocol
+from typing import Any, Literal, Protocol, cast
 from uuid import UUID, uuid4
 
 from langchain_core.language_models import BaseChatModel
@@ -52,11 +52,18 @@ from .gpt_researcher_adapter import (
     SourceURLResolver,
     SourceURLTransport,
     _ResearcherRuntime,
+    declared_source_domains,
     declared_source_urls,
     filter_source_urls,
+    normalize_source_domains,
     prepare_fixture_source_urls,
 )
-from .input_agent import InputInterpretationError, Stage2Draft, Stage2InputAdapter
+from .input_agent import (
+    InputInterpretationError,
+    Stage2Draft,
+    Stage2InputAdapter,
+    semantic_input,
+)
 from .live_chain import ChainModelCallback
 from .llm import _stage4_response_sink, create_research_model
 from .prompts import (
@@ -480,7 +487,7 @@ async def normalize_evaluation_input(
     browser_get: SourceURLBrowserGet | None = None,
     issues: list[Issue] | None = None,
 ) -> object:
-    """Normaliza as URLs da entrada pela mesma política em qualquer consumidor.
+    """Prepara a política de fontes antes de qualquer interpretação por LLM.
 
     Args:
         case: Entrada JSON decodificada.
@@ -488,15 +495,36 @@ async def normalize_evaluation_input(
         resolver: Fronteira DNS opcional do reparo.
         transport: Transporte opcional do cliente de reparo.
         browser_get: Fronteira HTTP opcional do browser de reparo.
-        issues: Coletor de avisos de URLs descartadas.
+        issues: Coletor de avisos de fontes descartadas.
 
     Returns:
-        Entrada com as URLs preparadas conforme o perfil.
+        Entrada com as fontes efetivas, preservando o objeto original.
 
     Raises:
-        ValueError: Se uma URL não satisfizer a política.
+        ValueError: Se a estrutura ou a política de fontes for inválida.
     """
-    return await prepare_fixture_source_urls(
+    if not isinstance(case, dict) or case.get("busca_web") is None:
+        return case
+    policy = case["busca_web"]
+    if not isinstance(policy, dict):
+        raise ValueError("busca_web deve ser um objeto ou null.")
+    for key in ("sites", "dominios"):
+        if policy.get(key) is not None and not isinstance(policy[key], list):
+            raise ValueError(f"busca_web.{key} deve ser uma lista ou null.")
+    exclusive = policy.get("buscar_apenas_nos_sites_listados")
+    if exclusive is not None and not isinstance(exclusive, bool):
+        raise ValueError("buscar_apenas_nos_sites_listados deve ser booleano.")
+    has_sources = bool(policy.get("sites") or policy.get("dominios"))
+    if has_sources and exclusive is None:
+        raise ValueError("buscar_apenas_nos_sites_listados é obrigatório com fontes.")
+
+    domains = declared_source_domains(case)
+    if domains is not None:
+        normalized_domains = normalize_source_domains(
+            domains, configuration.source_domains, issues,
+        )
+        case = {**case, "busca_web": {**policy, "dominios": normalized_domains}}
+    prepared = await prepare_fixture_source_urls(
         case,
         source_url_mode=configuration.operations.source_url_mode,
         configuration=configuration.source_urls,
@@ -505,6 +533,15 @@ async def normalize_evaluation_input(
         browser_get=browser_get,
         issues=issues,
     )
+    if (
+        has_sources and exclusive
+        and not declared_source_urls(prepared)
+        and not declared_source_domains(prepared)
+    ):
+        raise ValueError(
+            "Nenhum site ou domínio fornecido é utilizável e a busca é exclusiva."
+        )
+    return prepared
 
 
 async def prepare_evaluation(
@@ -522,7 +559,6 @@ async def prepare_evaluation(
     stop_before_research: bool = False,
     _phase_complete: _PhaseComplete | None = None,
     source_url_issues: Sequence[Issue] = (),
-    original_sites_supplied: bool = False,
 ) -> Stage2Output | dict[str, object]:
     """Valida e adapta a entrada normalizada para uma pesquisa independente.
 
@@ -539,8 +575,7 @@ async def prepare_evaluation(
         origin: Origem dos artefatos persistidos da cadeia.
         stop_before_research: Para depois da adaptação e persiste o preview.
         _phase_complete: Limite interno consultado após cada saída persistida.
-        source_url_issues: Avisos registrados na preparação das URLs.
-        original_sites_supplied: Indica lista originalmente não vazia.
+        source_url_issues: Avisos registrados na preparação das fontes.
 
     Returns:
         Stage2 adaptado e persistido ou payload de parada antecipada.
@@ -555,18 +590,19 @@ async def prepare_evaluation(
     )
     started_at = perf_counter()
     validacao_iniciada_em = perf_counter()
+    validation_case = semantic_input(case)
     trace.emit(
         "validacao_iniciada",
         stage="validacao",
         stage_number=1,
         request_id=request_id,
         input_ref=str(input_path),
-        input_size=payload_manifest(case),
+        input_size=payload_manifest(validation_case),
         provider="llm",
         model=validador.nome_modelo,
     )
     try:
-        decisao_validacao = await validador.validar(case)
+        decisao_validacao = await validador.validar(validation_case)
     except (Exception, asyncio.CancelledError) as error:
         if isinstance(error, FalhaValidacao):
             raw_decision = error.detalhes.get("decisao")
@@ -636,34 +672,30 @@ async def prepare_evaluation(
         stage_number=2,
         request_id=request_id,
         input_ref=str(input_path),
-        input_size=payload_manifest(case),
+        input_size=payload_manifest(validation_case),
         provider="llm",
         model=input_adapter.model_name,
     )
     try:
         stage2 = await input_adapter.interpret(case, request_id, execution_as_of)
         issues = [*source_url_issues, *stage2.quality_issues]
-        declared = declared_source_urls(case)
-        source_urls = filter_source_urls(
-            stage2.source_urls if declared is None else declared,
-            issues,
+        source_urls = filter_source_urls(declared_source_urls(case) or [], issues)
+        source_domains = cast(list[str], declared_source_domains(case) or [])
+        exclusive = (
+            isinstance(case, dict)
+            and isinstance(case.get("busca_web"), dict)
+            and case["busca_web"].get("buscar_apenas_nos_sites_listados") is True
         )
-        if (
-            original_sites_supplied
-            and not source_urls
-            and not stage2.complement_source_urls
-        ):
-            raise ValueError(
-                "Nenhum site fornecido é utilizável e a complementação "
-                "está desabilitada."
-            )
-        if declared is not None and source_urls != stage2.source_urls:
-            issues.append(Issue(
-                severity="warning", code="SOURCE_URLS_CORRECTED", path="source_urls",
-                message="Lista de sites fornecidos restaurada.",
-            ))
-        stage2 = stage2.model_copy(update={
-            "source_urls": source_urls, "quality_issues": issues,
+        complement = bool(source_urls) and (not exclusive or bool(source_domains))
+        stage2 = Stage2Output.model_validate({
+            **stage2.model_dump(),
+            "source_urls": source_urls,
+            "complement_source_urls": complement,
+            "source_domains": source_domains,
+            "source_domains_mode": (
+                ("restrict" if exclusive else "prefer") if source_domains else None
+            ),
+            "quality_issues": issues,
         })
         stage2_issues = check_stage2(stage2)
         recorder.record_adaptation_response(stage2)
@@ -738,7 +770,6 @@ async def run_evaluation(
     _phase_complete: _PhaseComplete | None = None,
     _request_id: str | None = None,
     source_url_issues: Sequence[Issue] = (),
-    original_sites_supplied: bool = False,
 ) -> ResearcherPipelineResult | dict[str, object]:
     """Executa a cadeia GPT Researcher com uma pesquisa por pergunta.
 
@@ -759,8 +790,7 @@ async def run_evaluation(
         researcher_factory: Fábrica adiada do pesquisador real.
         _phase_complete: Limite interno consultado após cada saída persistida.
         _request_id: Identidade de gravação; a CLI usa o nome do fixture.
-        source_url_issues: Avisos da preparação das URLs.
-        original_sites_supplied: Lista de sites originalmente não vazia.
+        source_url_issues: Avisos da preparação das fontes.
 
     Returns:
         Resultado validado e persistido ou payload de parada antecipada.
@@ -780,7 +810,6 @@ async def run_evaluation(
         trace=trace, execution_as_of=execution_as_of, origin=origin,
         stop_before_research=stop_before_research, _phase_complete=_phase_complete,
         source_url_issues=source_url_issues,
-        original_sites_supplied=original_sites_supplied,
     )
     if isinstance(stage2, dict):
         return stage2
@@ -970,7 +999,6 @@ def main(
         return 2
 
     source_url_issues: list[Issue] = []
-    original_sites_supplied = bool(declared_source_urls(case))
     try:
         case = asyncio.run(
             normalize_evaluation_input(
@@ -1090,7 +1118,6 @@ def main(
                     _phase_complete=_phase_complete,
                     _request_id=_request_id,
                     source_url_issues=source_url_issues,
-                    original_sites_supplied=original_sites_supplied,
                 )
             )
         except RateLimitError as error:

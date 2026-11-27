@@ -1,0 +1,22 @@
+ARG PRODUCTION_IMAGE
+FROM ${PRODUCTION_IMAGE} AS replay
+
+COPY --chmod=755 tests/api_cache/ tests/api_cache/
+COPY --chmod=755 tests/flint/replay_motor.py tests/flint/replay_motor.py
+COPY --chmod=755 config/hydra/api_cache.yaml config/hydra/api_cache.yaml
+COPY --chmod=755 tests/flint/api_cache_lambda.yaml config/hydra/api_cache_lambda.yaml
+COPY --chmod=755 case-15-sem-request-id/respostas.sqlite3 case-15-sem-request-id/respostas.sqlite3
+ENV WEB_SEARCH_TRANSPORTS_CLASS=tests.flint.replay_motor.ReplayTransports \
+    PYTHONPATH=${LAMBDA_TASK_ROOT}:${PYTHONPATH}
+
+FROM replay AS aira-local
+COPY --chmod=755 tres-perguntas-2026-11-25/rodada-5/respostas.sqlite3 tres-perguntas-2026-11-25/rodada-5/respostas.sqlite3
+COPY --chmod=755 miss-consumo/respostas.sqlite3 miss-consumo/respostas.sqlite3
+COPY --chmod=755 stores-regenerados/light/respostas.sqlite3 stores-regenerados/light/respostas.sqlite3
+COPY --chmod=755 stores-regenerados/three/respostas.sqlite3 stores-regenerados/three/respostas.sqlite3
+COPY --chmod=755 stores-regenerados/r6/respostas.sqlite3 stores-regenerados/r6/respostas.sqlite3
+COPY --chmod=755 stores-regenerados/r1/respostas.sqlite3 stores-regenerados/r1/respostas.sqlite3
+COPY --chmod=755 stores-regenerados/r2/respostas.sqlite3 stores-regenerados/r2/respostas.sqlite3
+COPY --chmod=755 stores-regenerados/r4-etapa4-regenerada/respostas.sqlite3 stores-regenerados/r4-etapa4-regenerada/respostas.sqlite3
+
+FROM replay AS default
